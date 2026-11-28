@@ -90,6 +90,14 @@ It is not yet a human check.
   A does (`label_interrater.csv`: A0/B1 = 5).
 - Still to do: a human pass on the 27 rows of `label_human_check.csv` (7 disagreements + 20 random), then
   score the judge against those labels.
+- Judge on those 27 rows (`scripts/f3/judge_human_check.py` → `human_check_with_judge_claude-haiku-5-5.csv`,
+  untracked because it holds transcript text; human columns left empty for the reviewer). The answers come
+  from the cached 414-pair run, so no new calls were made. Flags use cutoffs that match A's base rates on the
+  414 pairs (p_evasive ≥ 0.80, p_non_answer ≥ 0.30).
+  - 20 random rows: the judge matches A and B on 18/20 for each label (A and B agree on all 20).
+  - 7 A/B disagreements: the judge sides with A on 6/7 for evasive and 6/7 for non_answer, and with B on 1/7
+    and 3/7. This fits the prompt being A's rulebook, so the human pass should settle these rows before the
+    judge's score against B is read as independent.
 
 ## Recommendation (feature-based; see the update below for the LLM judge)
 - **NONANS_CLF → C1** (logit on the 7 current pair features plus the 33 rule features of
