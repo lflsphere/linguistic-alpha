@@ -85,3 +85,19 @@ def test_llm_judge_load_keeps_last_row(tmp_path, monkeypatch):
     (tmp_path / "llm_judge_m.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     df = J.load("m").set_index("pair_id")
     assert len(df) == 2 and df.loc["a", "p_evasive"] == 0.3
+
+
+def test_score_human_check_skips_blank_rows():
+    import score_human_check as SH
+    m = pd.DataFrame({"check_reason": ["random"] * 4 + ["disagreement"] * 2,
+                      "evasive_a": [1, 0, 0, 1, 0, 1], "evasive_b": [1, 0, 1, 1, 1, 0],
+                      "judge_evasive": [1, 0, 0, 0, 0, 1], "p_evasive": [.9, .1, .2, .6, .3, .8],
+                      "evasive_human": [1, 0, 0, 1, None, 1],
+                      "non_answer_a": [0] * 6, "non_answer_b": [0] * 6, "judge_non_answer": [0] * 6,
+                      "p_non_answer": [.1] * 6, "non_answer_human": [None] * 6})
+    r = SH.score(m)
+    allA = r[(r.target == "evasive") & (r.rows == "all") & (r.rater == "A")].iloc[0]
+    assert allA.n == 5 and allA.agree == 5
+    j = r[(r.target == "evasive") & (r.rows == "all") & (r.rater == "judge")].iloc[0]
+    assert j.false_neg == 1 and j.false_pos == 0
+    assert (r.target == "non_answer").sum() == 0
