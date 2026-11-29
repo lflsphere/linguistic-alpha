@@ -101,3 +101,28 @@ def test_score_human_check_skips_blank_rows():
     j = r[(r.target == "evasive") & (r.rows == "all") & (r.rater == "judge")].iloc[0]
     assert j.false_neg == 1 and j.false_pos == 0
     assert (r.target == "non_answer").sum() == 0
+
+
+def test_review_xlsx_roundtrip(tmp_path):
+    import make_review_xlsx as MX
+    import score_human_check as SH
+    n = 9
+    key = pd.DataFrame({"pair_id": [f"{i}_001" for i in range(n)],
+                        "check_reason": ["disagreement"] * 3 + ["random"] * 6,
+                        "call_date": "2020-01-01", "gsector": 10, "question": "q?", "answer": "a.",
+                        "evasive_human": None, "non_answer_human": None, "notes_human": None})
+    out = tmp_path / "r.xlsx"
+    parts = MX.build(key, out, k=3, seed=0)
+    assert sorted(len(p) for p in parts) == [3, 3, 3]
+    assert all((key.set_index("pair_id").loc[p.pair_id, "check_reason"] == "disagreement").sum() == 1 for p in parts)
+    from openpyxl import load_workbook
+    wb = load_workbook(out)
+    assert wb.sheetnames[0] == "Column guide"
+    ws = wb["Reviewer 2"]
+    ws["F2"], ws["G2"] = 1, 0
+    wb.save(out)
+    m = SH.from_xlsx(key, out)
+    filled = m[m["evasive_human"].notna()]
+    assert len(filled) == 1 and filled["reviewer"].iloc[0] == "Reviewer 2"
+    assert "A" not in pd.read_excel(out, sheet_name="Reviewer 1").columns
+    assert not {"evasive_a", "evasive_b", "check_reason"} & set(pd.read_excel(out, sheet_name="Reviewer 1").columns)

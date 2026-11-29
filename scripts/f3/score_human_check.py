@@ -2,6 +2,7 @@
 judge_human_check.py. Rows with empty human columns are skipped, so a partial pass works.
 
     .venv/bin/python scripts/f3/score_human_check.py [--model claude-haiku-5-5]
+    .venv/bin/python scripts/f3/score_human_check.py --xlsx outputs/validation/f3_relevance/human_check_review.xlsx
 
 Writes human_check_scores_<model>.csv (no transcript text). With 27 rows, read the counts, not the decimals.
 """
@@ -42,9 +43,25 @@ def score(m: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def main(model):
+HUMAN = ["evasive_human", "non_answer_human", "notes_human"]
+
+
+def from_xlsx(key: pd.DataFrame, xlsx) -> pd.DataFrame:
+    """Merge the human columns of every 'Reviewer N' sheet into the key (A/B/judge) on pair_id."""
+    sheets = pd.read_excel(xlsx, sheet_name=None, dtype={"pair_id": str})
+    h = pd.concat([df.assign(reviewer=name) for name, df in sheets.items() if name.startswith("Reviewer")],
+                  ignore_index=True)[["pair_id", "reviewer", *HUMAN]]
+    dup = h["pair_id"].duplicated(keep=False)
+    if dup.any():
+        sys.exit(f"pair_id on more than one reviewer sheet: {sorted(h.loc[dup, 'pair_id'].unique())}")
+    return key.drop(columns=HUMAN, errors="ignore").merge(h, on="pair_id", how="left")
+
+
+def main(model, xlsx=None):
     f = G.OUT / f"human_check_with_judge_{model}.csv"
-    m = pd.read_csv(f)
+    m = pd.read_csv(f, dtype={"pair_id": str})
+    if xlsx:
+        m = from_xlsx(m, xlsx)
     n_done = {t: int(pd.to_numeric(m[f"{t}_human"], errors="coerce").isin([0, 1]).sum()) for t in G.TARGETS}
     print("human labels filled:", n_done, "of", len(m))
     if not any(n_done.values()):
@@ -57,4 +74,6 @@ def main(model):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=J.DEFAULT_MODEL)
-    main(ap.parse_args().model)
+    ap.add_argument("--xlsx", help="filled review workbook from make_review_xlsx.py")
+    a = ap.parse_args()
+    main(a.model, a.xlsx)
