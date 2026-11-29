@@ -97,6 +97,95 @@ cd presentation && npm run export-pdf
 22. **Appendix: design choices** — from `Design Choices vs Full S&P 500`
 23. **Appendix: controls** — standard: 16 control features table
 
+## Slidev layout and styling reference
+
+### Avoiding overflow
+- **Split dense slides** — if a table has 6+ rows or content scrolls, break into two slides
+- **Shrink text** — wrap content in `<div class="text-xs">` or `<div class="text-sm">`
+- **Scale down** — `<div style="transform: scale(0.85); transform-origin: top left;">`
+- **Never rely on scroll** — slides are for presenting, not reading; if it overflows, split it
+
+### Built-in Slidev layouts
+Use in the slide's frontmatter:
+```markdown
+---
+layout: two-cols      # side-by-side columns
+---
+# Left content
+::right::
+# Right content
+```
+Available: `default`, `center`, `two-cols`, `two-cols-header`, `image-right`, `image-left`, `section`, `statement`, `fact`, `quote`, `full`
+
+### Per-slide custom class
+```markdown
+---
+class: my-custom-slide
+---
+```
+
+### Borders, cards, and grids (UnoCSS / Tailwind utilities)
+```html
+<!-- Card with border -->
+<div class="border rounded-lg p-4 shadow-sm">
+  Content in a card
+</div>
+
+<!-- Two-column grid with bordered boxes -->
+<div class="grid grid-cols-2 gap-4">
+  <div class="border p-3 rounded">Box 1</div>
+  <div class="border p-3 rounded">Box 2</div>
+</div>
+
+<!-- Accent-colored key number box -->
+<div class="text-center p-4 border rounded">
+  <div class="text-3xl font-bold" style="color: #1a2744">+0.0846</div>
+  <div class="text-sm mt-1">Best Rank IC</div>
+</div>
+
+<!-- Background tint -->
+<div class="bg-gray-50 p-3 rounded text-sm">
+  Callout or note box
+</div>
+```
+
+**Commonly used utility classes:**
+- **Borders:** `border`, `border-2`, `border-gray-300`, `rounded`, `rounded-lg`
+- **Spacing:** `p-2`..`p-6`, `m-2`..`m-6`, `mt-4`, `gap-4`
+- **Grid:** `grid`, `grid-cols-2`, `grid-cols-3`, `grid-cols-4`
+- **Flex:** `flex`, `justify-between`, `items-center`
+- **Text:** `text-xs`, `text-sm`, `text-lg`, `text-xl`, `text-3xl`, `text-center`, `font-bold`
+- **Colors:** `bg-gray-50`, `bg-gray-100`, `text-gray-600`
+- **Shadow:** `shadow-sm`, `shadow`
+
+### Diagrams — Mermaid only
+```markdown
+\`\`\`mermaid
+flowchart LR
+    A["Step 1"] --> B["Step 2"] --> C["Step 3"]
+\`\`\`
+```
+Slidev renders Mermaid natively. No ASCII art, inline SVG, or images for diagrams.
+
+### Speaker notes
+```markdown
+<!--
+Notes go here — visible in presenter mode (localhost:3030/presenter/)
+but hidden in the slide show and PDF export.
+-->
+```
+
+### Progressive reveal (clicks)
+```markdown
+<v-clicks>
+
+- First point (appears on click 1)
+- Second point (appears on click 2)
+- Third point (appears on click 3)
+
+</v-clicks>
+```
+
 ## Key metrics to always report
 - **Rank IC** (primary): Spearman rank correlation of predictions vs actual CAR
 - **OOS R²**: Campbell-Thompson baseline (ŷ=0), Platt-calibrated
