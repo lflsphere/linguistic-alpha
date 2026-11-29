@@ -106,23 +106,35 @@ def test_score_human_check_skips_blank_rows():
 def test_review_xlsx_roundtrip(tmp_path):
     import make_review_xlsx as MX
     import score_human_check as SH
-    n = 9
+    from openpyxl import load_workbook
+    n = 12
     key = pd.DataFrame({"pair_id": [f"{i}_001" for i in range(n)],
-                        "check_reason": ["disagreement"] * 3 + ["random"] * 6,
+                        "check_reason": ["disagreement"] * 4 + ["random"] * 8,
                         "call_date": "2020-01-01", "gsector": 10, "question": "q?", "answer": "a.",
                         "evasive_human": None, "non_answer_human": None, "notes_human": None})
     out = tmp_path / "r.xlsx"
-    parts = MX.build(key, out, k=3, seed=0)
-    assert sorted(len(p) for p in parts) == [3, 3, 3]
-    assert all((key.set_index("pair_id").loc[p.pair_id, "check_reason"] == "disagreement").sum() == 1 for p in parts)
-    from openpyxl import load_workbook
+    parts = MX.build(key, out, k=4, seed=0, overlap=2)
+    asg = MX.assignment(parts)
+    asg.to_csv(tmp_path / "r_assignment.csv", index=False)
+    assert (asg.role == "primary").sum() == n and asg[asg.role == "primary"].pair_id.is_unique
+    ov = asg[asg.role == "overlap"]
+    assert len(ov) == 8 and ov.pair_id.is_unique
+    prim_of = asg[asg.role == "primary"].set_index("pair_id")["reviewer"]
+    assert (prim_of[ov.pair_id].to_numpy() != ov.reviewer.to_numpy()).all()   # never your own row twice
     wb = load_workbook(out)
-    assert wb.sheetnames[0] == "Column guide"
-    ws = wb["Reviewer 2"]
-    ws["F2"], ws["G2"] = 1, 0
+    assert wb.sheetnames == ["Column guide"] + [f"Reviewer {i}" for i in range(1, 5)]
+    assert "role" not in [c.value for c in wb["Reviewer 1"][1]]               # blind: role not shown
+    # label one overlapped pair on both sheets (agree on evasive, disagree on non_answer)
+    pid, rev_o = ov.pair_id.iloc[0], ov.reviewer.iloc[0]
+    for rev, (e, na) in ((prim_of[pid], (1, 1)), (rev_o, (1, 0))):
+        ws = wb[rev]
+        r = next(c.row for c in ws["A"] if c.value == pid)
+        ws[f"F{r}"], ws[f"G{r}"] = e, na
     wb.save(out)
     m = SH.from_xlsx(key, out)
-    filled = m[m["evasive_human"].notna()]
-    assert len(filled) == 1 and filled["reviewer"].iloc[0] == "Reviewer 2"
-    assert "A" not in pd.read_excel(out, sheet_name="Reviewer 1").columns
-    assert not {"evasive_a", "evasive_b", "check_reason"} & set(pd.read_excel(out, sheet_name="Reviewer 1").columns)
+    got = m.set_index("pair_id").loc[pid]
+    assert got.reviewer == prim_of[pid] and got.non_answer_human == 1         # primary label wins
+    ag = SH.agreement(SH.read_sheets(out)).set_index("target")
+    assert ag.loc["evasive", "agree"] == 1 and ag.loc["non_answer", "agree"] == 0
+    cols = set(pd.read_excel(out, sheet_name="Reviewer 1").columns)
+    assert not {"evasive_a", "evasive_b", "check_reason", "role"} & cols

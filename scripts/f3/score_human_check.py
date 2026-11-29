@@ -46,27 +46,62 @@ def score(m: pd.DataFrame) -> pd.DataFrame:
 HUMAN = ["evasive_human", "non_answer_human", "notes_human"]
 
 
-def from_xlsx(key: pd.DataFrame, xlsx) -> pd.DataFrame:
-    """Merge the human columns of every 'Reviewer N' sheet into the key (A/B/judge) on pair_id."""
+def read_sheets(xlsx, assignment=None) -> pd.DataFrame:
+    """Long table: one row per (pair_id, reviewer) with the human columns and role (primary / overlap)."""
     sheets = pd.read_excel(xlsx, sheet_name=None, dtype={"pair_id": str})
     h = pd.concat([df.assign(reviewer=name) for name, df in sheets.items() if name.startswith("Reviewer")],
                   ignore_index=True)[["pair_id", "reviewer", *HUMAN]]
-    dup = h["pair_id"].duplicated(keep=False)
-    if dup.any():
-        sys.exit(f"pair_id on more than one reviewer sheet: {sorted(h.loc[dup, 'pair_id'].unique())}")
-    return key.drop(columns=HUMAN, errors="ignore").merge(h, on="pair_id", how="left")
+    if assignment is None:
+        assignment = Path(xlsx).with_name(Path(xlsx).stem + "_assignment.csv")
+    if Path(assignment).exists():
+        a = pd.read_csv(assignment, dtype={"pair_id": str})
+        h = h.merge(a, on=["pair_id", "reviewer"], how="left")
+    else:
+        h["role"] = np.where(h["pair_id"].duplicated(), "overlap", "primary")
+    return h
+
+
+def from_xlsx(key: pd.DataFrame, xlsx, assignment=None) -> pd.DataFrame:
+    """One human label per pair for scoring the raters: the primary reviewer's, else the overlap reviewer's."""
+    h = read_sheets(xlsx, assignment)
+    h["_filled"] = sum(pd.to_numeric(h[c], errors="coerce").isin([0, 1]) for c in HUMAN[:2])
+    h = h.sort_values(["pair_id", "_filled", "role"], ascending=[True, False, False])  # primary > overlap
+    one = h.drop_duplicates("pair_id").drop(columns="_filled")
+    return key.drop(columns=HUMAN, errors="ignore").merge(one, on="pair_id", how="left")
+
+
+def agreement(h: pd.DataFrame) -> pd.DataFrame:
+    """Human-human agreement on double-labelled pairs, per label."""
+    from sklearn.metrics import cohen_kappa_score
+    rows = []
+    for t in G.TARGETS:
+        c = f"{t}_human"
+        x = h.assign(v=pd.to_numeric(h[c], errors="coerce")).dropna(subset=["v"])
+        w = x.pivot_table(index="pair_id", columns="role", values="v", aggfunc="first")
+        if not {"primary", "overlap"} <= set(w.columns):
+            continue
+        w = w.dropna(subset=["primary", "overlap"])
+        if w.empty:
+            continue
+        a, b = w["primary"].astype(int), w["overlap"].astype(int)
+        k = cohen_kappa_score(a, b) if a.nunique() > 1 or b.nunique() > 1 else np.nan
+        rows.append(dict(target=t, rows="overlap pairs", rater="human vs human", n=len(w),
+                         n_pos_human=int(a.sum() + b.sum()), agree=int((a == b).sum()), kappa=k))
+    return pd.DataFrame(rows)
 
 
 def main(model, xlsx=None):
     f = G.OUT / f"human_check_with_judge_{model}.csv"
     m = pd.read_csv(f, dtype={"pair_id": str})
+    hh = pd.DataFrame()
     if xlsx:
+        hh = agreement(read_sheets(xlsx))
         m = from_xlsx(m, xlsx)
     n_done = {t: int(pd.to_numeric(m[f"{t}_human"], errors="coerce").isin([0, 1]).sum()) for t in G.TARGETS}
     print("human labels filled:", n_done, "of", len(m))
     if not any(n_done.values()):
         sys.exit("no human labels yet: fill evasive_human / non_answer_human with 0 or 1")
-    res = score(m)
+    res = pd.concat([score(m), hh], ignore_index=True)
     res.to_csv(G.OUT / f"human_check_scores_{model}.csv", index=False)
     print(res.round(3).to_string(index=False))
 
