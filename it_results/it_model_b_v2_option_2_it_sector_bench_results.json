@@ -1,0 +1,266 @@
+{
+  "option": "Option 2 (IT sector bench)",
+  "train_end": "2023-12-31",
+  "train_size": 3487,
+  "test_size": 204,
+  "model_a_baseline": {
+    "algo": "RidgeCV",
+    "features": [
+      "sue",
+      "surprise_pct",
+      "vol_pre",
+      "car_-1_1",
+      "mom",
+      "bm",
+      "size",
+      "dispersion",
+      "avg_answer_words",
+      "words_prepared",
+      "words_questions",
+      "words_answers",
+      "n_questions",
+      "n_answers",
+      "n_analysts",
+      "prior_calls_with_target"
+    ],
+    "rank_ic": 0.07775900940695875,
+    "cv_rank_ic": 0.00035057464702944324,
+    "metrics": {
+      "ic": 0.141261,
+      "rank_ic": 0.077759,
+      "oos_r2": 0.031129,
+      "mae": 0.057827,
+      "hit_rate": 0.519608,
+      "hit_rate_baseline": 0.535704,
+      "quintile_spread": 0.020999
+    }
+  },
+  "strategies": [
+    {
+      "name": "Residualized LM (quarter z-scored)",
+      "algo": "RidgeCV",
+      "added_lm": [
+        "tone_gap_resid",
+        "hedging_prepared_resid",
+        "tone_prepared_chg_resid",
+        "tone_answers_chg_resid",
+        "tone_prepared_resid",
+        "tone_answers_resid"
+      ],
+      "cv_rank_ic": 0.02802360749382345,
+      "metrics": {
+        "ic": 0.100989,
+        "rank_ic": 0.041603,
+        "oos_r2": 0.025943,
+        "mae": 0.057976,
+        "hit_rate": 0.480392,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.011233
+      },
+      "beats_model_a": false,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": 0.00035057464702944324,
+          "improvement": 0.0
+        },
+        {
+          "step": 1,
+          "added": "tone_gap_resid",
+          "cv_rank_ic": 0.011320190123366965,
+          "improvement": 0.010969615476337522
+        },
+        {
+          "step": 2,
+          "added": "hedging_prepared_resid",
+          "cv_rank_ic": 0.017227863590632803,
+          "improvement": 0.005907673467265838
+        },
+        {
+          "step": 3,
+          "added": "tone_prepared_chg_resid",
+          "cv_rank_ic": 0.023021520197731665,
+          "improvement": 0.005793656607098862
+        },
+        {
+          "step": 4,
+          "added": "tone_answers_chg_resid",
+          "cv_rank_ic": 0.02775322578698382,
+          "improvement": 0.004731705589252157
+        },
+        {
+          "step": 5,
+          "added": "tone_prepared_resid",
+          "cv_rank_ic": 0.02792590597863116,
+          "improvement": 0.00017268019164733833
+        },
+        {
+          "step": 6,
+          "added": "tone_answers_resid",
+          "cv_rank_ic": 0.02802360749382345,
+          "improvement": 9.770151519229026e-05
+        }
+      ]
+    },
+    {
+      "name": "LM \u00d7 Control Interactions",
+      "algo": "RidgeCV",
+      "added_lm": [
+        "hedging_preparedxsurprise_pct",
+        "hedging_answers_chgxsurprise_pct",
+        "tone_gapxsurprise_pct",
+        "hedging_answers_chgxvol_pre",
+        "tone_answersxcar_-1_1"
+      ],
+      "cv_rank_ic": 0.05313414778672506,
+      "metrics": {
+        "ic": 0.117786,
+        "rank_ic": 0.073821,
+        "oos_r2": 0.029506,
+        "mae": 0.057676,
+        "hit_rate": 0.509804,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.015797
+      },
+      "beats_model_a": false,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": 0.00035057464702944324,
+          "improvement": 0.0
+        },
+        {
+          "step": 1,
+          "added": "hedging_preparedxsurprise_pct",
+          "cv_rank_ic": 0.016742360520498833,
+          "improvement": 0.01639178587346939
+        },
+        {
+          "step": 2,
+          "added": "hedging_answers_chgxsurprise_pct",
+          "cv_rank_ic": 0.0284760325380032,
+          "improvement": 0.011733672017504367
+        },
+        {
+          "step": 3,
+          "added": "tone_gapxsurprise_pct",
+          "cv_rank_ic": 0.036077119038245,
+          "improvement": 0.007601086500241803
+        },
+        {
+          "step": 4,
+          "added": "hedging_answers_chgxvol_pre",
+          "cv_rank_ic": 0.04087798889840034,
+          "improvement": 0.004800869860155335
+        },
+        {
+          "step": 5,
+          "added": "tone_answersxcar_-1_1",
+          "cv_rank_ic": 0.05313414778672506,
+          "improvement": 0.012256158888324722
+        }
+      ]
+    },
+    {
+      "name": "XGBoost Forward Sel (XGB_default)",
+      "algo": "XGB_default",
+      "added_lm": [],
+      "cv_rank_ic": -0.0024416048971063107,
+      "metrics": {
+        "ic": 0.081479,
+        "rank_ic": 0.057459,
+        "oos_r2": 0.023491,
+        "mae": 0.058099,
+        "hit_rate": 0.529412,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.008364
+      },
+      "beats_model_a": false,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": -0.0024416048971063107,
+          "improvement": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Specific Candidates (no raw tone)",
+      "algo": "RandomForest",
+      "added_lm": [
+        "hedging_prepared",
+        "tone_gap",
+        "tone_answers_chg",
+        "tone_prepared_chg"
+      ],
+      "cv_rank_ic": 0.02079601501385419,
+      "metrics": {
+        "ic": 0.114912,
+        "rank_ic": 0.06169,
+        "oos_r2": 0.022142,
+        "mae": 0.057945,
+        "hit_rate": 0.539216,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.013525
+      },
+      "beats_model_a": false,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": 0.00035057464702944324,
+          "improvement": 0.0
+        },
+        {
+          "step": 1,
+          "added": "hedging_prepared",
+          "cv_rank_ic": 0.012030767597449017,
+          "improvement": 0.011680192950419574
+        },
+        {
+          "step": 2,
+          "added": "tone_gap",
+          "cv_rank_ic": 0.015160004778345225,
+          "improvement": 0.0031292371808962077
+        },
+        {
+          "step": 3,
+          "added": "tone_answers_chg",
+          "cv_rank_ic": 0.018580296139927035,
+          "improvement": 0.0034202913615818103
+        },
+        {
+          "step": 4,
+          "added": "tone_prepared_chg",
+          "cv_rank_ic": 0.02079601501385419,
+          "improvement": 0.002215718873927155
+        }
+      ]
+    },
+    {
+      "name": "Meta-Ensemble (3 strategies)",
+      "algo": "Ensemble-avg",
+      "added_lm": [
+        "Residualized LM (quarter z-scored)",
+        "LM \u00d7 Control Interactions",
+        "Specific Candidates (no raw tone)"
+      ],
+      "cv_rank_ic": 0.03398459009813423,
+      "metrics": {
+        "ic": 0.118094,
+        "rank_ic": 0.063765,
+        "oos_r2": 0.026929,
+        "mae": 0.057853,
+        "hit_rate": 0.509804,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.021864
+      },
+      "beats_model_a": false,
+      "selection_log": null
+    }
+  ],
+  "has_winner": false
+}

@@ -1,0 +1,84 @@
+======================================================================
+IT Sector — Model B v2 — Option 1 (S&P 500 bench)
+Generated: 2026-11-29 00:35
+Train: 3,487 (≤2023-12-31) | Test: 204 (>2023-12-31)
+LM features: tone_prepared, tone_answers, hedging_prepared, hedging_answers, uncertainty_answers, tone_gap, tone_prepared_chg, tone_answers_chg, hedging_answers_chg
+Model A baseline (16 feats): Rank IC=+0.0725 (XGBoost)
+Model A CV Rank IC: +0.0029
+Method: Time-series CV, ranked target
+======================================================================
+
+Residualized LM (quarter z-scored)                 RidgeCV              Rank IC=+0.0444 Q5-Q1=+0.0173 Δ=-0.0280
+  Added features: tone_gap_resid, tone_prepared_chg_resid
+  OOS R²=+0.012388  MAE=0.054094  Hit Rate=0.500 (baseline 0.556)
+  CV Rank IC: +0.0467
+  All algorithms:
+    RidgeCV                   Rank IC=+0.0444  Q5-Q1=+0.0173  Hit Rate=0.500
+    EN_strong                 Rank IC=+0.0416  Q5-Q1=+0.0173  Hit Rate=0.500
+    Ridge                     Rank IC=+0.0387  Q5-Q1=+0.0175  Hit Rate=0.510
+    ElasticNet                Rank IC=+0.0384  Q5-Q1=+0.0175  Hit Rate=0.510
+    Ridge_a5                  Rank IC=+0.0384  Q5-Q1=+0.0175  Hit Rate=0.510
+    Ridge_a10                 Rank IC=+0.0383  Q5-Q1=+0.0175  Hit Rate=0.510
+  Selection log:
+    Step  0: (baseline)                          CV=+0.0029 Δ=+0.0000
+    Step  1: tone_gap_resid                      CV=+0.0196 Δ=+0.0168
+    Step  2: tone_prepared_chg_resid             CV=+0.0467 Δ=+0.0270
+
+LM × Control Interactions                          XGBoost              Rank IC=+0.0959 Q5-Q1=+0.0412 Δ=+0.0234 *** BEATS MODEL A
+  Added features: tone_answersxcar_-1_1, tone_preparedxsue
+  OOS R²=+0.014944  MAE=0.053799  Hit Rate=0.549 (baseline 0.556)
+  CV Rank IC: +0.0562
+  All algorithms:
+    XGBoost                   Rank IC=+0.0959  Q5-Q1=+0.0412  Hit Rate=0.549
+    RidgeCV                   Rank IC=+0.0734  Q5-Q1=+0.0217  Hit Rate=0.510
+    EN_strong                 Rank IC=+0.0657  Q5-Q1=+0.0145  Hit Rate=0.510
+    Ridge_a10                 Rank IC=+0.0650  Q5-Q1=+0.0145  Hit Rate=0.510
+    ElasticNet                Rank IC=+0.0647  Q5-Q1=+0.0145  Hit Rate=0.520
+    Ridge                     Rank IC=+0.0633  Q5-Q1=+0.0145  Hit Rate=0.510
+  Selection log:
+    Step  0: (baseline)                          CV=+0.0029 Δ=+0.0000
+    Step  1: tone_answersxcar_-1_1               CV=+0.0255 Δ=+0.0227
+    Step  2: tone_preparedxsue                   CV=+0.0562 Δ=+0.0307
+
+XGBoost Forward Sel (XGB_deeper)                   XGB_deeper           Rank IC=+0.0398 Q5-Q1=+0.0037 Δ=-0.0326
+  Added features: tone_prepared
+  OOS R²=+0.003161  MAE=0.054194  Hit Rate=0.529 (baseline 0.556)
+  CV Rank IC: +0.0323
+  All algorithms:
+    Ridge_a10                 Rank IC=+0.0675  Q5-Q1=+0.0272  Hit Rate=0.549
+    EN_strong                 Rank IC=+0.0665  Q5-Q1=+0.0293  Hit Rate=0.539
+    RidgeCV                   Rank IC=+0.0664  Q5-Q1=+0.0293  Hit Rate=0.539
+    Ridge_a5                  Rank IC=+0.0664  Q5-Q1=+0.0272  Hit Rate=0.539
+    ElasticNet                Rank IC=+0.0664  Q5-Q1=+0.0272  Hit Rate=0.549
+    Ridge                     Rank IC=+0.0660  Q5-Q1=+0.0272  Hit Rate=0.539
+  Selection log:
+    Step  0: (baseline)                          CV=+0.0191 Δ=+0.0000
+    Step  1: tone_prepared                       CV=+0.0323 Δ=+0.0132
+  Best any algo: Ridge_a10 Rank IC=+0.0675
+
+Specific Candidates (no raw tone)                  RandomForest         Rank IC=+0.0478 Q5-Q1=+0.0040 Δ=-0.0247
+  Added features: tone_gap, hedging_answers_chg
+  OOS R²=+0.005714  MAE=0.053844  Hit Rate=0.529 (baseline 0.556)
+  CV Rank IC: +0.0313
+  All algorithms:
+    RandomForest              Rank IC=+0.0478  Q5-Q1=+0.0040  Hit Rate=0.529
+    GradientBoosting          Rank IC=+0.0422  Q5-Q1=-0.0049  Hit Rate=0.529
+    XGBoost                   Rank IC=+0.0374  Q5-Q1=+0.0112  Hit Rate=0.520
+    RidgeCV                   Rank IC=+0.0184  Q5-Q1=+0.0185  Hit Rate=0.480
+    EN_strong                 Rank IC=+0.0162  Q5-Q1=+0.0138  Hit Rate=0.480
+    ElasticNet                Rank IC=+0.0126  Q5-Q1=+0.0194  Hit Rate=0.471
+  Selection log:
+    Step  0: (baseline)                          CV=+0.0029 Δ=+0.0000
+    Step  1: tone_gap                            CV=+0.0173 Δ=+0.0144
+    Step  2: hedging_answers_chg                 CV=+0.0313 Δ=+0.0140
+
+Meta-Ensemble (4 strategies)                       Ensemble-avg         Rank IC=+0.0704 Q5-Q1=+0.0386 Δ=-0.0020
+  Added features: Residualized LM (quarter z-scored), LM × Control Interactions, XGBoost Forward Sel (XGB_deeper), Specific Candidates (no raw tone)
+  OOS R²=+0.010292  MAE=0.053878  Hit Rate=0.529 (baseline 0.556)
+  CV Rank IC: +0.0416
+
+COMMIT RECOMMENDATION: LM × Control Interactions
+  Algo: XGBoost
+  Features: tone_answersxcar_-1_1, tone_preparedxsue
+  Rank IC: +0.0959
+  Δ vs Model A: +0.0234

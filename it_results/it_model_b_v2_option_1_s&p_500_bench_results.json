@@ -1,0 +1,222 @@
+{
+  "option": "Option 1 (S&P 500 bench)",
+  "train_end": "2023-12-31",
+  "train_size": 3487,
+  "test_size": 204,
+  "model_a_baseline": {
+    "algo": "XGBoost",
+    "features": [
+      "sue",
+      "surprise_pct",
+      "vol_pre",
+      "car_-1_1",
+      "mom",
+      "bm",
+      "size",
+      "dispersion",
+      "avg_answer_words",
+      "words_prepared",
+      "words_questions",
+      "words_answers",
+      "n_questions",
+      "n_answers",
+      "n_analysts",
+      "prior_calls_with_target"
+    ],
+    "rank_ic": 0.07246397297354602,
+    "cv_rank_ic": 0.00285643589242592,
+    "metrics": {
+      "ic": 0.077879,
+      "rank_ic": 0.072464,
+      "oos_r2": 0.010669,
+      "mae": 0.053911,
+      "hit_rate": 0.519608,
+      "hit_rate_baseline": 0.555779,
+      "quintile_spread": 0.023943
+    }
+  },
+  "strategies": [
+    {
+      "name": "Residualized LM (quarter z-scored)",
+      "algo": "RidgeCV",
+      "added_lm": [
+        "tone_gap_resid",
+        "tone_prepared_chg_resid"
+      ],
+      "cv_rank_ic": 0.04665612546983159,
+      "metrics": {
+        "ic": 0.099496,
+        "rank_ic": 0.044418,
+        "oos_r2": 0.012388,
+        "mae": 0.054094,
+        "hit_rate": 0.5,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.017263
+      },
+      "beats_model_a": false,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": 0.00285643589242592,
+          "improvement": 0.0
+        },
+        {
+          "step": 1,
+          "added": "tone_gap_resid",
+          "cv_rank_ic": 0.019611827098789916,
+          "improvement": 0.016755391206363997
+        },
+        {
+          "step": 2,
+          "added": "tone_prepared_chg_resid",
+          "cv_rank_ic": 0.04665612546983159,
+          "improvement": 0.027044298371041674
+        }
+      ]
+    },
+    {
+      "name": "LM \u00d7 Control Interactions",
+      "algo": "XGBoost",
+      "added_lm": [
+        "tone_answersxcar_-1_1",
+        "tone_preparedxsue"
+      ],
+      "cv_rank_ic": 0.05624954205363356,
+      "metrics": {
+        "ic": 0.102991,
+        "rank_ic": 0.095858,
+        "oos_r2": 0.014944,
+        "mae": 0.053799,
+        "hit_rate": 0.54902,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.041193
+      },
+      "beats_model_a": true,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": 0.00285643589242592,
+          "improvement": 0.0
+        },
+        {
+          "step": 1,
+          "added": "tone_answersxcar_-1_1",
+          "cv_rank_ic": 0.025510200583656478,
+          "improvement": 0.02265376469123056
+        },
+        {
+          "step": 2,
+          "added": "tone_preparedxsue",
+          "cv_rank_ic": 0.05624954205363356,
+          "improvement": 0.030739341469977085
+        }
+      ]
+    },
+    {
+      "name": "XGBoost Forward Sel (XGB_deeper)",
+      "algo": "XGB_deeper",
+      "added_lm": [
+        "tone_prepared"
+      ],
+      "cv_rank_ic": 0.03229781962907793,
+      "metrics": {
+        "ic": 0.032239,
+        "rank_ic": 0.039844,
+        "oos_r2": 0.003161,
+        "mae": 0.054194,
+        "hit_rate": 0.529412,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.003688
+      },
+      "beats_model_a": false,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": 0.01912068927028422,
+          "improvement": 0.0
+        },
+        {
+          "step": 1,
+          "added": "tone_prepared",
+          "cv_rank_ic": 0.03229781962907793,
+          "improvement": 0.013177130358793709
+        }
+      ]
+    },
+    {
+      "name": "Specific Candidates (no raw tone)",
+      "algo": "RandomForest",
+      "added_lm": [
+        "tone_gap",
+        "hedging_answers_chg"
+      ],
+      "cv_rank_ic": 0.03126859621364186,
+      "metrics": {
+        "ic": 0.032978,
+        "rank_ic": 0.047778,
+        "oos_r2": 0.005714,
+        "mae": 0.053844,
+        "hit_rate": 0.529412,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.004024
+      },
+      "beats_model_a": false,
+      "selection_log": [
+        {
+          "step": 0,
+          "added": null,
+          "cv_rank_ic": 0.00285643589242592,
+          "improvement": 0.0
+        },
+        {
+          "step": 1,
+          "added": "tone_gap",
+          "cv_rank_ic": 0.01728169744326355,
+          "improvement": 0.014425261550837629
+        },
+        {
+          "step": 2,
+          "added": "hedging_answers_chg",
+          "cv_rank_ic": 0.03126859621364186,
+          "improvement": 0.013986898770378307
+        }
+      ]
+    },
+    {
+      "name": "Meta-Ensemble (4 strategies)",
+      "algo": "Ensemble-avg",
+      "added_lm": [
+        "Residualized LM (quarter z-scored)",
+        "LM \u00d7 Control Interactions",
+        "XGBoost Forward Sel (XGB_deeper)",
+        "Specific Candidates (no raw tone)"
+      ],
+      "cv_rank_ic": 0.041618020841546234,
+      "metrics": {
+        "ic": 0.077868,
+        "rank_ic": 0.070447,
+        "oos_r2": 0.010292,
+        "mae": 0.053878,
+        "hit_rate": 0.529412,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.038614
+      },
+      "beats_model_a": false,
+      "selection_log": null
+    }
+  ],
+  "has_winner": true,
+  "best_winner": {
+    "name": "LM \u00d7 Control Interactions",
+    "algo": "XGBoost",
+    "added_lm": [
+      "tone_answersxcar_-1_1",
+      "tone_preparedxsue"
+    ],
+    "rank_ic": 0.09585768706136787,
+    "delta_vs_a": 0.023393714087821843
+  }
+}
