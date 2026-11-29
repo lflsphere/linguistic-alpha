@@ -201,32 +201,27 @@ Point-in-time sector membership means the IT sector benchmark only includes stoc
 
 # Linking datasets: four identifier chains validated on each call date
 
-```
-Capital IQ transcripts          Compustat / CRSP             I/B/E/S
-─────────────────────          ──────────────────           ─────────
- companyid                       gvkey                       ticker
- keydevid (call)                 permno
- call_date                       linkdt–linkenddt
+```mermaid
+flowchart TD
+    CIQ["<b>Capital IQ</b><br/>companyid, keydevid<br/>call_date"]
+    COMP["<b>Compustat / CRSP</b><br/>gvkey, permno<br/>linkdt–linkenddt"]
+    IBES["<b>I/B/E/S</b><br/>ticker"]
 
-         ┌──────────────────────────────────────┐
-         │  CIQ calls (companyid, call_date)     │
-         └──────────┬───────────────────────────┘
-                    │  inner join on companyid
-                    │  link: ciq.wrds_gvkey (date-valid)
-                    ▼
-         ┌──────────────────────────────────────┐
-         │  + gvkey → permno (CCM, primary)      │
-         └──────────┬───────────────────────────┘
-                    │  inner join: S&P 500 on call_date
-                    ▼
-         ┌──────────────────────────────────────┐
-         │  + IBES ticker (left join, best score)│
-         └──────────┬───────────────────────────┘
-                    │  left join: GICS sector (PIT)
-                    ▼
-         ┌──────────────────────────────────────┐
-         │  event_panel.parquet                  │
-         └──────────────────────────────────────┘
+    A["CIQ calls<br/>(companyid, call_date)"]
+    B["+ gvkey → permno<br/>(CCM, primary link)"]
+    C["+ IBES ticker<br/>(left join, best score)"]
+    D["+ GICS sector (PIT)<br/>(left join)"]
+    E["<b>event_panel.parquet</b>"]
+
+    CIQ --> A
+    A -->|"inner join on companyid<br/>ciq.wrds_gvkey (date-valid)"| B
+    COMP --> B
+    B -->|"inner join:<br/>S&P 500 on call_date"| C
+    IBES --> C
+    C -->|"left join:<br/>GICS sector (PIT)"| D
+    D --> E
+
+    style E fill:#d4edda,stroke:#28a745,stroke-width:2px
 ```
 
 <div class="text-sm mt-2">
