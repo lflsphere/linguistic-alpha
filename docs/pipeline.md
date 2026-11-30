@@ -22,7 +22,7 @@ data/processed
    │  la select            models/selection.py      5 filters, inside each training window  ✅
    │  la model             models/walkforward.py, regression.py, specs.py, splits.py  ✅
    ▼
-   la evaluate             evaluation/metrics.py (gross)   →   backtest.py (net of costs)
+   la evaluate             evaluation/metrics.py, evaluate.py (gross)  ✅   →   backtest.py (net of costs)
    la holdout              once, on frozen models
 ```
 
@@ -556,6 +556,20 @@ across windows, not on one window's t-stats.
 
 - **Evaluation is gross:** ΔIC and ΔOOS R² with quarter-block bootstrap p-values, Clark-West for
   nested pairs, all within a leg.
+- **Implemented in `la evaluate`** (`evaluation/metrics.py`, `evaluation/evaluate.py`, settings
+  `evaluation`, report `outputs/evaluation/dev_evaluation.md`). It scores the walk-forward test
+  blocks of the build period only, and refuses predictions dated in the holdout. For each
+  target × leg × estimator × model:
+  - IC is the Spearman correlation within each Day 0 quarter (at least 10 events), averaged
+    over quarters. It is reported with SD, ICIR, plain and Newey-West t, hit rate and pooled IC.
+  - OOS R² is measured against a zero forecast, on raw CAR.
+  - Each pair in `specs.COMPARISONS` is compared on the same events. ΔIC is the mean
+    per-quarter IC difference, with a 95% CI. ΔOOS R² is (SSE_base − SSE_alt) / Σy². Both get
+    quarter-block bootstrap p-values (2,000 draws, two-sided). Clark-West applies to nested
+    pairs only, one-sided, with the SE clustered by quarter.
+  - Sector results are the pooled predictions cut by point-in-time GICS sector, with no
+    refits, and BH q-values across sectors.
+  - Tables: `processed/eval_{models,comparisons,sectors,sector_comparisons}`.
 - **Backtest: further work.** Portfolio rules and cost sources are still to be decided.
 - **Trading costs enter only in the backtest, the last stage** (`backtest`): enter at the Day +1
   close, exit at Day +20, long-short by predicted CAR within the week. Spreads, borrow fees and

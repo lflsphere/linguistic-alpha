@@ -200,6 +200,14 @@ models:
                                 # window are subtracted in the test window; the test quarter's own
                                 # effect is unknown and drops out of the prediction.
 
+evaluation:
+  # la evaluate (evaluation/metrics.py): gross, build-period test blocks only
+  bootstrap_reps: 2000          # quarter-block bootstrap draws for Delta IC / Delta R2 p-values
+  seed: 0
+  min_quarter_n: 10             # events needed for a quarter's IC
+  sector: gsector               # point-in-time GICS sector for the sliced results (no refits)
+  sector_min_quarter_n: 10
+
 future_targets:
   # Volatility (vol_post_2_20, vol_ratio_2_20) becomes a target only if the CAR / PEAD
   # results are inconclusive. It is built in the targets stage but not modelled yet.

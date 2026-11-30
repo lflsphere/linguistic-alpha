@@ -277,6 +277,24 @@ def stage_model(cfg: Config, args: argparse.Namespace) -> None:
     print(f"wrote {log.relative_to(REPO_ROOT)}")
 
 
+def stage_evaluate(cfg: Config, args: argparse.Namespace) -> None:
+    """processed/predictions -> processed/eval_{models,comparisons,sectors,sector_comparisons}
+    and outputs/evaluation/dev_evaluation.md (gross, build-period test blocks only)."""
+    from linguistic_alpha.evaluation.evaluate import run_evaluation
+
+    proc = cfg.paths.processed
+    ev = run_evaluation(read_table(proc, "predictions"), cfg.raw)
+    for name, df in (("eval_models", ev.models), ("eval_comparisons", ev.comparisons),
+                     ("eval_sectors", ev.sectors),
+                     ("eval_sector_comparisons", ev.sector_comparisons)):
+        path = write_table(df, proc, name)
+        print(f"wrote {path.relative_to(proc.parent.parent)}: {len(df):,} rows")
+    out = REPO_ROOT / "outputs" / "evaluation"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "dev_evaluation.md").write_text(ev.report)
+    print(f"wrote {(out / 'dev_evaluation.md').relative_to(REPO_ROOT)}")
+
+
 def _not_yet(stage: str):
     def run(cfg: Config, args: argparse.Namespace) -> None:
         raise NotImplementedError(f"stage '{stage}' is specified but not implemented yet; "
@@ -293,7 +311,7 @@ STAGES = {
     "features": stage_features,           # standardised text measures, interactions, controls
     "select": stage_select,               # five filters inside each training window
     "model": stage_model,                 # walk-forward A / B / C / C_alone x estimators
-    "evaluate": _not_yet("evaluate"),
+    "evaluate": stage_evaluate,           # gross IC, OOS R2, bootstrap, Clark-West, sectors
 }
 
 

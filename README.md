@@ -26,7 +26,7 @@ Data comes from WRDS: Capital IQ transcripts, CRSP, Compustat and I/B/E/S.
 | 11 | Connect the full pull to `scripts/01–05` | todo | `common.load_events` reads `data/processed/`, not `panel.csv` |
 | 12 | EDA + feature selection inside training windows | selection done (`la select`, thresholds proposed); EDA todo | selection table: each feature, each filter, reason kept or dropped |
 | 13 | Models A, B, C, C_alone × 2 legs: OLS, lasso, ridge, elastic net (`models/`); rolling splits with per-target embargo and time-ordered validation | `la model` done for A and B (C, C_alone wait for FinBERT); evaluation todo | out-of-sample IC and R² for every model and leg; train / validation / test design confirmed |
-| 14 | Evaluation (gross) (`evaluation/`) | stub | ΔIC, ΔOOS R², bootstrap and Clark-West tables |
+| 14 | Evaluation (gross) (`evaluation/`) | done (`la evaluate`, dev test blocks; backtest todo) | ΔIC, ΔOOS R², bootstrap and Clark-West tables |
 | 14a | Backtest net of costs: further work, rules and cost sources to be decided | todo | portfolio rules and cost data chosen |
 | 15 | Holdout 2024 Q1 – 2026 Aug, once, on frozen models | todo | hashes recorded, single run |
 
@@ -64,7 +64,7 @@ source .venv/bin/activate                      # Activate virtual environment
 la pull                      # older generic pull (data/wrds_pull.py)
 la transcripts               # raw CIQ components -> data/interim
 la transcripts --legacy      # same, from ../Data/panel.xlsx (lossy, see audit)
-la events && la targets && la controls && la features && la select && la model   # built; la evaluate: specified, not yet built
+la events && la targets && la controls && la features && la select && la model && la evaluate   # built; backtest and holdout: not yet
 .venv/bin/python scripts/audit_legacy_panel.py
 pytest
 ```
