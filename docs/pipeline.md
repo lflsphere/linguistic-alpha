@@ -19,7 +19,7 @@ data/processed
    │  la targets           targets/car.py           CAR windows, post-call vol
    │  la controls          controls/earnings.py, controls/firm.py   + release metrics
    │  la features          features/build.py        F1–F4, interactions, standardised  ✅
-   │  la select            (EDA + 5 filters, inside each training window)
+   │  la select            models/selection.py      5 filters, inside each training window  ✅
    │  la model             models/specs.py, splits.py, regression.py
    ▼
    la evaluate             evaluation/metrics.py (gross)   →   backtest.py (net of costs)
@@ -379,6 +379,44 @@ ranks), so they use no future data and need no training-window fit, except where
   {communication_state, interaction_quality, consistency, interactions}`, `processed/controls_std`
   (model-ready controls, release metrics and both reaction legs) and `processed/features_raw`
   (unstandardised inputs, for EDA).
+
+## Feature selection (`la select`)
+
+`models/selection.py`, settings `selection` in `configs/default.yaml`, log
+`outputs/validation/selection_log.md`. Thresholds are **PROPOSED (2026-11-29), pending team
+sign-off**. Selection runs inside every rolling training window of `splits.walk_forward`
+(embargoed on the S&P 500 trading calendar) and reads only build-period training rows: the
+panel is cut at `split.holdout_start` before anything else, and no test block enters a statistic.
+
+1. **Universe:** only `models.measures`, in list order (the priority for filter 3). Selection
+   can drop a measure, never add one; controls, release metrics and the reaction window are
+   never filtered. `*_resid` terms pass through (`model_stage`); listed measures without a
+   column yet (FinBERT) are `not_available`.
+2. **Coverage and variance:** missing ≤ 10% after the fill rule (`fill_zero`: `d_*` = 0 when
+   there is no earlier call, flagged by `has_history`), the most common value ≤ 95% of rows,
+   SD > 0.
+3. **Redundancy:** |Spearman| > 0.8 with an earlier measure in the same group drops the later one.
+4. **Signal beyond Model A:** the target (winsorised 1%/99% at the window's own cutoffs) and the
+   feature are residualised on Model A's regressors (main leg) plus point-in-time GICS sector
+   and quarter dummies; the Spearman IC of the residuals is taken per quarter.
+   t = mean / (SD / √quarters), BH q within the group. Passes on |t| ≥ 1 or q ≤ 0.2: a loose
+   bar, since post-earnings R² is under 1%; elastic net does the final pruning in `la model`.
+5. **Sign stability and collinearity:** quarter ICs share the mean's sign in ≥ 5 of 8
+   quarters, and VIF on Model A's regressors and the dummies < 5.
+
+**Groups and nesting.** `dictionary` (dictionary + interactions) gives B's set. `finbert`
+(FinBERT + FinBERT interactions) is screened on its own, so C = B's kept set + the kept FinBERT
+measures nests B even when FinBERT tone correlates with dictionary tone, and C_alone = the kept
+FinBERT group (`selection.kept_sets`). `later` measures are tested one at a time, so they skip
+filter 3, and are reported only. The kept sets from the main leg serve both legs.
+
+**Freeze report.** The 9-of-13-years sign rule (Sample period) is computed on the whole build
+period by year and written to the log for the final freeze only. It overlaps the dev test
+blocks, so it never feeds the walk-forward selection.
+
+**Output:** `processed/selection`, one row per window × target × feature: window and quarter
+bounds, `n_train`, group, missing / top share / SD, `redundant_with` and `rho_max`, `ic_mean`,
+`ic_t`, `ic_p`, `ic_q`, `sign_share`, `vif`, `reason` (first filter failed, or `kept`) and `kept`.
 
 ## Models
 

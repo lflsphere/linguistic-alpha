@@ -137,6 +137,23 @@ features:
     tone_flag_quantile: 0.333   # beat_neg_tone / miss_pos_tone: whole-call tone in the bottom /
                                 # top third of its quarter (PROPOSED, needs team sign-off)
 
+selection:
+  # la select (models/selection.py): five filters inside every training window, build period only.
+  # Thresholds PROPOSED (2026-11-29), need team sign-off.
+  targets: [car_2_20]
+  leg: main                     # Model A residual on the main leg; the kept sets serve both legs
+  industry: gsector             # point-in-time GICS sector dummies for the partial IC and VIF
+  fill_zero: [d_tone, d_uncertainty, d_evasiveness]   # no earlier call -> no change (has_history)
+  max_missing: 0.10             # 2. coverage, after fill_zero
+  max_top_share: 0.95           # 2. the most common value covers at most 95% of the window
+  max_abs_spearman: 0.8         # 3. redundancy: the later measure in models.measures is dropped
+  ic_t_min: 1.0                 # 4. partial rank IC vs Model A: |t| >= 1 over the window's quarters
+  ic_q_max: 0.2                 #    ... or BH q <= 0.2 within the group
+  sign_min_share: 0.625         # 5. quarter ICs with the mean's sign: 5 of 8 quarters
+  max_vif: 5.0                  # 5. VIF on Model A's regressors + dummies
+  target_winsor: [0.01, 0.99]   # target cutoffs from the training window itself
+  freeze_min_years: 9           # freeze-time report: same sign in 9 of 13 build years
+
 models:
   model_a: controls + release_metrics
   model_b: A + measures.dictionary + measures.interactions   # method 1 + release x call interactions

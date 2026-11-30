@@ -222,6 +222,30 @@ def stage_features(cfg: Config, args: argparse.Namespace) -> None:
     print(f"wrote {log.relative_to(REPO_ROOT)}")
 
 
+def stage_select(cfg: Config, args: argparse.Namespace) -> None:
+    """processed/{events,targets,controls_std,features_*} -> processed/selection (one row per
+    window x target x feature, with the filter statistics and ``reason``) and
+    outputs/validation/selection_log.md. Build period only; the holdout is never read."""
+    from linguistic_alpha.models.selection import build_panel, run_selection, settings
+
+    proc = cfg.paths.processed
+    s = settings(cfg.raw)
+    events = read_table(proc, "events", columns=["keydevid", "day0", s["industry"]])
+    targets = read_table(proc, "targets")
+    controls = read_table(proc, "controls_std")
+    feats = [read_table(proc, f"features_{k}") for k in
+             ("communication_state", "interaction_quality", "consistency", "interactions")]
+    panel = build_panel(events, targets, controls, feats, cfg.raw)
+    sessions = pd.DatetimeIndex(pd.to_datetime(
+        read_table(cfg.paths.raw, "crsp_dsp500_v2", columns=["caldt"])["caldt"]))
+    sel = run_selection(panel, cfg.raw, sessions=sessions)
+    path = write_table(sel.table, proc, "selection")
+    print(f"wrote {path.relative_to(proc.parent.parent)}: {len(sel.table):,} rows")
+    log = REPO_ROOT / "outputs" / "validation" / "selection_log.md"
+    log.write_text(sel.report)
+    print(f"wrote {log.relative_to(REPO_ROOT)}")
+
+
 def _not_yet(stage: str):
     def run(cfg: Config, args: argparse.Namespace) -> None:
         raise NotImplementedError(f"stage '{stage}' is specified but not implemented yet; "
@@ -236,6 +260,7 @@ STAGES = {
     "targets": stage_targets,             # CARs + post-call volatility
     "controls": stage_controls,           # SUE, firm controls, release metrics
     "features": stage_features,           # standardised text measures, interactions, controls
+    "select": stage_select,               # five filters inside each training window
     "model": _not_yet("model"),
     "evaluate": _not_yet("evaluate"),
 }
