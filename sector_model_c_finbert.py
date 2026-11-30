@@ -1,7 +1,7 @@
 """
-IT Sector — Model C: FinBERT features on top of Model A controls.
+Sector — Model C: FinBERT features on top of Model A controls (sector chosen with --sector).
 
-Reads Model A features from JSON saved by it_model_b.py (ensures consistency).
+Reads Model A features from JSON saved by sector_model_b.py (ensures consistency).
 Uses same methodology: time-series expanding-window CV, ranked target,
 strict improvement threshold.
 
@@ -14,11 +14,13 @@ Strategies:
 Train: 2010-2023 | Test: 2024-2026.
 
 Usage:
-    python3 it_model_c_finbert.py [--folder ~/earnings_it]
+    python3 sector_model_c_finbert.py --sector {it,health,comm} [--folder ~/earnings_{sector}]
 """
 import argparse, copy, json, os, warnings
 from datetime import datetime
 from pathlib import Path
+
+from sector_config import add_sector_arg, get_sector
 
 import numpy as np
 import pandas as pd
@@ -423,7 +425,7 @@ def strategy_finbert_plus_lm(train, test, base_features, y_tr, y_te):
 # MAIN
 # ======================================================================
 
-def run_option(opt_name, opt_file, base_features, out_dir, fb_df):
+def run_option(opt_name, opt_file, base_features, out_dir, fb_df, sec):
     log_msg(f"\n{'#'*70}")
     log_msg(f"# {opt_name}")
     log_msg(f"{'#'*70}")
@@ -486,7 +488,7 @@ def run_option(opt_name, opt_file, base_features, out_dir, fb_df):
     tag = opt_name.lower().replace(" ", "_").replace("(", "").replace(")", "")
     report_lines = [
         "=" * 70,
-        f"IT Sector — Model C (FinBERT) — {opt_name}",
+        f"{sec.short} Sector — Model C (FinBERT) — {opt_name}",
         f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}",
         f"Train: {len(train):,} (≤{TRAIN_END}) | Test: {len(test):,} (>{TRAIN_END})",
         f"FinBERT coverage: {fb_coverage}/{pre_len} ({fb_coverage/pre_len:.1%})",
@@ -531,7 +533,7 @@ def run_option(opt_name, opt_file, base_features, out_dir, fb_df):
     report_lines.append(f"  MAE: {bm['mae']:.6f}")
     report_lines.append(f"  Hit Rate: {bm['hit_rate']:.3f} (baseline: {bm['hit_rate_baseline']:.3f})")
 
-    Path(out_dir, f"it_model_c_{tag}_report.txt").write_text("\n".join(report_lines))
+    Path(out_dir, f"{sec.key}_model_c_{tag}_report.txt").write_text("\n".join(report_lines))
 
     ols_ic_a = res_a.get("OLS", {}).get("rank_ic", np.nan)
 
@@ -559,7 +561,7 @@ def run_option(opt_name, opt_file, base_features, out_dir, fb_df):
                            if not np.isnan(ols_ic_a) else None,
         },
     }
-    Path(out_dir, f"it_model_c_{tag}_results.json").write_text(json.dumps(result_json, indent=2))
+    Path(out_dir, f"{sec.key}_model_c_{tag}_results.json").write_text(json.dumps(result_json, indent=2))
 
     # Save predictions CSV
     pred_rows = []
@@ -573,19 +575,22 @@ def run_option(opt_name, opt_file, base_features, out_dir, fb_df):
         pd.DataFrame(pred_rows).to_csv(f"{out_dir}/predictions_c_{tag}.csv", index=False)
         log_msg(f"  saved predictions to {out_dir}/predictions_c_{tag}.csv")
 
-    log_msg(f"saved reports to {out_dir}/it_model_c_{tag}_*")
+    log_msg(f"saved reports to {out_dir}/{sec.key}_model_c_{tag}_*")
     return best_model, a_best
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folder", default=os.path.expanduser("~/earnings_it"))
+    add_sector_arg(ap)
+    ap.add_argument("--folder", help="sector data folder (default: ~/earnings_{sector})")
     args = ap.parse_args()
-    OUT = args.folder
+    sec = get_sector(args)
+    OUT = os.path.expanduser(args.folder) if args.folder else sec.folder
+    log_msg(f"sector: {sec.name} (GICS {sec.gics}) | folder: {OUT}")
 
     fb_path = f"{OUT}/finbert_features.parquet"
     if not os.path.exists(fb_path):
-        log_msg(f"ERROR: {fb_path} not found. Run it_finbert_features.py first.")
+        log_msg(f"ERROR: {fb_path} not found. Run sector_finbert_features.py --sector {sec.key} first.")
         return
 
     fb_df = pd.read_parquet(fb_path)
@@ -594,7 +599,7 @@ def main():
     results = {}
     for opt_name, opt_file in [
         ("Option 1 (S&P 500 bench)", "model_table_opt1.parquet"),
-        ("Option 2 (IT sector bench)", "model_table_opt2.parquet"),
+        (f"Option 2 ({sec.short} sector bench)", "model_table_opt2.parquet"),
     ]:
         tag = opt_name.lower().replace(" ", "_").replace("(", "").replace(")", "")
         fpath = f"{OUT}/{opt_file}"
@@ -609,7 +614,7 @@ def main():
             base_features = a_info["features"]
             log_msg(f"loaded Model A features from {a_feat_path}: {base_features}")
         else:
-            log_msg(f"WARNING: {a_feat_path} not found. Run it_model_b.py first.")
+            log_msg(f"WARNING: {a_feat_path} not found. Run sector_model_b.py --sector {sec.key} first.")
             log_msg(f"Using fallback control candidates for Model A.")
             # Fallback: use all available controls
             df_tmp = pd.read_parquet(fpath)
@@ -618,7 +623,7 @@ def main():
                                           "prior_calls_with_target", "n_questions", "n_answers"]
                              if c in df_tmp.columns]
 
-        best_c, model_a = run_option(opt_name, opt_file, base_features, OUT, fb_df)
+        best_c, model_a = run_option(opt_name, opt_file, base_features, OUT, fb_df, sec)
         results[opt_name] = (best_c, model_a)
 
     log_msg(f"\n{'='*70}")

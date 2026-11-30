@@ -197,21 +197,22 @@ pip install -r requirements.txt
 python3 sp500_pipeline.py
 python3 sp500_pipeline.py --stages panel targets text final   # rebuild from cached raw data
 
-# Steps 1-4 take --sector {it,health,comm} (GICS 45 / 35 / 50) and work in ~/earnings_{sector}
+# Steps 1-4 take --sector {it,health,comm} (GICS 45 / 35 / 50) and work in ~/earnings_{sector}.
+# The commands below use Communication Services (comm, GICS 50); swap in it or health for the other sectors.
 # Step 1: Extract the sector subsample and compute its sector benchmark
-python3 sector_extract.py --sector it --folder ~/earnings_sp500
+python3 sector_extract.py --sector comm --folder ~/earnings_sp500
 
-# Step 2: Run Model A + Model B (6 strategies + B*)
-python3 sector_model_b.py --sector it
+# Step 2: Run Model A + Model B (6 strategies + B*); reads/writes ~/earnings_comm (override with --folder)
+python3 sector_model_b.py --sector comm
 
 # Step 3: Extract FinBERT features (requires GPU VM)
-python3 sector_finbert_features.py --sector it --sp500-folder ~/earnings_sp500
+python3 sector_finbert_features.py --sector comm --sp500-folder ~/earnings_sp500
 
-# Step 4: Run Model C (FinBERT strategies)
-python3 sector_model_c_finbert.py --sector it
+# Step 4: Run Model C (FinBERT strategies; needs Step 2's model_a_features_*.json and Step 3's finbert_features.parquet)
+python3 sector_model_c_finbert.py --sector comm
 ```
 
-Sector membership is point-in-time: `sector_extract.py` uses each firm's GICS sector on the call date from Compustat's GICS history (`comp.co_hgic`, pulled to `raw/company_hgic.parquet`), and the sector index includes a stock only on days it was in the sector. If your raw folder predates this, run `python3 sp500_pipeline.py --stages pull` once to fetch the new file. Sector definitions live in [`sector_config.py`](sector_config.py); to add a sector, add one entry there. Output files are prefixed with the sector key (e.g. `health_model_b_improved_*`). The existing IT results in `it_results/` were produced by the earlier `it_*` scripts and are unchanged.
+Sector membership is point-in-time: `sector_extract.py` uses each firm's GICS sector on the call date from Compustat's GICS history (`comp.co_hgic`, pulled to `raw/company_hgic.parquet`), and the sector index includes a stock only on days it was in the sector. If your raw folder predates this, run `python3 sp500_pipeline.py --stages pull` once to fetch the new file. Sector definitions live in [`sector_config.py`](sector_config.py); to add a sector, add one entry there. Output files are prefixed with the sector key and the Option 2 tag names the sector benchmark (e.g. `~/earnings_comm/comm_model_b_improved_option_2_comm_services_sector_bench_report.txt`, `comm_model_c_option_1_s&p_500_bench_results.json`). The existing IT results in `it_results/` were produced by the earlier `it_*` scripts and are unchanged.
 
 | Script | Purpose |
 |--------|---------|
