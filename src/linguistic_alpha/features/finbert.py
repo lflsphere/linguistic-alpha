@@ -17,13 +17,20 @@ depend on the batching.
 
 Results are cached in ``interim/finbert_cache`` (parquet shards + a manifest pinning the model,
 revision, anonymisation and settings), so an interrupted run resumes where it stopped.
+
+On a GPU elsewhere (Colab): ``export_colab`` zips the calls' raw sections, this very module and
+a runner (``RUNNER``); the runner scores into a cache folder on Google Drive (resumable across
+disconnects) with the same manifest; ``import_cache`` checks that manifest against the local
+settings and installs the shards as ``interim/finbert_cache``.
 """
 
 from __future__ import annotations
 
 import json
 import re
+import shutil
 import time
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -107,8 +114,13 @@ class Scorer:
         self.device = dev
         self.tok = AutoTokenizer.from_pretrained(s["model"], revision=s["revision"])
         dtype = getattr(torch, s["dtype"])
-        self.mdl = AutoModelForSequenceClassification.from_pretrained(
-            s["model"], revision=s["revision"], dtype=dtype).to(dev).eval()
+        try:                                   # transformers >= 4.56 calls it dtype
+            mdl = AutoModelForSequenceClassification.from_pretrained(
+                s["model"], revision=s["revision"], dtype=dtype)
+        except TypeError:
+            mdl = AutoModelForSequenceClassification.from_pretrained(
+                s["model"], revision=s["revision"], torch_dtype=dtype)
+        self.mdl = mdl.to(dev).eval()
         lab = {v.lower(): int(k) for k, v in self.mdl.config.id2label.items()}
         self.order = [lab["positive"], lab["negative"], lab["neutral"]]
         self.max_length, self.batch = int(s["max_length"]), int(s["batch_size"])
@@ -142,13 +154,18 @@ def section_stats(p: np.ndarray, prefix: str) -> dict:
 
 
 # ----------------------------------------------------------------------------- cache + run
+def manifest(s: dict) -> dict:
+    """What a cache must have been built with (device and batch size do not change results)."""
+    return {"model": s["model"], "revision": s["revision"], "anonymization": ANON_VERSION,
+            "max_length": s["max_length"], "min_words": s["min_words"], "dtype": s["dtype"],
+            "tone": "mean P(positive) - P(negative) over sentences"}
+
+
 class Cache:
     def __init__(self, folder: Path, s: dict):
         self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
-        want = {"model": s["model"], "revision": s["revision"], "anonymization": ANON_VERSION,
-                "max_length": s["max_length"], "min_words": s["min_words"], "dtype": s["dtype"],
-                "tone": "mean P(positive) - P(negative) over sentences"}
+        want = manifest(s)
         man = self.folder / "manifest.json"
         if man.exists():
             have = json.loads(man.read_text())
@@ -218,7 +235,7 @@ def score_calls(calls: pd.DataFrame, s: dict, cache_dir: Path, scorer=None, log=
 
 
 def report(table: pd.DataFrame, events: pd.DataFrame, text: pd.DataFrame | None, s: dict,
-           run: FinbertRun) -> str:
+           run: FinbertRun, meta: dict | None = None) -> str:
     """Coverage, distribution by year and correlation with dictionary tone."""
     d = events[["transcriptid", "day0"]].merge(table, on="transcriptid", how="left")
     d["year"] = pd.to_datetime(d["day0"]).dt.year
@@ -228,7 +245,10 @@ def report(table: pd.DataFrame, events: pd.DataFrame, text: pd.DataFrame | None,
              f"({ANON_VERSION}). Tone = mean P(positive) − P(negative) per section.", "",
              f"Events: {len(d):,}; with FinBERT prepared tone {d['finbert_tone_prepared'].notna().mean():.2%}, "
              f"answers tone {d['finbert_tone_answers'].notna().mean():.2%}. This run scored "
-             f"{run.n_scored:,} calls ({run.sentences:,} sentences) in {run.seconds / 60:,.1f} min.",
+             f"{run.n_scored:,} calls ({run.sentences:,} sentences) in {run.seconds / 60:,.1f} min."
+             + (f" Cache scored on {meta.get('device')} (torch {meta.get('torch')}, transformers "
+                f"{meta.get('transformers')}), finished {meta.get('finished_utc')}."
+                if meta else ""),
              "", "| year | events | tone prepared | tone answers | sentences prepared | "
              "sentences answers |", "|---|---|---|---|---|---|"]
     for y, g in d.groupby("year"):
@@ -243,3 +263,97 @@ def report(table: pd.DataFrame, events: pd.DataFrame, text: pd.DataFrame | None,
                if a in x and b in x]
         lines += ["", "Spearman with dictionary tone (same call): " + "; ".join(rho) + "."]
     return "\n".join(lines) + "\n"
+
+
+# ----------------------------------------------------------------------------- Colab
+RUNNER = """\
+\"\"\"Score FinBERT tone on a GPU (Colab). Same code as la finbert (finbert.py, copied in).
+python run_finbert.py --calls calls.parquet --settings settings.json --cache <folder on Drive>
+Resumable: rerun the same command after a disconnect.\"\"\"
+import argparse, json, platform, time
+from pathlib import Path
+
+import pandas as pd
+import torch
+import transformers
+
+import finbert
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--calls", required=True)
+ap.add_argument("--settings", required=True)
+ap.add_argument("--cache", required=True)
+a = ap.parse_args()
+s = json.loads(Path(a.settings).read_text())
+calls = pd.read_parquet(a.calls)
+run = finbert.score_calls(calls, s, Path(a.cache), log=lambda m: print(m, flush=True))
+dev = (torch.cuda.get_device_name(0) if torch.cuda.is_available() else
+       "mps" if torch.backends.mps.is_available() else platform.processor())
+meta = {"device": dev, "torch": torch.__version__, "transformers": transformers.__version__,
+        "calls": int(len(calls)), "scored_this_run": run.n_scored,
+        "sentences_this_run": run.sentences, "seconds_this_run": round(run.seconds),
+        "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+(Path(a.cache) / "run_meta.json").write_text(json.dumps(meta, indent=2))
+print("done:", len(run.table), "calls in the cache;", meta)
+"""
+
+
+def export_colab(calls: pd.DataFrame, s: dict, out_zip: Path, batch_size: int = 256) -> dict:
+    """Zip calls.parquet (transcriptid, companyname, prepared_text, answer_text), settings.json,
+    this module as finbert.py and run_finbert.py."""
+    out_zip = Path(out_zip)
+    out_zip.parent.mkdir(parents=True, exist_ok=True)
+    cols = ["transcriptid", "companyname", "prepared_text", "answer_text"]
+    tmp = out_zip.with_suffix(".calls.parquet")
+    calls[cols].to_parquet(tmp, index=False)
+    settings_ = {**s, "device": "auto", "batch_size": batch_size}
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(tmp, "finbert_colab/calls.parquet")
+        z.writestr("finbert_colab/settings.json", json.dumps(settings_, indent=2))
+        z.writestr("finbert_colab/manifest_expected.json", json.dumps(manifest(s), indent=2))
+        z.write(Path(__file__), "finbert_colab/finbert.py")
+        z.writestr("finbert_colab/run_finbert.py", RUNNER)
+    tmp.unlink()
+    return {"zip": str(out_zip), "calls": int(len(calls)),
+            "mb": round(out_zip.stat().st_size / 1e6, 1)}
+
+
+def import_cache(src: Path, s: dict, cache_dir: Path) -> dict:
+    """Install a cache scored elsewhere (a folder or a .zip holding manifest.json + part_*.parquet)
+    as ``cache_dir``, after checking its manifest against the local settings. An existing local
+    cache is moved aside to ``<cache_dir>_replaced_<time>``."""
+    src = Path(src)
+    staging = Path(str(cache_dir) + "_import")
+    if staging.exists():
+        shutil.rmtree(staging)
+    if src.suffix == ".zip":
+        with zipfile.ZipFile(src) as z:
+            z.extractall(staging)
+        mans = list(staging.rglob("manifest.json"))
+        if len(mans) != 1:
+            raise RuntimeError(f"{src}: expected one manifest.json, found {len(mans)}")
+        root = mans[0].parent
+    else:
+        root = src
+    have = json.loads((root / "manifest.json").read_text())
+    if have != manifest(s):
+        raise RuntimeError(f"imported cache was built with {have}, not {manifest(s)}")
+    parts = sorted(root.glob("part_*.parquet"))
+    if not parts:
+        raise RuntimeError(f"{root}: no part_*.parquet shards")
+    cache_dir = Path(cache_dir)
+    moved = None
+    if cache_dir.exists():
+        moved = Path(f"{cache_dir}_replaced_{time.strftime('%Y%m%d_%H%M%S')}")
+        cache_dir.rename(moved)
+    cache_dir.mkdir(parents=True)
+    shutil.copy2(root / "manifest.json", cache_dir / "manifest.json")
+    for f in parts:
+        shutil.copy2(f, cache_dir / f.name)
+    meta = root / "run_meta.json"
+    if meta.exists():
+        shutil.copy2(meta, cache_dir / "run_meta.json")
+    if staging.exists():
+        shutil.rmtree(staging)
+    return {"shards": len(parts), "replaced": str(moved) if moved else None,
+            "meta": json.loads(meta.read_text()) if meta.exists() else None}

@@ -21,7 +21,7 @@ Data comes from WRDS: Capital IQ transcripts, CRSP, Compustat and I/B/E/S.
 | 7 | Targets: CAR windows, post-call vol (`targets/car.py`) | stub | CAR[2,20] matches `build_reaction_windows.py` within 1e-6 |
 | 8 | Controls: SUE_TS on unadjusted I/B/E/S, firm controls, release metrics (`controls/`) | stub | no zero consensus; release metrics dated before the Day 0 close; every missing guidance metric set to 0 with `guidance_given`; SAL / EBT from the adjusted non-EPS tables |
 | 9 | Features F1–F4 + interactions, standardised (`features/`) | done except FinBERT and the F3 upgrade (`la features` standardises the `01 --source full` measures) | LM dictionary in `data/external/`; schemes as in `docs/pipeline.md` |
-| 9a | Pin the text models: FinBERT checkpoint, embedding model (methods 3–4), hedge-phrase list source | todo | names and versions in `configs/default.yaml`; anonymised input |
+| 9a | Pin the text models: FinBERT checkpoint, embedding model (methods 3–4), hedge-phrase list source | FinBERT pinned (`features.finbert`); embeddings and hedge list todo | names and versions in `configs/default.yaml`; anonymised input |
 | 10 | F3 labels: ~450 full-history pairs + 90-pair second labeller (`docs/pipeline.md`, Q&A labels) | todo | `data/qa_labels.csv` filled; kappa ≥ 0.6; F3 validated |
 | 11 | Connect the full pull to `scripts/01–05` | todo | `common.load_events` reads `data/processed/`, not `panel.csv` |
 | 12 | EDA + feature selection inside training windows | selection done (`la select`, thresholds proposed); EDA todo | selection table: each feature, each filter, reason kept or dropped |

@@ -18,6 +18,7 @@ data/interim
 data/processed
    │  la targets           targets/car.py           CAR windows, post-call vol
    │  la controls          controls/earnings.py, controls/firm.py   + release metrics
+   │  la finbert           features/finbert.py      FinBERT sentence tone per section (method 2)  ✅
    │  la features          features/build.py        F1–F4, interactions, standardised  ✅
    │  la select            models/selection.py      5 filters, inside each training window  ✅
    │  la model             models/walkforward.py, regression.py, specs.py, splits.py  ✅
@@ -380,6 +381,31 @@ ranks), so they use no future data and need no training-window fit, except where
   {communication_state, interaction_quality, consistency, interactions}`, `processed/controls_std`
   (model-ready controls, release metrics and both reaction legs) and `processed/features_raw`
   (unstandardised inputs, for EDA).
+
+## FinBERT tone (`la finbert`)
+
+`features/finbert.py`, settings `features.finbert`, log `outputs/validation/finbert_log.md`.
+
+- **Text:** the sections of the version `la events` selected (`interim/call_sections`, keyed
+  by `processed/events.transcriptid`). They are cleaned exactly like the dictionary measures:
+  bracketed notes removed, boilerplate paragraphs dropped from the prepared remarks, then the
+  call's own firm name and calendar years masked (`own-firm-name+year-v1`).
+- **Model:** `ProsusAI/finbert`, pinned at revision `0bc2ac10…`, in float16. Against float32
+  on 23k sentences, a sentence's tone moves by 0.0002 on average and 0.008 at most.
+- **Scoring:** each sentence of at least 4 words, truncated at 128 tokens.
+  `finbert_tone_{prepared,answers}` = mean P(positive) − P(negative). Also kept: the sentence
+  count and the shares of positive and negative sentences. `la features` builds
+  `finbert_tone_gap` and the FinBERT interactions from them (`features.build.finbert_source`).
+- **Runtime:** about 10.7M sentences. That's about 300–400 sentences/s on an M4 GPU (MPS),
+  roughly 9–10 h, or under an hour on a Colab GPU.
+  - Export: `la finbert --export-colab data/interim/finbert_colab_input.zip` bundles the
+    calls, this module and a runner.
+  - Run `notebooks/finbert_colab.ipynb` on Colab. It scores into `My Drive/finbert_cache` and
+    resumes after a disconnect.
+  - Import: `la finbert --import-cache finbert_cache_output.zip` checks the manifest (model,
+    revision, anonymisation, settings), installs the shards in `interim/finbert_cache`, and
+    writes `processed/finbert_tone`.
+  - Locally, `la finbert` scores into the same resumable cache.
 
 ## Feature selection (`la select`)
 

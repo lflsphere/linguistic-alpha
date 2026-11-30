@@ -7,6 +7,7 @@ re-run on its own. Unimplemented stages fail with NotImplementedError by design.
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 import pandas as pd
 
@@ -203,7 +204,10 @@ def stage_finbert(cfg: Config, args: argparse.Namespace) -> None:
     """processed/events (selected transcriptids) + interim/call_sections -> processed/finbert_tone
     (one row per transcriptid) and outputs/validation/finbert_log.md. Resumable: scores are
     cached in interim/finbert_cache. ``--limit N`` scores the first N calls only (a benchmark)."""
-    from linguistic_alpha.features.finbert import report, score_calls, settings
+    import json
+
+    from linguistic_alpha.features.finbert import (export_colab, import_cache, report,
+                                                   score_calls, settings)
 
     s = settings(cfg.raw)
     events = read_table(cfg.paths.processed, "events",
@@ -218,7 +222,19 @@ def stage_finbert(cfg: Config, args: argparse.Namespace) -> None:
     calls = calls[~missing].sort_values("transcriptid").reset_index(drop=True)
     if args.limit:
         calls = calls.head(args.limit)
-    run = score_calls(calls, s, cfg.paths.interim / "finbert_cache")
+    cache_dir = cfg.paths.interim / "finbert_cache"
+    if args.export_colab:
+        info = export_colab(calls, s, Path(args.export_colab))
+        print(f"wrote {info['zip']}: {info['calls']:,} calls, {info['mb']} MB. Upload it to Google "
+              "Drive and run notebooks/finbert_colab.ipynb on a GPU runtime.")
+        return
+    if args.import_cache:
+        info = import_cache(Path(args.import_cache), s, cache_dir)
+        print(f"imported {info['shards']} shards into {cache_dir}"
+              + (f" (previous cache moved to {info['replaced']})" if info["replaced"] else ""))
+    run = score_calls(calls, s, cache_dir)
+    meta_path = cache_dir / "run_meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else None
     if args.limit:
         print(f"benchmark: {run.n_scored} calls, {run.sentences:,} sentences in {run.seconds:.0f} s "
               f"({run.sentences / max(run.seconds, 1e-9):,.0f} sent/s); cached in interim/finbert_cache, "
@@ -229,7 +245,7 @@ def stage_finbert(cfg: Config, args: argparse.Namespace) -> None:
     text_src = (cfg.raw["features"].get("build") or {}).get("text_source")
     text = _read_any(text_src)[["transcriptid", "TONE_P", "TONE_Q"]] if text_src else None
     log = REPO_ROOT / "outputs" / "validation" / "finbert_log.md"
-    log.write_text(report(run.table, events, text, s, run))
+    log.write_text(report(run.table, events, text, s, run, meta))
     print(f"wrote {log.relative_to(REPO_ROOT)}")
 
 
@@ -476,6 +492,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--pass", dest="pass_", choices=["parse", "select"], default="parse",
                         help="transcripts: parse (every version, before la events) or select "
                              "(one version per call, after la events)")
+    parser.add_argument("--export-colab", default=None, metavar="ZIP",
+                        help="finbert: write the calls, settings and runner to ZIP for a GPU run")
+    parser.add_argument("--import-cache", default=None, metavar="PATH",
+                        help="finbert: install a cache scored elsewhere (folder or .zip), then "
+                             "write processed/finbert_tone")
     parser.add_argument("--limit", type=int, default=None,
                         help="finbert: score the first N calls only (benchmark, writes nothing)")
     parser.add_argument("--force", action="store_true",

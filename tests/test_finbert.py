@@ -81,3 +81,53 @@ def test_batch_order_does_not_change_results():
     out[order] = p
     assert [sents[i] for i in order] == ["a", "dd", "ccc", "bbbb"]
     assert out[1].tolist() == p[0].tolist()                  # "a" is input row 1
+
+
+def test_colab_export_and_import_round_trip(tmp_path):
+    import json
+    import shutil
+    import sys
+    import zipfile
+
+    from linguistic_alpha.features.finbert import export_colab, import_cache
+
+    calls = pd.DataFrame({"transcriptid": [1, 2], "companyname": ["A Co", "B Co"],
+                          "prepared_text": ["Results were good across segments.", "x"],
+                          "answer_text": ["Demand looked bad in many regions.", "y"],
+                          "extra": [0, 0]})
+    s = {**DEFAULTS, "calls_per_shard": 1}
+    info = export_colab(calls, s, tmp_path / "in.zip")
+    with zipfile.ZipFile(info["zip"]) as z:
+        names = set(z.namelist())
+        z.extractall(tmp_path / "x")
+    assert {"finbert_colab/calls.parquet", "finbert_colab/settings.json",
+            "finbert_colab/finbert.py", "finbert_colab/run_finbert.py",
+            "finbert_colab/manifest_expected.json"} <= names
+    w = tmp_path / "x" / "finbert_colab"
+    assert list(pd.read_parquet(w / "calls.parquet").columns) == [
+        "transcriptid", "companyname", "prepared_text", "answer_text"]
+    sent = json.loads((w / "settings.json").read_text())
+    assert sent["device"] == "auto" and sent["revision"] == s["revision"]
+    # the bundled module stands alone (no linguistic_alpha import) and builds the same cache
+    sys.path.insert(0, str(w))
+    try:
+        import finbert as standalone
+        remote = tmp_path / "drive_cache"
+        standalone.score_calls(pd.read_parquet(w / "calls.parquet"), sent, remote,
+                               scorer=FakeScorer(), log=lambda m: None)
+    finally:
+        sys.path.remove(str(w))
+        sys.modules.pop("finbert", None)
+    out = shutil.make_archive(str(tmp_path / "out"), "zip", remote)
+    local = tmp_path / "interim" / "finbert_cache"
+    local.mkdir(parents=True)
+    (local / "old.txt").write_text("partial local run")
+    got = import_cache(out, s, local)
+    assert got["shards"] == 2 and got["replaced"] and (tmp_path / "interim").exists()
+    assert not (local / "old.txt").exists()
+    again = FakeScorer()
+    run = score_calls(calls, s, local, scorer=again, log=lambda m: None)
+    assert run.n_scored == 0 and again.calls == 0
+    assert run.table.set_index("transcriptid").loc[1, "finbert_tone_prepared"] == pytest.approx(0.85)
+    with pytest.raises(RuntimeError):                    # other settings: refused
+        import_cache(out, {**s, "dtype": "float32"}, tmp_path / "other")
