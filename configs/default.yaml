@@ -186,6 +186,10 @@ models:
     legs: [main, comparison]
     use_selection: true         # language = the spec's list cut to la select's kept set per window
     industry: gsector           # point-in-time GICS sector (PROPOSED; ggroup / gind are options)
+    predict_industry_level: false   # predictions omit the target's fitted industry effect: fixed
+                                    # effects are nuisance terms (decision 2026-11-29). Dev run: A's
+                                    # OOS R2 -4.6% -> -3.0%, A's IC 0.011 -> 0.005 (the 8-quarter
+                                    # sector level carried a little cross-sector ranking); B - A ~same
     fill_zero: [d_tone, d_uncertainty, d_evasiveness]   # other missing regressors: training median
     target_winsor: [0.01, 0.99] # training-window cutoffs; test targets untouched
     n_alphas: 30                # penalty grid per estimator, chosen on split.inner_cv

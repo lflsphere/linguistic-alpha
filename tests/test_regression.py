@@ -154,3 +154,16 @@ def test_run_models_walk_forward():
         assert set(filter(None, x["language"].split(","))) <= kept
     with pytest.raises(AssertionError):
         run_models(panel.assign(day0=pd.Timestamp("2019-01-02")), cfg, sel)
+
+
+def test_predictions_omit_industry_level_by_default():
+    d = _window()
+    row = d.head(1)
+    test = pd.concat([row.assign(gsector="10"), row.assign(gsector="45")], ignore_index=True)
+    a = ModelSpec("A", "car_2_20", tuple(A))
+    p_off, _, _ = fit_predict(d, test, a, A, "ols", _cfg())
+    p_on, _, _ = fit_predict(d, test, a, A, "ols", _cfg(predict_industry_level=True))
+    # regressors are still demeaned by industry; only the target's own industry level differs
+    gap = (p_on[1] - p_on[0]) - (p_off[1] - p_off[0])
+    assert gap == pytest.approx(0.03, abs=0.01)             # true effect gap 0.04 - 0.01
+    assert abs(p_off[1] - p_off[0]) < 0.01

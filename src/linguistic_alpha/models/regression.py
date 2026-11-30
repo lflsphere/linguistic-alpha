@@ -8,7 +8,10 @@ Every estimator runs on the same transformed inputs, built from the training win
     estimator ever shrinks a dummy. Test rows subtract the training industry effects and the
     average training quarter effect; the test quarter's own effect is unknown and drops out of
     the prediction (a uniform shift within the quarter, so it does not move a rank IC). An
-    industry absent from training gets the average industry effect.
+    industry absent from training gets the average industry effect. The fixed effects are
+    nuisance terms: predictions carry one level for every row (the average industry + quarter
+    effect of the target), not the target's own industry effect, which on 8 quarters is mostly
+    noise (``predict_industry_level: true`` adds it back).
   * Only language is penalised (``models.unpenalized``): Model A's regressors are partialled out
     (Frisch-Waugh). The target and the language columns are residualised on them, the
     language columns are scaled to unit SD, and the penalised fit runs on those residuals. For
@@ -134,6 +137,7 @@ class Fitted:
     sd: np.ndarray             # SD of residualised language
     Z: np.ndarray
     ry: np.ndarray
+    industry_level: bool = False   # add the target's training industry effect to predictions
 
     def path_coefs(self, estimator: str, alphas: np.ndarray, l1: float) -> np.ndarray:
         """beta_L on the original language scale, k_L x n_alphas."""
@@ -151,7 +155,12 @@ class Fitted:
         """Predictions (n x n_alphas) for new rows: y level + X_A g_y + (X_L - X_A G) beta_L."""
         x = self.prep.apply(df, self.industry)
         xa = _with_const(x[self.a_cols].to_numpy())
-        base = xa @ self.g_y + self.prep.level(df, self.industry)[self.prep.target].to_numpy()
+        t = self.prep.target
+        if self.industry_level:
+            level = self.prep.level(df, self.industry)[t].to_numpy()
+        else:                       # one level for every row: average industry + quarter effect
+            level = np.full(len(df), self.prep.ind_mean[t] + self.prep.q_mean[t])
+        base = xa @ self.g_y + level
         if not self.l_cols:
             return base[:, None]
         rl = x[self.l_cols].to_numpy() - xa @ self.G
@@ -168,7 +177,8 @@ def _with_const(x: np.ndarray) -> np.ndarray:
 
 
 def prepare(train: pd.DataFrame, a_cols: list[str], l_cols: list[str], target: str,
-            industry: str, fill_zero=(), winsor=(0.01, 0.99)) -> Fitted:
+            industry: str, fill_zero=(), winsor=(0.01, 0.99), industry_level: bool = False
+            ) -> Fitted:
     prep, d = Prep.fit(train, a_cols + l_cols, target, industry, fill_zero, winsor)
     xa = _with_const(d[a_cols].to_numpy())
     y = d[target].to_numpy()
@@ -183,7 +193,7 @@ def prepare(train: pd.DataFrame, a_cols: list[str], l_cols: list[str], target: s
         Z = rl / sd
     else:
         G, sd, Z = np.zeros((xa.shape[1], 0)), np.zeros(0), np.zeros((len(y), 0))
-    return Fitted(a_cols, l_cols, prep, industry, g_y, G, sd, Z, ry)
+    return Fitted(a_cols, l_cols, prep, industry, g_y, G, sd, Z, ry, industry_level)
 
 
 def fit_predict(train: pd.DataFrame, test: pd.DataFrame, spec: ModelSpec, a_cols: list[str],
@@ -195,6 +205,7 @@ def fit_predict(train: pd.DataFrame, test: pd.DataFrame, spec: ModelSpec, a_cols
     never penalised. ``folds`` are inner-CV (train, validation) index pairs of ``train``."""
     r = cfg["models"].get("run", {})
     industry = r.get("industry", "gsector")
+    level = bool(r.get("predict_industry_level", False))
     fill_zero = r.get("fill_zero", ())
     winsor = tuple(r.get("target_winsor", (0.01, 0.99)))
     n_alphas = int(r.get("n_alphas", 30))
@@ -202,7 +213,7 @@ def fit_predict(train: pd.DataFrame, test: pd.DataFrame, spec: ModelSpec, a_cols
                "ridge": [0.0], "ols": [0.0]}[estimator]
     l_cols = [c for c in spec.regressors if c not in a_cols]
     target = spec.target
-    full = prepare(train, a_cols, l_cols, target, industry, fill_zero, winsor)
+    full = prepare(train, a_cols, l_cols, target, industry, fill_zero, winsor, level)
     info: dict = {"n_train": len(train), "n_language": len(l_cols)}
 
     if estimator == "ols" or not l_cols:
@@ -214,7 +225,7 @@ def fit_predict(train: pd.DataFrame, test: pd.DataFrame, spec: ModelSpec, a_cols
     mse = {l1: np.zeros(n_alphas) for l1 in l1_grid}
     n_val = 0
     for tr, va in folds:
-        f = prepare(train.loc[tr], a_cols, l_cols, target, industry, fill_zero, winsor)
+        f = prepare(train.loc[tr], a_cols, l_cols, target, industry, fill_zero, winsor, level)
         y_va = train.loc[va, target].clip(*f.prep.cut).to_numpy()
         for l1 in l1_grid:
             pred = f.predict(train.loc[va], f.path_coefs(estimator, grids[l1], l1))

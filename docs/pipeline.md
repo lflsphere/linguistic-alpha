@@ -499,7 +499,10 @@ which shows the panel used `sprtrn`. `LOGVOL_2_20` stays the panel's. `--freeze`
 - **Fixed effects:** two-way alternating demeaning by `models.run.industry` (point-in-time GICS
   sector, PROPOSED) and quarter, which matches OLS with unpenalised dummies (tested). Test rows
   subtract the training industry effect (the average one for an industry not seen in training)
-  and the average quarter effect.
+  and the average quarter effect. The fixed effects are nuisance terms: predictions carry one
+  common level, not the target's own fitted industry effect (`predict_industry_level: false`,
+  decision 2026-11-29). On the dev run, dropping it moved Model A's OOS R² from −4.6% to −3.0%
+  and its IC from 0.011 to 0.005; B − A barely changed, and within-sector ICs are unaffected.
 - **Unpenalised Model A:** Frisch-Waugh. Target and language are residualised on A's
   regressors, language is scaled to unit SD, the penalised path runs on the residuals, and
   β_A = g_y − G β_L. Model A is the same OLS fit under every estimator, and OLS is the zero
