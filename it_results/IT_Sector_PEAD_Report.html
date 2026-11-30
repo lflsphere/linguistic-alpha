@@ -93,8 +93,8 @@ h3 { font-size: 0.75rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(
   body { padding: 0 !important; font-size: 10px; }
   .wrap { max-width: 100%; padding: 0 0.4rem; }
   .tw { overflow: visible; border-radius: 0; }
-  table { font-size: 0.65rem; word-break: break-word; table-layout: fixed; width: 100%; }
-  th, td { padding: 0.25rem 0.35rem; overflow-wrap: break-word; word-wrap: break-word; }
+  table { font-size: 0.65rem; word-break: break-word; width: 100%; }
+  th, td { padding: 0.25rem 0.35rem; overflow-wrap: break-word; }
   td small { font-size: 0.55rem; }
   td code { font-size: 0.58rem; word-break: break-all; }
   .kpis { gap: 0.5rem; }
@@ -106,8 +106,18 @@ h3 { font-size: 0.75rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(
   .find { page-break-inside: avoid; }
   .ex { page-break-inside: avoid; }
   .feat-desc td { font-size: 0.6rem; }
-  .pipe { page-break-inside: avoid; }
-  * { max-width: 100% !important; }
+  /* Pipeline diagram: force horizontal row layout in print */
+  .pipe { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; page-break-inside: avoid; gap: 0 !important; }
+  .pipe-s { flex: 1 !important; min-width: 80px !important; padding: 0.5rem !important; font-size: 0.6rem; }
+  .pipe-s .pn { font-size: 0.7rem; }
+  .pipe-s .pd { font-size: 0.55rem; }
+  .pipe-s .pi { font-size: 0.75rem; }
+  .pa { display: flex !important; font-size: 0.8rem !important; padding: 0 1px !important; }
+  /* Bar chart: ensure bars visible */
+  .br { font-size: 0.65rem; }
+  .bl { width: 110px; min-width: 110px; font-size: 0.6rem; }
+  .bt { height: 16px; }
+  .bv { font-size: 0.6rem; }
 }
 
 /* Tables */
