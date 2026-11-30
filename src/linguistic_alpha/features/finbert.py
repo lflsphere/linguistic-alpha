@@ -48,7 +48,7 @@ CORP_SUFFIX = re.compile(
     r"[,.]?\s+(?:inc|incorporated|corp|corporation|co|company|companies|ltd|limited|plc|llc|lp|l\.p|"
     r"n\.v|nv|s\.a|sa|ag|se|holdings?|group|the)\.?$", re.I)
 YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
-DEFAULTS = {"model": "ProsusAI/finbert", "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+DEFAULTS = {"model": "yiyanghkust/finbert-tone", "revision": "4921590d3c0c3832c0efea24c8381ce0bda7844b",
             "max_length": 128, "min_words": 4, "batch_size": 64, "device": "auto",
             "dtype": "float16", "calls_per_shard": 250}
 
