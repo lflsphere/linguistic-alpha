@@ -295,6 +295,22 @@ def stage_evaluate(cfg: Config, args: argparse.Namespace) -> None:
     print(f"wrote {(out / 'dev_evaluation.md').relative_to(REPO_ROOT)}")
 
 
+def stage_backtest(cfg: Config, args: argparse.Namespace) -> None:
+    """processed/predictions -> processed/backtest_{cohorts,summary} and
+    outputs/evaluation/dev_backtest.md (weekly long-short, gross and on a cost grid)."""
+    from linguistic_alpha.evaluation.backtest import long_short
+
+    proc = cfg.paths.processed
+    bt = long_short(read_table(proc, "predictions"), cfg.raw)
+    for name, df in (("backtest_cohorts", bt.cohorts), ("backtest_summary", bt.summary)):
+        path = write_table(df, proc, name)
+        print(f"wrote {path.relative_to(proc.parent.parent)}: {len(df):,} rows")
+    out = REPO_ROOT / "outputs" / "evaluation"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "dev_backtest.md").write_text(bt.report)
+    print(f"wrote {(out / 'dev_backtest.md').relative_to(REPO_ROOT)}")
+
+
 def _not_yet(stage: str):
     def run(cfg: Config, args: argparse.Namespace) -> None:
         raise NotImplementedError(f"stage '{stage}' is specified but not implemented yet; "
@@ -312,6 +328,7 @@ STAGES = {
     "select": stage_select,               # five filters inside each training window
     "model": stage_model,                 # walk-forward A / B / C / C_alone x estimators
     "evaluate": stage_evaluate,           # gross IC, OOS R2, bootstrap, Clark-West, sectors
+    "backtest": stage_backtest,           # weekly long-short, gross and on a cost grid
 }
 
 

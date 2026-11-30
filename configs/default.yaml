@@ -217,10 +217,16 @@ future_targets:
   volatility: [vol_post_2_20, vol_ratio_2_20]
 
 backtest:
-  # Further work: portfolio rules and cost sources are to be decided. Trading costs enter only
-  # here, in the last stage; IC and OOS R2 are gross by construction.
+  # la backtest (evaluation/backtest.py). Trading costs enter only here, in the last stage; IC and
+  # OOS R2 are gross by construction. Rule and cost grid PROPOSED (2026-11-29), need sign-off.
   entry: day_plus_1_close
   exit_day: 20
+  quantile: 0.2                 # long the top 20%, short the bottom 20% of each Day 0 week
+  min_week_events: 10           # weeks with fewer predicted events are not traded
+  nw_lags: 4                    # a 19-session hold overlaps ~4 later weekly cohorts
+  hold_sessions: 19             # Day +2 .. Day +20, for the borrow fee
+  bps_per_side: [0, 5, 10, 20]  # cost grid while the sources below are open (4 sides per cohort)
+  borrow_bps_annual: [0, 50]    # on the short leg
   costs:
     spread_source: null          # open: half-spread data source (TAQ / CRSP bid-ask) not chosen yet
     borrow_source: null          # open: borrow fee data for the short leg

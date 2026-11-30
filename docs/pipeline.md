@@ -22,7 +22,8 @@ data/processed
    │  la select            models/selection.py      5 filters, inside each training window  ✅
    │  la model             models/walkforward.py, regression.py, specs.py, splits.py  ✅
    ▼
-   la evaluate             evaluation/metrics.py, evaluate.py (gross)  ✅   →   backtest.py (net of costs)
+   la evaluate             evaluation/metrics.py, evaluate.py (gross)  ✅
+   la backtest             evaluation/backtest.py (gross and on a cost grid)  ✅
    la holdout              once, on frozen models
 ```
 
@@ -576,7 +577,25 @@ across windows, not on one window's t-stats.
   - Sector results are the pooled predictions cut by point-in-time GICS sector, with no
     refits, and BH q-values across sectors.
   - Tables: `processed/eval_{models,comparisons,sectors,sector_comparisons}`.
-- **Backtest: further work.** Portfolio rules and cost sources are still to be decided.
+- **Implemented in `la backtest`** (`evaluation/backtest.py`, settings `backtest`, report
+  `outputs/evaluation/dev_backtest.md`). The rule and the cost grid are **PROPOSED
+  (2026-11-29)**. It runs on the build-period test blocks only, and refuses holdout dates.
+  - Cohorts are the calendar weeks of Day 0 (ending Friday) with at least 10 events.
+  - Each week goes long the top 20% and short the bottom 20% of the signal, equal weight,
+    from the Day +1 close to the Day +20 close. Each trade earns its raw CAR[+2,+20]. The two
+    S&P 500 hedges cancel, so the cohort return is mean CAR(long) − mean CAR(short).
+  - Signals are A, B and L = B − A (language only), for each leg × estimator × prediction
+    variant. A week whose signal is constant (L = 0 when lasso / enet keep no language) is not
+    traded.
+  - Costs: while the spread and borrow sources are open, net returns are shown on a grid of
+    0 / 5 / 10 / 20 bps per side (4 sides per cohort) × 0 / 50 bps a year of borrow on the
+    short leg. A `costs.fallback_bps_per_side` value is added to the grid. Break-even cost =
+    gross mean / 4.
+  - Cohort statistics: mean, SD, Newey-West t (4 lags, since a 19-session hold overlaps about
+    four weekly cohorts), hit rate, and Sharpe ≈ mean / SD × √52 (approximate, because the
+    overlap is ignored).
+  - Tables: `processed/backtest_{cohorts,summary}`.
+  - Daily P&L, drawdowns, capacity and decay by day need daily returns: further work.
 - **Trading costs enter only in the backtest, the last stage** (`backtest`): enter at the Day +1
   close, exit at Day +20, long-short by predicted CAR within the week. Spreads, borrow fees and
   the S&P 500 hedge are applied there, so IC results stay comparable with the literature. The cost
