@@ -199,6 +199,40 @@ def _read_any(path):
     return pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p)
 
 
+def stage_finbert(cfg: Config, args: argparse.Namespace) -> None:
+    """processed/events (selected transcriptids) + interim/call_sections -> processed/finbert_tone
+    (one row per transcriptid) and outputs/validation/finbert_log.md. Resumable: scores are
+    cached in interim/finbert_cache. ``--limit N`` scores the first N calls only (a benchmark)."""
+    from linguistic_alpha.features.finbert import report, score_calls, settings
+
+    s = settings(cfg.raw)
+    events = read_table(cfg.paths.processed, "events",
+                        columns=["keydevid", "transcriptid", "companyname", "day0"])
+    sec = read_table(cfg.paths.interim, "call_sections",
+                     columns=["transcriptid", "prepared_text", "answer_text"])
+    calls = events[["transcriptid", "companyname"]].drop_duplicates("transcriptid") \
+        .merge(sec, on="transcriptid", how="left")
+    missing = calls["prepared_text"].isna() & calls["answer_text"].isna()
+    if missing.any():
+        print(f"{int(missing.sum())} events have no call sections; their tone stays missing")
+    calls = calls[~missing].sort_values("transcriptid").reset_index(drop=True)
+    if args.limit:
+        calls = calls.head(args.limit)
+    run = score_calls(calls, s, cfg.paths.interim / "finbert_cache")
+    if args.limit:
+        print(f"benchmark: {run.n_scored} calls, {run.sentences:,} sentences in {run.seconds:.0f} s "
+              f"({run.sentences / max(run.seconds, 1e-9):,.0f} sent/s); cached in interim/finbert_cache, "
+              "processed/finbert_tone not written")
+        return
+    path = write_table(run.table, cfg.paths.processed, "finbert_tone")
+    print(f"wrote {path.relative_to(cfg.paths.processed.parent.parent)}: {len(run.table):,} rows")
+    text_src = (cfg.raw["features"].get("build") or {}).get("text_source")
+    text = _read_any(text_src)[["transcriptid", "TONE_P", "TONE_Q"]] if text_src else None
+    log = REPO_ROOT / "outputs" / "validation" / "finbert_log.md"
+    log.write_text(report(run.table, events, text, s, run))
+    print(f"wrote {log.relative_to(REPO_ROOT)}")
+
+
 def stage_features(cfg: Config, args: argparse.Namespace) -> None:
     """Text measures (``features.build.text_source``) + processed/events + processed/controls ->
     processed/features_{communication_state,interaction_quality,consistency,interactions},
@@ -422,6 +456,7 @@ STAGES = {
     "events": stage_events,              # linking + universe + Day 0
     "targets": stage_targets,             # CARs + post-call volatility
     "controls": stage_controls,           # SUE, firm controls, release metrics
+    "finbert": stage_finbert,             # FinBERT sentence tone per section (method 2)
     "features": stage_features,           # standardised text measures, interactions, controls
     "select": stage_select,               # five filters inside each training window
     "model": stage_model,                 # walk-forward A / B / C / C_alone x estimators
@@ -441,6 +476,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--pass", dest="pass_", choices=["parse", "select"], default="parse",
                         help="transcripts: parse (every version, before la events) or select "
                              "(one version per call, after la events)")
+    parser.add_argument("--limit", type=int, default=None,
+                        help="finbert: score the first N calls only (benchmark, writes nothing)")
     parser.add_argument("--force", action="store_true",
                         help="freeze / holdout: override the one-run and hash checks (logged)")
     parser.add_argument("--groups", nargs="+", default=["core", "transcripts"],

@@ -126,6 +126,15 @@ features:
   future: [div_press_release]   # F5 vs. 8-K Ex.99.1: needs 8-K text, not in the pull (further feature work)
   history_calls: 4              # F4 baseline: mean of previous N calls
   history_min_calls: 4
+  finbert:                      # la finbert (features/finbert.py): method 2, sentence tone per section
+    model: ProsusAI/finbert
+    revision: 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031   # pinned Hugging Face commit (roadmap 9a)
+    max_length: 128             # tokens per sentence (longer sentences truncated)
+    min_words: 4                # shorter fragments are not scored
+    batch_size: 64              # fastest on an M4 GPU (MPS): ~400 sentences/s
+    device: auto                # mps / cuda / cpu
+    dtype: float16              # vs float32 on 23k sentences: |Δ sentence tone| mean 0.0002, max 0.008
+    calls_per_shard: 250        # cache shard size in interim/finbert_cache (resumable)
   build:                        # la features (features/build.py): standardise and build
                                 # interactions from the text measures of
                                 # scripts/01_build_features.py --source full, used only where their
