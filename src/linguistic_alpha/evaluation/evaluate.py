@@ -41,6 +41,10 @@ def run_evaluation(preds: pd.DataFrame, cfg: dict) -> Evaluation:
         raise ValueError("predictions reach the holdout: la evaluate scores the build period only")
     preds = preds.copy()
     preds[s["sector"]] = preds[s["sector"]].astype(str)
+    if "pred_ind" in preds.columns:     # both levels: common (main) and the training industry one
+        preds = pd.concat([preds.assign(variant="common_level"),
+                           preds.assign(variant="industry_level", pred=preds["pred_ind"])],
+                          ignore_index=True)
     n, reps, seed = s["min_quarter_n"], s["bootstrap_reps"], s["seed"]
     models = model_metrics(preds, n)
     comps = compare_models(preds, reps, seed, n)
@@ -69,9 +73,14 @@ def _report(ev: Evaluation, preds: pd.DataFrame, s: dict) -> str:
              "Newey-West over the quarter series. OOS R² against a zero forecast, on raw CAR. "
              f"p-values: quarter-block bootstrap ({s['bootstrap_reps']:,} draws), two-sided; "
              "Clark-West one-sided, SE clustered by quarter. Success bar: |t| > 3 or "
-             "FDR-significant.", ""]
-    for (tg, leg), m in ev.models.groupby(["target", "leg"], sort=False):
-        lines += [f"## `{tg}`, leg `{leg}`", "",
+             "FDR-significant. Two prediction variants: common level (fixed effects as nuisance "
+             "terms) and industry level (+ the target's training industry effect). Within a "
+             "sector the two rank identically, so sector tables show the common level.", ""]
+    vk = ["variant"] if "variant" in ev.models.columns else []
+    for k, m in ev.models.groupby(["target", "leg"] + vk, sort=False):
+        tg, leg = k[0], k[1]
+        var = f", {k[2].replace('_', ' ')}" if vk else ""
+        lines += [f"## `{tg}`, leg `{leg}`{var}", "",
                   "| model | estimator | n | IC | IC SD | ICIR | t | t_NW | hit | pooled IC | "
                   "OOS R² |", "|---|---|---|---|---|---|---|---|---|---|---|"]
         for _, r in m.sort_values(["model", "estimator"]).iterrows():
@@ -81,6 +90,8 @@ def _report(ev: Evaluation, preds: pd.DataFrame, s: dict) -> str:
                          f"{_f(r['pooled_ic'])} | {_f(r['oos_r2'], 5)} |")
         c = ev.comparisons
         c = c[(c["target"] == tg) & (c["leg"] == leg)]
+        if vk:
+            c = c[c["variant"] == k[2]]
         if len(c):
             lines += ["", "| comparison | estimator | ΔIC | 95% CI | p | t_NW | ΔOOS R² | p | "
                       "CW t | CW p |", "|---|---|---|---|---|---|---|---|---|---|"]
@@ -94,9 +105,11 @@ def _report(ev: Evaluation, preds: pd.DataFrame, s: dict) -> str:
     sc = ev.sector_comparisons
     if len(sc):
         sec = s["sector"]
-        for (tg, leg, est), x in sc.groupby(["target", "leg", "estimator"], sort=False):
-            if est not in ("ols", "enet"):
-                continue
+        svk = ["variant"] if "variant" in sc.columns else []
+        for k, x in sc.groupby(["target", "leg", "estimator"] + svk, sort=False):
+            tg, leg, est = k[:3]
+            if est not in ("ols", "enet") or (svk and k[3] != "common_level"):
+                continue        # within a sector both variants rank the same (one level)
             lines += [f"## By sector: `{tg}`, leg `{leg}`, {est} (pooled fits, sliced)", "",
                       "| sector | n | quarters | IC A | IC B | ΔIC (B − A) | p | q (BH) | CW p |",
                       "|---|---|---|---|---|---|---|---|---|"]

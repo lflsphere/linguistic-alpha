@@ -13,6 +13,8 @@ Everything is computed within one target x leg x estimator, on events with a rea
     within-quarter dependence of overlapping CAR windows), two-sided. Clark-West (2007) for
     nested pairs only, one-sided (H1: the larger model forecasts better), with a standard error
     clustered by quarter.
+  * Variants: with a ``variant`` column (``la evaluate`` stacks ``pred`` as ``common_level`` and
+    ``pred_ind`` as ``industry_level``) every result is computed per variant.
   * Sector slices: the pooled predictions cut by point-in-time GICS sector, no refits; BH
     q-values across sectors for the Delta IC p-values. The success bar (docs/pipeline.md):
     |t| > 3 or FDR-significant.
@@ -27,6 +29,11 @@ from scipy import stats
 from linguistic_alpha.models.specs import COMPARISONS
 
 KEYS = ["target", "leg", "estimator"]
+
+
+def _keys(preds: pd.DataFrame) -> list[str]:
+    """Grouping keys; ``variant`` (common vs. industry level) when the frame has one."""
+    return KEYS + (["variant"] if "variant" in preds.columns else [])
 
 
 def spearman(a, b, min_n: int = 5) -> float:
@@ -82,7 +89,7 @@ def oos_r2(y, f) -> float:
 def model_metrics(preds: pd.DataFrame, min_n: int = 10, by: list[str] | None = None
                   ) -> pd.DataFrame:
     """One row per target x leg x estimator x model (x ``by``)."""
-    keys = KEYS + ["model"] + (by or [])
+    keys = _keys(preds) + ["model"] + (by or [])
     rows = []
     for k, g in preds[preds["y"].notna()].groupby(keys, sort=False):
         ic = information_coefficient(g["pred"], g["y"], g["quarter"], min_n)
@@ -153,7 +160,8 @@ def clark_west(y, f_small, f_big, clusters) -> tuple[float, float]:
 def compare_models(preds: pd.DataFrame, reps: int = 2000, seed: int = 0, min_n: int = 10,
                    by: list[str] | None = None) -> pd.DataFrame:
     """Every pair in ``specs.COMPARISONS`` whose two models are both in ``preds``."""
-    keys = KEYS + (by or [])
+    base_keys = _keys(preds)
+    keys = base_keys + (by or [])
     rows = []
     for k, g in preds.groupby(keys, sort=False):
         have = set(g["model"])
@@ -166,7 +174,7 @@ def compare_models(preds: pd.DataFrame, reps: int = 2000, seed: int = 0, min_n: 
                              **compare_pair(d, nested, reps, seed, min_n)})
     out = pd.DataFrame(rows)
     if by and len(out):
-        out["d_ic_q"] = out.groupby(KEYS + ["base", "alt"])["d_ic_p"].transform(_bh)
+        out["d_ic_q"] = out.groupby(base_keys + ["base", "alt"])["d_ic_p"].transform(_bh)
     return out
 
 

@@ -12,7 +12,9 @@ Model A has no language block, so it is the same OLS fit under every estimator; 
 once per estimator so every comparison pairs rows of the same estimator.
 
 Outputs: predictions (keydevid x target x leg x model x estimator, with the window, Day 0,
-quarter, industry and the realised target ``y``), coefficients and tuning tables, and a log.
+quarter, industry and the realised target ``y``; ``pred`` with one common level, ``pred_ind`` =
+``pred`` + ``ind_level``, the target's training industry effect), coefficients and tuning
+tables, and a log.
 Evaluation (IC, OOS R^2, Clark-West) is ``la evaluate``; the holdout is ``la holdout``.
 """
 
@@ -98,14 +100,16 @@ def run_models(panel: pd.DataFrame, cfg: dict, selection: pd.DataFrame | None = 
                     lang = [c for c in lang if c in train.columns]
                     spec_w = ModelSpec(m, target, tuple(a_cols + lang), spec.fixed_effects)
                     for est in r["estimators"]:
-                        p, coef, info = fit_predict(train, test, spec_w, a_cols, est, cfg, folds)
+                        p, coef, info, off = fit_predict(train, test, spec_w, a_cols, est, cfg,
+                                                         folds, with_industry_level=True)
                         key = {"target": target, "leg": leg, "model": m, "estimator": est,
                                "window": w}
                         preds.append(pd.DataFrame({
                             "keydevid": test["keydevid"].to_numpy(), **key,
                             "day0": test["day0"].to_numpy(), "quarter": test["quarter"].to_numpy(),
                             r["industry"]: test[r["industry"]].to_numpy(),
-                            "y": test[target].to_numpy(), "pred": p}))
+                            "y": test[target].to_numpy(), "pred": p, "pred_ind": p + off,
+                            "ind_level": off}))
                         coefs.append(coef.rename("coef").rename_axis("feature").reset_index()
                                      .assign(**key))
                         tuning.append({**key, "train_start": train["quarter"].min(),

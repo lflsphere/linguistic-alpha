@@ -499,10 +499,12 @@ which shows the panel used `sprtrn`. `LOGVOL_2_20` stays the panel's. `--freeze`
 - **Fixed effects:** two-way alternating demeaning by `models.run.industry` (point-in-time GICS
   sector, PROPOSED) and quarter, which matches OLS with unpenalised dummies (tested). Test rows
   subtract the training industry effect (the average one for an industry not seen in training)
-  and the average quarter effect. The fixed effects are nuisance terms: predictions carry one
-  common level, not the target's own fitted industry effect (`predict_industry_level: false`,
-  decision 2026-11-29). On the dev run, dropping it moved Model A's OOS R² from −4.6% to −3.0%
-  and its IC from 0.011 to 0.005; B − A barely changed, and within-sector ICs are unaffected.
+  and the average quarter effect. **Two predictions per event** (decision 2026-11-29): `pred`
+  carries one common level (fixed effects as nuisance terms), and `pred_ind` = `pred` +
+  `ind_level`, the target's own training industry effect. Penalties are chosen on the common
+  level, and `la evaluate` scores both. On the dev run, Model A's OOS R² is −3.0% with the
+  common level and −4.6% with the industry level, and its IC is 0.005 vs 0.011. B − A is about
+  the same under both, and within-sector ICs are identical.
 - **Unpenalised Model A:** Frisch-Waugh. Target and language are residualised on A's
   regressors, language is scaled to unit SD, the penalised path runs on the residuals, and
   β_A = g_y − G β_L. Model A is the same OLS fit under every estimator, and OLS is the zero
@@ -514,7 +516,7 @@ which shows the panel used `sprtrn`. `LOGVOL_2_20` stays the panel's. `--freeze`
   Chosen by validation MSE over the `split.inner_cv` folds, each rebuilding every step from
   its own rows; then refitted on the whole window.
 - **Outputs:** `processed/predictions` (keydevid × target × leg × model × estimator, with window,
-  Day 0, quarter, sector and realised `y`, for sector slicing in evaluation),
+  Day 0, quarter, sector, realised `y`, `pred`, `pred_ind` and `ind_level`),
   `processed/coefficients`, `processed/model_tuning` (window bounds, language used, penalty,
   non-zero count). Fama-MacBeth, pooled OLS with clustered SEs and XGBoost are not built yet.
 
@@ -570,6 +572,7 @@ across windows, not on one window's t-stats.
     per-quarter IC difference, with a 95% CI. ΔOOS R² is (SSE_base − SSE_alt) / Σy². Both get
     quarter-block bootstrap p-values (2,000 draws, two-sided). Clark-West applies to nested
     pairs only, one-sided, with the SE clustered by quarter.
+  - Both prediction variants are scored (`variant`: `common_level`, `industry_level`).
   - Sector results are the pooled predictions cut by point-in-time GICS sector, with no
     refits, and BH q-values across sectors.
   - Tables: `processed/eval_{models,comparisons,sectors,sector_comparisons}`.

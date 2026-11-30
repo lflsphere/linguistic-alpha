@@ -144,6 +144,8 @@ def test_run_models_walk_forward():
     assert any("FinBERT" in s for s in run.skipped)
     assert p["quarter"].max() < "2018Q1" and t["window"].nunique() == 4
     assert set(p["leg"]) == {"main", "comparison"}
+    assert np.allclose(p["pred_ind"], p["pred"] + p["ind_level"])
+    assert p.groupby(["window", "gsector"])["ind_level"].nunique().max() == 1
     # Model A is identical under every estimator
     a = p[(p["model"] == "A") & (p["leg"] == "main")].pivot_table(
         index=["keydevid", "window"], columns="estimator", values="pred")
@@ -156,14 +158,14 @@ def test_run_models_walk_forward():
         run_models(panel.assign(day0=pd.Timestamp("2019-01-02")), cfg, sel)
 
 
-def test_predictions_omit_industry_level_by_default():
+def test_both_prediction_levels():
     d = _window()
     row = d.head(1)
     test = pd.concat([row.assign(gsector="10"), row.assign(gsector="45")], ignore_index=True)
     a = ModelSpec("A", "car_2_20", tuple(A))
-    p_off, _, _ = fit_predict(d, test, a, A, "ols", _cfg())
-    p_on, _, _ = fit_predict(d, test, a, A, "ols", _cfg(predict_industry_level=True))
-    # regressors are still demeaned by industry; only the target's own industry level differs
-    gap = (p_on[1] - p_on[0]) - (p_off[1] - p_off[0])
-    assert gap == pytest.approx(0.03, abs=0.01)             # true effect gap 0.04 - 0.01
-    assert abs(p_off[1] - p_off[0]) < 0.01
+    p, _, _, off = fit_predict(d, test, a, A, "ols", _cfg(), with_industry_level=True)
+    p3, _, _ = fit_predict(d, test, a, A, "ols", _cfg())
+    assert np.allclose(p, p3)                                # common level unchanged
+    # regressors are still demeaned by industry; the offset is the target's own industry level
+    assert off[1] - off[0] == pytest.approx(0.03, abs=0.01)  # true effect gap 0.04 - 0.01
+    assert abs(p[1] - p[0]) < 0.01

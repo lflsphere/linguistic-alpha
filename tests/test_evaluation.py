@@ -75,3 +75,14 @@ def test_run_evaluation_sectors_and_holdout_guard():
     late = p.assign(day0=pd.Timestamp("2024-02-01"))
     with pytest.raises(ValueError):
         run_evaluation(late, CFG)
+
+
+def test_run_evaluation_scores_both_levels():
+    p = _preds()
+    p["pred_ind"] = p["pred"] + np.where(p["gsector"] == 10, 0.01, -0.01)
+    ev = run_evaluation(p, CFG)
+    assert set(ev.models["variant"]) == {"common_level", "industry_level"}
+    assert set(ev.comparisons["variant"]) == {"common_level", "industry_level"}
+    s = ev.sectors.pivot_table(index=["model", "gsector"], columns="variant", values="ic_mean")
+    assert np.allclose(s["common_level"], s["industry_level"])   # one level within a sector
+    assert "industry level" in ev.report

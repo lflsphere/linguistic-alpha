@@ -1,8 +1,8 @@
 # la evaluate: development sample (build-period test blocks)
 
-22 rolling windows, test quarters 2013Q1 to 2023Q4 (44 quarters). Gross: no trading costs. IC = Spearman within each Day 0 quarter (>= 10 events), averaged over quarters; t_NW is Newey-West over the quarter series. OOS R² against a zero forecast, on raw CAR. p-values: quarter-block bootstrap (2,000 draws), two-sided; Clark-West one-sided, SE clustered by quarter. Success bar: |t| > 3 or FDR-significant.
+22 rolling windows, test quarters 2013Q1 to 2023Q4 (44 quarters). Gross: no trading costs. IC = Spearman within each Day 0 quarter (>= 10 events), averaged over quarters; t_NW is Newey-West over the quarter series. OOS R² against a zero forecast, on raw CAR. p-values: quarter-block bootstrap (2,000 draws), two-sided; Clark-West one-sided, SE clustered by quarter. Success bar: |t| > 3 or FDR-significant. Two prediction variants: common level (fixed effects as nuisance terms) and industry level (+ the target's training industry effect). Within a sector the two rank identically, so sector tables show the common level.
 
-## `car_2_20`, leg `main`
+## `car_2_20`, leg `main`, common level
 
 | model | estimator | n | IC | IC SD | ICIR | t | t_NW | hit | pooled IC | OOS R² |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@
 | B − A | ridge | 0.0013 | [-0.0036, 0.0061] | 0.569 | 0.55 | -0.00025 | 0.734 | 1.88 | 0.030 |
 | B − A | enet | 0.0022 | [-0.0025, 0.0069] | 0.317 | 1.02 | -0.00015 | 0.836 | 2.11 | 0.017 |
 
-## `car_2_20`, leg `comparison`
+## `car_2_20`, leg `comparison`, common level
 
 | model | estimator | n | IC | IC SD | ICIR | t | t_NW | hit | pooled IC | OOS R² |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -41,6 +41,46 @@
 | B − A | lasso | 0.0025 | [-0.0022, 0.0072] | 0.279 | 1.10 | -0.00012 | 0.870 | 2.14 | 0.016 |
 | B − A | ridge | 0.0016 | [-0.0033, 0.0064] | 0.493 | 0.65 | -0.00023 | 0.762 | 1.90 | 0.029 |
 | B − A | enet | 0.0025 | [-0.0022, 0.0072] | 0.278 | 1.10 | -0.00012 | 0.870 | 2.14 | 0.016 |
+
+## `car_2_20`, leg `main`, industry level
+
+| model | estimator | n | IC | IC SD | ICIR | t | t_NW | hit | pooled IC | OOS R² |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | enet | 20,957 | 0.0106 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0079 | -0.04566 |
+| A | lasso | 20,957 | 0.0106 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0079 | -0.04566 |
+| A | ols | 20,957 | 0.0106 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0079 | -0.04566 |
+| A | ridge | 20,957 | 0.0106 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0079 | -0.04566 |
+| B | enet | 20,957 | 0.0131 | 0.1687 | 0.08 | 0.51 | 0.53 | 0.52 | -0.0059 | -0.04572 |
+| B | lasso | 20,957 | 0.0131 | 0.1687 | 0.08 | 0.51 | 0.53 | 0.52 | -0.0059 | -0.04572 |
+| B | ols | 20,957 | 0.0108 | 0.1682 | 0.06 | 0.43 | 0.43 | 0.52 | -0.0079 | -0.04694 |
+| B | ridge | 20,957 | 0.0127 | 0.1684 | 0.08 | 0.50 | 0.51 | 0.52 | -0.0063 | -0.04583 |
+
+| comparison | estimator | ΔIC | 95% CI | p | t_NW | ΔOOS R² | p | CW t | CW p |
+|---|---|---|---|---|---|---|---|---|---|
+| B − A | ols | 0.0002 | [-0.0036, 0.0046] | 0.918 | 0.08 | -0.00127 | 0.159 | 1.33 | 0.091 |
+| B − A | lasso | 0.0025 | [-0.0005, 0.0060] | 0.109 | 1.45 | -0.00006 | 0.942 | 2.28 | 0.011 |
+| B − A | ridge | 0.0021 | [-0.0010, 0.0057] | 0.183 | 1.19 | -0.00017 | 0.836 | 2.02 | 0.022 |
+| B − A | enet | 0.0025 | [-0.0005, 0.0060] | 0.110 | 1.45 | -0.00006 | 0.942 | 2.28 | 0.011 |
+
+## `car_2_20`, leg `comparison`, industry level
+
+| model | estimator | n | IC | IC SD | ICIR | t | t_NW | hit | pooled IC | OOS R² |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | enet | 20,957 | 0.0107 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0076 | -0.04554 |
+| A | lasso | 20,957 | 0.0107 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0076 | -0.04554 |
+| A | ols | 20,957 | 0.0107 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0076 | -0.04554 |
+| A | ridge | 20,957 | 0.0107 | 0.1714 | 0.06 | 0.41 | 0.42 | 0.50 | -0.0076 | -0.04554 |
+| B | enet | 20,957 | 0.0130 | 0.1686 | 0.08 | 0.51 | 0.52 | 0.52 | -0.0057 | -0.04556 |
+| B | lasso | 20,957 | 0.0130 | 0.1686 | 0.08 | 0.51 | 0.52 | 0.52 | -0.0057 | -0.04556 |
+| B | ols | 20,957 | 0.0105 | 0.1681 | 0.06 | 0.41 | 0.42 | 0.52 | -0.0077 | -0.04678 |
+| B | ridge | 20,957 | 0.0126 | 0.1682 | 0.08 | 0.50 | 0.51 | 0.52 | -0.0061 | -0.04568 |
+
+| comparison | estimator | ΔIC | 95% CI | p | t_NW | ΔOOS R² | p | CW t | CW p |
+|---|---|---|---|---|---|---|---|---|---|
+| B − A | ols | -0.0002 | [-0.0041, 0.0041] | 0.923 | -0.07 | -0.00124 | 0.171 | 1.37 | 0.085 |
+| B − A | lasso | 0.0024 | [-0.0007, 0.0059] | 0.137 | 1.35 | -0.00002 | 0.982 | 2.30 | 0.011 |
+| B − A | ridge | 0.0019 | [-0.0012, 0.0055] | 0.232 | 1.07 | -0.00014 | 0.865 | 2.03 | 0.021 |
+| B − A | enet | 0.0024 | [-0.0007, 0.0059] | 0.137 | 1.35 | -0.00002 | 0.982 | 2.30 | 0.011 |
 
 ## By sector: `car_2_20`, leg `main`, ols (pooled fits, sliced)
 
