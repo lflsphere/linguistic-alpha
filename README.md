@@ -697,21 +697,28 @@ Models B v2 and C v2 test whether linguistic features × financial controls (sue
 
 | Setting | Best Strategy | Algorithm | Rank IC | Δ vs A | Features |
 |---------|--------------|-----------|---------|--------|----------|
-| **Opt 1** | B v2 + C v2 Ensemble | Ensemble(XGB+EN) | **+0.0997** | **+0.0272** (+37%) | LM: `tone_answers×car_-1_1`, `tone_prepared×sue` + FinBERT: `fb_sent_std_prepared×vol_pre`, `fb_sent_gap×sue` |
-| **Opt 2** | Combined EW Forward | XGBoost | **+0.1031** | **+0.0253** (+33%) | `tone_answers×vol_pre`, `fb_sent_gap×car_-1_1`, `fb_neg_pct_answers×sue`, `fb_sent_std_answers×sue`, + 3 more |
-| Opt 2 | B v2 + C v2 Ensemble | Ensemble(XGB+RF) | +0.0986 | +0.0209 (+27%) | LM: `tone_gap×surprise_pct`, `hedging_answers×sue` + FinBERT: 4 features |
+| **Opt 1** | Prediction Ensemble: B v2 (LM×Control EW, XGBoost) + C v2 (FB×Control EW, ElasticNet) | Ensemble | **+0.0997** | **+0.0272** (+37%) | B v2: `tone_answers×car_-1_1`, `tone_prepared×sue` · C v2: `fb_sent_std_prepared×vol_pre`, `fb_sent_gap×sue` |
+| **Opt 2** | Combined EW Forward Selection (1 LM + 6 FB interactions) | XGBoost | **+0.1031** | **+0.0253** (+33%) | `tone_answers×vol_pre`, `fb_sent_gap×car_-1_1`, `fb_neg_pct_answers×sue`, `fb_sent_std_answers×sue`, + 3 more |
+| Opt 2 | Prediction Ensemble: B v2 (LM×Control RW, XGBoost) + C v2 (FB×Control RW, RandomForest) | Ensemble | +0.0986 | +0.0209 (+27%) | B v2: `tone_gap×surprise_pct`, `hedging_answers×sue` · C v2: 4 FB interactions |
 
 ### Overall Champions
 
-**Option 1 (S&P 500 bench): Model D Ensemble (B v2 + C v2), Rank IC +0.0997 (+37% vs A)**
-- Averages predictions from B v2 (LM×Control, XGBoost) and C v2 (FinBERT×Control, ElasticNet)
-- LM features: `tone_answers×car_-1_1`, `tone_prepared×sue` | FinBERT features: `fb_sent_std_prepared×vol_pre`, `fb_sent_gap×sue`
-- Mechanism: LM interactions capture tone–surprise contradictions; FinBERT interactions capture sentiment volatility–risk relationships. The two families are complementary.
+**Option 1 (S&P 500 bench): Model D Prediction Ensemble, Rank IC +0.0997 (+37% vs A)**
+- Equal-weight average of two separately trained models:
+  - **B v2** (LM×Control interactions, expanding-window CV forward selection, XGBoost): 16 controls + `tone_answers×car_-1_1` + `tone_prepared×sue`
+  - **C v2** (FinBERT×Control interactions, expanding-window CV forward selection, ElasticNet): 16 controls + `fb_sent_std_prepared×vol_pre` + `fb_sent_gap×sue`
+- LM interactions capture tone–surprise contradictions; FinBERT interactions capture sentiment volatility–risk relationships. The two families are complementary — neither alone reaches +0.0997 (B v2 alone: +0.0876, C v2 alone: +0.0928).
 
-**Option 2 (IT sector bench): Model D Combined EW Forward, Rank IC +0.1031 (+33% vs A)**
-- 7 LM+FinBERT interaction features selected by joint forward selection (XGBoost)
-- Key features: `tone_answers×vol_pre`, `fb_sent_gap×car_-1_1`, `fb_neg_pct_answers×sue`, `fb_sent_std_answers×sue`
-- Mechanism: pooling both LM and FinBERT interaction candidates into a single forward selection finds complementary signals that individual models miss
+**Option 2 (IT sector bench): Model D Combined EW Forward Selection, Rank IC +0.1031 (+33% vs A)**
+- Single XGBoost model with 16 controls + 7 interaction features selected by joint expanding-window CV forward selection from a pooled LM + FinBERT candidate set:
+  1. `tone_answers×vol_pre` (LM — selected first)
+  2. `fb_sent_gap×car_-1_1` (FinBERT)
+  3. `fb_neg_pct_answers×sue` (FinBERT)
+  4. `fb_sent_std_answers×sue` (FinBERT)
+  5. `fb_pos_pct_answers×surprise_pct` (FinBERT)
+  6. `fb_neg_pct_answers×surprise_pct` (FinBERT)
+  7. `fb_sent_std_answers×surprise_pct` (FinBERT)
+- Feature mix: 1 LM + 6 FinBERT interactions. FinBERT dominates when both compete, but the LM feature is selected first — it captures a signal FinBERT misses.
 
 ### Baseline vs Best Model
 
@@ -723,7 +730,7 @@ Models B v2 and C v2 test whether linguistic features × financial controls (sue
 | Q5−Q1 | — | +3.76% | +2.89% |
 | Hit Rate | 53.9% / 52.0% | 52.0% | 52.0% |
 
-Combining LM and FinBERT interaction features yields the **largest improvements** found. Neither feature family alone reaches Model D's level — the signal is complementary. For Option 1, ensembling B v2 and C v2 predictions works best; for Option 2, pooling all interaction candidates into a single forward selection is stronger.
+Combining LM and FinBERT interaction features yields the **largest improvements** found. Neither feature family alone reaches Model D's level — the signal is complementary. For Option 1, ensembling B v2 (XGBoost, 2 LM×Control EW) and C v2 (ElasticNet, 2 FB×Control EW) predictions works best. For Option 2, pooling all interaction candidates into a single EW forward selection (XGBoost, 1 LM + 6 FinBERT interactions) is stronger.
 
 ### IT Results Summary
 
@@ -734,12 +741,12 @@ Combining LM and FinBERT interaction features yields the **largest improvements*
 | Model A (16 controls) | RidgeCV | +0.0725 | — | +0.0146 | 0.0541 | 53.9% |
 | Model B (Ensemble, 6 LM) | Ensemble | +0.0704 | −0.0021 | −0.756 | 0.0857 | 52.0% |
 | Model B* (all 9 LM forced) | RidgeCV | +0.0042 | −0.0683 | +0.0071 | 0.0544 | 48.0% |
-| **B v2 LM×Control (EW)** | **XGBoost** | **+0.0959** | **+0.0234** | **+0.0149** | **0.0538** | **54.9%** |
-| B v2 Resid LM (RW) | XGBoost | +0.0769 | +0.0045 | +0.0121 | 0.0539 | 52.0% |
+| **B v2 LM×Control (EW, 2: `tone_ans×car`, `tone_prep×sue`)** | **XGBoost** | **+0.0959** | **+0.0234** | **+0.0149** | **0.0538** | **54.9%** |
+| B v2 Resid LM (RW, 2 residualized LM features) | XGBoost | +0.0769 | +0.0045 | +0.0121 | 0.0539 | 52.0% |
 | Model C (FinBERT fwd sel, 2 feats) | RidgeCV | +0.0719 | −0.0005 | +0.0138 | 0.0540 | 51.0% |
 | Model C* (all 13 FinBERT forced) | RidgeCV | +0.0565 | −0.0160 | +0.0148 | 0.0542 | 51.0% |
-| C v2 FinBERT×Control (EW) | RidgeCV | +0.0808 | +0.0084 | +0.0132 | 0.0540 | 52.9% |
-| **D Ensemble (B v2+C v2)** | **Ensemble** | **+0.0997** | **+0.0272** | — | — | **52.0%** |
+| C v2 FB×Control (EW, 2: `fb_sent_std_prep×vol`, `fb_sent_gap×sue`) | RidgeCV | +0.0808 | +0.0084 | +0.0132 | 0.0540 | 52.9% |
+| **D Pred. Ensemble (B v2 XGB EW + C v2 EN EW)** | **Ensemble** | **+0.0997** | **+0.0272** | — | — | **52.0%** |
 
 Hit Rate baseline = 55.6%. OOS R² baseline = 0 (predict zero).
 
@@ -750,14 +757,14 @@ Hit Rate baseline = 55.6%. OOS R² baseline = 0 (predict zero).
 | Model A (16 controls) | RidgeCV | +0.0778 | — | +0.0311 | 0.0578 | 52.0% |
 | Model B (Ensemble, LM) | Ensemble | +0.0712 | −0.0066 | −0.713 | 0.0847 | 50.0% |
 | Model B* (all 9 LM forced) | RidgeCV | +0.0305 | −0.0473 | +0.0241 | 0.0580 | 51.0% |
-| **B v2 LM×Control (RW)** | **XGBoost** | **+0.0962** | **+0.0184** | **+0.0266** | **0.0578** | **52.9%** |
+| **B v2 LM×Control (RW, 2: `tone_gap×surp`, `hedging_ans×sue`)** | **XGBoost** | **+0.0962** | **+0.0184** | **+0.0266** | **0.0578** | **52.9%** |
 | Model C (FinBERT fwd sel, 2 feats) | RidgeCV | +0.0846 | +0.0068 | +0.0324 | 0.0578 | 54.9% |
 | Model C* (all 13 FinBERT forced) | Ridge | +0.0646 | −0.0131 | +0.0348 | 0.0577 | 52.9% |
-| C v2 Meta-Ensemble (EW) | Ensemble | +0.0915 | +0.0137 | +0.0266 | 0.0579 | 52.9% |
-| C v2 FinBERT×Control (RW) | RidgeCV | +0.0805 | +0.0027 | +0.0311 | 0.0578 | 52.9% |
-| C v2 Meta-Ensemble (RW) | Ensemble | +0.0848 | +0.0071 | +0.0310 | 0.0579 | 52.9% |
-| **D Combined EW Forward** | **XGBoost** | **+0.1031** | **+0.0253** | — | — | **52.0%** |
-| D Ensemble (B v2+C v2) | Ensemble | +0.0986 | +0.0209 | — | — | 54.9% |
+| C v2 Meta-Ensemble (EW, avg of 3 FB strats) | Ensemble | +0.0915 | +0.0137 | +0.0266 | 0.0579 | 52.9% |
+| C v2 FB×Control (RW, 6 FB interactions) | RidgeCV | +0.0805 | +0.0027 | +0.0311 | 0.0578 | 52.9% |
+| C v2 Meta-Ensemble (RW, avg of 3 FB strats) | Ensemble | +0.0848 | +0.0071 | +0.0310 | 0.0579 | 52.9% |
+| **D Combined EW Fwd Sel (1 LM + 6 FB interactions)** | **XGBoost** | **+0.1031** | **+0.0253** | — | — | **52.0%** |
+| D Pred. Ensemble (B v2 XGB RW + C v2 RF RW) | Ensemble | +0.0986 | +0.0209 | — | — | 54.9% |
 
 Hit Rate baseline = 53.6%. Model D is the overall champion on both options.
 
