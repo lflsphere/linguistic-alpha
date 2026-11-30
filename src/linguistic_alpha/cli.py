@@ -311,6 +311,104 @@ def stage_backtest(cfg: Config, args: argparse.Namespace) -> None:
     print(f"wrote {(out / 'dev_backtest.md').relative_to(REPO_ROOT)}")
 
 
+def _holdout_inputs(cfg: Config, holdout_rows: str):
+    from linguistic_alpha.models.selection import build_panel
+    from linguistic_alpha.models.walkforward import run_settings
+
+    proc = cfg.paths.processed
+    r = run_settings(cfg.raw)
+    events = read_table(proc, "events", columns=["keydevid", "day0", r["industry"]])
+    targets = read_table(proc, "targets")
+    controls = read_table(proc, "controls_std")
+    feats = [read_table(proc, f"features_{k}") for k in
+             ("communication_state", "interaction_quality", "consistency", "interactions")]
+    s = cfg.raw["sample"]
+    events = events[(events["day0"] >= s["start"]) & (events["day0"] <= s["end"])]
+    panel = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"],
+                        holdout_rows=holdout_rows)
+    sessions = pd.DatetimeIndex(pd.to_datetime(
+        read_table(cfg.paths.raw, "crsp_dsp500_v2", columns=["caldt"])["caldt"]))
+    return panel, (events, targets, controls, feats, r), sessions
+
+
+def _holdout_paths(cfg: Config):
+    h = cfg.raw.get("holdout") or {}
+    from linguistic_alpha.config import _resolve
+    return (_resolve(h.get("frozen_spec", "outputs/frozen_spec.json")),
+            _resolve(h.get("log", "outputs/holdout/holdout_log.json")))
+
+
+def stage_freeze(cfg: Config, args: argparse.Namespace) -> None:
+    """Freeze every model for the holdout: kept sets on the holdout split's training window
+    (holdout targets masked), config and input hashes, git commit -> ``holdout.frozen_spec``."""
+    import json
+
+    from linguistic_alpha.models.holdout import freeze, git_state, read_log, table_hashes
+    from linguistic_alpha.models.selection import build_panel
+
+    spec_path, log_path = _holdout_paths(cfg)
+    if read_log(log_path) and not args.force:
+        raise SystemExit(f"the holdout was already scored ({log_path}); re-freezing would "
+                         "void it. --force overrides and is recorded.")
+    panel, (events, targets, controls, feats, r), sessions = _holdout_inputs(cfg, "masked")
+    build = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"])
+    spec = freeze(panel, build, cfg.raw, table_hashes(cfg.paths.processed),
+                  git_state(REPO_ROOT), sessions)
+    spec["forced"] = bool(args.force)
+    spec_path.parent.mkdir(parents=True, exist_ok=True)
+    spec_path.write_text(json.dumps(spec, indent=2, default=str))
+    print(f"wrote {spec_path.relative_to(REPO_ROOT)}")
+    for t, k in spec["kept_sets"].items():
+        print(f"  {t}: B = {', '.join((k or {}).get('B', [])) or '(full list)'}")
+
+
+def stage_holdout(cfg: Config, args: argparse.Namespace) -> None:
+    """Score the holdout once with the frozen spec. Refuses if the config or the inputs changed
+    since the freeze, or if the holdout was already scored; --force overrides (logged).
+    Prints file paths only."""
+    import json
+    from datetime import datetime, timezone
+
+    from linguistic_alpha.models.holdout import (append_log, git_state, holdout_problems,
+                                                 read_log, run_holdout, table_hashes)
+
+    spec_path, log_path = _holdout_paths(cfg)
+    if not spec_path.exists():
+        raise SystemExit(f"no frozen spec at {spec_path}: run la freeze first")
+    spec = json.loads(spec_path.read_text())
+    problems = holdout_problems(spec, cfg.raw, table_hashes(cfg.paths.processed),
+                                read_log(log_path))
+    if problems and not args.force:
+        raise SystemExit("la holdout refused:\n  - " + "\n  - ".join(problems)
+                         + "\n--force overrides and is recorded in the holdout log.")
+    panel, _, sessions = _holdout_inputs(cfg, "revealed")
+    res = run_holdout(panel, spec, paths=cfg.raw.get("paths"), sessions=sessions)
+    proc = cfg.paths.processed
+    for name, df in (("holdout_predictions", res.predictions),
+                     ("holdout_coefficients", res.coefficients),
+                     ("holdout_tuning", res.tuning),
+                     ("holdout_eval_models", res.evaluation.models),
+                     ("holdout_eval_comparisons", res.evaluation.comparisons),
+                     ("holdout_eval_sectors", res.evaluation.sectors),
+                     ("holdout_eval_sector_comparisons", res.evaluation.sector_comparisons),
+                     ("holdout_backtest_cohorts", res.backtest.cohorts),
+                     ("holdout_backtest_summary", res.backtest.summary)):
+        path = write_table(df, proc, name)
+        print(f"wrote {path.relative_to(proc.parent.parent)}")
+    out = log_path.parent
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in (("holdout_report.md", res.report),
+                       ("holdout_evaluation.md", res.evaluation.report),
+                       ("holdout_backtest.md", res.backtest.report)):
+        (out / name).write_text(text)
+        print(f"wrote {(out / name).relative_to(REPO_ROOT)}")
+    append_log(log_path, {"run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                          "git": git_state(REPO_ROOT), "frozen_utc": spec["frozen_utc"],
+                          "config_sha256": spec["config_sha256"], "forced": bool(args.force),
+                          "overridden": problems, "primary": res.primary})
+    print(f"logged the run in {log_path.relative_to(REPO_ROOT)}")
+
+
 def _not_yet(stage: str):
     def run(cfg: Config, args: argparse.Namespace) -> None:
         raise NotImplementedError(f"stage '{stage}' is specified but not implemented yet; "
@@ -329,6 +427,8 @@ STAGES = {
     "model": stage_model,                 # walk-forward A / B / C / C_alone x estimators
     "evaluate": stage_evaluate,           # gross IC, OOS R2, bootstrap, Clark-West, sectors
     "backtest": stage_backtest,           # weekly long-short, gross and on a cost grid
+    "freeze": stage_freeze,               # frozen spec for the holdout (no holdout outcome read)
+    "holdout": stage_holdout,             # once, on the frozen spec
 }
 
 
@@ -341,6 +441,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--pass", dest="pass_", choices=["parse", "select"], default="parse",
                         help="transcripts: parse (every version, before la events) or select "
                              "(one version per call, after la events)")
+    parser.add_argument("--force", action="store_true",
+                        help="freeze / holdout: override the one-run and hash checks (logged)")
     parser.add_argument("--groups", nargs="+", default=["core", "transcripts"],
                         help="pull: query groups (core, transcripts, optional)")
     args = parser.parse_args(argv)

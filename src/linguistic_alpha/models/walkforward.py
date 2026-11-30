@@ -57,13 +57,68 @@ def _language(spec: ModelSpec, a_cols: list[str], kept: list[str] | None) -> lis
     return lang if kept is None else [c for c in lang if c in kept]
 
 
+def fit_window(panel: pd.DataFrame, tr: pd.Index, te: pd.Index, target: str, window,
+               kept: dict[str, list[str]] | None, cfg: dict,
+               sessions: pd.DatetimeIndex | None = None, skipped: set | None = None
+               ) -> tuple[list, list, list]:
+    """Fit every leg x model x estimator on training rows ``tr`` and predict rows ``te``.
+
+    ``kept``: language kept per model (``selection.kept_sets``), or None for the full lists.
+    Shared by the walk-forward (``run_models``) and the single holdout fit (``la holdout``)."""
+    r = cfg["models"]["run"]
+    skipped = set() if skipped is None else skipped
+    release = list(cfg["controls"].get("release_metrics", ()))
+    train = panel.loc[tr]
+    train = train[train[target].notna()]
+    test = panel.loc[te]
+    train, test = add_resid_terms(train, test, release)
+    folds = [(a[train.loc[a, target].notna().to_numpy()], v)
+             for a, v in inner_cv(panel, train.index, cfg, target, sessions)]
+    preds, coefs, tuning = [], [], []
+    for leg in r["legs"]:
+        reaction = cfg["controls"]["reaction_legs"][leg]
+        specs = model_specs(cfg, target, reaction)
+        a_cols = list(specs["A"].regressors)
+        for m in MODELS:
+            spec = specs[m]
+            if m in ("C", "C_alone") and not any(
+                    c in panel.columns for c in cfg["models"]["measures"]["finbert"]):
+                skipped.add(f"{m}: FinBERT columns not available")
+                continue
+            lang = _language(spec, a_cols, kept[m] if kept else None) if m != "A" else []
+            lang = [c for c in lang if c in train.columns]
+            spec_w = ModelSpec(m, target, tuple(a_cols + lang), spec.fixed_effects)
+            for est in r["estimators"]:
+                p, coef, info, off = fit_predict(train, test, spec_w, a_cols, est, cfg, folds,
+                                                 with_industry_level=True)
+                key = {"target": target, "leg": leg, "model": m, "estimator": est,
+                       "window": window}
+                preds.append(pd.DataFrame({
+                    "keydevid": test["keydevid"].to_numpy(), **key,
+                    "day0": test["day0"].to_numpy(), "quarter": test["quarter"].to_numpy(),
+                    r["industry"]: test[r["industry"]].to_numpy(),
+                    "y": test[target].to_numpy(), "pred": p, "pred_ind": p + off,
+                    "ind_level": off}))
+                coefs.append(coef.rename("coef").rename_axis("feature").reset_index()
+                             .assign(**key))
+                tuning.append({**key, "train_start": train["quarter"].min(),
+                               "train_end": train["quarter"].max(),
+                               "test_start": test["quarter"].min(),
+                               "test_end": test["quarter"].max(), "n_test": len(test),
+                               "language": ",".join(lang), **info})
+    return preds, coefs, tuning
+
+
+def with_run_settings(cfg: dict) -> dict:
+    return {**cfg, "models": {**cfg["models"], "run": run_settings(cfg)}}
+
+
 def run_models(panel: pd.DataFrame, cfg: dict, selection: pd.DataFrame | None = None,
                sessions: pd.DatetimeIndex | None = None) -> ModelRun:
-    r = run_settings(cfg)
-    cfg = {**cfg, "models": {**cfg["models"], "run": r}}
+    cfg = with_run_settings(cfg)
+    r = cfg["models"]["run"]
     holdout = pd.Timestamp(cfg["split"]["holdout_start"])
     assert pd.to_datetime(panel["day0"]).max() < holdout, "panel must stop before the holdout"
-    release = list(cfg["controls"].get("release_metrics", ()))
     preds, coefs, tuning, skipped = [], [], [], set()
     for target in r["targets"]:
         sel_t = None
@@ -72,51 +127,18 @@ def run_models(panel: pd.DataFrame, cfg: dict, selection: pd.DataFrame | None = 
         elif r["use_selection"]:
             skipped.add(f"{target}: no selection rows, full measure lists used")
         for w, (tr, te) in enumerate(walk_forward(panel, cfg, target=target, sessions=sessions)):
-            train = panel.loc[tr]
-            train = train[train[target].notna()]
-            test = panel.loc[te]
-            train, test = add_resid_terms(train, test, release)
-            folds = [(a[train.loc[a, target].notna().to_numpy()], v)
-                     for a, v in inner_cv(panel, train.index, cfg, target, sessions)]
-            test_start = test["quarter"].min()
             kept = None
             if sel_t is not None:
+                test_start = panel.loc[te, "quarter"].min()
                 sw = sel_t.loc[sel_t["test_start"] == test_start, "window"].unique()
                 if len(sw) == 1:
                     kept = kept_sets(sel_t, int(sw[0]), target)
                 else:
                     skipped.add(f"{target} window {w}: no matching selection window")
-            for leg in r["legs"]:
-                reaction = cfg["controls"]["reaction_legs"][leg]
-                specs = model_specs(cfg, target, reaction)
-                a_cols = list(specs["A"].regressors)
-                for m in MODELS:
-                    spec = specs[m]
-                    if m in ("C", "C_alone") and not any(
-                            c in panel.columns for c in cfg["models"]["measures"]["finbert"]):
-                        skipped.add(f"{m}: FinBERT columns not available")
-                        continue
-                    lang = _language(spec, a_cols, kept[m] if kept else None) if m != "A" else []
-                    lang = [c for c in lang if c in train.columns]
-                    spec_w = ModelSpec(m, target, tuple(a_cols + lang), spec.fixed_effects)
-                    for est in r["estimators"]:
-                        p, coef, info, off = fit_predict(train, test, spec_w, a_cols, est, cfg,
-                                                         folds, with_industry_level=True)
-                        key = {"target": target, "leg": leg, "model": m, "estimator": est,
-                               "window": w}
-                        preds.append(pd.DataFrame({
-                            "keydevid": test["keydevid"].to_numpy(), **key,
-                            "day0": test["day0"].to_numpy(), "quarter": test["quarter"].to_numpy(),
-                            r["industry"]: test[r["industry"]].to_numpy(),
-                            "y": test[target].to_numpy(), "pred": p, "pred_ind": p + off,
-                            "ind_level": off}))
-                        coefs.append(coef.rename("coef").rename_axis("feature").reset_index()
-                                     .assign(**key))
-                        tuning.append({**key, "train_start": train["quarter"].min(),
-                                       "train_end": train["quarter"].max(),
-                                       "test_start": test_start,
-                                       "test_end": test["quarter"].max(), "n_test": len(test),
-                                       "language": ",".join(lang), **info})
+            p, c, t = fit_window(panel, tr, te, target, w, kept, cfg, sessions, skipped)
+            preds += p
+            coefs += c
+            tuning += t
     out = ModelRun(pd.concat(preds, ignore_index=True), pd.concat(coefs, ignore_index=True),
                    pd.DataFrame(tuning), sorted(skipped), "")
     out.report = _report(out, r)

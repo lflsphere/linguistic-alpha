@@ -34,11 +34,16 @@ def settings(cfg: dict) -> dict:
     return {**DEFAULTS, **(cfg.get("evaluation") or {})}
 
 
-def run_evaluation(preds: pd.DataFrame, cfg: dict) -> Evaluation:
+def run_evaluation(preds: pd.DataFrame, cfg: dict, period: str = "build") -> Evaluation:
     s = settings(cfg)
     holdout = pd.Timestamp(cfg["split"]["holdout_start"])
-    if pd.to_datetime(preds["day0"]).max() >= holdout:
+    day0 = pd.to_datetime(preds["day0"])
+    if period == "build" and day0.max() >= holdout:
         raise ValueError("predictions reach the holdout: la evaluate scores the build period only")
+    if period == "holdout" and day0.min() < holdout:
+        raise ValueError("holdout scoring got build-period predictions")
+    if period not in ("build", "holdout"):
+        raise ValueError(period)
     preds = preds.copy()
     preds[s["sector"]] = preds[s["sector"]].astype(str)
     if "pred_ind" in preds.columns:     # both levels: common (main) and the training industry one
@@ -52,7 +57,7 @@ def run_evaluation(preds: pd.DataFrame, cfg: dict) -> Evaluation:
     sectors = model_metrics(preds, s["sector_min_quarter_n"], by)
     sector_comps = compare_models(preds, reps, seed, s["sector_min_quarter_n"], by)
     ev = Evaluation(models, comps, sectors, sector_comps, "")
-    ev.report = _report(ev, preds, s)
+    ev.report = _report(ev, preds, s, period)
     return ev
 
 
@@ -64,10 +69,12 @@ def _p(v):
     return "–" if pd.isna(v) else ("<0.001" if v < 0.001 else f"{v:.3f}")
 
 
-def _report(ev: Evaluation, preds: pd.DataFrame, s: dict) -> str:
+def _report(ev: Evaluation, preds: pd.DataFrame, s: dict, period: str = "build") -> str:
     q = preds["quarter"]
-    lines = ["# la evaluate: development sample (build-period test blocks)", "",
-             f"{preds['window'].nunique()} rolling windows, test quarters {q.min()} to {q.max()} "
+    title = ("# la evaluate: development sample (build-period test blocks)" if period == "build"
+             else "# la holdout: evaluation (frozen models, scored once)")
+    lines = [title, "",
+             f"{preds['window'].nunique()} window(s), test quarters {q.min()} to {q.max()} "
              f"({q.nunique()} quarters). Gross: no trading costs. IC = Spearman within each Day 0 "
              f"quarter (>= {s['min_quarter_n']} events), averaged over quarters; t_NW is "
              "Newey-West over the quarter series. OOS R² against a zero forecast, on raw CAR. "

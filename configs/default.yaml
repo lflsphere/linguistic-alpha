@@ -211,6 +211,20 @@ evaluation:
   sector: gsector               # point-in-time GICS sector for the sliced results (no refits)
   sector_min_quarter_n: 10
 
+holdout:
+  # la freeze / la holdout (models/holdout.py). The holdout (split.holdout_start on) is scored once,
+  # on the frozen spec; a second run, or a changed config or input table, is refused without --force
+  # (and --force is logged).
+  frozen_spec: outputs/frozen_spec.json
+  log: outputs/holdout/holdout_log.json
+  primary:                      # pre-registered headline (PROPOSED, fix before freezing)
+    target: car_2_20
+    leg: main
+    base: A
+    alt: B
+    estimator: enet
+    variant: common_level
+
 future_targets:
   # Volatility (vol_post_2_20, vol_ratio_2_20) becomes a target only if the CAR / PEAD
   # results are inconclusive. It is built in the targets stage but not modelled yet.

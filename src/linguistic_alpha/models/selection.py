@@ -202,16 +202,26 @@ class Selection:
 
 def build_panel(events: pd.DataFrame, targets: pd.DataFrame, controls_std: pd.DataFrame,
                 features: list[pd.DataFrame], cfg: dict,
-                target_cols: list[str] | None = None) -> pd.DataFrame:
-    """Build-period events only (Day 0 before ``split.holdout_start``), one row per keydevid."""
+                target_cols: list[str] | None = None, holdout_rows: str = "drop"
+                ) -> pd.DataFrame:
+    """One row per keydevid. ``holdout_rows`` (Day 0 on or after ``split.holdout_start``):
+    ``drop`` (every build-period stage), ``masked`` (kept with their targets set to NaN: the
+    freeze needs their Day 0s for the embargo, never their outcomes) or ``revealed``
+    (``la holdout`` only)."""
+    if holdout_rows not in ("drop", "masked", "revealed"):
+        raise ValueError(holdout_rows)
     s = settings(cfg)
     if target_cols is not None:
         s["targets"] = list(target_cols)
     holdout = pd.Timestamp(cfg["split"]["holdout_start"])
     ev = events[["keydevid", "day0", s["industry"]]].copy()
-    ev = ev[pd.to_datetime(ev["day0"]) < holdout]
+    in_holdout = pd.to_datetime(ev["day0"]) >= holdout
+    if holdout_rows == "drop":
+        ev = ev[~in_holdout]
     tcols = ["keydevid"] + [t for t in s["targets"] if t in targets.columns]
     panel = ev.merge(targets[tcols], on="keydevid", how="left")
+    if holdout_rows == "masked":
+        panel.loc[pd.to_datetime(panel["day0"]) >= holdout, tcols[1:]] = np.nan
     panel = panel.merge(controls_std.drop(columns=["transcriptid"], errors="ignore"),
                         on="keydevid", how="left")
     for f in features:

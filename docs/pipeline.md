@@ -24,7 +24,7 @@ data/processed
    ▼
    la evaluate             evaluation/metrics.py, evaluate.py (gross)  ✅
    la backtest             evaluation/backtest.py (gross and on a cost grid)  ✅
-   la holdout              once, on frozen models
+   la freeze, la holdout   models/holdout.py: freeze on the build period, score the holdout once  ✅ (not run)
 ```
 
 ✅ = implemented and tested. All other stages have fixed signatures and a docstring spec,
@@ -600,6 +600,36 @@ across windows, not on one window's t-stats.
   close, exit at Day +20, long-short by predicted CAR within the week. Spreads, borrow fees and
   the S&P 500 hedge are applied there, so IC results stay comparable with the literature. The cost
   data source is still open (`backtest.costs`).
+
+## Freeze and holdout (`la freeze`, `la holdout`)
+
+`models/holdout.py`, settings `holdout`. **Built and tested on synthetic data only; neither has
+been run on the real data.**
+
+- **`la freeze`** reads no holdout outcome:
+  - Holdout events enter the panel only for their Day 0s, which the embargo needs. Their
+    targets are set to NaN first (`build_panel(holdout_rows="masked")`), and the freeze refuses
+    a panel where they aren't.
+  - Language selection uses `la select`'s five filters on the holdout split's training window
+    (`walk_forward(holdout=True)`: the 8 quarters before 2024 Q1, embargoed). The kept sets
+    nest, so C still nests B.
+  - The 9-of-13-years sign-stability report is recorded alongside.
+  - It writes `outputs/frozen_spec.json` with: the full config and its SHA-256 (paths
+    excluded), the SHA-256 of every input table, the git commit and dirty flag, the kept sets,
+    the training window and the pre-registered primary comparison (`holdout.primary`,
+    PROPOSED: B − A, `car_2_20`, main leg, elastic net, common level).
+  - Re-freezing after the holdout has been scored is refused.
+- **`la holdout`** runs once:
+  - It refuses if the config or any input table no longer matches the frozen hashes, or if
+    `outputs/holdout/holdout_log.json` already records a run. `--force` overrides, and the
+    override and its reasons are written to the log.
+  - It fits every leg × model × estimator with the frozen config and kept sets on the frozen
+    training window (`walkforward.fit_window`, the walk-forward's own code) and predicts the
+    whole holdout.
+  - It scores the predictions with `la evaluate`'s and `la backtest`'s code
+    (`period="holdout"`, which refuses build-period rows).
+  - Outputs: `processed/holdout_*` and `outputs/holdout/holdout_{report,evaluation,backtest}.md`,
+    with the primary comparison first. The console prints file paths only.
 
 ## Feature families (research framework v2)
 

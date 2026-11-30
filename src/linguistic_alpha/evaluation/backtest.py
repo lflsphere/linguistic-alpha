@@ -124,23 +124,30 @@ class Backtest:
     report: str
 
 
-def long_short(preds: pd.DataFrame, cfg: dict) -> Backtest:
+def long_short(preds: pd.DataFrame, cfg: dict, period: str = "build") -> Backtest:
     s = settings(cfg)
     holdout = pd.Timestamp(cfg["split"]["holdout_start"])
-    if pd.to_datetime(preds["day0"]).max() >= holdout:
+    day0 = pd.to_datetime(preds["day0"])
+    if period == "build" and day0.max() >= holdout:
         raise ValueError("predictions reach the holdout: la backtest runs on the build period only")
+    if period == "holdout" and day0.min() < holdout:
+        raise ValueError("holdout scoring got build-period predictions")
+    if period not in ("build", "holdout"):
+        raise ValueError(period)
     coh = cohorts(signals(preds), s["quantile"], s["min_week_events"])
     summ = summary(coh, s)
-    return Backtest(coh, summ, _report(coh, summ, s))
+    return Backtest(coh, summ, _report(coh, summ, s, period))
 
 
 def _f(v, d=1):
     return "–" if pd.isna(v) else f"{v:.{d}f}"
 
 
-def _report(coh: pd.DataFrame, summ: pd.DataFrame, s: dict) -> str:
+def _report(coh: pd.DataFrame, summ: pd.DataFrame, s: dict, period: str = "build") -> str:
     q = int(round(s["quantile"] * 100))
-    lines = ["# la backtest: development sample (build-period test blocks)", "",
+    title = ("# la backtest: development sample (build-period test blocks)" if period == "build"
+             else "# la holdout: backtest (frozen models, scored once)")
+    lines = [title, "",
              f"Weekly cohorts by Day 0 (weeks to Friday) with >= {s['min_week_events']} events: "
              f"long the top {q}%, short the bottom {q}% of the signal, equal weight, enter Day +1 "
              f"close, exit Day +20 close (CAR[+2,+20], raw). {coh['week'].nunique()} weeks "
