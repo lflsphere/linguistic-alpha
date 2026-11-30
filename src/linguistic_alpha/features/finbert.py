@@ -15,13 +15,14 @@ sentence count and the shares of sentences whose top class is positive / negativ
 with no sentence is NaN. Sentences are batched by length (less padding); the result does not
 depend on the batching.
 
-Results are cached in ``interim/finbert_cache`` (parquet shards + a manifest pinning the model,
+Results are cached per checkpoint in ``interim/finbert_cache_<name>`` (parquet shards + a manifest pinning the model,
 revision, anonymisation and settings), so an interrupted run resumes where it stopped.
 
 On a GPU elsewhere (Colab): ``export_colab`` zips the calls' raw sections, this very module and
 a runner (``RUNNER``); the runner scores into a cache folder on Google Drive (resumable across
 disconnects) with the same manifest; ``import_cache`` checks that manifest against the local
-settings and installs the shards as ``interim/finbert_cache``.
+settings and installs the shards as ``interim/finbert_cache_<name>``. Several checkpoints
+(``features.finbert.checkpoints``) give several FinBERT legs.
 """
 
 from __future__ import annotations

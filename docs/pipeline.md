@@ -376,7 +376,7 @@ ranks), so they use no future data and need no training-window fit, except where
   `guidance_width_x_uncertainty` = rank of width among the quarter's range guiders ×
   rank(uncertainty), 0 for firms without range guidance. FinBERT versions use the same rules
   (flags on the mean of the two section tones) and are built only when
-  `features.build.finbert_source` is set.
+  a FinBERT leg exists (`features.build.finbert_sources`).
 - **Outputs** (keyed by keydevid, with transcriptid and quarter): `processed/features_
   {communication_state, interaction_quality, consistency, interactions}`, `processed/controls_std`
   (model-ready controls, release metrics and both reaction legs) and `processed/features_raw`
