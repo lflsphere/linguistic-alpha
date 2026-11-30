@@ -18,7 +18,7 @@ data/interim
 data/processed
    │  la targets           targets/car.py           CAR windows, post-call vol
    │  la controls          controls/earnings.py, controls/firm.py   + release metrics
-   │  la features          features/*               F1–F4, interactions, standardised
+   │  la features          features/build.py        F1–F4, interactions, standardised  ✅
    │  la select            (EDA + 5 filters, inside each training window)
    │  la model             models/specs.py, splits.py, regression.py
    ▼
@@ -346,6 +346,39 @@ ranks), so they use no future data and need no training-window fit, except where
 | Firm controls | size (log), bm, mom, vol_pre, dispersion, n_analysts | Winsorise 1/99%, z-score (log for dispersion, n_analysts) | Standard in the PEAD literature |
 | Reaction windows | car_m1_1, car_0_1 | Winsorise 1/99% only | Kept in return units so coefficients read as drift per unit reaction |
 | Targets | car_2_20 etc. | Winsorise 1/99% for fitting; never for the backtest | Raw returns are what is traded |
+
+**Implemented in `la features`** (`features/build.py`, log `outputs/validation/features_log.md`):
+- **Input:** the call-level text measures of `scripts/01_build_features.py --source full`
+  (`features.build.text_source`), renamed to the config names (`SOURCE_MAP`: TONE_P →
+  tone_prepared, TONE_Q → tone_answers, UNC → uncertainty, EVADE_CLF → evasiveness, NONANS →
+  non_answer_rate, dTONE → d_tone, …; `tone_call` = TONE_M, the whole-call tone behind d_tone and
+  the tone flags). A measure is used only when its `transcriptid` is the version `la events`
+  selected (`text_match`); on the 2026-11-27 run 41 of 29,799 events differ (the entry cap picked
+  another version) and have no text measures until `01 --source full` is rerun on the events'
+  versions.
+- **Quarter** = calendar quarter of Day 0. Every scheme uses that quarter only, so the holdout is
+  standardised without touching the build period and vice versa (`tests/test_features.py`).
+- **Missing stays missing**, with flags: `has_history` (d_* need 4 prior calls; 36% missing in
+  2011, 3–7% later), `has_qa`, `text_match`. The model stage chooses the fill.
+- **Ranks** are average ranks mapped to [0, 1] within the quarter, so tied zeros (non_answer_rate)
+  share one value above 0.
+- **Zero-filled guidance amounts** (`guidance_vs_consensus`, `guidance_width`; `release_missing:
+  flag_and_zero`): winsorised and divided by the quarter SD of the *reported* values, not
+  centred, so 0 still means "no guidance". Not in the table above: a proposal.
+- **Other release metrics:** `net_revisions`, `forecast_range` winsorise + z-score; `rev_sue` as
+  a surprise. `guidance_given` / `guidance_change` are flags.
+- **Interaction definitions (proposed, need team sign-off):** `sue_x_<tone>` = rank(sue_ts) ×
+  rank(tone), both in [-0.5, 0.5]; `beat_neg_tone` = sue_ts > 0 and whole-call tone in the
+  bottom third of its quarter (`features.build.tone_flag_quantile`), `miss_pos_tone` = sue_ts < 0
+  and top third; `guidance_change_x_tone_gap` = guidance_change (−1/0/+1) × rank(tone_gap);
+  `guidance_width_x_uncertainty` = rank of width among the quarter's range guiders ×
+  rank(uncertainty), 0 for firms without range guidance. FinBERT versions use the same rules
+  (flags on the mean of the two section tones) and are built only when
+  `features.build.finbert_source` is set.
+- **Outputs** (keyed by keydevid, with transcriptid and quarter): `processed/features_
+  {communication_state, interaction_quality, consistency, interactions}`, `processed/controls_std`
+  (model-ready controls, release metrics and both reaction legs) and `processed/features_raw`
+  (unstandardised inputs, for EDA).
 
 ## Models
 

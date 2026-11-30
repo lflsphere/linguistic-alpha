@@ -190,6 +190,38 @@ def stage_controls(cfg: Config, args: argparse.Namespace) -> None:
     print(report)
 
 
+def _read_any(path):
+    from pathlib import Path
+
+    from linguistic_alpha.config import _resolve
+
+    p = _resolve(str(path)) if not isinstance(path, Path) else path
+    return pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p)
+
+
+def stage_features(cfg: Config, args: argparse.Namespace) -> None:
+    """Text measures (``features.build.text_source``) + processed/events + processed/controls ->
+    processed/features_{communication_state,interaction_quality,consistency,interactions},
+    processed/controls_std, processed/features_raw and outputs/validation/features_log.md."""
+    from linguistic_alpha.features.build import build_features
+
+    fcfg = cfg.raw["features"]["build"]
+    events = read_table(cfg.paths.processed, "events", columns=["keydevid", "transcriptid", "day0"])
+    controls = read_table(cfg.paths.processed, "controls")
+    text = _read_any(fcfg["text_source"])
+    finbert = _read_any(fcfg["finbert_source"]) if fcfg.get("finbert_source") else None
+    t = build_features(events, text, controls, cfg.raw, finbert=finbert)
+    out = {**{f"features_{k}": v for k, v in t.families.items()},
+           "features_interactions": t.interactions, "controls_std": t.controls,
+           "features_raw": t.raw}
+    for name, df in out.items():
+        path = write_table(df, cfg.paths.processed, name)
+        print(f"wrote {path.relative_to(cfg.paths.processed.parent.parent)}: {len(df):,} rows")
+    log = REPO_ROOT / "outputs" / "validation" / "features_log.md"
+    log.write_text(t.report)
+    print(f"wrote {log.relative_to(REPO_ROOT)}")
+
+
 def _not_yet(stage: str):
     def run(cfg: Config, args: argparse.Namespace) -> None:
         raise NotImplementedError(f"stage '{stage}' is specified but not implemented yet; "
@@ -203,7 +235,7 @@ STAGES = {
     "events": stage_events,              # linking + universe + Day 0
     "targets": stage_targets,             # CARs + post-call volatility
     "controls": stage_controls,           # SUE, firm controls, release metrics
-    "features": _not_yet("features"),
+    "features": stage_features,           # standardised text measures, interactions, controls
     "model": _not_yet("model"),
     "evaluate": _not_yet("evaluate"),
 }

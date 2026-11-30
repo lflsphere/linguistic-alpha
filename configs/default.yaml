@@ -126,6 +126,16 @@ features:
   future: [div_press_release]   # F5 vs. 8-K Ex.99.1: needs 8-K text, not in the pull (further feature work)
   history_calls: 4              # F4 baseline: mean of previous N calls
   history_min_calls: 4
+  build:                        # la features (features/build.py): standardise and build
+                                # interactions from the text measures of
+                                # scripts/01_build_features.py --source full, used only where their
+                                # transcriptid is the version la events selected
+    text_source: data/features_text_full.csv
+    finbert_source: null        # table keyed by transcriptid with finbert_tone_prepared /
+                                # finbert_tone_answers (parquet / csv); null = no FinBERT yet
+    winsor: [0.01, 0.99]        # within the calendar quarter of Day 0
+    tone_flag_quantile: 0.333   # beat_neg_tone / miss_pos_tone: whole-call tone in the bottom /
+                                # top third of its quarter (PROPOSED, needs team sign-off)
 
 models:
   model_a: controls + release_metrics

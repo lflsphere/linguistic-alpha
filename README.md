@@ -20,7 +20,7 @@ Data comes from WRDS: Capital IQ transcripts, CRSP, Compustat and I/B/E/S.
 | 6 | Transcripts pass 2: one version per call, capped at entry | function done, stage todo | runs after events; `qa_pairs`, `call_sections` from selected versions |
 | 7 | Targets: CAR windows, post-call vol (`targets/car.py`) | stub | CAR[2,20] matches `build_reaction_windows.py` within 1e-6 |
 | 8 | Controls: SUE_TS on unadjusted I/B/E/S, firm controls, release metrics (`controls/`) | stub | no zero consensus; release metrics dated before the Day 0 close; every missing guidance metric set to 0 with `guidance_given`; SAL / EBT from the adjusted non-EPS tables |
-| 9 | Features F1–F4 + interactions, standardised (`features/`) | interface | LM dictionary in `data/external/`; schemes as in `docs/pipeline.md` |
+| 9 | Features F1–F4 + interactions, standardised (`features/`) | done except FinBERT and the F3 upgrade (`la features` standardises the `01 --source full` measures) | LM dictionary in `data/external/`; schemes as in `docs/pipeline.md` |
 | 9a | Pin the text models: FinBERT checkpoint, embedding model (methods 3–4), hedge-phrase list source | todo | names and versions in `configs/default.yaml`; anonymised input |
 | 10 | F3 labels: ~450 full-history pairs + 90-pair second labeller (`docs/pipeline.md`, Q&A labels) | todo | `data/qa_labels.csv` filled; kappa ≥ 0.6; F3 validated |
 | 11 | Connect the full pull to `scripts/01–05` | todo | `common.load_events` reads `data/processed/`, not `panel.csv` |
@@ -64,7 +64,7 @@ source .venv/bin/activate                      # Activate virtual environment
 la pull                      # older generic pull (data/wrds_pull.py)
 la transcripts               # raw CIQ components -> data/interim
 la transcripts --legacy      # same, from ../Data/panel.xlsx (lossy, see audit)
-la events | targets | controls | features | model | evaluate   # specified, not yet built
+la events && la targets && la controls && la features   # built; la model | evaluate: specified, not yet built
 .venv/bin/python scripts/audit_legacy_panel.py
 pytest
 ```
