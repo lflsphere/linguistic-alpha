@@ -128,6 +128,11 @@ rest on 2 positives.
 - **Implication for the 414 labels:** where A and B disagree, B is closer to the reviewers, so resolving those
   rows toward B (team decision) would move the labels toward the human reading. A's non_answer definition
   also catches soft hedges that people don't count. Tighten the rule to explicit refusals before any relabelling.
+- **Done 2026-11-29 (user's decision):** the 7 A/B disagreements in `data/qa_labels.csv` were set to B's labels,
+  and each changed row's `notes` records A's old values. evasive went from 61 to 66 positives, non_answer from
+  57 to 56. A's original file is kept as `data/qa_labels_a_pre_b_resolution.csv`. Both files are untracked
+  (transcript text). Every AUC above was computed on A's original labels; rerun `evaluate.py` and
+  `eval_judge.py` to update them.
 - 27 pairs and 2 non_answer positives are a sanity check, not an estimate. The 95% CIs would span roughly
   ±0.15 on evasive AUC.
 
