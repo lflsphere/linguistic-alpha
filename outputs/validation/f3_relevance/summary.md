@@ -7,6 +7,31 @@ call: 61 evasive, 57 non_answer. No holdout call (2024-01-01 on) was read. Texts
 `scripts/f3/f3common.py`, choices in `chosen_C.csv`). 95% CIs: 2,000 call-bootstrap draws on the seed-0 split.
 `mean10 / min10 / max10`: AUC over 10 different fold assignments (the split alone moves AUC by about ±0.04).
 
+## Update 2026-11-29: rerun on the resolved labels
+`data/qa_labels.csv` now has the 7 A/B disagreements resolved. 5 rows went to B, and 2 to the human
+reviewers where B and the reviewers differed (1185856_016, 2268586_020: evasive 0). Every one of the 7 now
+matches the human check. Labels: 64 evasive (was 61) and 56 non_answer (was 57) of 414. `evaluate.py`,
+`eval_judge.py` and `label_plan.py` were rerun, so `results.csv`, `oof_scores.csv`, `raw_scores.csv`,
+`by_*.csv`, `coefficients.csv`, `chosen_C.csv`, `label_count.csv` and `llm_judge_results_*.csv` are now on the
+resolved labels. **The tables below this section are still the A-label run** (kept for the record; the A-label
+CSVs are in git at 2fc3e27). The B and human-check sections used A's original labels by design.
+
+| Score | evasive AUC, A labels | evasive AUC, resolved [95% CI] | non_answer AUC, A labels | non_answer AUC, resolved [95% CI] |
+|---|---|---|---|---|
+| **Haiku judge (unfitted)** | 0.847 | **0.839 [0.791, 0.882]** | 0.952 | **0.948 [0.916, 0.972]** |
+| C1 rich pair features | 0.671 | 0.655 [0.581, 0.727] | 0.774 | **0.775 [0.699, 0.849]** |
+| C1+C2 combined | 0.619 | 0.648 | 0.821 | 0.808 [0.734, 0.876] |
+| T3 MiniLM vectors | 0.708 | 0.678 [0.602, 0.752] | 0.611 | 0.624 |
+| E1 rank-mean(C1, T3) | 0.735 | 0.707 [0.638, 0.772]; mean10 0.728 | 0.746 | 0.760 |
+| E4 rank-mean(L1, T3) (post hoc) | 0.754 | 0.730 [0.665, 0.794] | 0.763 | 0.777 |
+| ref EVADE_CLF / NONANS_CLF (agent C) | 0.629 | 0.613 | 0.674 | 0.681 |
+
+- non_answer barely moves: C1 stays at 0.775, so the NONANS_CLF → C1 recommendation stands.
+- The fitted evasive scores lose 0.02–0.03. E1 is now at 0.707, with a lower bound of 0.638 and a mean of
+  0.728 over 10 splits. That fits the check against B, where they had partly learned A's habits. EVADE_CLF → E1
+  stays the free fallback, but it is now only just at the bar.
+- The judge is essentially unchanged (0.839 / 0.948) and remains the best score for both labels.
+
 ## Results (one row per candidate; bar = 0.70)
 
 | Candidate | evasive AUC [95% CI] | AP | mean10 (min–max) | non_answer AUC [95% CI] | AP | mean10 (min–max) |
