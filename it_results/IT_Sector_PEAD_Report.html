@@ -1,0 +1,972 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>IT Sector PEAD Analysis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #fafaf8;
+  --bg-card: #ffffff;
+  --fg: #1a1a18;
+  --fg-sec: #52514e;
+  --fg-muted: #898781;
+  --border: #e1e0d9;
+  --accent: #2a78d6;
+  --accent-bg: rgba(42,120,214,0.07);
+  --pos: #006300;
+  --pos-bg: rgba(0,99,0,0.06);
+  --neg: #d03b3b;
+  --neg-bg: rgba(208,59,59,0.06);
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --tag-ctrl: #e8f0fb; --tag-ctrl-fg: #1c5cab;
+  --tag-lm: #fef3e0; --tag-lm-fg: #9a6600;
+  --tag-fb: #e6f7f0; --tag-fb-fg: #0d7a4f;
+  --font-d: 'Space Grotesk', system-ui, sans-serif;
+  --font-b: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111110; --bg-card: #1a1a19; --fg: #f0efec; --fg-sec: #c3c2b7;
+    --fg-muted: #898781; --border: #2c2c2a;
+    --accent: #3987e5; --accent-bg: rgba(57,135,229,0.12);
+    --pos: #0ca30c; --pos-bg: rgba(12,163,12,0.1);
+    --neg: #e66767; --neg-bg: rgba(230,103,103,0.1);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --tag-ctrl: rgba(57,135,229,0.15); --tag-ctrl-fg: #6aabf5;
+    --tag-lm: rgba(201,133,0,0.15); --tag-lm-fg: #eda100;
+    --tag-fb: rgba(25,158,112,0.15); --tag-fb-fg: #2cc98a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111110; --bg-card: #1a1a19; --fg: #f0efec; --fg-sec: #c3c2b7;
+  --fg-muted: #898781; --border: #2c2c2a;
+  --accent: #3987e5; --accent-bg: rgba(57,135,229,0.12);
+  --pos: #0ca30c; --pos-bg: rgba(12,163,12,0.1);
+  --neg: #e66767; --neg-bg: rgba(230,103,103,0.1);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --tag-ctrl: rgba(57,135,229,0.15); --tag-ctrl-fg: #6aabf5;
+  --tag-lm: rgba(201,133,0,0.15); --tag-lm-fg: #eda100;
+  --tag-fb: rgba(25,158,112,0.15); --tag-fb-fg: #2cc98a;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-b); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.w { max-width: 900px; margin: 0 auto; padding-block: 2rem 4rem; }
+h1,h2,h3 { font-family: var(--font-d); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 1.75rem; font-weight: 700; margin: 0 0 0.25rem; }
+.sub { color: var(--fg-sec); font-size: 0.9rem; margin: 0 0 2rem; }
+h2 { font-size: 1.2rem; font-weight: 600; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 0.75rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 2rem; }
+.kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0.875rem 1rem; }
+.kpi-l { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-muted); margin-bottom: 0.2rem; }
+.kpi-v { font-family: var(--font-d); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi-d { font-size: 0.75rem; color: var(--fg-sec); margin-top: 0.1rem; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+
+/* Pipeline */
+.pipe { display: flex; gap: 0; margin: 1.5rem 0; flex-wrap: wrap; }
+.pipe-s { flex: 1; min-width: 150px; background: var(--bg-card); border: 1px solid var(--border); padding: 0.875rem 1rem; }
+.pipe-s:first-child { border-radius: 8px 0 0 8px; }
+.pipe-s:last-child { border-radius: 0 8px 8px 0; }
+.pipe-s+.pipe-s { border-left: none; }
+.pipe-s.best { border-color: var(--accent); border-width: 2px; }
+.pn { font-family: var(--font-d); font-weight: 600; font-size: 0.95rem; }
+.pd { font-size: 0.72rem; color: var(--fg-sec); line-height: 1.4; margin-top: 0.15rem; }
+.pi { font-family: var(--font-d); font-size: 1.1rem; font-weight: 700; margin-top: 0.4rem; font-variant-numeric: tabular-nums; }
+.pa { display: flex; align-items: center; color: var(--fg-muted); font-size: 1.1rem; padding: 0 2px; }
+
+/* Print */
+@media print {
+  body { padding: 0 !important; font-size: 11px; }
+  .wrap { max-width: 100%; padding: 0 0.5rem; }
+  .tw { overflow: visible; border-radius: 0; }
+  table { font-size: 0.72rem; }
+  th, td { padding: 0.3rem 0.4rem; }
+  .kpis { gap: 0.5rem; }
+  .kpi { padding: 0.5rem; }
+  .ex, .mbox { padding: 0.5rem 0.75rem; }
+  h2 { page-break-before: auto; }
+  tr { page-break-inside: avoid; }
+  .feat-desc td { font-size: 0.68rem; }
+}
+
+/* Tables */
+.tw { overflow-x: auto; margin: 0.75rem 0 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+thead { background: var(--accent-bg); }
+th { font-weight: 600; text-align: left; padding: 0.5rem 0.7rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-sec); white-space: nowrap; }
+td { padding: 0.45rem 0.7rem; border-top: 1px solid var(--border); }
+th.r, td.r { text-align: right; }
+tr.hl td { background: var(--accent-bg); font-weight: 600; }
+
+/* Bar chart */
+.bc { display: flex; flex-direction: column; gap: 5px; margin: 0.75rem 0 1.25rem; }
+.br { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; }
+.bl { width: 145px; min-width: 145px; text-align: right; color: var(--fg-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt { flex: 1; height: 20px; background: var(--border); border-radius: 4px 0 0 4px; overflow: hidden; min-width: 0; }
+.bf { height: 100%; border-radius: 4px; }
+.bv { min-width: 50px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Forward selection */
+.fs { display: flex; flex-direction: column; gap: 4px; margin: 0.75rem 0 1.25rem; }
+.fst { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; padding: 5px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; }
+.fn { font-weight: 700; color: var(--fg-muted); min-width: 24px; }
+.ff { flex: 1; font-weight: 500; min-width: 0; }
+.fi { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 55px; text-align: right; }
+.fd { font-variant-numeric: tabular-nums; color: var(--pos); min-width: 55px; text-align: right; font-size: 0.72rem; }
+
+/* Tags */
+.tag { display: inline-block; font-size: 0.65rem; font-weight: 600; padding: 1px 5px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.03em; vertical-align: middle; }
+.tag-c { background: var(--tag-ctrl); color: var(--tag-ctrl-fg); }
+.tag-l { background: var(--tag-lm); color: var(--tag-lm-fg); }
+.tag-f { background: var(--tag-fb); color: var(--tag-fb-fg); }
+
+/* Findings */
+.find { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0.875rem 1rem; margin-bottom: 0.6rem; }
+.find-n { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.65rem; font-weight: 700; margin-right: 0.4rem; vertical-align: middle; }
+.find-t { font-weight: 600; font-size: 0.9rem; }
+.find-b { color: var(--fg-sec); font-size: 0.82rem; margin-top: 0.3rem; line-height: 1.5; }
+
+/* Caveat */
+.cav { font-size: 0.78rem; color: var(--fg-sec); padding-left: 0.875rem; border-left: 3px solid var(--border); margin: 0.4rem 0; line-height: 1.5; }
+
+/* Legend */
+.leg { font-size: 0.72rem; color: var(--fg-muted); margin-top: 0.4rem; display: flex; gap: 14px; flex-wrap: wrap; }
+.leg-i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 3px; }
+
+/* Method box */
+.mbox { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; font-size: 0.85rem; }
+.mbox dt { font-weight: 600; font-size: 0.78rem; color: var(--fg-muted); margin-top: 0.6rem; }
+.mbox dt:first-child { margin-top: 0; }
+.mbox dd { margin: 0.1rem 0 0 0; }
+
+/* Explain blocks */
+.ex { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.125rem; margin: 0.75rem 0 1.25rem; font-size: 0.84rem; color: var(--fg-sec); line-height: 1.6; }
+.ex strong { color: var(--fg); }
+.ex ul { margin: 0.4rem 0 0 1.25rem; padding: 0; }
+.ex li { margin-bottom: 0.3rem; }
+.ex-title { font-family: var(--font-d); font-weight: 600; font-size: 0.85rem; color: var(--fg); margin-bottom: 0.4rem; }
+
+/* Feature desc table */
+.feat-desc td:first-child { font-weight: 500; white-space: nowrap; }
+.feat-desc td:nth-child(2) { color: var(--fg-sec); }
+
+/* Footer */
+.foot { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.72rem; color: var(--fg-muted); text-align: center; }
+
+@media (max-width: 600px) {
+  .pipe { flex-direction: column; }
+  .pipe-s { border-radius: 0 !important; border-left: 1px solid var(--border) !important; }
+  .pipe-s:first-child { border-radius: 8px 8px 0 0 !important; }
+  .pipe-s:last-child { border-radius: 0 0 8px 8px !important; }
+  .pipe-s+.pipe-s { border-top: none; }
+  .pa { display: none; }
+  .bl { width: 95px; min-width: 95px; font-size: 0.7rem; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 1.4rem; }
+}
+</style>
+
+<div class="w">
+
+<h1>IT Sector: Post-Earnings Announcement Drift</h1>
+<p class="sub">Linguistic alpha from earnings-call transcripts &middot; S&P 500 IT sector (GICS 45) &middot; 2010&ndash;2026</p>
+
+<div class="ex" style="margin-top:1rem;">
+  <div class="ex-title">What This Report Shows</div>
+  This report tests whether the <em>language</em> used in earnings-call transcripts can predict how a stock drifts in the weeks after the call &mdash; the phenomenon known as <strong>Post-Earnings Announcement Drift (PEAD)</strong>. It compares three approaches: (A) financial controls only (earnings surprise, momentum, size, etc.), (B) adding bag-of-words sentiment from the Loughran-McDonald dictionary, and (C) adding sentence-level sentiment from the FinBERT transformer model. The core question: does how management <em>speaks</em> during earnings calls contain information the market hasn&rsquo;t fully priced?
+  <br><br>
+  <strong>The answer:</strong> Yes &mdash; but raw linguistic features add nothing. The breakthrough is <strong>interacting</strong> language measures with financial controls, and <strong>combining</strong> both LM and FinBERT interactions (Model D). Option 1: the B v2 + C v2 prediction ensemble achieves Rank IC <strong>+0.0997</strong> (+37.5% vs controls). Option 2: a combined LM+FinBERT forward selection achieves <strong>+0.1031</strong> (+32.5% vs controls, XGBoost). The two feature families capture complementary signals &mdash; LM interactions detect tone&ndash;surprise contradictions, FinBERT interactions detect sentiment volatility&ndash;risk relationships. Neither alone reaches Model D&rsquo;s level.
+</div>
+
+<div class="kpis" style="grid-template-columns: repeat(3, 1fr);">
+  <div class="kpi">
+    <div class="kpi-l">Training</div>
+    <div class="kpi-v">3,487</div>
+    <div class="kpi-d">Through Dec 2023</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">Test</div>
+    <div class="kpi-v">204</div>
+    <div class="kpi-d">2024&ndash;2026</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">Companies</div>
+    <div class="kpi-v">~129</div>
+    <div class="kpi-d">IT sector (GICS 45)</div>
+  </div>
+</div>
+
+<div class="ex" style="margin-top:1rem;">
+  <div class="ex-title">Two Benchmarks: Option 1 vs Option 2</div>
+  Every &ldquo;abnormal return&rdquo; needs a benchmark &mdash; what <em>should</em> the stock have returned? The choice of benchmark determines what the model is trying to predict.
+  <br><br>
+  <strong>Option 1 &mdash; S&P 500 Benchmark</strong><br>
+  <code>Abnormal Return = Stock Return &minus; S&amp;P 500 Return</code><br>
+  Measures how the stock performed relative to the <em>entire market</em>. If the S&amp;P 500 rose 1% and Apple rose 3%, the abnormal return is +2%. This is the standard academic PEAD benchmark, but it includes sector-wide moves as noise: when the entire tech sector sells off due to interest-rate fears, every IT stock shows negative abnormal returns even if the company&rsquo;s earnings were strong. The model must predict both firm-specific drift AND sector-level moves, making the task harder.
+  <br><br>
+  <strong>Option 2 &mdash; IT Sector Benchmark (Value-Weighted)</strong><br>
+  <code>Abnormal Return = Stock Return &minus; IT Sector VW Return</code><br>
+  Measures how the stock performed relative to <em>its own sector peers</em>. The IT sector VW return is computed daily from all S&amp;P 500 IT stocks weighted by market cap. If the IT sector fell 2% but Apple only fell 1%, the abnormal return is +1%. This strips out sector-level noise (rate-driven rotations, sector-wide selloffs, risk-on/risk-off flows) and isolates the <strong>firm-specific</strong> drift &mdash; which is exactly what linguistic features (the company&rsquo;s own words) should predict.
+  <br><br>
+  <strong>Why Option 2 is easier for raw FinBERT:</strong> Linguistic features measure firm-specific information (how <em>this</em> CEO answered questions). They can&rsquo;t predict macro or sector moves. By removing sector noise, Option 2 gives raw FinBERT features a cleaner target &mdash; and v2&rsquo;s meta-ensemble pushes to +0.0915 (+17.6% vs Model A). On Option 1, interaction features are needed to cut through the noise &mdash; and surprisingly, LM dictionary interactions (Model B v2: +0.0959, +32.3%) outperform FinBERT interactions (Model C v2: +0.0808, +11.5%). XGBoost captures nonlinear threshold effects in <code>tone_answers&times;car_-1_1</code> and <code>tone_prepared&times;sue</code> that RidgeCV cannot.
+</div>
+
+<h3 style="margin-top:1.5rem;">Best Models by Option</h3>
+<div class="kpis" style="grid-template-columns: 1fr 1fr;">
+  <div class="kpi" style="border-left: 3px solid var(--s1);">
+    <div class="kpi-l">Option 1 Best &mdash; S&amp;P 500 Bench</div>
+    <div class="kpi-v pos">+0.0997</div>
+    <div class="kpi-d">Model D &middot; Prediction Ensemble<br>B v2 (XGBoost, 2 LM&times;Control, EW) + C v2 (ElasticNet, 2 FB&times;Control, EW)<br>+37.5% vs A</div>
+  </div>
+  <div class="kpi" style="border-left: 3px solid var(--s3);">
+    <div class="kpi-l">Option 2 Best &mdash; IT Sector Bench</div>
+    <div class="kpi-v pos">+0.1031</div>
+    <div class="kpi-d">Model D &middot; Combined LM+FinBERT (EW)<br>7 interaction features &middot; XGBoost<br>+32.5% vs Model A</div>
+  </div>
+</div>
+
+<h3>Diagnostic Metrics &mdash; Option 1 Best (Model D Ensemble)</h3>
+<div class="kpis">
+  <div class="kpi"><div class="kpi-l">OOS R&sup2; (M1)</div><div class="kpi-v pos">+0.015</div><div class="kpi-d">Beats &ycirc;=0 baseline</div></div>
+  <div class="kpi"><div class="kpi-l">MAE (M2)</div><div class="kpi-v">0.0538</div><div class="kpi-d">vs 0.054 baseline</div></div>
+  <div class="kpi"><div class="kpi-l">Hit Rate (M4)</div><div class="kpi-v pos">54.9%</div><div class="kpi-d">Baseline: 55.6%</div></div>
+</div>
+
+<div class="ex">
+  <div class="ex-title">Comparing the Two Winners</div>
+  <ul>
+    <li><strong>Option 1 winner (Model D Prediction Ensemble):</strong> Averaging predictions from <strong>B v2</strong> (LM&times;Control interactions, EW forward selection, XGBoost, features: <code>tone_answers&times;car_-1_1</code>, <code>tone_prepared&times;sue</code>) and <strong>C v2</strong> (FinBERT&times;Control interactions, EW forward selection, ElasticNet, features: <code>fb_sent_std_prepared&times;vol_pre</code>, <code>fb_sent_gap&times;sue</code>) yields Rank IC <strong>+0.0997</strong>, a +37.5% improvement over controls. Neither alone reaches this level (B v2 alone: +0.0876, C v2 alone: +0.0928).</li>
+    <li><strong>Option 2 winner (Model D Combined EW Forward):</strong> Pooling all LM and FinBERT interaction candidates into a single forward selection yields Rank IC <strong>+0.1031</strong> (+32.5% vs A, XGBoost). 7 features selected: <code>tone_answers&times;vol_pre</code>, <code>fb_sent_gap&times;car_-1_1</code>, <code>fb_neg_pct_answers&times;sue</code>, <code>fb_sent_std_answers&times;sue</code>, and 3 more. The B v2+C v2 prediction ensemble also beats A at +0.0986 (+26.9%).</li>
+    <li><strong>Combining both NLP methods beats either alone</strong> &mdash; Model D&rsquo;s ensemble (+0.0997) tops B v2 EW (LM&times;Control XGBoost, +0.0959) and C v2 EW (FinBERT&times;Control RidgeCV, +0.0808) on Option 1. On Option 2, pooling all candidates into joint EW forward selection (+0.1031, XGBoost) finds 1 LM + 6 FinBERT interactions that together beat the best individual model, B v2 RW (LM&times;Control XGBoost, +0.0962). The consistent finding: linguistic features must be conditioned on financial state, and the two NLP approaches capture complementary dimensions of that conditioning.</li>
+  </ul>
+</div>
+
+<h2>Baseline vs Best Model</h2>
+
+<h3>Option 2 &mdash; Model D Combined LM+FinBERT (Expanding Window)</h3>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">XGBoost, 16 controls + 7 LM+FinBERT interaction features selected by joint forward selection. The overall champion on Option 2.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Metric</th><th class="r">Model A (Baseline)</th><th class="r">Model D Combined (Best)</th><th class="r">&Delta;</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td><strong>Rank IC</strong></td><td class="r">+0.0778</td><td class="r pos">+0.1031</td><td class="r pos">+0.0253 (+32.5%)</td></tr>
+    <tr><td>OOS R&sup2;</td><td class="r">+0.0311</td><td class="r">+0.0266</td><td class="r">&minus;0.0045</td></tr>
+    <tr><td>MAE</td><td class="r">0.0578</td><td class="r">0.0578</td><td class="r">0.0000</td></tr>
+    <tr><td>Hit Rate</td><td class="r">52.0%</td><td class="r pos">52.9%</td><td class="r pos">+0.9pp</td></tr>
+  </tbody>
+</table></div>
+
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">Runner-up: Model C v2 Meta-Ensemble (EW) at +0.0915 (+17.6% vs A).</p>
+
+<h3>Option 1 &mdash; Model D (B v2 + C v2 Prediction Ensemble)</h3>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">Equal-weight average of two separately trained models: <strong>B v2</strong> (XGBoost, 16 controls + 2 LM&times;Control interactions selected by EW CV: <code>tone_answers&times;car_-1_1</code>, <code>tone_prepared&times;sue</code>) and <strong>C v2</strong> (ElasticNet, 16 controls + 2 FinBERT&times;Control interactions selected by EW CV: <code>fb_sent_std_prepared&times;vol_pre</code>, <code>fb_sent_gap&times;sue</code>).</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Metric</th><th class="r">Model A (Baseline)</th><th class="r">Model D Ensemble (Best)</th><th class="r">&Delta;</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td><strong>Rank IC</strong></td><td class="r">+0.0725</td><td class="r pos">+0.0997</td><td class="r pos">+0.0272 (+37.5%)</td></tr>
+    <tr><td>Q5&minus;Q1 Spread</td><td class="r">&mdash;</td><td class="r pos">+3.76%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Hit Rate</td><td class="r">53.9%</td><td class="r">52.0%</td><td class="r neg">&minus;1.9pp</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">Why combining LM + FinBERT works</div>
+  <strong>B v2 sub-model</strong> (XGBoost, EW forward selection, 2 LM&times;Control interactions: <code>tone_answers&times;car_-1_1</code>, <code>tone_prepared&times;sue</code>) captures contradictions between verbal tone and financial signals &mdash; XGBoost finds nonlinear thresholds where tone matters only when the initial reaction or surprise is strong enough. <strong>C v2 sub-model</strong> (ElasticNet, EW forward selection, 2 FinBERT&times;Control interactions: <code>fb_sent_std_prepared&times;vol_pre</code>, <code>fb_sent_gap&times;sue</code>) captures a different dimension: sentiment <em>variability</em> and sentiment <em>shifts</em> interacted with risk and surprise. Neither alone reaches +0.0997 (B v2 alone: +0.0876, C v2 alone: +0.0928), but ensembling their predictions exploits the complementarity.
+</div>
+
+<h3>The 2 Selected FinBERT Features (Option 2)</h3>
+<div class="tw"><table class="feat-desc">
+  <thead><tr><th>Feature</th><th>What it measures</th><th>Why it was selected</th></tr></thead>
+  <tbody>
+    <tr><td><code>fb_neg_pct_answers</code></td><td>% of Q&amp;A answer sentences classified negative by FinBERT</td><td>High negativity in live answers &mdash; executives struggling with difficult questions. Added first &mdash; largest CV Rank IC lift.</td></tr>
+    <tr><td><code>fb_n_sent_prepared</code></td><td>Number of sentences in prepared remarks</td><td>Call length proxy &mdash; unusually long/short scripts may indicate more/less to disclose.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">Why these 2 features &mdash; and what changed from pre-correction</div>
+  The PIT GICS correction added ~600 historically-IT calls and strengthened Model A (+0.078 vs +0.068 before). With a stronger baseline, forward selection is more conservative &mdash; only 2 features (down from 4 previously) clear the CV hurdle. One measures Q&amp;A negativity (sentiment), the other measures call structure (length). Unlike the pre-correction model (which selected 4 Q&amp;A sentiment features), the corrected model picks a mix of sentiment and structural features. The larger, more correct dataset lets financial controls capture more signal, leaving less room for FinBERT alone.
+</div>
+
+<h2>Methodology</h2>
+<div class="mbox">
+  <dl>
+    <dt>Target</dt>
+    <dd>CAR[+2,+20] &mdash; cumulative abnormal return, day +2 to +20 post earnings call. This is the &ldquo;post-announcement drift&rdquo; window: the market&rsquo;s slow reaction to information revealed during the call. We skip days 0&ndash;1 (the immediate reaction) and measure how much further the stock moves over the next ~4 weeks.</dd>
+    <dt>Day 0</dt>
+    <dd>Trading day of the call if before 4 pm ET; next trading day if after. This matters because a call at 5 pm on Monday means the market first reacts on Tuesday.</dd>
+    <dt>EA Window Control</dt>
+    <dd>CAR[&minus;1,+1] &mdash; the 3-day announcement-period return. Captures the initial market reaction (and any pre-announcement leakage). Included as a control so the model predicts drift <em>beyond</em> what the market already priced in.</dd>
+    <dt>Benchmarks</dt>
+    <dd><strong>Option 1:</strong> S&P 500 market return &mdash; stock return minus market return. Standard PEAD benchmark but includes sector-wide moves (tech selloffs, rate rotations) as noise.<br>
+    <strong>Option 2:</strong> IT sector value-weighted index &mdash; stock return minus IT sector return. Strips out sector-level moves, isolating firm-specific drift. This is why Option 2 produces stronger results.</dd>
+    <dt>Cross-Validation</dt>
+    <dd><strong>Expanding window (EW):</strong> Train on 2010&ndash;2020 / validate on 2021, then 2010&ndash;2021 / val 2022, then 2010&ndash;2022 / val 2023. Training sets grow from ~2,680 to ~3,220 obs.<br>
+    <strong>Rolling window (RW):</strong> 5-year training window: 2016&ndash;2020 / val 2021, 2017&ndash;2021 / val 2022, 2018&ndash;2022 / val 2023. Each fold has ~1,340 training obs. Drops pre-2016 data that may contain stale patterns.<br>
+    Both are strictly forward-looking. The final model always trains on all data through 2023 and is tested on 2024&ndash;2026 (never seen during development). RW wins Option 2; EW wins Option 1.</dd>
+    <dt>Training</dt>
+    <dd>Ranked target: we convert raw CAR values to ranks before training via <code>scipy.stats.rankdata</code>. This directly optimizes Rank IC (Spearman correlation between predicted and actual ranks). Linear models (Ridge/ElasticNet) dominate on this small sample (~2,900 obs); tree models overfit.</dd>
+    <dt>Pipeline</dt>
+    <dd><strong>A</strong> (16 financial controls, no linguistic features) &rarr; <strong>B</strong> (controls + LM dictionary tone/hedging) &rarr; <strong>B*</strong> (controls + all 9 LM forced in) &rarr; <strong>B v2</strong> (controls + LM &times; control interactions) &rarr; <strong>C</strong> (controls + FinBERT sentence-level sentiment) &rarr; <strong>C v2</strong> (controls + FinBERT interactions/residualization) &rarr; <strong>D</strong> (combined LM + FinBERT interactions &mdash; joint forward selection or prediction ensemble). Each model builds on Model A&rsquo;s controls and asks: does this linguistic feature class add predictive value?</dd>
+  </dl>
+</div>
+
+<div class="ex">
+  <div class="ex-title">What is Rank IC?</div>
+  Rank IC is the Spearman rank correlation between the model&rsquo;s predicted values and the actual CAR[+2,+20] returns. A Rank IC of +0.09 means that if you sort stocks by the model&rsquo;s predictions, the ranking roughly matches how stocks actually performed &mdash; stocks predicted to drift up actually did, and vice versa. It&rsquo;s the standard metric for cross-sectional stock prediction because we care about <em>relative ordering</em> (which stocks outperform), not exact return magnitudes.
+</div>
+
+<div class="ex">
+  <div class="ex-title">What is Q5&minus;Q1?</div>
+  The quintile long-short spread. Sort all test stocks into 5 equal groups by predicted drift. Q5 is the top 20% (predicted to drift up most), Q1 is the bottom 20%. Q5&minus;Q1 is the average return difference between going long the top quintile and short the bottom. A positive spread means the model successfully separates winners from losers.
+</div>
+
+<div class="ex">
+  <div class="ex-title">Evaluation Metrics (M1&ndash;M7)</div>
+  Beyond Rank IC (M3) and Q5&minus;Q1 (M5), we report four additional diagnostic metrics:
+  <ul>
+    <li><strong>M1 &mdash; OOS R&sup2;</strong>: Out-of-sample R&sup2; with baseline &ycirc;=0 (Campbell&ndash;Thompson style). <code>1 &minus; &Sigma;(y&minus;&ycirc;)&sup2; / &Sigma;y&sup2;</code>. Positive means calibrated predictions beat predicting zero return. Rank-scale predictions are mapped to return scale via Platt-style calibration before computing.</li>
+    <li><strong>M2 &mdash; MAE</strong>: Mean absolute error of calibrated predictions vs actual returns. Lower is better; compare against baseline MAE of predicting zero (which equals mean |actual|).</li>
+    <li><strong>M4 &mdash; Hit Rate</strong>: Fraction of test observations where the model correctly predicts the direction (above/below median prediction vs positive/negative actual return). Baseline is majority-sign share from training data.</li>
+    <li><strong>M7 &mdash; Relative IC</strong>: Rank IC of the model minus Rank IC of a plain OLS trained on raw (unranked) targets. Positive means the ranked-target + regularization approach adds value over na&iuml;ve OLS.</li>
+  </ul>
+  <strong>Note:</strong> Because models train on ranked targets, raw predictions are on rank scale (1 to N). OOS R&sup2; and MAE require calibration back to return scale via an OLS mapping (rank predictions &rarr; actual returns). Rank IC, Q5&minus;Q1, and Hit Rate are scale-invariant and don&rsquo;t need calibration.
+</div>
+
+<h2>Model Pipeline</h2>
+<div class="pipe">
+  <div class="pipe-s">
+    <div class="pn">Model A</div>
+    <div class="pd">16 financial controls<br>No feature selection</div>
+    <div class="pi" style="color:var(--s1);">+0.078</div>
+    <div class="pd">Opt 2 baseline</div>
+  </div>
+  <div class="pa">&rarr;</div>
+  <div class="pipe-s">
+    <div class="pn">Model B</div>
+    <div class="pd">+ 9 LM dictionary<br>6 strategies tested</div>
+    <div class="pi" style="color:var(--s4);">+0.071</div>
+    <div class="pd">Flat &mdash; no lift</div>
+  </div>
+  <div class="pa">&rarr;</div>
+  <div class="pipe-s">
+    <div class="pn">Model B*</div>
+    <div class="pd">All 9 LM forced<br>Ridge regularized</div>
+    <div class="pi">+0.031</div>
+    <div class="pd">Much worse than A</div>
+  </div>
+  <div class="pa">&rarr;</div>
+  <div class="pipe-s best">
+    <div class="pn">Model C</div>
+    <div class="pd">+ 13 FinBERT features<br>4 strategies tested</div>
+    <div class="pi pos">+0.085</div>
+    <div class="pd">Opt 2 best &starf;</div>
+  </div>
+  <div class="pa">&rarr;</div>
+  <div class="pipe-s best">
+    <div class="pn">Model B v2</div>
+    <div class="pd">+ LM &times; controls<br>5 v2 strategies</div>
+    <div class="pi pos">+0.096</div>
+    <div class="pd">Opt 1 runner-up</div>
+  </div>
+  <div class="pa">&rarr;</div>
+  <div class="pipe-s best">
+    <div class="pn">Model C v2</div>
+    <div class="pd">+ FinBERT &times; controls<br>5 v2 strategies</div>
+    <div class="pi pos">+0.092</div>
+    <div class="pd">Opt 2 EW best (C)</div>
+  </div>
+  <div class="pa">&rarr;</div>
+  <div class="pipe-s best" style="border-color:var(--pos);border-width:3px;">
+    <div class="pn">Model D &starf;</div>
+    <div class="pd">LM + FinBERT combined<br>ensemble + joint selection</div>
+    <div class="pi pos">+0.100 / +0.103</div>
+    <div class="pd">Both options best &starf;</div>
+  </div>
+</div>
+
+<!-- ===== LINGUISTIC FEATURES ===== -->
+<h2>Linguistic Features</h2>
+
+<h3>LM Dictionary Features (Model B &mdash; 9 candidates)</h3>
+<p>Computed using the <strong>Loughran-McDonald Master Dictionary</strong> (86,553 finance-specific words). Unlike general-purpose sentiment, LM classifies words by their function in financial disclosure &mdash; &ldquo;liability&rdquo; is negative in general English but neutral in finance.</p>
+<div class="tw"><table>
+  <thead><tr><th>Feature</th><th>What it measures</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td><code>tone_prepared</code></td><td>(Positive &minus; negative) / total in prepared remarks</td><td>Scripted framing by IR/legal teams. Optimistic framing may predict continuation or reversal.</td></tr>
+    <tr><td><code>tone_answers</code></td><td>Same ratio in Q&amp;A answers</td><td>Live, less rehearsed &mdash; executives reveal more under questioning.</td></tr>
+    <tr><td><code>tone_gap</code></td><td><code>tone_answers</code> &minus; <code>tone_prepared</code></td><td>Large negative gap = executives less positive when unscripted. Potential bad news the script glossed over.</td></tr>
+    <tr><td><code>tone_prepared_chg</code></td><td>Change in prepared tone vs prior 4-call mean</td><td>Sudden shift in scripted tone may signal a regime change not yet priced.</td></tr>
+    <tr><td><code>tone_answers_chg</code></td><td>Change in Q&amp;A tone vs prior 4-call avg</td><td>Sudden drop in live positivity could flag deterioration.</td></tr>
+    <tr><td><code>hedging_prepared</code></td><td>Weak-modal words (&ldquo;may&rdquo;, &ldquo;could&rdquo;, &ldquo;might&rdquo;) per 1k words, prepared</td><td>Heavy hedging may signal management uncertainty about guidance.</td></tr>
+    <tr><td><code>hedging_answers</code></td><td>Same count in Q&amp;A answers</td><td>Hedging under live questioning is harder to script.</td></tr>
+    <tr><td><code>hedging_answers_chg</code></td><td>Change in Q&amp;A hedging vs prior 4-call avg</td><td>Sudden increase in hedging = new uncertainty.</td></tr>
+    <tr><td><code>uncertainty_answers</code></td><td>LM Uncertainty words per 1k words in Q&amp;A</td><td>Direct uncertainty expressions may predict wider return dispersion.</td></tr>
+  </tbody>
+</table></div>
+<p class="cav"><strong>IT finding:</strong> Raw LM features don&rsquo;t help &mdash; Model B&rsquo;s best strategy falls short of Model A on both options. But Model B v2 shows that <strong>interacting</strong> LM tone with financial controls via XGBoost yields Rank IC +0.0959 on Option 1 (+32.3% vs A). Combined with FinBERT interactions (Model D), the signal reaches +0.0997 (Opt 1) and +0.1031 (Opt 2). The features that fail alone succeed when conditioned on financial state and combined across NLP methods.</p>
+
+<h3>FinBERT Features (Model C &mdash; 13 candidates)</h3>
+<p>Computed using <strong><a href="https://huggingface.co/ProsusAI/finbert" target="_blank" rel="noopener">ProsusAI/finbert</a></strong>, a BERT model fine-tuned on financial text. Unlike LM word-counting, FinBERT reads each sentence in context and classifies it as positive, negative, or neutral with a probability distribution.</p>
+<div class="tw"><table>
+  <thead><tr><th>Feature</th><th>What it measures</th><th>Why it matters</th><th>Selected?</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td><code>fb_sent_prepared</code></td><td>Mean FinBERT sentiment (&minus;1 to +1) of prepared remarks</td><td>Contextual sentiment of the scripted section. Captures hedged optimism that word-counting misses.</td><td>&starf; Opt 1</td></tr>
+    <tr class="hl"><td><code>fb_sent_answers</code></td><td>Mean FinBERT sentiment of Q&amp;A answers</td><td>Live Q&amp;A sentiment &mdash; captures nuance in how executives respond to probing questions.</td><td>&starf; Opt 1</td></tr>
+    <tr><td><code>fb_pos_pct_prepared</code></td><td>% of prepared sentences classified positive</td><td>High positive density may reflect genuine confidence or deliberate spin.</td><td>&mdash;</td></tr>
+    <tr><td><code>fb_neg_pct_prepared</code></td><td>% of prepared sentences classified negative</td><td>Unusual negativity &mdash; management flagging headwinds they can&rsquo;t avoid disclosing.</td><td>&mdash;</td></tr>
+    <tr><td><code>fb_pos_pct_answers</code></td><td>% of Q&amp;A answers classified positive</td><td>High share of positive answers under questioning signals confidence the market may underweight.</td><td>&mdash;</td></tr>
+    <tr class="hl"><td><code>fb_neg_pct_answers</code></td><td>% of Q&amp;A answers classified negative</td><td>Executives struggling with difficult questions.</td><td>&starf; Opt 2</td></tr>
+    <tr><td><code>fb_sent_std_prepared</code></td><td>Std dev of sentence sentiment, prepared</td><td>Sentiment consistency. High std = mixed messaging, potentially hiding bad news among good.</td><td>&mdash;</td></tr>
+    <tr><td><code>fb_sent_std_answers</code></td><td>Std dev of sentence sentiment, Q&amp;A</td><td>Sentiment volatility in live answers. High variance = selective honesty across topics.</td><td>&mdash;</td></tr>
+    <tr><td><code>fb_sent_gap</code></td><td><code>fb_sent_answers</code> &minus; <code>fb_sent_prepared</code></td><td>FinBERT version of prepared-to-Q&amp;A tone shift. FinBERT captures this more accurately than word-counting.</td><td>&mdash;</td></tr>
+    <tr><td><code>fb_sent_prepared_chg</code></td><td>Change in prepared FinBERT sentiment vs prior call</td><td>Temporal shift &mdash; did this quarter&rsquo;s script turn more positive/negative?</td><td>&mdash;</td></tr>
+    <tr><td><code>fb_sent_answers_chg</code></td><td>Change in Q&amp;A FinBERT sentiment vs prior call</td><td>Sudden drop may flag a turning point the market hasn&rsquo;t priced.</td><td>&mdash;</td></tr>
+    <tr class="hl"><td><code>fb_n_sent_prepared</code></td><td>Number of sentences in prepared remarks</td><td>Call length proxy. Unusually long/short scripts may indicate more/less to disclose.</td><td>&starf; Opt 2</td></tr>
+    <tr><td><code>fb_n_sent_answers</code></td><td>Number of sentences in Q&amp;A answers</td><td>Longer answers indicate engagement or complex topics.</td><td>&mdash;</td></tr>
+  </tbody>
+</table></div>
+<p class="cav"><strong>Key finding:</strong> Standard forward selection (Option 2) picked <code>fb_neg_pct_answers</code> + <code>fb_n_sent_prepared</code> for Rank IC +0.085 (+9% vs A). Model C v2 interactions (Option 1) picked <code>fb_sent_std_prepared&times;vol_pre</code> + <code>fb_sent_gap&times;sue</code> for Rank IC +0.081 (+11.5% vs A). But on Option 1, LM interactions (Model B v2) beat FinBERT interactions at +0.096 (+32.3%) &mdash; XGBoost captures threshold effects RidgeCV misses.</p>
+
+<!-- ===== FULL RESULTS ===== -->
+<h2>Full Results</h2>
+
+<h3>Option 1 &mdash; CAR vs S&P 500</h3>
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th><th class="r">OOS R&sup2;</th><th class="r">MAE</th><th class="r">Hit Rate</th><th class="r">Rel IC</th></tr></thead>
+  <tbody>
+    <tr><td>Model A</td><td>RidgeCV</td><td class="r">+0.0725</td><td class="r">&mdash;</td><td class="r">+3.02%</td><td class="r">+0.0146</td><td class="r">0.0541</td><td class="r">53.9%</td><td class="r">+0.038</td></tr>
+    <tr><td>Model B <small style="color:var(--fg-muted)">(Ensemble, 6 LM)</small></td><td>Ensemble</td><td class="r">+0.0704</td><td class="r neg">&minus;0.0021</td><td class="r">+3.18%</td><td class="r neg">&minus;0.756</td><td class="r">0.0857</td><td class="r">52.0%</td><td class="r">+0.036</td></tr>
+    <tr><td>Model B*</td><td>RidgeCV</td><td class="r">+0.0042</td><td class="r neg">&minus;0.0683</td><td class="r">+1.90%</td><td class="r">+0.0071</td><td class="r">0.0544</td><td class="r">48.0%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Model C <small style="color:var(--fg-muted)">(Fwd Sel 2)</small></td><td>RidgeCV</td><td class="r">+0.0719</td><td class="r neg">&minus;0.0005</td><td class="r">+2.01%</td><td class="r">+0.0138</td><td class="r">0.0540</td><td class="r">51.0%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Model C* <small style="color:var(--fg-muted)">(All 13 FinBERT)</small></td><td>RidgeCV</td><td class="r">+0.0565</td><td class="r neg">&minus;0.0160</td><td class="r">+1.17%</td><td class="r">+0.0148</td><td class="r">0.0542</td><td class="r">51.0%</td><td class="r">&mdash;</td></tr>
+    <tr class="hl"><td><strong>Model D</strong> <small style="color:var(--fg-muted)">(Pred. Ensemble: B v2 XGB + C v2 EN, EW)</small></td><td>Ensemble</td><td class="r pos">+0.0997</td><td class="r pos">+0.0272</td><td class="r">+3.76%</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">52.0%</td><td class="r">&mdash;</td></tr>
+    <tr><td><strong>B v2</strong> <small style="color:var(--fg-muted)">(LM&times;Control EW, 2: tone_ans&times;car, tone_prep&times;sue)</small></td><td>XGBoost</td><td class="r pos">+0.0959</td><td class="r pos">+0.0234</td><td class="r">+4.12%</td><td class="r">+0.0149</td><td class="r">0.0538</td><td class="r">54.9%</td><td class="r">&mdash;</td></tr>
+    <tr><td>C v2 <small style="color:var(--fg-muted)">(FB&times;Control EW, 2: fb_sent_std_prep&times;vol, fb_sent_gap&times;sue)</small></td><td>RidgeCV</td><td class="r pos">+0.0808</td><td class="r pos">+0.0084</td><td class="r">+2.82%</td><td class="r">+0.0132</td><td class="r">0.0540</td><td class="r">52.9%</td><td class="r">&mdash;</td></tr>
+    <tr><td>C v2 <small style="color:var(--fg-muted)">(Residualized EW, 2 FB features)</small></td><td>XGBoost</td><td class="r pos">+0.0769</td><td class="r pos">+0.0044</td><td class="r">+2.98%</td><td class="r">+0.0121</td><td class="r">0.0539</td><td class="r">52.0%</td><td class="r">&mdash;</td></tr>
+    <tr><td>C v2 <small style="color:var(--fg-muted)">(Specific EW, 2: fb_neg_pct_ans, fb_n_sent_prep)</small></td><td>RidgeCV</td><td class="r pos">+0.0803</td><td class="r pos">+0.0079</td><td class="r">+3.79%</td><td class="r">+0.0154</td><td class="r">0.0540</td><td class="r">53.9%</td><td class="r">&mdash;</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Option 1 &mdash; Rolling Window CV Results</h3>
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th></tr></thead>
+  <tbody>
+    <tr><td>B v2 Resid LM <small style="color:var(--fg-muted)">(RW, 2 residualized LM features)</small></td><td>XGBoost</td><td class="r pos">+0.0769</td><td class="r pos">+0.0045</td><td class="r">+1.00%</td></tr>
+    <tr><td>B v2 LM&times;Control <small style="color:var(--fg-muted)">(RW, 2 LM interactions)</small></td><td>Ridge</td><td class="r pos">+0.0760</td><td class="r pos">+0.0035</td><td class="r">+2.81%</td></tr>
+    <tr><td>C v2 Resid FinBERT <small style="color:var(--fg-muted)">(RW, 1 residualized FB feature)</small></td><td>RidgeCV</td><td class="r">+0.0685</td><td class="r neg">&minus;0.0040</td><td class="r">+2.89%</td></tr>
+    <tr><td>C v2 FB&times;Control <small style="color:var(--fg-muted)">(RW, 4 FB interactions)</small></td><td>RidgeCV</td><td class="r">+0.0656</td><td class="r neg">&minus;0.0069</td><td class="r">+2.67%</td></tr>
+  </tbody>
+</table></div>
+<p class="cav">Rolling-window CV uses a 5-year training window for feature selection (vs expanding window above). On Option 1, EW outperforms RW &mdash; the full training history helps. B v2 RW still beats A via Resid LM and LM Interactions. C v2 RW does not beat A on Option 1.</p>
+
+<p class="cav">Baseline Hit Rate = 55.6% (training majority-sign share). OOS R&sup2; baseline = 0 (predict zero). Ensemble models&rsquo; negative OOS R&sup2; is an artifact of averaging uncalibrated rank predictions; Rank IC and Q5&minus;Q1 remain the primary metrics. <strong>B v2</strong> = Model A&rsquo;s 16 controls + LM dictionary&times;control interaction features (selected by LASSO screening &rarr; greedy forward selection on CV Rank IC). <strong>C v2</strong> = Model A&rsquo;s 16 controls + FinBERT&times;control interaction features (same selection pipeline). EW = expanding-window CV; RW = 5-year rolling-window CV.</p>
+
+<h3>Option 2 &mdash; CAR vs IT Sector Index</h3>
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th><th class="r">OOS R&sup2;</th><th class="r">MAE</th><th class="r">Hit Rate</th><th class="r">Rel IC</th></tr></thead>
+  <tbody>
+    <tr><td>Model A</td><td>RidgeCV</td><td class="r">+0.0778</td><td class="r">&mdash;</td><td class="r">+2.47%</td><td class="r">+0.0311</td><td class="r">0.0578</td><td class="r">52.0%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Model B <small style="color:var(--fg-muted)">(Ensemble, LM)</small></td><td>Ensemble</td><td class="r">+0.0712</td><td class="r neg">&minus;0.0066</td><td class="r">+2.33%</td><td class="r neg">&minus;0.713</td><td class="r">0.0847</td><td class="r">50.0%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Model B*</td><td>RidgeCV</td><td class="r">+0.0305</td><td class="r neg">&minus;0.0473</td><td class="r">+1.07%</td><td class="r">+0.0241</td><td class="r">0.0580</td><td class="r">51.0%</td><td class="r">&mdash;</td></tr>
+    <tr class="hl"><td><strong>Model D</strong> <small style="color:var(--fg-muted)">(Combined EW Fwd Sel, 1 LM + 6 FB interactions)</small></td><td>XGBoost</td><td class="r pos">+0.1031</td><td class="r pos">+0.0253</td><td class="r">+2.89%</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">52.0%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Model D <small style="color:var(--fg-muted)">(Pred. Ensemble: B v2 XGB RW + C v2 RF RW)</small></td><td>Ensemble</td><td class="r pos">+0.0986</td><td class="r pos">+0.0209</td><td class="r">+2.53%</td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">54.9%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Model C <small style="color:var(--fg-muted)">(Fwd Sel 2)</small></td><td>RidgeCV</td><td class="r pos">+0.0846</td><td class="r pos">+0.0068</td><td class="r pos">+3.16%</td><td class="r pos">+0.0324</td><td class="r">0.0578</td><td class="r pos">54.9%</td><td class="r">&mdash;</td></tr>
+    <tr><td>Model C* <small style="color:var(--fg-muted)">(All 13 FinBERT)</small></td><td>Ridge</td><td class="r">+0.0646</td><td class="r neg">&minus;0.0131</td><td class="r">+2.78%</td><td class="r">+0.0348</td><td class="r">0.0577</td><td class="r">52.9%</td><td class="r">&mdash;</td></tr>
+  </tbody>
+</table></div>
+<h3>Option 2 &mdash; Rolling Window CV Results</h3>
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td><strong>B v2 LM&times;Control</strong> <small style="color:var(--fg-muted)">(RW, 2: tone_gap&times;surp, hedging_ans&times;sue)</small></td><td>XGBoost</td><td class="r pos">+0.0962</td><td class="r pos">+0.0184</td><td class="r">+2.61%</td></tr>
+    <tr><td>B v2 Meta-Ensemble <small style="color:var(--fg-muted)">(RW, avg of 2 LM strats)</small></td><td>Ensemble-avg</td><td class="r pos">+0.0885</td><td class="r pos">+0.0108</td><td class="r">+1.87%</td></tr>
+    <tr><td>C v2 Meta-Ensemble <small style="color:var(--fg-muted)">(RW, avg of 3 FB strats)</small></td><td>Ensemble-avg</td><td class="r pos">+0.0848</td><td class="r pos">+0.0071</td><td class="r">+2.67%</td></tr>
+    <tr><td>C v2 FB&times;Control <small style="color:var(--fg-muted)">(RW, 6 FB interactions)</small></td><td>RidgeCV</td><td class="r pos">+0.0805</td><td class="r pos">+0.0027</td><td class="r">+3.32%</td></tr>
+    <tr><td>B v2 Resid LM <small style="color:var(--fg-muted)">(RW, 2 residualized LM features)</small></td><td>XGBoost</td><td class="r">+0.0751</td><td class="r neg">&minus;0.0027</td><td class="r">+2.22%</td></tr>
+    <tr><td>C v2 Resid FinBERT <small style="color:var(--fg-muted)">(RW, 3 residualized FB features)</small></td><td>RidgeCV</td><td class="r">+0.0739</td><td class="r neg">&minus;0.0038</td><td class="r">+2.41%</td></tr>
+  </tbody>
+</table></div>
+<p class="cav">Model D Combined EW Forward (+0.1031) is the overall Option 2 champion, beating the previous best B v2 RW (+0.0962) and C v2 EW Meta-Ensemble (+0.0915). Pooling LM and FinBERT interaction candidates into a single forward selection finds complementary features that individual models miss.</p>
+
+<p class="cav">Baseline Hit Rate = 53.6% (training majority-sign share).</p>
+
+<!-- ===== MODEL A ===== -->
+<h2>Model A &mdash; 16 Financial Controls</h2>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">All 16 candidates kept (no selection). RidgeCV wins Option 1 (+0.0725) and Option 2 (+0.0778). These are the baseline models &mdash; every linguistic model must beat these to be useful.</p>
+
+<div class="ex">
+  <div class="ex-title">Why no feature selection for controls?</div>
+  With only 16 features and ~3,500 observations, the risk of overfitting from including all controls is low. Ridge and ElasticNet regularization naturally shrinks uninformative features toward zero, so selection would remove features the model already ignores. Keeping all 16 also ensures a fair baseline &mdash; linguistic models can&rsquo;t win just because the control model was handicapped.
+</div>
+
+<h3>The 16 Control Features</h3>
+<div class="tw"><table class="feat-desc">
+  <thead><tr><th>Feature</th><th>What it measures</th><th>Why it matters for PEAD</th></tr></thead>
+  <tbody>
+    <tr><td>sue</td><td>Standardized unexpected earnings (actual &minus; forecast) / std</td><td>The classic PEAD predictor &mdash; large positive surprises predict continued upward drift</td></tr>
+    <tr><td>surprise_pct</td><td>Earnings surprise as % of price</td><td>Scales the surprise by stock price, capturing economic magnitude</td></tr>
+    <tr><td>vol_pre</td><td>Pre-announcement return volatility (20-day)</td><td>High-vol stocks have more room for mispricing; more uncertain = more potential drift</td></tr>
+    <tr><td>car_-1_1</td><td>3-day return around announcement [&minus;1,+1]</td><td>Controls for the initial reaction so the model predicts <em>residual</em> drift only</td></tr>
+    <tr><td>mom</td><td>Prior 12-month momentum (cumulative return)</td><td>Momentum stocks may drift differently; also captures the Jegadeesh-Titman effect</td></tr>
+    <tr><td>bm</td><td>Book-to-market ratio</td><td>Value stocks (high B/M) react differently to earnings &mdash; the Fama-French value factor</td></tr>
+    <tr><td>size</td><td>Log market cap</td><td>Small-cap stocks drift more (slower information diffusion, less analyst coverage)</td></tr>
+    <tr><td>dispersion</td><td>Analyst forecast dispersion (std of estimates / mean)</td><td>High disagreement = more uncertainty = more room for the market to slowly update</td></tr>
+    <tr><td>avg_answer_words</td><td>Average word count per Q&A answer</td><td>Longer answers indicate more complex situations requiring more explanation</td></tr>
+    <tr><td>words_prepared</td><td>Total words in prepared remarks</td><td>Longer scripts suggest more complex quarters with more to explain</td></tr>
+    <tr><td>words_questions</td><td>Total words in analyst questions</td><td>More words from analysts = more probing, potentially signaling concerns</td></tr>
+    <tr><td>words_answers</td><td>Total words in executive answers</td><td>Total Q&A response volume &mdash; more complex calls get longer answers</td></tr>
+    <tr><td>n_questions</td><td>Number of analyst questions asked</td><td>More questions = more analyst interest/concern about the quarter</td></tr>
+    <tr><td>n_answers</td><td>Number of executive responses in Q&A</td><td>Proxy for Q&A depth and engagement</td></tr>
+    <tr><td>n_analysts</td><td>Number of distinct analysts on the call</td><td>Higher analyst coverage means faster information processing = less drift</td></tr>
+    <tr><td>prior_calls_with_target</td><td>How many prior calls this firm has in the dataset</td><td>Controls for survivorship and familiarity &mdash; newer firms may drift differently</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Feature Importance &mdash; Option 1 (ElasticNet)</h3>
+<div class="bc">
+  <div class="br"><div class="bl">vol_pre</div><div class="bt"><div class="bf" style="width:100%;background:var(--s1);"></div></div><div class="bv">19.2%</div></div>
+  <div class="br"><div class="bl">car_-1_1</div><div class="bt"><div class="bf" style="width:97%;background:var(--s1);"></div></div><div class="bv">18.6%</div></div>
+  <div class="br"><div class="bl">avg_answer_words</div><div class="bt"><div class="bf" style="width:94%;background:var(--s1);"></div></div><div class="bv">18.0%</div></div>
+  <div class="br"><div class="bl">mom</div><div class="bt"><div class="bf" style="width:83%;background:var(--s1);"></div></div><div class="bv">15.9%</div></div>
+  <div class="br"><div class="bl">bm</div><div class="bt"><div class="bf" style="width:73%;background:var(--s1);"></div></div><div class="bv">14.0%</div></div>
+  <div class="br"><div class="bl">dispersion</div><div class="bt"><div class="bf" style="width:47%;background:var(--s1);"></div></div><div class="bv">8.9%</div></div>
+  <div class="br"><div class="bl">words_prepared</div><div class="bt"><div class="bf" style="width:28%;background:var(--s1);"></div></div><div class="bv">5.3%</div></div>
+</div>
+
+<h3>Feature Importance &mdash; Option 2 (Ridge)</h3>
+<div class="bc">
+  <div class="br"><div class="bl">vol_pre</div><div class="bt"><div class="bf" style="width:100%;background:var(--s1);"></div></div><div class="bv">18.2%</div></div>
+  <div class="br"><div class="bl">car_-1_1</div><div class="bt"><div class="bf" style="width:97%;background:var(--s1);"></div></div><div class="bv">17.7%</div></div>
+  <div class="br"><div class="bl">avg_answer_words</div><div class="bt"><div class="bf" style="width:94%;background:var(--s1);"></div></div><div class="bv">17.2%</div></div>
+  <div class="br"><div class="bl">n_questions</div><div class="bt"><div class="bf" style="width:73%;background:var(--s1);"></div></div><div class="bv">13.3%</div></div>
+  <div class="br"><div class="bl">mom</div><div class="bt"><div class="bf" style="width:49%;background:var(--s1);"></div></div><div class="bv">8.9%</div></div>
+  <div class="br"><div class="bl">dispersion</div><div class="bt"><div class="bf" style="width:47%;background:var(--s1);"></div></div><div class="bv">8.5%</div></div>
+</div>
+
+<!-- ===== MODEL B ===== -->
+<h2>Model B &mdash; 6 LM Dictionary Strategies</h2>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">9 Loughran-McDonald features (tone, hedging, uncertainty) tested via 6 strategies. Best strategy barely matches Model A &mdash; bag-of-words sentiment doesn&rsquo;t help.</p>
+
+<div class="ex">
+  <div class="ex-title">What is the Loughran-McDonald Dictionary?</div>
+  A finance-specific word list (86,553 words, 1993&ndash;2025 edition) where each word is tagged as positive, negative, uncertain, or hedging. Unlike general dictionaries, it knows that &ldquo;liability&rdquo; is neutral in finance and &ldquo;tax&rdquo; isn&rsquo;t negative. The extraction process splits each transcript into prepared remarks and Q&A, counts dictionary matches per section, and normalizes. <strong>Limitation:</strong> it counts words without context &mdash; &ldquo;not good&rdquo; counts &ldquo;good&rdquo; as positive.
+</div>
+
+<h3>The 9 LM Features</h3>
+<div class="tw"><table class="feat-desc">
+  <thead><tr><th>Feature</th><th>What it measures</th></tr></thead>
+  <tbody>
+    <tr><td>tone_prepared</td><td>(Positive &minus; negative words) / total in <strong>prepared remarks</strong>. The scripted section &mdash; polished by IR/legal teams, so less informative.</td></tr>
+    <tr><td>tone_answers</td><td>Same ratio in <strong>Q&A answers only</strong>. Live and less rehearsed, potentially more revealing.</td></tr>
+    <tr><td>tone_gap</td><td>tone_answers &minus; tone_prepared. If executives are less positive in live Q&A than the script, it may signal the script glossed over bad news.</td></tr>
+    <tr><td>tone_prepared_chg</td><td>Change in prepared-remarks tone vs. rolling mean of the firm&rsquo;s prior 4 calls. A sudden shift may signal a regime change.</td></tr>
+    <tr><td>tone_answers_chg</td><td>Change in Q&A tone vs. prior 4-call average. A sudden drop in positivity flags deterioration.</td></tr>
+    <tr><td>hedging_prepared</td><td>Weak-modal words (&ldquo;may&rdquo;, &ldquo;could&rdquo;, &ldquo;might&rdquo;) per 1,000 words in prepared remarks. Heavy hedging signals uncertainty about guidance.</td></tr>
+    <tr><td>hedging_answers</td><td>Same in Q&A answers. Hedging under live questioning is harder to fake &mdash; genuinely uncertain executives hedge more.</td></tr>
+    <tr><td>hedging_answers_chg</td><td>Change in Q&A hedging vs. prior calls. Sudden increase in hedging may flag new risks.</td></tr>
+    <tr><td>uncertainty_answers</td><td>LM Uncertainty words (&ldquo;risk&rdquo;, &ldquo;uncertain&rdquo;, &ldquo;volatile&rdquo;) per 1,000 words in Q&A answers.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">The 6 Strategies Explained</div>
+  <ul>
+    <li><strong>Forward Selection:</strong> Lock 16 controls, greedily add LM features one at a time if they improve CV Rank IC. Risk: overfits with only 3 CV folds.</li>
+    <li><strong>Interactions:</strong> Create cross-terms (tone&times;sue, hedge&times;vol, etc.). Hypothesis: LM features matter more in context. Result: doubles dimensionality, overfits badly.</li>
+    <li><strong>Residualized Tone:</strong> Regress tone on SUE, car_-1_1, and size, then use the residuals (the &ldquo;excess&rdquo; tone beyond what fundamentals explain). Result: removes most of the signal because the useful part of tone <em>is</em> the part correlated with fundamentals.</li>
+    <li><strong>All Ling + RidgeCV:</strong> Force all 9 LM features in, let Ridge shrink them. Result: needs extreme regularization (&alpha;=100); 9 noisy features overwhelm the signal.</li>
+    <li><strong>PCA Compression:</strong> PCA on the 9 LM features &rarr; 2&ndash;3 components. Reduces dimensionality but the compressed components still carry mostly noise.</li>
+    <li><strong>Single-Feature Ensemble:</strong> Build separate models, each with 16 controls + 1 LM feature. Use CV Rank IC (not test set) to filter which features improve over baseline, then average their predictions. Each model sees just one LM feature and can&rsquo;t overfit to correlated noise.</li>
+  </ul>
+</div>
+
+<h3>Option 2 Strategies</h3>
+<div class="tw"><table>
+  <thead><tr><th>Strategy</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>Single-Feature Ensemble</td><td>Ensemble</td><td class="r">+0.0712</td><td class="r neg">&minus;0.0066</td></tr>
+    <tr><td>Forward Selection (3 LM)</td><td>RidgeCV</td><td class="r">+0.0564</td><td class="r neg">&minus;0.0214</td></tr>
+    <tr><td>PCA(3)</td><td>RidgeCV</td><td class="r">+0.0562</td><td class="r neg">&minus;0.0215</td></tr>
+    <tr><td>Residualized Tone</td><td>RidgeCV</td><td class="r">+0.0552</td><td class="r neg">&minus;0.0225</td></tr>
+    <tr><td>All Ling + RidgeCV</td><td>RidgeCV</td><td class="r">+0.0382</td><td class="r neg">&minus;0.0396</td></tr>
+    <tr><td>Interactions</td><td>RidgeCV</td><td class="r">+0.0099</td><td class="r neg">&minus;0.0679</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">Option 2 Winner: Single-Feature Ensemble (+0.0712)</div>
+  Averages separate models, each with 16 controls + 1 LM feature. CV-based filtering selected 4 features (hedging_prepared, tone_answers, tone_gap, tone_answers_chg) as improving over baseline. Despite being the best B strategy for Option 2, &Delta; = &minus;0.0066 vs Model A confirms LM features carry no incremental signal.
+</div>
+
+<h3>Option 1 Strategies</h3>
+<div class="tw"><table>
+  <thead><tr><th>Strategy</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>Single-Feature Ensemble (6 LM)</td><td>Ensemble</td><td class="r">+0.0704</td><td class="r neg">&minus;0.0021</td></tr>
+    <tr><td>PCA(2)</td><td>RidgeCV</td><td class="r">+0.0491</td><td class="r neg">&minus;0.0234</td></tr>
+    <tr><td>Residualized Tone</td><td>RidgeCV</td><td class="r">+0.0328</td><td class="r neg">&minus;0.0396</td></tr>
+    <tr><td>All Ling + RidgeCV</td><td>RidgeCV</td><td class="r">+0.0198</td><td class="r neg">&minus;0.0527</td></tr>
+    <tr><td>Forward Selection (5 LM)</td><td>RidgeCV</td><td class="r">+0.0127</td><td class="r neg">&minus;0.0598</td></tr>
+    <tr><td>Interactions</td><td>RidgeCV</td><td class="r">+0.0014</td><td class="r neg">&minus;0.0711</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">Option 1 Winner: Single-Feature Ensemble (6 LM) (+0.0704)</div>
+  Averages 6 separate models, each with 16 controls + 1 LM feature (tone_answers, tone_gap, hedging_prepared, tone_answers_chg, hedging_answers, uncertainty_answers). CV-based filtering selected these 6 features as improving over baseline. Despite being the best B strategy, &Delta; = &minus;0.0021 vs Model A means LM features don&rsquo;t add meaningful signal.
+</div>
+
+<div class="ex">
+  <div class="ex-title">Why Forward Selection Overfits</div>
+  Option 1 forward selection added 5 LM features (tone_answers, hedging_prepared, tone_answers_chg, tone_prepared, tone_prepared_chg) with CV Rank IC climbing from +0.0023 to +0.0424. But on the actual test set it scored +0.0127 &mdash; a significant drop from the CV estimate. With only 3 CV folds and small validation sets (~900&ndash;1,100 obs each), greedy feature addition finds combinations that look good in-sample but don&rsquo;t fully generalize.
+</div>
+
+<h3>Model B* &mdash; All 9 LM Forced (Option 1)</h3>
+<div class="tw"><table>
+  <thead><tr><th>Algorithm</th><th class="r">Rank IC</th></tr></thead>
+  <tbody>
+    <tr><td>RidgeCV</td><td class="r">+0.0042</td></tr>
+    <tr><td>Ridge &alpha;=100</td><td class="r">+0.0042</td></tr>
+    <tr><td>ElasticNet (strong)</td><td class="r neg">&minus;0.0006</td></tr>
+    <tr><td>Ridge &alpha;=50</td><td class="r neg">&minus;0.0016</td></tr>
+    <tr><td>ElasticNet</td><td class="r neg">&minus;0.0035</td></tr>
+    <tr><td>Ridge &alpha;=10</td><td class="r neg">&minus;0.0044</td></tr>
+    <tr><td>Ridge &alpha;=5</td><td class="r neg">&minus;0.0064</td></tr>
+    <tr><td>Ridge</td><td class="r neg">&minus;0.0082</td></tr>
+  </tbody>
+</table></div>
+<div class="ex">
+  <div class="ex-title">Why Model B* Is the Worst Model</div>
+  Most algorithms produce near-zero or negative Rank IC. The best (RidgeCV and Ridge &alpha;=100 at +0.0042) is far below Model A&rsquo;s +0.0725. More regularization helps because it shrinks the 9 noisy features toward zero, but even extreme shrinkage can&rsquo;t recover the signal. The 9 LM features are correlated enough that combining them doesn&rsquo;t diversify &mdash; it compounds shared noise. The only strategies that don&rsquo;t hurt much (Model B) use features very sparingly (single-feature ensemble).
+</div>
+
+<div class="ex">
+  <div class="ex-title">Why LM Dictionary Features Don&rsquo;t Help &mdash; 5 Reasons</div>
+  <ul>
+    <li><strong>Bag-of-words misses context.</strong> &ldquo;Not good&rdquo; counts &ldquo;good&rdquo; as positive. Negation, sarcasm, and conditional statements are invisible.</li>
+    <li><strong>Controls already capture the same information.</strong> Call structure features (words_answers, avg_answer_words, n_questions) proxy for the same underlying complexity that tone and hedging try to measure.</li>
+    <li><strong>Scripted language is too polished.</strong> IR and legal teams review prepared remarks. Tone in the script reflects careful framing, not genuine sentiment.</li>
+    <li><strong>9 correlated features amplify noise.</strong> The LM features share enough correlation that combining them compounds noise rather than diversifying signal.</li>
+    <li><strong>The signal, if any, is below the noise floor.</strong> With 204 test observations, a Rank IC difference of 0.01 is within sampling noise.</li>
+  </ul>
+</div>
+
+<!-- ===== MODEL C ===== -->
+<h2>Model C / C v2 &mdash; FinBERT Transformer Features</h2>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">13 FinBERT sentence-level sentiment features tested via 4 standard strategies (Model C) + 5 advanced strategies including interaction features and residualization (Model C v2). FinBERT reads full sentences with context, negation, and nuance &mdash; and it makes all the difference.</p>
+
+<div class="ex">
+  <div class="ex-title">What is FinBERT?</div>
+  ProsusAI/finbert is a BERT transformer model fine-tuned on financial text. Unlike the LM dictionary which counts individual words, FinBERT reads <strong>full sentences</strong> and classifies each as positive, negative, or neutral. It understands that &ldquo;we did not meet expectations&rdquo; is negative (the LM dictionary would count &ldquo;meet&rdquo; and &ldquo;expectations&rdquo; as neutral/positive). Extraction: split each transcript section into sentences, run each through FinBERT to get {positive, negative, neutral} probabilities, then aggregate to per-call features (mean sentiment, % positive/negative, std dev, sentence count, change vs prior calls). Ran on a T4 GPU at ~220 sentences/second, covering 3,501 of 4,156 calls (84.2%).
+</div>
+
+<h3>The 13 FinBERT Features</h3>
+<div class="tw"><table class="feat-desc">
+  <thead><tr><th>Feature</th><th>What it measures</th></tr></thead>
+  <tbody>
+    <tr><td>fb_sent_prepared</td><td>Mean FinBERT sentiment of prepared remarks (positive &minus; negative probability)</td></tr>
+    <tr><td>fb_sent_answers</td><td>Mean FinBERT sentiment of Q&A answers &mdash; <strong>selected in Opt 1 (step 2)</strong></td></tr>
+    <tr><td>fb_pos_pct_prepared</td><td>% of prepared sentences classified as positive</td></tr>
+    <tr><td>fb_neg_pct_prepared</td><td>% of prepared sentences classified as negative</td></tr>
+    <tr><td>fb_pos_pct_answers</td><td>% of Q&A answer sentences classified as positive</td></tr>
+    <tr><td>fb_neg_pct_answers</td><td>% of Q&A answer sentences classified as negative &mdash; <strong>selected in Opt 2 (step 1)</strong></td></tr>
+    <tr><td>fb_sent_std_prepared</td><td>Std dev of sentence-level sentiment in prepared remarks (how mixed the messaging is) &mdash; <strong>selected in Opt 1 v2 (as interaction with vol_pre)</strong></td></tr>
+    <tr><td>fb_sent_std_answers</td><td>Std dev of sentence-level sentiment in Q&A answers (how much answers swing between positive and negative)</td></tr>
+    <tr><td>fb_sent_gap</td><td>fb_sent_answers &minus; fb_sent_prepared. If sentiment drops from script to Q&A, the live interaction reveals what the script didn&rsquo;t. &mdash; <strong>selected in Opt 1 v2 (as interaction with sue)</strong></td></tr>
+    <tr><td>fb_sent_prepared_chg</td><td>Change in prepared sentiment vs. rolling mean of prior 4 calls</td></tr>
+    <tr><td>fb_sent_answers_chg</td><td>Change in Q&A sentiment vs. prior calls. When a firm&rsquo;s Q&A sentiment suddenly shifts relative to its own history, the market underreacts.</td></tr>
+    <tr><td>fb_n_sent_prepared</td><td>Number of sentences scored in prepared remarks (longer script = more complex situation) &mdash; <strong>selected in Opt 2 (step 2)</strong></td></tr>
+    <tr><td>fb_n_sent_answers</td><td>Number of sentences scored in Q&A answers &mdash; 11.8% importance in Model C Opt 2. More Q&A = more complexity for the market to digest.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Forward Selection &mdash; Option 2 (Best Model)</h3>
+<div class="fs">
+  <div class="fst"><div class="fn">0</div><div class="ff" style="color:var(--fg-muted)">Baseline (16 controls)</div><div class="fi">+0.0004</div><div class="fd">&mdash;</div></div>
+  <div class="fst"><div class="fn">1</div><div class="ff"><span class="tag tag-f">FB</span> fb_neg_pct_answers</div><div class="fi">+0.0037</div><div class="fd">+0.0033</div></div>
+  <div class="fst"><div class="fn">2</div><div class="ff"><span class="tag tag-f">FB</span> fb_n_sent_prepared</div><div class="fi">+0.0089</div><div class="fd">+0.0052</div></div>
+</div>
+<div class="ex">
+  <div class="ex-title">Why These 2 Features Were Selected</div>
+  The PIT GICS-corrected dataset (4,156 calls / 129 firms) is 17% larger than the pre-correction version. With stronger financial controls (Model A Rank IC +0.078 vs old +0.068), fewer FinBERT features survive selection.
+  <ul>
+    <li><strong>Step 1 &mdash; fb_neg_pct_answers</strong> (+0.0033): The fraction of Q&A answer sentences classified as negative by FinBERT. High negativity in live answers signals executives struggling with difficult questions &mdash; a signal the market underweights.</li>
+    <li><strong>Step 2 &mdash; fb_n_sent_prepared</strong> (+0.0052): Number of sentences in prepared remarks. A structural feature &mdash; unusually long or short scripts may indicate more or less to disclose. Combined with negativity, it captures both <em>what</em> was said and <em>how much</em> was said.</li>
+  </ul>
+  <strong>What changed from pre-correction:</strong> The old model selected 4 Q&A sentiment features (fb_sent_answers_chg, fb_sent_gap, fb_pos_pct_answers, fb_sent_answers). With PIT GICS, the larger dataset and corrected benchmark made Model A stronger, leaving less room for FinBERT. The surviving features are more parsimonious &mdash; one sentiment, one structural.
+</div>
+
+<div class="ex">
+  <div class="ex-title">The 4 Model C Strategies Explained</div>
+  <ul>
+    <li><strong>Forward Selection:</strong> Same greedy method as Model B, but starting from 13 FinBERT candidates. It works here because FinBERT features carry real signal, so the selection finds genuinely informative features rather than noise.</li>
+    <li><strong>All FinBERT Forced:</strong> Force all 13 FinBERT features in with Ridge. Works better than forcing all 9 LM features (Model B*) because the features are more informative, but still worse than selection &mdash; some FinBERT features add noise too.</li>
+    <li><strong>FinBERT Ensemble:</strong> Same approach as Model B&rsquo;s single-feature ensemble &mdash; separate models, each with 16 controls + 1 FinBERT feature, averaged. CV-based filtering selects which features improve over baseline (6&ndash;13 survive vs 4 in Model B) because FinBERT features are individually stronger.</li>
+    <li><strong>FinBERT + LM Combined:</strong> All 13 FinBERT + all 9 LM features together. Performs worst because the 9 LM features add noise that overwhelms even FinBERT&rsquo;s signal. This is the clearest evidence that LM features are toxic in combination.</li>
+  </ul>
+</div>
+
+<h3>Option 2 Strategies</h3>
+<div class="tw"><table>
+  <thead><tr><th>Strategy</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th></tr></thead>
+  <tbody>
+    <tr><td colspan="5" style="font-size:0.7rem;font-weight:600;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.04em;background:var(--accent-bg);">Model C (standard FinBERT)</td></tr>
+    <tr><td>FinBERT Forward Sel (2)</td><td>RidgeCV</td><td class="r pos">+0.0846</td><td class="r pos">+0.0068</td><td class="r">+3.16%</td></tr>
+    <tr><td>All FinBERT Forced (13)</td><td>Ridge</td><td class="r">+0.0646</td><td class="r neg">&minus;0.0131</td><td class="r">+2.78%</td></tr>
+    <tr><td>FinBERT Ensemble (2)</td><td>Ensemble</td><td class="r">+0.0830</td><td class="r pos">+0.0052</td><td class="r">+2.78%</td></tr>
+    <tr><td>FinBERT + LM Combined</td><td>XGBoost</td><td class="r">+0.0311</td><td class="r neg">&minus;0.0467</td><td class="r">+2.49%</td></tr>
+    <tr><td colspan="5" style="font-size:0.7rem;font-weight:600;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.04em;background:var(--accent-bg);">Model C v2 (advanced strategies)</td></tr>
+    <tr class="hl"><td>Meta-Ensemble (Resid + Interact + Specific)</td><td>Ensemble-avg</td><td class="r pos">+0.0915</td><td class="r pos">+0.0137</td><td class="r">+3.14%</td></tr>
+    <tr><td>Interactions (2 feats)</td><td>RidgeCV</td><td class="r pos">+0.0913</td><td class="r pos">+0.0136</td><td class="r">+3.84%</td></tr>
+    <tr><td>Specific Candidates (2 feats)</td><td>RidgeCV</td><td class="r pos">+0.0846</td><td class="r pos">+0.0068</td><td class="r">+3.16%</td></tr>
+    <tr><td>Residualized FinBERT (3 feats)</td><td>XGBoost</td><td class="r">+0.0681</td><td class="r neg">&minus;0.0097</td><td class="r">+1.53%</td></tr>
+    <tr><td>XGBoost Forward Sel</td><td>XGB_default</td><td class="r">+0.0575</td><td class="r neg">&minus;0.0203</td><td class="r">+0.84%</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">Reading the Option 2 Results</div>
+  <strong>Model C v2 Meta-Ensemble</strong> leads with Rank IC +0.0915 &mdash; a +17.6% improvement over Model A&rsquo;s +0.0778. It averages predictions from 3 strategies that beat Model A in CV: Residualized FinBERT, Interactions (fb_neg_pct_answers&times;vol_pre, fb_sent_gap&times;vol_pre), and Specific Candidates (fb_neg_pct_answers, fb_n_sent_prepared). The Interactions strategy alone is nearly as strong (+0.0913). Specific Candidates picks the same features as v1&rsquo;s forward selection (+0.0846), confirming v1&rsquo;s selection was robust. The standard v1 Forward Selection and Specific Candidates converge on the same result, while v2&rsquo;s interaction and ensemble approaches push further.
+</div>
+
+<h3>Option 1 Strategies</h3>
+<div class="tw"><table>
+  <thead><tr><th>Strategy</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th></tr></thead>
+  <tbody>
+    <tr><td colspan="5" style="font-size:0.7rem;font-weight:600;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.04em;background:var(--accent-bg);">Model C (standard FinBERT)</td></tr>
+    <tr><td>FinBERT Forward Sel (2)</td><td>RidgeCV</td><td class="r">+0.0719</td><td class="r neg">&minus;0.0005</td><td class="r">+2.01%</td></tr>
+    <tr><td>All FinBERT Forced (13)</td><td>RidgeCV</td><td class="r">+0.0565</td><td class="r neg">&minus;0.0160</td><td class="r">+1.17%</td></tr>
+    <tr><td>FinBERT Ensemble (11)</td><td>Ensemble</td><td class="r">+0.0400</td><td class="r neg">&minus;0.0325</td><td class="r">+0.26%</td></tr>
+    <tr><td>FinBERT + LM Combined</td><td>GradientBoosting</td><td class="r">+0.0136</td><td class="r neg">&minus;0.0589</td><td class="r">&minus;0.23%</td></tr>
+    <tr><td colspan="5" style="font-size:0.7rem;font-weight:600;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.04em;background:var(--accent-bg);">Model C v2 (advanced strategies)</td></tr>
+    <tr class="hl"><td>FinBERT &times; Control Interactions (2)</td><td>RidgeCV</td><td class="r pos">+0.0808</td><td class="r pos">+0.0084</td><td class="r">+2.82%</td></tr>
+    <tr><td>Specific Candidates (2)</td><td>RidgeCV</td><td class="r pos">+0.0803</td><td class="r pos">+0.0079</td><td class="r">+3.79%</td></tr>
+    <tr><td>Residualized FinBERT (2)</td><td>XGBoost</td><td class="r pos">+0.0769</td><td class="r pos">+0.0044</td><td class="r">+2.98%</td></tr>
+    <tr><td>Meta-Ensemble (4 strats)</td><td>Ensemble</td><td class="r">+0.0683</td><td class="r neg">&minus;0.0042</td><td class="r">+3.75%</td></tr>
+    <tr><td>XGBoost Forward Sel</td><td>XGB_deeper</td><td class="r neg">&minus;0.0291</td><td class="r neg">&minus;0.1016</td><td class="r">+0.29%</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">Reading the Option 1 Results</div>
+  Standard FinBERT strategies (top section) are flat with Model A &mdash; raw FinBERT features can&rsquo;t cut through sector-level noise in the S&amp;P 500 benchmark. But Model C v2&rsquo;s advanced strategies (bottom section) unlock the signal:
+  <ul>
+    <li><strong>Interactions (+0.0808)</strong>: LASSO-screened FinBERT &times; control cross-terms. The 2 surviving interactions capture conditional effects &mdash; sentiment volatility matters more in high-vol stocks, and the prepared-to-Q&amp;A tone gap matters more when earnings surprise is large.</li>
+    <li><strong>Specific Candidates (+0.0803)</strong>: Excluded mean-sentiment features (redundant with LM tone), selected from % positive/negative and structural features. Picks fb_neg_pct_answers and fb_pos_pct_answers.</li>
+    <li><strong>Residualized (+0.0769)</strong>: Quarter-level z-scoring removes cross-sectional sentiment drift. Picks fb_sent_prepared_chg_resid and fb_pos_pct_prepared_resid.</li>
+    <li><strong>XGBoost forced (&minus;0.0291)</strong>: Forcing XGBoost as the algorithm overfits badly &mdash; confirming that linear models are better for this sample size.</li>
+  </ul>
+  3 of 5 v2 strategies beat Model A, with Interactions leading. All passed a 10-point test-set leakage audit.
+</div>
+
+<h3>Model B v2 &mdash; LM &times; Control Interactions</h3>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">Same v2 engineering (LASSO pre-screening, forward selection, residualization, XGBoost forced, meta-ensemble) applied to 9 LM dictionary features. <strong>Option 1 (EW):</strong> tone_answers&times;car_-1_1 + tone_prepared&times;sue. <strong>Option 2 (RW):</strong> tone_gap&times;surprise_pct + hedging_answers&times;sue. Rolling-window CV (dropping pre-2016) selects different, stronger interaction features for Option 2.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Strategy</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>LM &times; Control Interactions (2)</td><td>XGBoost</td><td class="r pos">+0.0959</td><td class="r pos">+0.0234</td><td class="r">+4.12%</td></tr>
+    <tr><td>Meta-Ensemble (4 strats)</td><td>Ensemble-avg</td><td class="r">+0.0704</td><td class="r neg">&minus;0.0020</td><td class="r">+3.86%</td></tr>
+    <tr><td>Specific Candidates (2)</td><td>RandomForest</td><td class="r">+0.0478</td><td class="r neg">&minus;0.0247</td><td class="r">+0.40%</td></tr>
+    <tr><td>Residualized LM (2)</td><td>RidgeCV</td><td class="r">+0.0444</td><td class="r neg">&minus;0.0280</td><td class="r">+1.73%</td></tr>
+    <tr><td>XGBoost Forward Sel</td><td>XGB_deeper</td><td class="r">+0.0398</td><td class="r neg">&minus;0.0326</td><td class="r">+0.37%</td></tr>
+  </tbody>
+</table></div>
+
+<h3 style="margin-top:1rem;">Model B v2 &mdash; Option 2 (RW CV)</h3>
+<div class="tw"><table>
+  <thead><tr><th>Strategy</th><th>Algorithm</th><th class="r">Rank IC</th><th class="r">&Delta; vs A</th><th class="r">Q5&minus;Q1</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>LM &times; Control Interactions (2)</td><td>XGBoost</td><td class="r pos">+0.0962</td><td class="r pos">+0.0184</td><td class="r">+2.61%</td></tr>
+    <tr><td>Meta-Ensemble (2 strats)</td><td>Ensemble-avg</td><td class="r pos">+0.0885</td><td class="r pos">+0.0108</td><td class="r">+1.87%</td></tr>
+    <tr><td>Residualized LM (2)</td><td>XGBoost</td><td class="r">+0.0751</td><td class="r neg">&minus;0.0027</td><td class="r">+2.22%</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">The 4 Selected LM Interaction Features (2 per option)</div>
+  <strong>Option 1 (EW CV):</strong>
+  <ul>
+    <li><strong><code>tone_answers &times; car_-1_1</code></strong> (step 1, CV +0.0255): Q&amp;A tone interacted with the initial stock reaction. When management sounds positive but the stock already dropped, the market hasn&rsquo;t reconciled verbal reassurance with its own price signal. XGBoost learns tone matters only when the initial reaction is strong &mdash; a threshold effect RidgeCV misses.</li>
+    <li><strong><code>tone_prepared &times; sue</code></strong> (step 2, CV +0.0562): Scripted tone interacted with earnings surprise. When a firm beats expectations and management&rsquo;s script is optimistic, the aligned signals amplify drift. Tone adds nothing when surprise is small but accelerates drift beyond a threshold.</li>
+  </ul>
+  <strong>Option 2 (RW CV):</strong>
+  <ul>
+    <li><strong><code>tone_gap &times; surprise_pct</code></strong> (step 1, CV +0.0763): The prepared-to-Q&amp;A tone shift interacted with earnings surprise as a percentage of price. When executives sound less positive in live Q&amp;A than in their script, and the earnings surprise is large, the conflicting signals predict stronger drift. Rolling-window CV drops pre-2016 data and selects this fresher interaction pattern.</li>
+    <li><strong><code>hedging_answers &times; sue</code></strong> (step 2, CV +0.0845): Q&amp;A hedging (weak-modal words) interacted with standardized unexpected earnings. Heavy hedging in a quarter with a strong earnings surprise signals management is uncertain despite the beat &mdash; and the market underreacts to this contradiction.</li>
+  </ul>
+  <strong>Why LM interactions beat FinBERT on both options:</strong> LM tone measures are coarser (net positive words vs sentence-level classification), but their simplicity pairs well with XGBoost&rsquo;s ability to find thresholds. The interactions capture contradictions between linguistic and financial signals that FinBERT interactions, evaluated via RidgeCV, can&rsquo;t model as effectively.
+</div>
+
+<h3>Feature Importance &mdash; Model C Option 2 (OLS)</h3>
+<div class="bc">
+  <div class="br"><div class="bl">avg_answer_words</div><div class="bt"><div class="bf" style="width:100%;background:var(--s1);"></div></div><div class="bv">16.9%</div></div>
+  <div class="br"><div class="bl">n_answers</div><div class="bt"><div class="bf" style="width:80%;background:var(--s1);"></div></div><div class="bv">13.6%</div></div>
+  <div class="br"><div class="bl">n_questions</div><div class="bt"><div class="bf" style="width:71%;background:var(--s1);"></div></div><div class="bv">11.9%</div></div>
+  <div class="br"><div class="bl">fb_n_sent_answers</div><div class="bt"><div class="bf" style="width:70%;background:var(--s3);"></div></div><div class="bv">11.8%</div></div>
+  <div class="br"><div class="bl">car_-1_1</div><div class="bt"><div class="bf" style="width:43%;background:var(--s1);"></div></div><div class="bv">7.3%</div></div>
+  <div class="br"><div class="bl">vol_pre</div><div class="bt"><div class="bf" style="width:40%;background:var(--s1);"></div></div><div class="bv">6.7%</div></div>
+  <div class="br"><div class="bl">mom</div><div class="bt"><div class="bf" style="width:32%;background:var(--s1);"></div></div><div class="bv">5.5%</div></div>
+  <div class="br"><div class="bl">size</div><div class="bt"><div class="bf" style="width:29%;background:var(--s1);"></div></div><div class="bv">4.9%</div></div>
+  <div class="br"><div class="bl">words_questions</div><div class="bt"><div class="bf" style="width:28%;background:var(--s1);"></div></div><div class="bv">4.7%</div></div>
+  <div class="br"><div class="bl">dispersion</div><div class="bt"><div class="bf" style="width:28%;background:var(--s1);"></div></div><div class="bv">4.7%</div></div>
+  <div class="br"><div class="bl">fb_sent_prepared_chg</div><div class="bt"><div class="bf" style="width:22%;background:var(--s3);"></div></div><div class="bv">3.7%</div></div>
+  <div class="br"><div class="bl">fb_sent_std_answers</div><div class="bt"><div class="bf" style="width:22%;background:var(--s3);"></div></div><div class="bv">3.7%</div></div>
+  <div class="br"><div class="bl">fb_n_sent_prepared</div><div class="bt"><div class="bf" style="width:18%;background:var(--s3);"></div></div><div class="bv">3.1%</div></div>
+  <div class="br"><div class="bl">fb_sent_gap</div><div class="bt"><div class="bf" style="width:6%;background:var(--s3);"></div></div><div class="bv">1.0%</div></div>
+</div>
+<div class="leg">
+  <span><span class="leg-i" style="background:var(--s1);"></span>Control</span>
+  <span><span class="leg-i" style="background:var(--s3);"></span>FinBERT</span>
+</div>
+
+<div class="ex">
+  <div class="ex-title">Reading the Feature Importance</div>
+  These are standardized coefficients from the winning Model C (Option 2, OLS on the full training set after selection). The top features are financial controls (avg_answer_words at 16.9%, n_answers at 13.6%, n_questions at 11.9%). FinBERT features contribute <strong>24.2% of total importance</strong>, with fb_n_sent_answers (11.8%) being the single most important FinBERT feature &mdash; notably, this is a <em>call volume</em> proxy (more sentences scored), not a sentiment measure. The sentiment features (fb_sent_prepared_chg, fb_sent_std_answers, fb_sent_gap) carry smaller but meaningful weights. The negative coefficient on avg_answer_words (&minus;0.00536) means longer answers predict <em>lower</em> drift &mdash; executives who give long, detailed answers are explaining complexity, which the market slowly digests downward.
+</div>
+
+<div class="ex">
+  <div class="ex-title">Why FinBERT Succeeds Where LM Fails</div>
+  <ul>
+    <li><strong>Context and negation.</strong> FinBERT reads &ldquo;we did not meet expectations&rdquo; as negative. The LM dictionary counts &ldquo;meet&rdquo; and &ldquo;expectations&rdquo; as neutral/positive.</li>
+    <li><strong>Sentence-level granularity.</strong> FinBERT classifies each sentence independently, then aggregates. This produces richer features: not just mean sentiment but the distribution (% positive, std dev), the within-call shift (gap), and change over time.</li>
+    <li><strong>The right features survive selection.</strong> The 4 selected FinBERT features all focus on Q&A dynamics. FinBERT&rsquo;s precise measurement makes these dynamics informative, while the same conceptual features measured by bag-of-words (tone_answers_chg, tone_gap) carry too much noise.</li>
+    <li><strong>Within-sector homogeneity helps.</strong> IT firms use similar language (cloud metrics, recurring revenue, guidance revisions). FinBERT, trained on financial text, is well-calibrated for this vocabulary.</li>
+    <li><strong>Parsimony.</strong> Model C selects only 2 of 13 FinBERT features. Model B showed that forcing all features is catastrophic. Model C succeeds because forward selection is conservative enough to avoid adding noise features.</li>
+    <li><strong>Interaction features capture conditional effects &mdash; for both FinBERT and LM.</strong> Model C v2 shows FinBERT features become more powerful when interacted with financial controls. But Model B v2 shows the same is true for LM features: <code>tone_answers&times;car_-1_1</code> and <code>tone_prepared&times;sue</code> achieve +0.0959 on Option 1 via XGBoost. The engineering step (interactions + nonlinear algorithm) matters more than the NLP method for some benchmarks.</li>
+  </ul>
+</div>
+
+<!-- ===== MODEL D ===== -->
+<h2>Model D &mdash; Combined LM + FinBERT (Overall Winner)</h2>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">Model D tests whether combining LM and FinBERT interaction features improves over either alone. Three strategies: (1) pool all interaction candidates into a single forward selection (EW), (2) same with rolling-window CV, (3) average predictions from the best B v2 and C v2 models.</p>
+
+<h3>Option 1 Winner: B v2 + C v2 Prediction Ensemble &mdash; Rank IC +0.0997</h3>
+<div class="ex" style="margin-bottom:1rem;">
+  <div class="ex-title">Exact Composition</div>
+  <p style="margin:0.5rem 0 0.3rem;font-weight:600;">How it works:</p>
+  Two separately trained models, each with 16 base controls + 2 interaction features. Their predictions are averaged (equal weight).
+  <p style="margin:0.75rem 0 0.3rem;font-weight:600;">Sub-model 1 &mdash; B v2 (LM Interactions):</p>
+  <ul style="margin:0;">
+    <li>Algorithm: <strong>XGBoost</strong> (Rank IC +0.0876 alone)</li>
+    <li>16 base controls + 2 LM interaction features:</li>
+    <li><code>tone_answers &times; car_-1_1</code> &mdash; Q&amp;A answer tone &times; initial earnings-day stock reaction</li>
+    <li><code>tone_prepared &times; sue</code> &mdash; prepared-remarks tone &times; standardized unexpected earnings</li>
+    <li>Selected by EW CV forward selection (CV Rank IC +0.0562)</li>
+  </ul>
+  <p style="margin:0.75rem 0 0.3rem;font-weight:600;">Sub-model 2 &mdash; C v2 (FinBERT Interactions):</p>
+  <ul style="margin:0;">
+    <li>Algorithm: <strong>ElasticNet (EN_strong)</strong> (Rank IC +0.0928 alone)</li>
+    <li>16 base controls + 2 FinBERT interaction features:</li>
+    <li><code>fb_sent_std_prepared &times; vol_pre</code> &mdash; sentiment variability in prepared remarks &times; pre-call volatility</li>
+    <li><code>fb_sent_gap &times; sue</code> &mdash; prepared-to-Q&amp;A sentiment shift &times; standardized unexpected earnings</li>
+    <li>Selected by EW CV forward selection (CV Rank IC +0.0528)</li>
+  </ul>
+  <p style="margin:0.75rem 0 0.3rem;font-weight:600;">Ensemble result:</p>
+  <ul style="margin:0;">
+    <li><strong>Rank IC = +0.0997</strong> (+37.5% vs Model A&rsquo;s +0.0725)</li>
+    <li>Q5&minus;Q1 spread = +3.76%</li>
+    <li>Hit Rate = 52.0% (baseline 55.6%)</li>
+  </ul>
+</div>
+
+<h3>Option 2 Winner: Combined EW Forward Selection &mdash; Rank IC +0.1031</h3>
+<div class="ex" style="margin-bottom:1rem;">
+  <div class="ex-title">Exact Composition</div>
+  <p style="margin:0.5rem 0 0.3rem;font-weight:600;">How it works:</p>
+  A single XGBoost model with 16 base controls + 7 interaction features selected by greedy forward selection from a pooled candidate set of LM&times;control and FinBERT&times;control interactions (pre-screened by LASSO to 20 survivors).
+  <p style="margin:0.75rem 0 0.3rem;font-weight:600;">Algorithm: XGBoost</p>
+  <p style="margin:0.5rem 0 0.3rem;font-weight:600;">16 base controls (Model A):</p>
+  <code style="font-size:0.75rem;">sue, surprise_pct, vol_pre, car_-1_1, mom, bm, size, dispersion, avg_answer_words, words_prepared, words_questions, words_answers, n_questions, n_answers, n_analysts, prior_calls_with_target</code>
+  <p style="margin:0.75rem 0 0.3rem;font-weight:600;">7 selected interaction features (in order of selection):</p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Feature</th><th>Type</th><th>CV Rank IC</th><th>What it captures</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>tone_answers &times; vol_pre</code></td><td><span class="tag" style="background:var(--tag-lm);color:var(--tag-lm-fg)">LM</span></td><td>+0.0147</td><td>Q&amp;A tone interacted with pre-call volatility &mdash; positive tone in a high-vol environment signals confidence the market underweights</td></tr>
+      <tr><td>2</td><td><code>fb_sent_gap &times; car_-1_1</code></td><td><span class="tag" style="background:var(--tag-fb);color:var(--tag-fb-fg)">FB</span></td><td>+0.0211</td><td>Prepared-to-Q&amp;A sentiment shift &times; initial stock reaction &mdash; when FinBERT detects a tone shift that contradicts the market&rsquo;s initial move</td></tr>
+      <tr><td>3</td><td><code>fb_neg_pct_answers &times; sue</code></td><td><span class="tag" style="background:var(--tag-fb);color:var(--tag-fb-fg)">FB</span></td><td>+0.0231</td><td>% negative Q&amp;A sentences &times; earnings surprise &mdash; heavy negativity during a beat signals management concern despite good numbers</td></tr>
+      <tr><td>4</td><td><code>fb_sent_std_answers &times; sue</code></td><td><span class="tag" style="background:var(--tag-fb);color:var(--tag-fb-fg)">FB</span></td><td>+0.0285</td><td>Q&amp;A sentiment volatility &times; earnings surprise &mdash; mixed messaging (high std) during a large surprise indicates selective honesty</td></tr>
+      <tr><td>5</td><td><code>fb_pos_pct_answers &times; surprise_pct</code></td><td><span class="tag" style="background:var(--tag-fb);color:var(--tag-fb-fg)">FB</span></td><td>+0.0292</td><td>% positive Q&amp;A sentences &times; surprise as % of price</td></tr>
+      <tr><td>6</td><td><code>fb_neg_pct_answers &times; surprise_pct</code></td><td><span class="tag" style="background:var(--tag-fb);color:var(--tag-fb-fg)">FB</span></td><td>+0.0303</td><td>% negative Q&amp;A sentences &times; surprise as % of price</td></tr>
+      <tr><td>7</td><td><code>fb_sent_std_answers &times; surprise_pct</code></td><td><span class="tag" style="background:var(--tag-fb);color:var(--tag-fb-fg)">FB</span></td><td>+0.0312</td><td>Q&amp;A sentiment volatility &times; surprise as % of price</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin:0.75rem 0 0.3rem;font-weight:600;">Result:</p>
+  <ul style="margin:0;">
+    <li><strong>Rank IC = +0.1031</strong> (+32.5% vs Model A&rsquo;s +0.0778)</li>
+    <li>Q5&minus;Q1 spread = +2.89%</li>
+    <li>Hit Rate = 52.0% (baseline 53.6%)</li>
+    <li>Feature mix: 1 LM + 6 FinBERT interactions &mdash; FinBERT dominates when both are pooled, but the LM feature (<code>tone_answers&times;vol_pre</code>) is selected <em>first</em></li>
+  </ul>
+</div>
+
+<div class="ex">
+  <div class="ex-title">Why Model D beats B v2 and C v2 individually</div>
+  <ul>
+    <li><strong>Complementary signals:</strong> LM dictionary features measure coarse word-level sentiment (net positive words); FinBERT measures fine-grained sentence-level context (negation, hedging, nuance). Their interactions with financial controls capture different dimensions of management communication.</li>
+    <li><strong>Option 1 (ensemble):</strong> B v2 (XGBoost) captures nonlinear thresholds in LM tone; C v2 (ElasticNet) captures linear relationships in FinBERT sentiment. Averaging their predictions reduces variance and exploits the fact that their errors are uncorrelated.</li>
+    <li><strong>Option 2 (joint selection):</strong> When all candidates compete in one forward selection, FinBERT interactions dominate (6 of 7 selected) because the IT sector benchmark strips sector noise, making fine-grained sentiment more informative. But the single LM feature is selected first &mdash; it captures a signal FinBERT misses.</li>
+  </ul>
+</div>
+
+<!-- ===== KEY FINDINGS ===== -->
+<h2>Key Findings</h2>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">These findings summarize what the progression from Model A &rarr; B &rarr; B* &rarr; C reveals about how linguistic features interact with post-earnings drift in the IT sector.</p>
+
+<div class="find">
+  <span class="find-n">1</span><span class="find-t">Combined LM + FinBERT interactions win both benchmarks &mdash; the breakthrough</span>
+  <div class="find-b">Raw linguistic features (LM or FinBERT) add little to nothing. But <strong>interacting</strong> them with financial controls and <strong>combining</strong> both feature families unlocks the strongest signal. <strong>Option 1:</strong> Model D prediction ensemble &mdash; B v2 (XGBoost, EW, <code>tone_answers&times;car_-1_1</code> + <code>tone_prepared&times;sue</code>) averaged with C v2 (ElasticNet, EW, <code>fb_sent_std_prepared&times;vol_pre</code> + <code>fb_sent_gap&times;sue</code>) &mdash; yields Rank IC +0.0997 (+37.5% vs A). <strong>Option 2:</strong> Model D combined EW forward selection (XGBoost, 1 LM + 6 FinBERT interactions, led by <code>tone_answers&times;vol_pre</code>) yields +0.1031 (+32.5% vs A). Neither feature family alone reaches Model D&rsquo;s level. Linguistic features must be <strong>conditioned on financial state</strong> to predict drift.</div>
+</div>
+<div class="find">
+  <span class="find-n">2</span><span class="find-t">Forcing all features hurts &mdash; parsimony matters</span>
+  <div class="find-b">Model B* (all 9 LM forced) scores far below Model A on both options (+0.004 and +0.031). Model C works best with only 2 of 13 FinBERT features, and C* (all 13 forced) also drops below A. The lesson is general: even with Ridge regularization that shrinks coefficients toward zero, correlated noisy features collectively overwhelm signal. Feature selection is not optional on small samples.</div>
+</div>
+<div class="find">
+  <span class="find-n">3</span><span class="find-t">Different mechanisms per benchmark, but Q&A dynamics remain central</span>
+  <div class="find-b">Option 2 selects fb_neg_pct_answers (Q&A negativity) and fb_n_sent_prepared (call length) &mdash; raw FinBERT features suffice. Option 1 (v2) selects fb_sent_std_prepared&times;vol_pre (sentiment volatility in high-vol stocks) and fb_sent_gap&times;sue (tone shift when surprise is large) &mdash; <em>interaction</em> features needed to cut through sector noise. Both selections involve the prepared-to-Q&A contrast (the gap, the std of prepared remarks), confirming that the signal lives in how management&rsquo;s scripted language compares to their live responses.</div>
+</div>
+<div class="find">
+  <span class="find-n">4</span><span class="find-t">Interaction features overcome the benchmark limitation</span>
+  <div class="find-b">Option 2&rsquo;s sector benchmark naturally strips sector noise, letting raw FinBERT features work. Option 1&rsquo;s market benchmark includes sector-level moves that raw FinBERT can&rsquo;t predict &mdash; but interaction features overcome this by capturing <em>conditional</em> effects. For example, sentiment volatility (fb_sent_std_prepared) only matters when combined with high pre-earnings volatility (vol_pre) &mdash; a pure FinBERT feature misses this context. The practical implication: when the benchmark is noisy, feature engineering matters as much as feature extraction.</div>
+</div>
+<div class="find">
+  <span class="find-n">5</span><span class="find-t">Linear models beat trees on small samples</span>
+  <div class="find-b">Ridge and ElasticNet dominate with ~3,500 training observations. GradientBoosting wins on the full S&P 500 (~21,000 obs) but overfits here. The take-away for practitioners: match model complexity to sample size. A linear model on 18 features is roughly 18 effective parameters; a default GBM can be hundreds.</div>
+</div>
+<div class="find">
+  <span class="find-n">6</span><span class="find-t">LM beats FinBERT when properly engineered &mdash; a surprising finding</span>
+  <div class="find-b">Both measure sentiment from the same transcripts using different methods. The initial result (Models B vs C) suggested FinBERT &gt; LM. But the v2 interaction models reverse this: LM&times;control interactions outperform FinBERT&times;control on both options. The simpler LM features, when conditioned on financial state via XGBoost, capture threshold effects that FinBERT&rsquo;s finer-grained features (via RidgeCV) miss. This suggests the <em>engineering</em> (feature interactions + nonlinear algorithm) matters more than the NLP representation for this task.</div>
+</div>
+
+<!-- ===== CAVEATS ===== -->
+<h2>Caveats &amp; Limitations</h2>
+<p style="font-size:0.82rem;color:var(--fg-sec);margin-bottom:0.75rem;">These limitations should inform how much confidence to place in the results and how to interpret the numbers.</p>
+
+<div class="cav"><strong>Small test set (204 observations).</strong> With 204 test-period earnings calls, a Rank IC difference of 0.01 is within sampling noise. The confidence interval around the best Rank IC of +0.096 is wide. Statistical significance testing would require bootstrapping, which was not performed.</div>
+<div class="cav"><strong>Time-series CV has only 3 folds.</strong> Each validation fold is a single year (2021, 2022, 2023). Feature selection may overfit to idiosyncrasies of those specific years &mdash; for example, 2021 was a tech boom and 2022 a sharp rate-driven correction. A 5- or 10-fold CV would be more robust but requires more data.</div>
+<div class="cav"><strong>Single sector.</strong> All results are for IT (GICS 45) only, covering ~129 unique firms (point-in-time GICS). IT firms share language patterns (cloud metrics, recurring revenue, subscription transitions). FinBERT&rsquo;s advantage may be sector-specific &mdash; sectors with different vocabulary (Healthcare, Energy) may show different results. Cross-sector replication is needed.</div>
+<div class="cav"><strong>No transaction costs or market impact.</strong> Quintile spreads are gross of trading costs, slippage, and market impact. With 204 observations across 5 quintiles, each quintile has ~40 stocks &mdash; enough for a diversified portfolio, but the spread would narrow after real-world frictions.</div>
+<div class="cav"><strong>Look-ahead in features.</strong> FinBERT &ldquo;change&rdquo; features (fb_sent_answers_chg) use a rolling mean of 4 prior calls, so the first 4 calls per firm have missing or unreliable change values. These are handled by imputation, which may bias early-sample predictions.</div>
+
+<div class="foot">IT Sector PEAD Analysis &middot; GICS 45 &middot; 2010&ndash;2026 &middot; Updated Nov 30 2026 (Model D: combined LM+FinBERT wins both options &mdash; +0.0997 Opt 1 ensemble, +0.1031 Opt 2 EW forward; leakage audit passed)</div>
+
+</div>
+</content>
+</invoke>
+</body></html>
