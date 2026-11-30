@@ -3,7 +3,7 @@
 29,799 events, 63 quarters (2011Q1 to 2026Q3). Standardised within the calendar quarter of Day 0; winsor 1%/99%; tone flags use the bottom / top 33% of the quarter.
 
 - Text version matches the event's transcript: 29,758 (99.86%); the other 41 events have no text measures.
-- FinBERT legs: none available (`la finbert` not run); C, C_alone and the FinBERT interactions cannot run.
+- FinBERT legs: `prosus` (one `features_finbert_<name>` table each; C and C_alone run per leg).
 - `tone_resid` / `finbert_tone_resid`: model stage (fitted inside each training window).
 
 ## Columns
@@ -57,6 +57,15 @@
 | controls_std | guidance_change_missing | flag | 0.0% | 0.759 | 0.428 | 0.000 | 1.000 |
 | controls_std | net_revisions_missing | flag | 0.0% | 0.001 | 0.028 | 0.000 | 1.000 |
 | controls_std | forecast_range_missing | flag | 0.0% | 0.001 | 0.028 | 0.000 | 1.000 |
+| features_finbert_prosus | finbert_tone_prepared | winsor_z | 0.1% | -0.000 | 0.999 | -3.402 | 2.340 |
+| features_finbert_prosus | finbert_tone_answers | winsor_z | 0.7% | 0.000 | 0.999 | -2.533 | 2.949 |
+| features_finbert_prosus | finbert_tone_gap | winsor_z | 0.7% | 0.000 | 0.999 | -2.363 | 3.676 |
+| features_finbert_prosus | beat_neg_finbert | interaction | 1.2% | 0.214 | 0.410 | 0.000 | 1.000 |
+| features_finbert_prosus | miss_pos_finbert | interaction | 1.2% | 0.043 | 0.203 | 0.000 | 1.000 |
+| features_finbert_prosus | sue_x_finbert_prepared | interaction | 0.6% | 0.017 | 0.083 | -0.246 | 0.249 |
+| features_finbert_prosus | sue_x_finbert_answers | interaction | 1.2% | 0.012 | 0.083 | -0.249 | 0.247 |
+| features_finbert_prosus | sue_x_finbert_gap | interaction | 1.2% | -0.011 | 0.084 | -0.248 | 0.247 |
+| features_finbert_prosus | guidance_change_x_finbert_gap | interaction | 0.7% | -0.010 | 0.110 | -0.500 | 0.500 |
 
 ## Missing text measures by year (%)
 

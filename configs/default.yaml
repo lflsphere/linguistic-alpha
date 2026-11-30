@@ -132,7 +132,8 @@ features:
       prosus:                   # Financial PhraseBank fine-tune (Araci 2019)
         model: ProsusAI/finbert
         revision: 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031
-      tone:                     # analyst-report sentences (Huang, Wang & Yang 2023)
+      tone:                     # analyst-report sentences (Huang, Wang & Yang 2023); further work:
+                                # not scored yet, so not in features.build.finbert_sources
         model: yiyanghkust/finbert-tone
         revision: 4921590d3c0c3832c0efea24c8381ce0bda7844b
     max_length: 128             # tokens per sentence (longer sentences truncated)
@@ -148,8 +149,8 @@ features:
     text_source: data/features_text_full.csv
     finbert_sources:            # one FinBERT leg per entry (la finbert output); a missing file is
                                 # skipped, and C / C_alone do not run for it
-      prosus: data/processed/finbert_scores_prosus.parquet
-      tone: data/processed/finbert_scores_tone.parquet
+      prosus: data/processed/finbert_scores_prosus.parquet   # scored on Colab (Tesla T4), 2026-11-30
+      # tone: data/processed/finbert_scores_tone.parquet     # further work: not scored yet
     winsor: [0.01, 0.99]        # within the calendar quarter of Day 0
     tone_flag_quantile: 0.333   # beat_neg_tone / miss_pos_tone: whole-call tone in the bottom /
                                 # top third of its quarter (PROPOSED, needs team sign-off)

@@ -404,6 +404,11 @@ ranks), so they use no future data and need no training-window fit, except where
     nested). `la backtest` adds `L_finbert@<name>` = C_alone@<name> − A.
   - The float16 check (ProsusAI, 23k sentences): a sentence's tone moved by 0.0002 on
     average and 0.008 at most against float32.
+  - **Status (2026-11-30):** `prosus` was scored on Colab (Tesla T4). It covers 99.9% of
+    events' prepared remarks and 99.3% of their answers. Its Spearman correlation with
+    dictionary tone is 0.72 (prepared) and 0.67 (answers). On 500 calls also scored locally
+    (MPS), the tone agrees to within 0.00024. `tone` is further work: not scored yet, so it is
+    left out of `features.build.finbert_sources`.
 - **Scoring:** each sentence of at least 4 words, truncated at 128 tokens.
   `finbert_tone_{prepared,answers}` = mean P(positive) − P(negative). Also kept: the sentence
   count and the shares of positive and negative sentences. `la features` builds
