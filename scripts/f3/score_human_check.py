@@ -90,13 +90,14 @@ def agreement(h: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def main(model, xlsx=None):
+def main(model, xlsx=None, assignment=None):
     f = G.OUT / f"human_check_with_judge_{model}.csv"
     m = pd.read_csv(f, dtype={"pair_id": str})
     hh = pd.DataFrame()
     if xlsx:
-        hh = agreement(read_sheets(xlsx))
-        m = from_xlsx(m, xlsx)
+        assignment = assignment or (G.OUT / "human_check_review_assignment.csv")
+        hh = agreement(read_sheets(xlsx, assignment))
+        m = from_xlsx(m, xlsx, assignment)
     n_done = {t: int(pd.to_numeric(m[f"{t}_human"], errors="coerce").isin([0, 1]).sum()) for t in G.TARGETS}
     print("human labels filled:", n_done, "of", len(m))
     if not any(n_done.values()):
@@ -110,5 +111,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=J.DEFAULT_MODEL)
     ap.add_argument("--xlsx", help="filled review workbook from make_review_xlsx.py")
+    ap.add_argument("--assignment", help="primary/overlap map (default: human_check_review_assignment.csv)")
     a = ap.parse_args()
-    main(a.model, a.xlsx)
+    main(a.model, a.xlsx, a.assignment)

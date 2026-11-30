@@ -99,6 +99,38 @@ It is not yet a human check.
     and 3/7. This fits the prompt being A's rulebook, so the human pass should settle these rows before the
     judge's score against B is read as independent.
 
+### Human check (2026-11-29): 27 pairs, 4 reviewers
+The workbook came from `scripts/f3/make_review_xlsx.py`. It was blind (no A, B or judge labels, no row type),
+and each reviewer labelled 6–7 pairs of their own plus 3 overlap pairs. The filled file sits outside the
+repo (`../evasiveness/human_check_review_completed.xlsx`, because it holds transcript text).
+`score_human_check.py --xlsx` → `human_check_scores_claude-haiku-5-5.csv`. All 27 pairs were labelled: 7
+evasive and 2 non_answer. Both non_answer positives are A/B disagreement rows, so the non_answer figures
+rest on 2 positives.
+
+| vs human | evasive: agree / 27 (κ) | non_answer: agree / 27 (κ) | evasive, 7 disagreements | evasive, 20 random |
+|---|---|---|---|---|
+| A | 23 (0.53): 4 misses | 23 (0.26): 3 false flags | 4/7 | 19/20 |
+| B | 24 (0.72) | **26 (0.78)** | 5/7 | 19/20 |
+| Haiku judge, flag at A's base rate | 22 (0.44): 4 misses | 20 (0.12): 6 false flags | 3/7 | 19/20 |
+| Haiku judge `p` (AUC) | **0.843** | 0.860 (2 positives) | 0.58 | **0.98** |
+
+- **Reviewers agreed on all 12 overlap pairs** (κ = 1.0 for both labels; 4 of the 12 are A/B disagreements).
+  That is unusually high. Either these calls are clear to people, or the reviewers were not fully independent.
+  Confirm they labelled separately before quoting it.
+- **On the A/B disagreements, the reviewers side with B more often than with A.** On evasive, A misses 3
+  partial-answer evasions that B and the reviewers flag (1725646_020, 1862805_011, 708188_035). On
+  non_answer, A flags 2 soft hedges that the reviewers do not (1264233_004, 684260_005). The judge copies
+  A's errors, which fits its prompt being A's rulebook.
+- **The judge's ranking holds up against humans:** `p_evasive` AUC 0.843 on all 27 pairs and 0.98 on the 20
+  random ones. Its 0/1 flags are worse. The evasive cutoff (0.80) misses all 4 human-positive disagreement
+  rows, which sit at p 0.50–0.60. The non_answer cutoff (0.30) over-flags hedges ("we can't predict", "don't
+  want to comment on details"). Use `p` as a continuous score, not the flags.
+- **Implication for the 414 labels:** where A and B disagree, B is closer to the reviewers, so resolving those
+  rows toward B (team decision) would move the labels toward the human reading. A's non_answer definition
+  also catches soft hedges that people don't count. Tighten the rule to explicit refusals before any relabelling.
+- 27 pairs and 2 non_answer positives are a sanity check, not an estimate. The 95% CIs would span roughly
+  ±0.15 on evasive AUC.
+
 ## Recommendation (feature-based; see the update below for the LLM judge)
 - **NONANS_CLF → C1** (logit on the 7 current pair features plus the 33 rule features of
   `scripts/f3/pair_features.py`, C = 0.01–0.03): 0.774 [0.694, 0.849]. It was a pre-specified candidate and
