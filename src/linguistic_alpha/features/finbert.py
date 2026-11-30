@@ -48,13 +48,41 @@ CORP_SUFFIX = re.compile(
     r"[,.]?\s+(?:inc|incorporated|corp|corporation|co|company|companies|ltd|limited|plc|llc|lp|l\.p|"
     r"n\.v|nv|s\.a|sa|ag|se|holdings?|group|the)\.?$", re.I)
 YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
-DEFAULTS = {"model": "yiyanghkust/finbert-tone", "revision": "4921590d3c0c3832c0efea24c8381ce0bda7844b",
+CHECKPOINTS = {
+    "prosus": {"model": "ProsusAI/finbert",
+               "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"},
+    "tone": {"model": "yiyanghkust/finbert-tone",
+             "revision": "4921590d3c0c3832c0efea24c8381ce0bda7844b"},
+}
+DEFAULTS = {"name": "tone", **CHECKPOINTS["tone"],
             "max_length": 128, "min_words": 4, "batch_size": 64, "device": "auto",
             "dtype": "float16", "calls_per_shard": 250}
 
 
-def settings(cfg: dict) -> dict:
-    return {**DEFAULTS, **((cfg.get("features") or {}).get("finbert") or {})}
+def checkpoints(cfg: dict) -> dict[str, dict]:
+    """{name: {model, revision}}: every FinBERT leg (``features.finbert.checkpoints``)."""
+    f = (cfg.get("features") or {}).get("finbert") or {}
+    return dict(f.get("checkpoints") or CHECKPOINTS)
+
+
+def settings(cfg: dict, name: str | None = None) -> dict:
+    """Flat settings for one checkpoint (default: the first listed)."""
+    f = {k: v for k, v in ((cfg.get("features") or {}).get("finbert") or {}).items()
+         if k != "checkpoints"}
+    cps = checkpoints(cfg)
+    name = name or next(iter(cps))
+    if name not in cps:
+        raise KeyError(f"unknown FinBERT checkpoint {name!r}; known: {', '.join(cps)}")
+    return {**DEFAULTS, **f, **cps[name], "name": name}
+
+
+def checkpoint_of(manifest_: dict, cfg: dict) -> str:
+    """The configured checkpoint whose model and revision a cache manifest names."""
+    for name, cp in checkpoints(cfg).items():
+        if cp["model"] == manifest_.get("model") and cp["revision"] == manifest_.get("revision"):
+            return name
+    raise KeyError(f"no configured checkpoint matches {manifest_.get('model')} @ "
+                   f"{manifest_.get('revision')}")
 
 
 # ----------------------------------------------------------------------------- text
@@ -239,7 +267,7 @@ def report(table: pd.DataFrame, events: pd.DataFrame, text: pd.DataFrame | None,
     """Coverage, distribution by year and correlation with dictionary tone."""
     d = events[["transcriptid", "day0"]].merge(table, on="transcriptid", how="left")
     d["year"] = pd.to_datetime(d["day0"]).dt.year
-    lines = ["# la finbert log", "",
+    lines = [f"# la finbert log: checkpoint `{s.get('name', '')}`", "",
              f"Checkpoint `{s['model']}` at `{s['revision']}`, {s['dtype']}, max {s['max_length']} "
              f"tokens, sentences of >= {s['min_words']} words; text anonymised "
              f"({ANON_VERSION}). Tone = mean P(positive) − P(negative) per section.", "",
@@ -268,7 +296,7 @@ def report(table: pd.DataFrame, events: pd.DataFrame, text: pd.DataFrame | None,
 # ----------------------------------------------------------------------------- Colab
 RUNNER = """\
 \"\"\"Score FinBERT tone on a GPU (Colab). Same code as la finbert (finbert.py, copied in).
-python run_finbert.py --calls calls.parquet --settings settings.json --cache <folder on Drive>
+python run_finbert.py --calls calls.parquet --settings settings_<checkpoint>.json --cache <folder on Drive>
 Resumable: rerun the same command after a disconnect.\"\"\"
 import argparse, json, platform, time
 from pathlib import Path
@@ -298,24 +326,41 @@ print("done:", len(run.table), "calls in the cache;", meta)
 """
 
 
-def export_colab(calls: pd.DataFrame, s: dict, out_zip: Path, batch_size: int = 256) -> dict:
-    """Zip calls.parquet (transcriptid, companyname, prepared_text, answer_text), settings.json,
-    this module as finbert.py and run_finbert.py."""
+def export_colab(calls: pd.DataFrame, s: dict | list[dict], out_zip: Path,
+                 batch_size: int = 256) -> dict:
+    """Zip calls.parquet (transcriptid, companyname, prepared_text, answer_text), one
+    settings_<checkpoint>.json and manifest_<checkpoint>.json per checkpoint, this module as
+    finbert.py and run_finbert.py."""
+    ss = s if isinstance(s, list) else [s]
     out_zip = Path(out_zip)
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     cols = ["transcriptid", "companyname", "prepared_text", "answer_text"]
     tmp = out_zip.with_suffix(".calls.parquet")
     calls[cols].to_parquet(tmp, index=False)
-    settings_ = {**s, "device": "auto", "batch_size": batch_size}
     with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(tmp, "finbert_colab/calls.parquet")
-        z.writestr("finbert_colab/settings.json", json.dumps(settings_, indent=2))
-        z.writestr("finbert_colab/manifest_expected.json", json.dumps(manifest(s), indent=2))
+        for x in ss:
+            settings_ = {**x, "device": "auto", "batch_size": batch_size}
+            z.writestr(f"finbert_colab/settings_{x['name']}.json", json.dumps(settings_, indent=2))
+            z.writestr(f"finbert_colab/manifest_{x['name']}.json",
+                       json.dumps(manifest(x), indent=2))
         z.write(Path(__file__), "finbert_colab/finbert.py")
         z.writestr("finbert_colab/run_finbert.py", RUNNER)
     tmp.unlink()
     return {"zip": str(out_zip), "calls": int(len(calls)),
             "mb": round(out_zip.stat().st_size / 1e6, 1)}
+
+
+def peek_manifest(src: Path) -> dict:
+    """The manifest.json of a cache folder or zip, without installing it."""
+    src = Path(src)
+    if src.suffix == ".zip":
+        with zipfile.ZipFile(src) as z:
+            names = [n for n in z.namelist() if n.endswith("manifest.json")]
+            if len(names) != 1:
+                raise RuntimeError(f"{src}: expected one manifest.json, found {len(names)}")
+            return json.loads(z.read(names[0]))
+    return json.loads((src / "manifest.json").read_text())
 
 
 def import_cache(src: Path, s: dict, cache_dir: Path) -> dict:

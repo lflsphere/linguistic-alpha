@@ -7,7 +7,7 @@ Everything is computed within one target x leg x estimator, on events with a rea
     all test events at once.
   * OOS R^2 against a zero forecast (CAR is an abnormal return, so zero is the natural
     benchmark): 1 - SSE / sum(y^2), on raw (unwinsorised) test targets.
-  * Comparisons (``specs.COMPARISONS``): alt minus base on the same events. Delta IC = mean over
+  * Comparisons (``specs.comparisons``: COMPARISONS per FinBERT leg + legs head to head): alt minus base on the same events. Delta IC = mean over
     quarters of IC(alt) - IC(base); Delta R^2 = (SSE_base - SSE_alt) / sum(y^2). p-values from a
     quarter-block bootstrap (whole quarters resampled with replacement, which keeps the
     within-quarter dependence of overlapping CAR windows), two-sided. Clark-West (2007) for
@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from linguistic_alpha.models.specs import COMPARISONS
+from linguistic_alpha.models.specs import comparisons
 
 KEYS = ["target", "leg", "estimator"]
 
@@ -164,14 +164,12 @@ def compare_models(preds: pd.DataFrame, reps: int = 2000, seed: int = 0, min_n: 
     keys = base_keys + (by or [])
     rows = []
     for k, g in preds.groupby(keys, sort=False):
-        have = set(g["model"])
-        for base, alt, nested in COMPARISONS:
-            if {base, alt} <= have:
-                d = _pair_frame(g, base, alt)
-                if len(d) < 2 * min_n:
-                    continue
-                rows.append({**dict(zip(keys, k)), "base": base, "alt": alt, "nested": nested,
-                             **compare_pair(d, nested, reps, seed, min_n)})
+        for base, alt, nested in comparisons(g["model"].unique()):
+            d = _pair_frame(g, base, alt)
+            if len(d) < 2 * min_n:
+                continue
+            rows.append({**dict(zip(keys, k)), "base": base, "alt": alt, "nested": nested,
+                         **compare_pair(d, nested, reps, seed, min_n)})
     out = pd.DataFrame(rows)
     if by and len(out):
         out["d_ic_q"] = out.groupby(base_keys + ["base", "alt"])["d_ic_p"].transform(_bh)

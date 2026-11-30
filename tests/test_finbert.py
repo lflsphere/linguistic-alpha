@@ -100,13 +100,13 @@ def test_colab_export_and_import_round_trip(tmp_path):
     with zipfile.ZipFile(info["zip"]) as z:
         names = set(z.namelist())
         z.extractall(tmp_path / "x")
-    assert {"finbert_colab/calls.parquet", "finbert_colab/settings.json",
+    assert {"finbert_colab/calls.parquet", "finbert_colab/settings_tone.json",
             "finbert_colab/finbert.py", "finbert_colab/run_finbert.py",
-            "finbert_colab/manifest_expected.json"} <= names
+            "finbert_colab/manifest_tone.json"} <= names
     w = tmp_path / "x" / "finbert_colab"
     assert list(pd.read_parquet(w / "calls.parquet").columns) == [
         "transcriptid", "companyname", "prepared_text", "answer_text"]
-    sent = json.loads((w / "settings.json").read_text())
+    sent = json.loads((w / "settings_tone.json").read_text())
     assert sent["device"] == "auto" and sent["revision"] == s["revision"]
     # the bundled module stands alone (no linguistic_alpha import) and builds the same cache
     sys.path.insert(0, str(w))
@@ -131,3 +131,18 @@ def test_colab_export_and_import_round_trip(tmp_path):
     assert run.table.set_index("transcriptid").loc[1, "finbert_tone_prepared"] == pytest.approx(0.85)
     with pytest.raises(RuntimeError):                    # other settings: refused
         import_cache(out, {**s, "dtype": "float32"}, tmp_path / "other")
+
+
+def test_checkpoints_settings_and_detection():
+    from linguistic_alpha.features.finbert import checkpoint_of, checkpoints, manifest, settings
+
+    cfg = {"features": {"finbert": {"batch_size": 32}}}
+    assert list(checkpoints(cfg)) == ["prosus", "tone"]
+    sp, st = settings(cfg, "prosus"), settings(cfg, "tone")
+    assert sp["model"] == "ProsusAI/finbert" and st["model"] == "yiyanghkust/finbert-tone"
+    assert sp["batch_size"] == 32 and sp["name"] == "prosus"
+    assert checkpoint_of(manifest(st), cfg) == "tone"
+    with pytest.raises(KeyError):
+        settings(cfg, "nope")
+    with pytest.raises(KeyError):
+        checkpoint_of({**manifest(st), "revision": "other"}, cfg)

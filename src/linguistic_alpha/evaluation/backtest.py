@@ -61,13 +61,15 @@ def signals(preds: pd.DataFrame) -> pd.DataFrame:
     wide = p.set_index(base + ["model"])["pred"].unstack("model").reset_index()
     wide = wide[wide["y"].notna()]
     out = []
-    models = [m for m in ("A", "B", "C", "C_alone") if m in wide.columns]
+    models = [m for m in wide.columns if m in ("A", "B") or str(m).startswith("C")]
     for m in models:
         out.append(wide[base].assign(signal=m, value=wide[m]))
     if {"A", "B"} <= set(models):
         out.append(wide[base].assign(signal="L", value=wide["B"] - wide["A"]))
-    if {"A", "C_alone"} <= set(models):
-        out.append(wide[base].assign(signal="L_finbert", value=wide["C_alone"] - wide["A"]))
+    for m in models:                               # FinBERT only: C_alone[@leg] - A
+        if str(m).startswith("C_alone") and "A" in models:
+            out.append(wide[base].assign(signal="L_finbert" + str(m)[len("C_alone"):],
+                                         value=wide[m] - wide["A"]))
     return pd.concat(out, ignore_index=True).dropna(subset=["value"])
 
 

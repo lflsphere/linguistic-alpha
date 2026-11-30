@@ -72,3 +72,10 @@ def test_constant_signal_week_is_not_traded():
                         "day0": pd.Timestamp("2016-01-05"), "value": 0.0,
                         "y": np.arange(12.0) / 100})
     assert cohorts(sig, 0.2, 10).empty
+
+
+def test_finbert_leg_signals():
+    p = _preds()
+    extra = p[p["model"] == "B"].assign(model="C_alone@tone")
+    sig = signals(pd.concat([p, extra], ignore_index=True))
+    assert {"C_alone@tone", "L_finbert@tone"} <= set(sig["signal"])

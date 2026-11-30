@@ -26,8 +26,9 @@ first filter it failed (``reason``); ``kept`` is True when it passed all five.
 
 Groups are screened separately, so the kept sets nest (``kept_sets``):
   * ``dictionary`` (``measures.dictionary`` + ``measures.interactions``) -> Model B;
-  * ``finbert`` (``measures.finbert`` + ``measures.finbert_interactions``): C = B's kept set +
-    the kept FinBERT measures, C_alone = the kept FinBERT measures and FinBERT interactions.
+  * ``finbert`` (``measures.finbert`` + ``measures.finbert_interactions``), screened once per
+    FinBERT checkpoint (group ``finbert@<name>``): C@<name> = B's kept set + that checkpoint's
+    kept FinBERT measures, C_alone@<name> = its kept FinBERT measures and interactions.
     Screening FinBERT on its own keeps C - B = FinBERT even when it correlates with dictionary
     tone;
   * ``later`` (``measures.later``): tested one at a time in the spec, so no redundancy filter;
@@ -155,7 +156,7 @@ def screen_window(df: pd.DataFrame, cands: list[tuple[str, str]], target: str,
     # 3. redundancy, within group, in list order (the later group member is dropped)
     out["redundant_with"] = None
     out["rho_max"] = np.nan
-    for group in ("dictionary", "finbert"):
+    for group in [g for g in out["group"].unique() if g == "dictionary" or g.startswith("finbert")]:
         alive = out.index[(out["group"] == group) & out["reason"].isna()]
         if len(alive) < 2:
             continue
@@ -193,6 +194,38 @@ def screen_window(df: pd.DataFrame, cands: list[tuple[str, str]], target: str,
     return out
 
 
+def finbert_legs(df: pd.DataFrame) -> list[str]:
+    """FinBERT checkpoints in a panel: columns ``<measure>@<checkpoint>`` (``build_panel``)."""
+    return sorted({c.split("@", 1)[1] for c in df.columns if "@" in c})
+
+
+def leg_view(df: pd.DataFrame, leg: str | None) -> pd.DataFrame:
+    """The panel as one FinBERT leg sees it: that checkpoint's columns under their canonical
+    names and no other checkpoint's (``leg=None``: no FinBERT column at all)."""
+    suffixed = [c for c in df.columns if "@" in c]
+    out = df.drop(columns=suffixed)
+    if leg is not None:
+        mine = {c: c.split("@", 1)[0] for c in suffixed if c.split("@", 1)[1] == leg}
+        out = out.join(df[list(mine)].rename(columns=mine))
+    return out
+
+
+def screen_all(train: pd.DataFrame, cands: list[tuple[str, str]], target: str,
+               regressors: list[str], s: dict) -> pd.DataFrame:
+    """``screen_window`` for the dictionary and later groups, and once per FinBERT leg for the
+    FinBERT group (group ``finbert@<checkpoint>``); ``finbert`` rows are ``not_available`` when
+    the panel has no leg."""
+    base = [c for c in cands if c[0] != "finbert"]
+    fb = [c for c in cands if c[0] == "finbert"]
+    legs = finbert_legs(train)
+    parts = [screen_window(leg_view(train, None), base + ([] if legs else fb), target,
+                           regressors, s)]
+    for v in legs:
+        parts.append(screen_window(leg_view(train, v), [(f"finbert@{v}", f) for _, f in fb],
+                                   target, regressors, s))
+    return pd.concat(parts, ignore_index=True)
+
+
 @dataclass
 class Selection:
     table: pd.DataFrame        # one row per window x target x feature
@@ -202,8 +235,8 @@ class Selection:
 
 def build_panel(events: pd.DataFrame, targets: pd.DataFrame, controls_std: pd.DataFrame,
                 features: list[pd.DataFrame], cfg: dict,
-                target_cols: list[str] | None = None, holdout_rows: str = "drop"
-                ) -> pd.DataFrame:
+                target_cols: list[str] | None = None, holdout_rows: str = "drop",
+                finbert: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame:
     """One row per keydevid. ``holdout_rows`` (Day 0 on or after ``split.holdout_start``):
     ``drop`` (every build-period stage), ``masked`` (kept with their targets set to NaN: the
     freeze needs their Day 0s for the embargo, never their outcomes) or ``revealed``
@@ -227,6 +260,10 @@ def build_panel(events: pd.DataFrame, targets: pd.DataFrame, controls_std: pd.Da
     for f in features:
         f = f.drop(columns=[c for c in ("transcriptid", "quarter") if c in f.columns])
         panel = panel.merge(f, on="keydevid", how="left")
+    for name, f in (finbert or {}).items():      # FinBERT legs: <measure>@<checkpoint>
+        f = f.drop(columns=[c for c in ("transcriptid", "quarter") if c in f.columns])
+        panel = panel.merge(f.rename(columns={c: f"{c}@{name}" for c in f.columns
+                                              if c != "keydevid"}), on="keydevid", how="left")
     panel["quarter"] = pd.to_datetime(panel["day0"]).dt.to_period("Q").astype(str)
     for c in s["fill_zero"]:
         if c in panel:
@@ -245,7 +282,7 @@ def run_selection(panel: pd.DataFrame, cfg: dict,
         for w, (tr, te) in enumerate(walk_forward(panel, cfg, target=target, sessions=sessions)):
             train = panel.loc[tr]
             train = train[train[target].notna()]
-            res = screen_window(train, cands, target, regressors, s)
+            res = screen_all(train, cands, target, regressors, s)
             q_tr, q_te = train["quarter"], panel.loc[te, "quarter"]
             res.insert(0, "window", w)
             res.insert(1, "target", target)
@@ -265,9 +302,13 @@ def kept_sets(table: pd.DataFrame, window: int, target: str = "car_2_20") -> dic
     """Kept language features per model in one window; C nests B by construction."""
     t = table[(table["window"] == window) & (table["target"] == target) & table["kept"]]
     dic = t.loc[t["group"] == "dictionary", "feature"].tolist()
-    fb = t.loc[t["group"] == "finbert", "feature"].tolist()
-    fb_measures = [f for f in fb if f.startswith("finbert_tone_") and f != "finbert_tone_resid"]
-    return {"A": [], "B": dic, "C": dic + fb_measures, "C_alone": fb}
+    out = {"A": [], "B": dic}
+    for g in sorted(x for x in table["group"].unique() if x.startswith("finbert")):
+        suffix = g[len("finbert"):]                  # "" or "@<checkpoint>"
+        fb = t.loc[t["group"] == g, "feature"].tolist()
+        fbm = [f for f in fb if f.startswith("finbert_tone_") and f != "finbert_tone_resid"]
+        out[f"C{suffix}"], out[f"C_alone{suffix}"] = dic + fbm, fb
+    return out
 
 
 def freeze_stability(panel: pd.DataFrame, cfg: dict, cands: list[tuple[str, str]],

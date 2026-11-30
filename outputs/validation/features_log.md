@@ -3,7 +3,7 @@
 29,799 events, 63 quarters (2011Q1 to 2026Q3). Standardised within the calendar quarter of Day 0; winsor 1%/99%; tone flags use the bottom / top 33% of the quarter.
 
 - Text version matches the event's transcript: 29,758 (99.86%); the other 41 events have no text measures.
-- FinBERT: not available (features.build.finbert_source unset); C, C_alone and the FinBERT interactions cannot run.
+- FinBERT legs: none available (`la finbert` not run); C, C_alone and the FinBERT interactions cannot run.
 - `tone_resid` / `finbert_tone_resid`: model stage (fitted inside each training window).
 
 ## Columns

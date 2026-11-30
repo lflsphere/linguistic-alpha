@@ -1,6 +1,6 @@
 # la evaluate: development sample (build-period test blocks)
 
-22 rolling windows, test quarters 2013Q1 to 2023Q4 (44 quarters). Gross: no trading costs. IC = Spearman within each Day 0 quarter (>= 10 events), averaged over quarters; t_NW is Newey-West over the quarter series. OOS R² against a zero forecast, on raw CAR. p-values: quarter-block bootstrap (2,000 draws), two-sided; Clark-West one-sided, SE clustered by quarter. Success bar: |t| > 3 or FDR-significant. Two prediction variants: common level (fixed effects as nuisance terms) and industry level (+ the target's training industry effect). Within a sector the two rank identically, so sector tables show the common level.
+22 window(s), test quarters 2013Q1 to 2023Q4 (44 quarters). Gross: no trading costs. IC = Spearman within each Day 0 quarter (>= 10 events), averaged over quarters; t_NW is Newey-West over the quarter series. OOS R² against a zero forecast, on raw CAR. p-values: quarter-block bootstrap (2,000 draws), two-sided; Clark-West one-sided, SE clustered by quarter. Success bar: |t| > 3 or FDR-significant. Two prediction variants: common level (fixed effects as nuisance terms) and industry level (+ the target's training industry effect). Within a sector the two rank identically, so sector tables show the common level.
 
 ## `car_2_20`, leg `main`, common level
 

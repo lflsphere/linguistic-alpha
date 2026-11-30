@@ -201,15 +201,21 @@ def _read_any(path):
 
 
 def stage_finbert(cfg: Config, args: argparse.Namespace) -> None:
-    """processed/events (selected transcriptids) + interim/call_sections -> processed/finbert_tone
-    (one row per transcriptid) and outputs/validation/finbert_log.md. Resumable: scores are
-    cached in interim/finbert_cache. ``--limit N`` scores the first N calls only (a benchmark)."""
+    """processed/events (selected transcriptids) + interim/call_sections -> one table per FinBERT
+    checkpoint (``features.finbert.checkpoints``): processed/finbert_scores_<name> and
+    outputs/validation/finbert_log_<name>.md. Resumable: scores are cached in
+    interim/finbert_cache_<name>.
+
+    ``--checkpoint NAME``: one checkpoint (default: every one). ``--limit N``: benchmark.
+    ``--export-colab ZIP``: calls + one settings file per checkpoint for a GPU run.
+    ``--import-cache PATH``: install a cache scored elsewhere (its checkpoint is read from its
+    manifest), then write that checkpoint's table."""
     import json
 
-    from linguistic_alpha.features.finbert import (export_colab, import_cache, report,
+    from linguistic_alpha.features.finbert import (checkpoint_of, checkpoints, export_colab,
+                                                   import_cache, peek_manifest, report,
                                                    score_calls, settings)
 
-    s = settings(cfg.raw)
     events = read_table(cfg.paths.processed, "events",
                         columns=["keydevid", "transcriptid", "companyname", "day0"])
     sec = read_table(cfg.paths.interim, "call_sections",
@@ -222,31 +228,39 @@ def stage_finbert(cfg: Config, args: argparse.Namespace) -> None:
     calls = calls[~missing].sort_values("transcriptid").reset_index(drop=True)
     if args.limit:
         calls = calls.head(args.limit)
-    cache_dir = cfg.paths.interim / "finbert_cache"
+    names = [args.checkpoint] if args.checkpoint else list(checkpoints(cfg.raw))
     if args.export_colab:
-        info = export_colab(calls, s, Path(args.export_colab))
-        print(f"wrote {info['zip']}: {info['calls']:,} calls, {info['mb']} MB. Upload it to Google "
-              "Drive and run notebooks/finbert_colab.ipynb on a GPU runtime.")
+        info = export_colab(calls, [settings(cfg.raw, n) for n in names],
+                            Path(args.export_colab))
+        print(f"wrote {info['zip']}: {info['calls']:,} calls, {info['mb']} MB, checkpoints "
+              f"{', '.join(names)}. Upload it (or its unzipped folder) to Google Drive and run "
+              "notebooks/finbert_colab.ipynb on a GPU runtime.")
         return
     if args.import_cache:
-        info = import_cache(Path(args.import_cache), s, cache_dir)
-        print(f"imported {info['shards']} shards into {cache_dir}"
-              + (f" (previous cache moved to {info['replaced']})" if info["replaced"] else ""))
-    run = score_calls(calls, s, cache_dir)
-    meta_path = cache_dir / "run_meta.json"
-    meta = json.loads(meta_path.read_text()) if meta_path.exists() else None
-    if args.limit:
-        print(f"benchmark: {run.n_scored} calls, {run.sentences:,} sentences in {run.seconds:.0f} s "
-              f"({run.sentences / max(run.seconds, 1e-9):,.0f} sent/s); cached in interim/finbert_cache, "
-              "processed/finbert_tone not written")
-        return
-    path = write_table(run.table, cfg.paths.processed, "finbert_tone")
-    print(f"wrote {path.relative_to(cfg.paths.processed.parent.parent)}: {len(run.table):,} rows")
+        names = [checkpoint_of(peek_manifest(Path(args.import_cache)), cfg.raw)]
+        s = settings(cfg.raw, names[0])
+        info = import_cache(Path(args.import_cache), s, cfg.paths.interim / f"finbert_cache_{names[0]}")
+        print(f"imported {info['shards']} shards for checkpoint {names[0]} ({s['model']})"
+              + (f"; previous cache moved to {info['replaced']}" if info["replaced"] else ""))
     text_src = (cfg.raw["features"].get("build") or {}).get("text_source")
     text = _read_any(text_src)[["transcriptid", "TONE_P", "TONE_Q"]] if text_src else None
-    log = REPO_ROOT / "outputs" / "validation" / "finbert_log.md"
-    log.write_text(report(run.table, events, text, s, run, meta))
-    print(f"wrote {log.relative_to(REPO_ROOT)}")
+    for name in names:
+        s = settings(cfg.raw, name)
+        cache_dir = cfg.paths.interim / f"finbert_cache_{name}"
+        print(f"checkpoint {name}: {s['model']} @ {s['revision'][:8]}")
+        run = score_calls(calls, s, cache_dir)
+        if args.limit:
+            print(f"benchmark: {run.n_scored} calls, {run.sentences:,} sentences in "
+                  f"{run.seconds:.0f} s ({run.sentences / max(run.seconds, 1e-9):,.0f} sent/s); "
+                  f"cached in {cache_dir.name}, no table written")
+            continue
+        path = write_table(run.table, cfg.paths.processed, f"finbert_scores_{name}")
+        print(f"wrote {path.relative_to(cfg.paths.processed.parent.parent)}: {len(run.table):,} rows")
+        meta_path = cache_dir / "run_meta.json"
+        meta = json.loads(meta_path.read_text()) if meta_path.exists() else None
+        log = REPO_ROOT / "outputs" / "validation" / f"finbert_log_{name}.md"
+        log.write_text(report(run.table, events, text, s, run, meta))
+        print(f"wrote {log.relative_to(REPO_ROOT)}")
 
 
 def stage_features(cfg: Config, args: argparse.Namespace) -> None:
@@ -259,17 +273,30 @@ def stage_features(cfg: Config, args: argparse.Namespace) -> None:
     events = read_table(cfg.paths.processed, "events", columns=["keydevid", "transcriptid", "day0"])
     controls = read_table(cfg.paths.processed, "controls")
     text = _read_any(fcfg["text_source"])
-    finbert = _read_any(fcfg["finbert_source"]) if fcfg.get("finbert_source") else None
+    from linguistic_alpha.config import _resolve
+
+    finbert = {}
+    for name, src in (fcfg.get("finbert_sources") or {}).items():
+        if _resolve(str(src)).exists():
+            finbert[name] = _read_any(src)
+        else:
+            print(f"FinBERT leg {name}: {src} not found, skipped (run la finbert)")
     t = build_features(events, text, controls, cfg.raw, finbert=finbert)
     out = {**{f"features_{k}": v for k, v in t.families.items()},
            "features_interactions": t.interactions, "controls_std": t.controls,
-           "features_raw": t.raw}
+           "features_raw": t.raw, **{f"features_finbert_{k}": v for k, v in t.finbert.items()}}
     for name, df in out.items():
         path = write_table(df, cfg.paths.processed, name)
         print(f"wrote {path.relative_to(cfg.paths.processed.parent.parent)}: {len(df):,} rows")
     log = REPO_ROOT / "outputs" / "validation" / "features_log.md"
     log.write_text(t.report)
     print(f"wrote {log.relative_to(REPO_ROOT)}")
+
+
+def _finbert_tables(proc) -> dict[str, pd.DataFrame]:
+    """processed/features_finbert_<checkpoint> tables written by la features (FinBERT legs)."""
+    return {f.stem[len("features_finbert_"):]: pd.read_parquet(f)
+            for f in sorted(proc.glob("features_finbert_*.parquet"))}
 
 
 def stage_select(cfg: Config, args: argparse.Namespace) -> None:
@@ -285,7 +312,7 @@ def stage_select(cfg: Config, args: argparse.Namespace) -> None:
     controls = read_table(proc, "controls_std")
     feats = [read_table(proc, f"features_{k}") for k in
              ("communication_state", "interaction_quality", "consistency", "interactions")]
-    panel = build_panel(events, targets, controls, feats, cfg.raw)
+    panel = build_panel(events, targets, controls, feats, cfg.raw, finbert=_finbert_tables(proc))
     sessions = pd.DatetimeIndex(pd.to_datetime(
         read_table(cfg.paths.raw, "crsp_dsp500_v2", columns=["caldt"])["caldt"]))
     sel = run_selection(panel, cfg.raw, sessions=sessions)
@@ -310,7 +337,8 @@ def stage_model(cfg: Config, args: argparse.Namespace) -> None:
     controls = read_table(proc, "controls_std")
     feats = [read_table(proc, f"features_{k}") for k in
              ("communication_state", "interaction_quality", "consistency", "interactions")]
-    panel = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"])
+    panel = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"],
+                        finbert=_finbert_tables(proc))
     try:
         selection = read_table(proc, "selection") if r["use_selection"] else None
     except FileNotFoundError:
@@ -374,11 +402,12 @@ def _holdout_inputs(cfg: Config, holdout_rows: str):
              ("communication_state", "interaction_quality", "consistency", "interactions")]
     s = cfg.raw["sample"]
     events = events[(events["day0"] >= s["start"]) & (events["day0"] <= s["end"])]
+    fb = _finbert_tables(proc)
     panel = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"],
-                        holdout_rows=holdout_rows)
+                        holdout_rows=holdout_rows, finbert=fb)
     sessions = pd.DatetimeIndex(pd.to_datetime(
         read_table(cfg.paths.raw, "crsp_dsp500_v2", columns=["caldt"])["caldt"]))
-    return panel, (events, targets, controls, feats, r), sessions
+    return panel, (events, targets, controls, feats, r, fb), sessions
 
 
 def _holdout_paths(cfg: Config):
@@ -400,8 +429,9 @@ def stage_freeze(cfg: Config, args: argparse.Namespace) -> None:
     if read_log(log_path) and not args.force:
         raise SystemExit(f"the holdout was already scored ({log_path}); re-freezing would "
                          "void it. --force overrides and is recorded.")
-    panel, (events, targets, controls, feats, r), sessions = _holdout_inputs(cfg, "masked")
-    build = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"])
+    panel, (events, targets, controls, feats, r, fb), sessions = _holdout_inputs(cfg, "masked")
+    build = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"],
+                        finbert=fb)
     spec = freeze(panel, build, cfg.raw, table_hashes(cfg.paths.processed),
                   git_state(REPO_ROOT), sessions)
     spec["forced"] = bool(args.force)
@@ -492,6 +522,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--pass", dest="pass_", choices=["parse", "select"], default="parse",
                         help="transcripts: parse (every version, before la events) or select "
                              "(one version per call, after la events)")
+    parser.add_argument("--checkpoint", default=None,
+                        help="finbert: one checkpoint of features.finbert.checkpoints (default: all)")
     parser.add_argument("--export-colab", default=None, metavar="ZIP",
                         help="finbert: write the calls, settings and runner to ZIP for a GPU run")
     parser.add_argument("--import-cache", default=None, metavar="PATH",

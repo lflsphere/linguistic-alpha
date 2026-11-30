@@ -390,24 +390,35 @@ ranks), so they use no future data and need no training-window fit, except where
   by `processed/events.transcriptid`). They are cleaned exactly like the dictionary measures:
   bracketed notes removed, boilerplate paragraphs dropped from the prepared remarks, then the
   call's own firm name and calendar years masked (`own-firm-name+year-v1`).
-- **Model:** `yiyanghkust/finbert-tone` (Huang, Wang & Yang 2023: FinBERT fine-tuned on
-  analyst-report sentences), pinned at revision `4921590d…`, in float16. It replaced
-  `ProsusAI/finbert` (Financial PhraseBank) on 2026-11-30, before any FinBERT result was used.
-  The float16 check was run with ProsusAI: against float32 on 23k sentences, a sentence's
-  tone moved by 0.0002 on average and 0.008 at most.
+- **Two FinBERT legs** (`features.finbert.checkpoints`), each pinned and run in float16:
+  - `prosus` = `ProsusAI/finbert` @ `0bc2ac10…` (Financial PhraseBank, Araci 2019).
+  - `tone` = `yiyanghkust/finbert-tone` @ `4921590d…` (analyst-report sentences, Huang,
+    Wang & Yang 2023).
+  - Each leg has its own cache (`interim/finbert_cache_<name>`), its own output table
+    (`processed/finbert_scores_<name>`) and its own feature table
+    (`features_finbert_<name>`).
+  - `la select` screens the FinBERT group once per leg (`finbert@<name>`). `la model` runs C
+    and C_alone once per leg (`C@<name>`, `C_alone@<name>`), and C@<name> always nests B.
+  - `la evaluate` adds, for each leg, A − C, A − C_alone, B − C (nested) and B − C_alone, plus
+    the two legs head to head (C@prosus vs C@tone and C_alone@prosus vs C_alone@tone, not
+    nested). `la backtest` adds `L_finbert@<name>` = C_alone@<name> − A.
+  - The float16 check (ProsusAI, 23k sentences): a sentence's tone moved by 0.0002 on
+    average and 0.008 at most against float32.
 - **Scoring:** each sentence of at least 4 words, truncated at 128 tokens.
   `finbert_tone_{prepared,answers}` = mean P(positive) − P(negative). Also kept: the sentence
   count and the shares of positive and negative sentences. `la features` builds
-  `finbert_tone_gap` and the FinBERT interactions from them (`features.build.finbert_source`).
+  `finbert_tone_gap` and the FinBERT interactions for each leg
+  (`features.build.finbert_sources`).
 - **Runtime:** about 10.7M sentences. That's about 300–400 sentences/s on an M4 GPU (MPS),
   roughly 9–10 h, or under an hour on a Colab GPU.
   - Export: `la finbert --export-colab data/interim/finbert_colab_input.zip` bundles the
-    calls, this module and a runner.
-  - Run `notebooks/finbert_colab.ipynb` on Colab. It scores into `My Drive/finbert_cache_<model>` and
-    resumes after a disconnect.
-  - Import: `la finbert --import-cache finbert_cache_output.zip` checks the manifest (model,
-    revision, anonymisation, settings), installs the shards in `interim/finbert_cache`, and
-    writes `processed/finbert_tone`.
+    calls, this module, a runner and one `settings_<name>.json` per checkpoint.
+  - Run `notebooks/finbert_colab.ipynb` on Colab. It scores every checkpoint into
+    `My Drive/finbert_cache_<name>` and resumes after a disconnect.
+  - Import: `la finbert --import-cache finbert_cache_output_<name>.zip`, once per
+    checkpoint. It reads the checkpoint from the manifest and checks the manifest (model,
+    revision, anonymisation, settings). Then it installs the shards in
+    `interim/finbert_cache_<name>` and writes `processed/finbert_scores_<name>`.
   - Locally, `la finbert` scores into the same resumable cache.
 
 ## Feature selection (`la select`)

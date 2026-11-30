@@ -2,7 +2,7 @@
 
 Build period only, 22 rolling windows (2011Q1 to 2023Q4); targets car_2_20; legs main, comparison; estimators ols, lasso, ridge, enet; language from `la select` on. Gross predictions only: evaluation is `la evaluate`.
 
-Skipped / notes: C: FinBERT columns not available; C_alone: FinBERT columns not available.
+Skipped / notes: C, C_alone: no FinBERT leg available (la finbert / features.build.finbert_sources).
 
 | target | leg | model | estimator | windows | test rows | missing pred | language cols (mean) | non-zero (mean) | all-zero windows | largest penalty | smallest penalty |
 |---|---|---|---|---|---|---|---|---|---|---|---|

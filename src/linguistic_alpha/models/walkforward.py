@@ -5,7 +5,9 @@ For each rolling window of ``splits.walk_forward`` (build period only, embargoed
   2. Each model's language block is the spec's list (``specs.model_specs``) cut to the features
      ``la select`` kept in the same window (``selection.kept_sets``, matched on the test block),
      so C nests B. Without a selection row for the target the whole list is used.
-     A model whose language columns do not exist yet (C, C_alone before FinBERT) is skipped.
+     C and C_alone run once per FinBERT leg (panel columns ``<measure>@<checkpoint>``,
+     ``selection.leg_view``), as ``C@<checkpoint>`` / ``C_alone@<checkpoint>``; with no leg
+     they are skipped.
   3. Every estimator in ``models.estimators.primary`` is fitted (``regression.fit_predict``),
      penalties chosen on ``splits.inner_cv`` folds inside the window.
 Model A has no language block, so it is the same OLS fit under every estimator; it is written
@@ -26,11 +28,11 @@ import numpy as np
 import pandas as pd
 
 from linguistic_alpha.models.regression import add_resid_terms, fit_predict
-from linguistic_alpha.models.selection import kept_sets
+from linguistic_alpha.models.selection import finbert_legs, kept_sets, leg_view
 from linguistic_alpha.models.specs import ModelSpec, model_specs
 from linguistic_alpha.models.splits import inner_cv, walk_forward
 
-MODELS = ("A", "B", "C", "C_alone")
+MODELS = ("A", "B", "C", "C_alone")   # C / C_alone run once per FinBERT leg: C@<checkpoint>
 
 
 def run_settings(cfg: dict) -> dict:
@@ -68,24 +70,27 @@ def fit_window(panel: pd.DataFrame, tr: pd.Index, te: pd.Index, target: str, win
     r = cfg["models"]["run"]
     skipped = set() if skipped is None else skipped
     release = list(cfg["controls"].get("release_metrics", ()))
-    train = panel.loc[tr]
-    train = train[train[target].notna()]
-    test = panel.loc[te]
-    train, test = add_resid_terms(train, test, release)
-    folds = [(a[train.loc[a, target].notna().to_numpy()], v)
-             for a, v in inner_cv(panel, train.index, cfg, target, sessions)]
+    tr_all = panel.loc[tr]
+    tr_all = tr_all[tr_all[target].notna()]
+    te_all = panel.loc[te]
+    legs = finbert_legs(panel)
+    # one view per FinBERT leg (None: no FinBERT column); tone residuals fitted per view
+    views = {v: add_resid_terms(leg_view(tr_all, v), leg_view(te_all, v), release)
+             for v in [None, *legs]}
+    folds = [(a[tr_all.loc[a, target].notna().to_numpy()], v)
+             for a, v in inner_cv(panel, tr_all.index, cfg, target, sessions)]
+    models = [("A", None), ("B", None)] + [(f"{m}@{v}", v) for v in legs for m in ("C", "C_alone")]
+    if not legs:
+        skipped.add("C, C_alone: no FinBERT leg available (la finbert / features.build.finbert_sources)")
     preds, coefs, tuning = [], [], []
     for leg in r["legs"]:
         reaction = cfg["controls"]["reaction_legs"][leg]
         specs = model_specs(cfg, target, reaction)
         a_cols = list(specs["A"].regressors)
-        for m in MODELS:
-            spec = specs[m]
-            if m in ("C", "C_alone") and not any(
-                    c in panel.columns for c in cfg["models"]["measures"]["finbert"]):
-                skipped.add(f"{m}: FinBERT columns not available")
-                continue
-            lang = _language(spec, a_cols, kept[m] if kept else None) if m != "A" else []
+        for m, v in models:
+            train, test = views[v]
+            spec = specs[m.split("@", 1)[0]]
+            lang = _language(spec, a_cols, kept.get(m) if kept else None) if m != "A" else []
             lang = [c for c in lang if c in train.columns]
             spec_w = ModelSpec(m, target, tuple(a_cols + lang), spec.fixed_effects)
             for est in r["estimators"]:

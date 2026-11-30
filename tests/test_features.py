@@ -112,15 +112,22 @@ def test_interactions():
     assert "tone_resid" not in it.columns          # model stage
 
 
-def test_finbert_optional():
+def test_finbert_legs_get_their_own_tables():
     events, text, controls = _toy()
     fb = pd.DataFrame({"transcriptid": events["transcriptid"],
                        "finbert_tone_prepared": np.linspace(-1, 1, len(events)),
                        "finbert_tone_answers": np.linspace(1, -1, len(events))})
-    t = build_features(events, text, controls, {"features": {}}, finbert=fb)
-    assert "finbert_tone_gap" in t.families["communication_state"]
-    assert {"sue_x_finbert_gap", "beat_neg_finbert",
-            "guidance_change_x_finbert_gap"} <= set(t.interactions.columns)
+    t = build_features(events, text, controls, {"features": {}},
+                       finbert={"prosus": fb, "tone": fb.assign(finbert_tone_answers=0.3)})
+    assert set(t.finbert) == {"prosus", "tone"}
+    assert "finbert_tone_gap" not in t.families["communication_state"]   # not in the base tables
+    assert not any("finbert" in c for c in t.interactions.columns)
+    p = t.finbert["prosus"]
+    assert {"finbert_tone_prepared", "finbert_tone_gap", "sue_x_finbert_gap", "beat_neg_finbert",
+            "guidance_change_x_finbert_gap"} <= set(p.columns)
+    assert np.allclose(p.groupby("quarter")["finbert_tone_prepared"].mean(), 0, atol=1e-12)
+    assert not t.finbert["tone"]["finbert_tone_gap"].equals(p["finbert_tone_gap"])
+    assert "`prosus`, `tone`" in t.report
 
 
 def test_rank01_edges():
