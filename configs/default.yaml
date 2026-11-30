@@ -181,6 +181,15 @@ models:
     # added to A and to B, in both reaction legs.
     later: [qa_relevance, evasiveness, d_evasiveness, novelty, div_qa_prepared]
   fixed_effects: [industry, quarter]
+  run:                          # la model (models/walkforward.py, models/regression.py)
+    targets: [car_2_20]
+    legs: [main, comparison]
+    use_selection: true         # language = the spec's list cut to la select's kept set per window
+    industry: gsector           # point-in-time GICS sector (PROPOSED; ggroup / gind are options)
+    fill_zero: [d_tone, d_uncertainty, d_evasiveness]   # other missing regressors: training median
+    target_winsor: [0.01, 0.99] # training-window cutoffs; test targets untouched
+    n_alphas: 30                # penalty grid per estimator, chosen on split.inner_cv
+    enet_l1_ratios: [0.1, 0.5, 0.9]
   unpenalized: [controls, release_metrics, reaction]   # Model A's regressors are never shrunk, in
                                 # any model: A is plain OLS under every estimator, and in B, C and
                                 # C_alone the penalty applies only to language measures and interactions

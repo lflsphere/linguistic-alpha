@@ -201,9 +201,12 @@ class Selection:
 
 
 def build_panel(events: pd.DataFrame, targets: pd.DataFrame, controls_std: pd.DataFrame,
-                features: list[pd.DataFrame], cfg: dict) -> pd.DataFrame:
+                features: list[pd.DataFrame], cfg: dict,
+                target_cols: list[str] | None = None) -> pd.DataFrame:
     """Build-period events only (Day 0 before ``split.holdout_start``), one row per keydevid."""
     s = settings(cfg)
+    if target_cols is not None:
+        s["targets"] = list(target_cols)
     holdout = pd.Timestamp(cfg["split"]["holdout_start"])
     ev = events[["keydevid", "day0", s["industry"]]].copy()
     ev = ev[pd.to_datetime(ev["day0"]) < holdout]

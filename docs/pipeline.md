@@ -20,7 +20,7 @@ data/processed
    │  la controls          controls/earnings.py, controls/firm.py   + release metrics
    │  la features          features/build.py        F1–F4, interactions, standardised  ✅
    │  la select            models/selection.py      5 filters, inside each training window  ✅
-   │  la model             models/specs.py, splits.py, regression.py
+   │  la model             models/walkforward.py, regression.py, specs.py, splits.py  ✅
    ▼
    la evaluate             evaluation/metrics.py (gross)   →   backtest.py (net of costs)
    la holdout              once, on frozen models
@@ -486,6 +486,34 @@ panel), `AR01` and the `CAR_2_h` targets, written to `data/reaction_windows.csv`
 `<name>_PX`. The same construction against the price return reproduces the panel to 1e-6,
 which shows the panel used `sprtrn`. `LOGVOL_2_20` stays the panel's. `--freeze` selects on the main leg, freezes both, and records the hashes of
 `features.csv` and `reaction_windows.csv`.
+
+### Implemented in `la model`
+
+`models/walkforward.py` (loop) and `models/regression.py` (fits), settings `models.run`, log
+`outputs/validation/model_log.md`. For each target × rolling window × leg × model × estimator:
+
+- **Inputs from the training window only:** missing regressors take the training median (`d_*`
+  take 0, as in `la select`); the target is winsorised at the window's 1%/99% (test targets are
+  never touched); `tone_resid` is whole-call tone (`tone_call`) regressed on the release metrics,
+  `finbert_tone_resid` the mean FinBERT section tone, both applied to the test rows.
+- **Fixed effects:** two-way alternating demeaning by `models.run.industry` (point-in-time GICS
+  sector, PROPOSED) and quarter, which matches OLS with unpenalised dummies (tested). Test rows
+  subtract the training industry effect (the average one for an industry not seen in training)
+  and the average quarter effect.
+- **Unpenalised Model A:** Frisch-Waugh. Target and language are residualised on A's
+  regressors, language is scaled to unit SD, the penalised path runs on the residuals, and
+  β_A = g_y − G β_L. Model A is the same OLS fit under every estimator, and OLS is the zero
+  penalty on every path.
+- **Language block:** the spec's list cut to `la select`'s kept set for the same test block,
+  so C nests B. C and C_alone are skipped until the FinBERT columns exist.
+- **Penalties:** lasso / enet on 30 values from the smallest penalty that zeroes every
+  coefficient down to 1e-4 of it (enet l1_ratio 0.1 / 0.5 / 0.9); ridge on n × 10^(2…−4).
+  Chosen by validation MSE over the `split.inner_cv` folds, each rebuilding every step from
+  its own rows; then refitted on the whole window.
+- **Outputs:** `processed/predictions` (keydevid × target × leg × model × estimator, with window,
+  Day 0, quarter, sector and realised `y`, for sector slicing in evaluation),
+  `processed/coefficients`, `processed/model_tuning` (window bounds, language used, penalty,
+  non-zero count). Fama-MacBeth, pooled OLS with clustered SEs and XGBoost are not built yet.
 
 ### Regressor counts and sample size
 

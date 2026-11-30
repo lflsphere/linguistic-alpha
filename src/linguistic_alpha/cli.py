@@ -246,6 +246,37 @@ def stage_select(cfg: Config, args: argparse.Namespace) -> None:
     print(f"wrote {log.relative_to(REPO_ROOT)}")
 
 
+def stage_model(cfg: Config, args: argparse.Namespace) -> None:
+    """processed/{events,targets,controls_std,features_*,selection} -> processed/predictions,
+    processed/coefficients, processed/model_tuning and outputs/validation/model_log.md.
+    Rolling build-period windows only; the holdout is never read."""
+    from linguistic_alpha.models.selection import build_panel
+    from linguistic_alpha.models.walkforward import run_models, run_settings
+
+    proc = cfg.paths.processed
+    r = run_settings(cfg.raw)
+    events = read_table(proc, "events", columns=["keydevid", "day0", r["industry"]])
+    targets = read_table(proc, "targets")
+    controls = read_table(proc, "controls_std")
+    feats = [read_table(proc, f"features_{k}") for k in
+             ("communication_state", "interaction_quality", "consistency", "interactions")]
+    panel = build_panel(events, targets, controls, feats, cfg.raw, target_cols=r["targets"])
+    try:
+        selection = read_table(proc, "selection") if r["use_selection"] else None
+    except FileNotFoundError:
+        selection = None
+    sessions = pd.DatetimeIndex(pd.to_datetime(
+        read_table(cfg.paths.raw, "crsp_dsp500_v2", columns=["caldt"])["caldt"]))
+    run = run_models(panel, cfg.raw, selection, sessions)
+    for name, df in (("predictions", run.predictions), ("coefficients", run.coefficients),
+                     ("model_tuning", run.tuning)):
+        path = write_table(df, proc, name)
+        print(f"wrote {path.relative_to(proc.parent.parent)}: {len(df):,} rows")
+    log = REPO_ROOT / "outputs" / "validation" / "model_log.md"
+    log.write_text(run.report)
+    print(f"wrote {log.relative_to(REPO_ROOT)}")
+
+
 def _not_yet(stage: str):
     def run(cfg: Config, args: argparse.Namespace) -> None:
         raise NotImplementedError(f"stage '{stage}' is specified but not implemented yet; "
@@ -261,7 +292,7 @@ STAGES = {
     "controls": stage_controls,           # SUE, firm controls, release metrics
     "features": stage_features,           # standardised text measures, interactions, controls
     "select": stage_select,               # five filters inside each training window
-    "model": _not_yet("model"),
+    "model": stage_model,                 # walk-forward A / B / C / C_alone x estimators
     "evaluate": _not_yet("evaluate"),
 }
 
