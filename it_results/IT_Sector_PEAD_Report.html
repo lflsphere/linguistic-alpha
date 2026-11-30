@@ -90,17 +90,24 @@ h3 { font-size: 0.75rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(
 
 /* Print */
 @media print {
-  body { padding: 0 !important; font-size: 11px; }
-  .wrap { max-width: 100%; padding: 0 0.5rem; }
+  body { padding: 0 !important; font-size: 10px; }
+  .wrap { max-width: 100%; padding: 0 0.4rem; }
   .tw { overflow: visible; border-radius: 0; }
-  table { font-size: 0.72rem; }
-  th, td { padding: 0.3rem 0.4rem; }
+  table { font-size: 0.65rem; word-break: break-word; table-layout: fixed; width: 100%; }
+  th, td { padding: 0.25rem 0.35rem; overflow-wrap: break-word; word-wrap: break-word; }
+  td small { font-size: 0.55rem; }
+  td code { font-size: 0.58rem; word-break: break-all; }
   .kpis { gap: 0.5rem; }
   .kpi { padding: 0.5rem; }
+  .kpi-d { font-size: 0.6rem; }
   .ex, .mbox { padding: 0.5rem 0.75rem; }
   h2 { page-break-before: auto; }
   tr { page-break-inside: avoid; }
-  .feat-desc td { font-size: 0.68rem; }
+  .find { page-break-inside: avoid; }
+  .ex { page-break-inside: avoid; }
+  .feat-desc td { font-size: 0.6rem; }
+  .pipe { page-break-inside: avoid; }
+  * { max-width: 100% !important; }
 }
 
 /* Tables */
