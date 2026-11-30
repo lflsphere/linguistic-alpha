@@ -1,0 +1,74 @@
+{
+  "model": "D",
+  "option": 1,
+  "benchmark": "s&p_500_bench",
+  "train_n": 3487,
+  "test_n": 204,
+  "model_a": {
+    "algo": "XGBoost",
+    "ic": 0.077879,
+    "rank_ic": 0.072464,
+    "oos_r2": -0.840261,
+    "mae": 0.085316,
+    "hit_rate": 0.519608,
+    "hit_rate_baseline": 0.555779,
+    "quintile_spread": 0.023943
+  },
+  "strategies": {
+    "Combined_EW": {
+      "name": "Combined LM+FinBERT (Expanding)",
+      "algo": "RidgeCV",
+      "features": [
+        "tone_answersxvol_pre",
+        "fb_sent_preparedxsue",
+        "fb_sent_gapxcar_-1_1",
+        "fb_sent_std_answersxsurprise_pct",
+        "fb_sent_preparedxsurprise_pct"
+      ],
+      "metrics": {
+        "ic": 0.102,
+        "rank_ic": 0.066054,
+        "oos_r2": -0.792246,
+        "mae": 0.085245,
+        "hit_rate": 0.509804,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.025279
+      }
+    },
+    "Combined_RW": {
+      "name": "Combined LM+FinBERT (Rolling)",
+      "algo": "RidgeCV",
+      "features": [
+        "fb_sent_std_answersxcar_-1_1"
+      ],
+      "metrics": {
+        "ic": 0.118722,
+        "rank_ic": 0.067548,
+        "oos_r2": -0.758959,
+        "mae": 0.085922,
+        "hit_rate": 0.539216,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.027877
+      }
+    },
+    "BC_Ensemble": {
+      "name": "B v2 + C v2 Prediction Ensemble",
+      "algo": "Ensemble(XGBoost+EN_strong)",
+      "features": [
+        "tone_answersxcar_-1_1",
+        "tone_preparedxsue",
+        "fb_sent_std_preparedxvol_pre",
+        "fb_sent_gapxsue"
+      ],
+      "metrics": {
+        "ic": 0.116011,
+        "rank_ic": 0.099663,
+        "oos_r2": -0.764356,
+        "mae": 0.084129,
+        "hit_rate": 0.519608,
+        "hit_rate_baseline": 0.555779,
+        "quintile_spread": 0.037562
+      }
+    }
+  }
+}

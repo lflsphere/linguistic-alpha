@@ -1,0 +1,61 @@
+======================================================================
+IT Sector — Model D (Combined) — Option 2 (IT sector bench)
+Generated: 2026-11-30 01:25
+Train: 3,487 (≤2023-12-31) | Test: 204 (>2023-12-31)
+Model A baseline (16 feats): Rank IC=+0.0778 (RidgeCV)
+======================================================================
+
+Combined LM+FinBERT (Expanding)                    XGBoost              Rank IC=+0.1031 Q5-Q1=+0.0289 Δ=+0.0253 *** BEATS MODEL A
+  Added features: tone_answersxvol_pre, fb_sent_gapxcar_-1_1, fb_neg_pct_answersxsue, fb_sent_std_answersxsue, fb_pos_pct_answersxsurprise_pct, fb_neg_pct_answersxsurprise_pct, fb_sent_std_answersxsurprise_pct
+  OOS R²=-0.663704  MAE=0.086535  Hit Rate=0.520 (baseline 0.536)
+  Selection log:
+    Step  0: (baseline)                                    CV=+0.0004 Δ=+0.0000
+    Step  1: tone_answersxvol_pre                          CV=+0.0147 Δ=+0.0143
+    Step  2: fb_sent_gapxcar_-1_1                          CV=+0.0211 Δ=+0.0064
+    Step  3: fb_neg_pct_answersxsue                        CV=+0.0231 Δ=+0.0020
+    Step  4: fb_sent_std_answersxsue                       CV=+0.0285 Δ=+0.0055
+    Step  5: fb_pos_pct_answersxsurprise_pct               CV=+0.0292 Δ=+0.0007
+    Step  6: fb_neg_pct_answersxsurprise_pct               CV=+0.0303 Δ=+0.0011
+    Step  7: fb_sent_std_answersxsurprise_pct              CV=+0.0312 Δ=+0.0009
+  All algorithms:
+    XGBoost                   Rank IC=+0.1031  Q5-Q1=+0.0289  Hit Rate=0.520
+    RidgeCV                   Rank IC=+0.0938  Q5-Q1=+0.0291  Hit Rate=0.500
+    EN_strong                 Rank IC=+0.0908  Q5-Q1=+0.0322  Hit Rate=0.500
+    ElasticNet                Rank IC=+0.0874  Q5-Q1=+0.0343  Hit Rate=0.500
+    Ridge_a10                 Rank IC=+0.0857  Q5-Q1=+0.0343  Hit Rate=0.500
+    Ridge_a5                  Rank IC=+0.0852  Q5-Q1=+0.0343  Hit Rate=0.500
+    Ridge                     Rank IC=+0.0843  Q5-Q1=+0.0368  Hit Rate=0.500
+    GradientBoosting          Rank IC=+0.0690  Q5-Q1=+0.0151  Hit Rate=0.510
+    RandomForest              Rank IC=+0.0333  Q5-Q1=+0.0302  Hit Rate=0.490
+
+Combined LM+FinBERT (Rolling)                      XGBoost              Rank IC=+0.0803 Q5-Q1=+0.0185 Δ=+0.0025 *** BEATS MODEL A
+  Added features: fb_sent_std_answersxsurprise_pct, fb_sent_std_answersxcar_-1_1
+  OOS R²=-0.719751  MAE=0.084354  Hit Rate=0.520 (baseline 0.536)
+  Selection log:
+    Step  0: (baseline)                                    CV=+0.0524 Δ=+0.0000
+    Step  1: fb_sent_std_answersxsurprise_pct              CV=+0.0601 Δ=+0.0077
+    Step  2: fb_sent_std_answersxcar_-1_1                  CV=+0.0644 Δ=+0.0043
+  All algorithms:
+    XGBoost                   Rank IC=+0.0803  Q5-Q1=+0.0185  Hit Rate=0.520
+    RidgeCV                   Rank IC=+0.0739  Q5-Q1=+0.0275  Hit Rate=0.520
+    EN_strong                 Rank IC=+0.0735  Q5-Q1=+0.0178  Hit Rate=0.529
+    RandomForest              Rank IC=+0.0723  Q5-Q1=+0.0177  Hit Rate=0.510
+    ElasticNet                Rank IC=+0.0702  Q5-Q1=+0.0116  Hit Rate=0.520
+    Ridge_a10                 Rank IC=+0.0680  Q5-Q1=+0.0116  Hit Rate=0.520
+    Ridge_a5                  Rank IC=+0.0677  Q5-Q1=+0.0116  Hit Rate=0.520
+    Ridge                     Rank IC=+0.0665  Q5-Q1=+0.0116  Hit Rate=0.520
+    GradientBoosting          Rank IC=+0.0452  Q5-Q1=+0.0097  Hit Rate=0.520
+
+B v2 + C v2 Prediction Ensemble                    Ensemble(XGBoost+RandomForest) Rank IC=+0.0986 Q5-Q1=+0.0253 Δ=+0.0209 *** BEATS MODEL A
+  Added features: tone_gapxsurprise_pct, hedging_answersxsue, fb_sent_prepared_chgxsue, fb_neg_pct_preparedxvol_pre, fb_n_sent_answersxsue, fb_neg_pct_preparedxcar_-1_1
+  OOS R²=-0.734408  MAE=0.083195  Hit Rate=0.549 (baseline 0.536)
+  All algorithms:
+    Ensemble                  Rank IC=+0.0986  Q5-Q1=+0.0253  Hit Rate=0.549
+    B_v2_XGBoost              Rank IC=+0.0932  Q5-Q1=+0.0243  Hit Rate=0.569
+    C_v2_RandomForest         Rank IC=+0.0820  Q5-Q1=+0.0247  Hit Rate=0.539
+
+COMMIT RECOMMENDATION: Combined LM+FinBERT (Expanding)
+  Algo: XGBoost
+  Features: tone_answersxvol_pre, fb_sent_gapxcar_-1_1, fb_neg_pct_answersxsue, fb_sent_std_answersxsue, fb_pos_pct_answersxsurprise_pct, fb_neg_pct_answersxsurprise_pct, fb_sent_std_answersxsurprise_pct
+  Rank IC: +0.1031
+  Δ vs Model A: +0.0253

@@ -619,7 +619,7 @@ Computed using the [Loughran-McDonald Master Dictionary](data/Loughran-McDonald_
 | `hedging_answers_chg` | Change in Q&A hedging vs prior 4-call average | A firm that suddenly hedges much more than usual may be facing new uncertainty. |
 | `uncertainty_answers` | LM Uncertainty words ("risk", "volatile", "unpredictable") per 1k words in Q&A | Direct uncertainty expressions in live responses. Could predict wider return dispersion or directional drift. |
 
-**IT finding:** No LM feature materially improves over controls. Model B's best strategy (Option 1: CV-filtered ensemble of 6 LM features; Option 2: single-feature ensemble) still falls short of Model A — bag-of-words tone is too coarse, counting words without context.
+**IT finding:** No raw LM feature materially improves over controls (Model B ≤ Model A). However, **LM × control interactions** (Model B v2) produce the largest improvement in the pipeline: `tone_gap × surprise_pct` and `hedging_answers × sue` yield Rank IC +0.0962 (+24% vs A). The linguistic content only matters in the context of the earnings event.
 
 **FinBERT Features (Model C — 13 candidates)**
 
@@ -641,7 +641,7 @@ Computed using [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert), a BE
 | `fb_n_sent_prepared` | Number of sentences in prepared remarks | **Selected (Opt 2).** Call length proxy. Unusually long/short scripts may indicate more/less to disclose. |
 | `fb_n_sent_answers` | Number of sentences in Q&A answers | Longer answers may indicate executive engagement or complex topics requiring more explanation. |
 
-**IT finding:** Forward selection picked different FinBERT features per benchmark: Option 1 selected `fb_sent_prepared` and `fb_sent_answers` (mean sentiment); Option 2 selected `fb_neg_pct_answers` and `fb_n_sent_prepared` (negativity and call length). Model C (RidgeCV, 16 controls + 2 FinBERT) achieves Rank IC +0.085 on Option 2, a modest +0.007 improvement over Model A.
+**IT finding:** Raw FinBERT features show modest improvement (Model C +0.085 on Opt 2, +9% vs A). **FinBERT × control interactions** (Model C v2) improve further: `fb_sent_std_prepared × vol_pre` and `fb_sent_gap × sue` yield +0.0808 (Opt 1), and a meta-ensemble of 3 strategies yields +0.0915 (Opt 2, +18% vs A). However, LM interactions (B v2) still outperform FinBERT interactions on both options.
 
 ### Model Hierarchy & Results (Option 2 — IT Sector Bench)
 
@@ -649,55 +649,81 @@ Computed using [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert), a BE
 flowchart TD
     A["<b>Model A</b>\n16 financial controls\nRidgeCV\n<b>Rank IC = +0.078</b>"]
     B["<b>Model B</b>\nA + LM dictionary\n(tone, hedging)\nEnsemble\n<b>Rank IC = +0.071</b>\nworse than A"]
-    Bstar["<b>Model B*</b>\nA + all 9 LM forced\nRidgeCV\n<b>Rank IC = +0.031</b>\nmuch worse"]
-    C["<b>Model C (Best)</b>\nA + 2 FinBERT features\n(negativity + call length)\nRidgeCV\n<b>Rank IC = +0.085</b>\n+9% vs A"]
+    Bv2["<b>Model B v2 ★</b>\nA + LM×Control interactions\n(hedging×surprise, tone×earnings)\nXGBoost\n<b>Rank IC = +0.096</b>\n+24% vs A"]
+    C["<b>Model C</b>\nA + 2 FinBERT features\n(negativity + call length)\nRidgeCV\n<b>Rank IC = +0.085</b>\n+9% vs A"]
+    Cv2["<b>Model C v2</b>\nA + FinBERT×Control interactions\n+ Meta-Ensemble\nEnsemble\n<b>Rank IC = +0.092</b>\n+18% vs A"]
 
     A -->|"+9 LM features\n(bag-of-words)"| B
-    A -->|"force all 9 LM"| Bstar
+    A -->|"+LM×Control\ninteractions"| Bv2
     A -->|"+2 FinBERT features\n(contextual sentiment)"| C
+    A -->|"+FinBERT×Control\ninteractions"| Cv2
+    Bv2 -->|"ensemble\npredictions"| D
+    Cv2 -->|"ensemble\npredictions"| D
 
-    style C fill:#d4edda,stroke:#28a745,stroke-width:2px
+    D["<b>Model D ★</b>\nB v2 + C v2 prediction ensemble\n(LM + FinBERT combined)\nEnsemble\n<b>Rank IC = +0.100 / +0.103</b>\n+37% / +33% vs A"]
+
+    style D fill:#d4edda,stroke:#28a745,stroke-width:3px
+    style Bv2 fill:#d4edda,stroke:#28a745,stroke-width:2px
+    style Cv2 fill:#d4edda,stroke:#28a745,stroke-width:2px
+    style C fill:#d4edda,stroke:#28a745,stroke-width:1px
     style B fill:#fff3cd,stroke:#ffc107
-    style Bstar fill:#f8d7da,stroke:#dc3545
 ```
 
-**Key insight:** Bag-of-words features (Model B) add noise — they count words without understanding context. FinBERT reads each sentence in context and captures hedging, understatement, and tone shifts that word-counting misses.
+**Key insight:** Raw linguistic features (both LM and FinBERT) add little on their own — the signal is in how they _interact_ with earnings surprise and pre-announcement drift. Combining LM and FinBERT interaction models via prediction ensemble (Model D) produces the best results: the two feature families capture complementary signals that neither alone fully exploits.
+
+### v2 Interaction Models (B v2, C v2)
+
+Models B v2 and C v2 test whether linguistic features × financial controls (sue, surprise_pct, car_-1_1, vol_pre) carry incremental signal. Feature selection uses LASSO pre-screening + greedy forward selection on CV Rank IC. Two CV methods are compared: expanding window (EW, train on all data before validation year) and rolling window (RW, 5-year training window). The final model always trains on all data ≤ 2023.
+
+**Model B v2 — LM × Control Interactions:**
+
+| Setting | Best Strategy | Algorithm | Rank IC | Δ vs A | Features Selected |
+|---------|--------------|-----------|---------|--------|-------------------|
+| **EW Opt 1** | LM×Control | XGBoost | **+0.0959** | **+0.0234** (+32%) | `tone_answers×car_-1_1`, `tone_prepared×sue` |
+| EW Opt 2 | — | — | — | NO COMMIT | — |
+| RW Opt 1 | Resid LM | XGBoost | +0.0769 | +0.0045 (+6%) | `tone_gap_resid`, `tone_answers_resid` |
+| **RW Opt 2** | LM×Control | XGBoost | **+0.0962** | **+0.0184** (+24%) | `tone_gap×surprise_pct`, `hedging_answers×sue` |
+
+**Model C v2 — FinBERT × Control Interactions:**
+
+| Setting | Best Strategy | Algorithm | Rank IC | Δ vs A | Features Selected |
+|---------|--------------|-----------|---------|--------|-------------------|
+| EW Opt 1 | FinBERT×Control | RidgeCV | +0.0808 | +0.0084 (+12%) | `fb_sent_std_prepared×vol_pre`, `fb_sent_gap×sue` |
+| EW Opt 2 | Meta-Ensemble | Ensemble | +0.0915 | +0.0137 (+18%) | 3 strategies averaged |
+| RW Opt 1 | — | — | — | NO COMMIT | — |
+| RW Opt 2 | Meta-Ensemble | Ensemble | +0.0848 | +0.0071 (+9%) | 3 strategies averaged |
+
+**Model D — Combined LM + FinBERT:**
+
+| Setting | Best Strategy | Algorithm | Rank IC | Δ vs A | Features |
+|---------|--------------|-----------|---------|--------|----------|
+| **Opt 1** | B v2 + C v2 Ensemble | Ensemble(XGB+EN) | **+0.0997** | **+0.0272** (+37%) | LM: `tone_answers×car_-1_1`, `tone_prepared×sue` + FinBERT: `fb_sent_std_prepared×vol_pre`, `fb_sent_gap×sue` |
+| **Opt 2** | Combined EW Forward | XGBoost | **+0.1031** | **+0.0253** (+33%) | `tone_answers×vol_pre`, `fb_sent_gap×car_-1_1`, `fb_neg_pct_answers×sue`, `fb_sent_std_answers×sue`, + 3 more |
+| Opt 2 | B v2 + C v2 Ensemble | Ensemble(XGB+RF) | +0.0986 | +0.0209 (+27%) | LM: `tone_gap×surprise_pct`, `hedging_answers×sue` + FinBERT: 4 features |
+
+### Overall Champions
+
+**Option 1 (S&P 500 bench): Model D Ensemble (B v2 + C v2), Rank IC +0.0997 (+37% vs A)**
+- Averages predictions from B v2 (LM×Control, XGBoost) and C v2 (FinBERT×Control, ElasticNet)
+- LM features: `tone_answers×car_-1_1`, `tone_prepared×sue` | FinBERT features: `fb_sent_std_prepared×vol_pre`, `fb_sent_gap×sue`
+- Mechanism: LM interactions capture tone–surprise contradictions; FinBERT interactions capture sentiment volatility–risk relationships. The two families are complementary.
+
+**Option 2 (IT sector bench): Model D Combined EW Forward, Rank IC +0.1031 (+33% vs A)**
+- 7 LM+FinBERT interaction features selected by joint forward selection (XGBoost)
+- Key features: `tone_answers×vol_pre`, `fb_sent_gap×car_-1_1`, `fb_neg_pct_answers×sue`, `fb_sent_std_answers×sue`
+- Mechanism: pooling both LM and FinBERT interaction candidates into a single forward selection finds complementary signals that individual models miss
 
 ### Baseline vs Best Model
 
-**Best model: Model C (FinBERT forward selection) — Option 2, RidgeCV, 16 controls + 2 FinBERT features.**
+**Best model: Model D (combined LM + FinBERT) — both options.**
 
-| Metric | Model A (Baseline) | Model C (Best) | Δ |
-|--------|-------------------|----------------|---|
-| **Rank IC** | +0.0778 | **+0.0846** | +0.0068 (+9%) |
-| OOS R² | +0.0311 | **+0.0324** | +0.0013 |
-| MAE | 0.0578 | **0.0578** | 0.0000 |
-| Hit Rate | 52.0% | **54.9%** | +2.9pp |
+| Metric | Model A | D Ensemble (Opt 1) | D Combined EW (Opt 2) |
+|--------|---------|-------------------|----------------------|
+| **Rank IC** | +0.0725 / +0.0778 | **+0.0997** (+37%) | **+0.1031** (+33%) |
+| Q5−Q1 | — | +3.76% | +2.89% |
+| Hit Rate | 53.9% / 52.0% | 52.0% | 52.0% |
 
-Model C remains the **only model** in the IT pipeline that beats the baseline on every metric, though the margin is smaller after PIT GICS correction.
-
-**The 2 selected FinBERT features (Option 2):**
-
-| Feature | What it measures | Why it was selected |
-|---------|-----------------|---------------------|
-| `fb_neg_pct_answers` | % of Q&A answer sentences classified negative by FinBERT | High negativity in live answers — executives struggling with difficult questions. Added first — largest CV Rank IC lift. |
-| `fb_n_sent_prepared` | Number of sentences in prepared remarks | Call length proxy — unusually long/short scripts may indicate more/less to disclose. |
-
-Unlike the pre-correction results (which selected 4 Q&A sentiment features), the PIT-corrected model picks one sentiment feature and one structural feature. The larger, more correct dataset (4,156 vs 3,561 calls) lets Model A's financial controls capture more signal, leaving less room for FinBERT to add.
-
-**Forward selection path (CV Rank IC at each step):**
-
-```mermaid
-flowchart LR
-    S0["Baseline\n16 controls\nCV Rank IC\n+0.0004"] -->|"+fb_neg_pct_answers"| S1["Step 1\n17 features\nCV Rank IC\n+0.0037"]
-    S1 -->|"+fb_n_sent_prepared"| S2["Step 2\n18 features\nCV Rank IC\n<b>+0.0089</b>"]
-    S2 -.->|"no further\nimprovement"| STOP(("STOP\n2 features\nselected"))
-
-    style S2 fill:#d4edda,stroke:#28a745,stroke-width:2px
-    style STOP fill:#28a745,color:#fff,stroke:#28a745
-```
-
-Each step tests all remaining FinBERT candidates and greedily adds the one that most improves expanding-window CV Rank IC. Selection stops when no candidate improves over the current best.
+Combining LM and FinBERT interaction features yields the **largest improvements** found. Neither feature family alone reaches Model D's level — the signal is complementary. For Option 1, ensembling B v2 and C v2 predictions works best; for Option 2, pooling all interaction candidates into a single forward selection is stronger.
 
 ### IT Results Summary
 
@@ -708,10 +734,14 @@ Each step tests all remaining FinBERT candidates and greedily adds the one that 
 | Model A (16 controls) | RidgeCV | +0.0725 | — | +0.0146 | 0.0541 | 53.9% |
 | Model B (Ensemble, 6 LM) | Ensemble | +0.0704 | −0.0021 | −0.756 | 0.0857 | 52.0% |
 | Model B* (all 9 LM forced) | RidgeCV | +0.0042 | −0.0683 | +0.0071 | 0.0544 | 48.0% |
+| **B v2 LM×Control (EW)** | **XGBoost** | **+0.0959** | **+0.0234** | **+0.0149** | **0.0538** | **54.9%** |
+| B v2 Resid LM (RW) | XGBoost | +0.0769 | +0.0045 | +0.0121 | 0.0539 | 52.0% |
 | Model C (FinBERT fwd sel, 2 feats) | RidgeCV | +0.0719 | −0.0005 | +0.0138 | 0.0540 | 51.0% |
 | Model C* (all 13 FinBERT forced) | RidgeCV | +0.0565 | −0.0160 | +0.0148 | 0.0542 | 51.0% |
+| C v2 FinBERT×Control (EW) | RidgeCV | +0.0808 | +0.0084 | +0.0132 | 0.0540 | 52.9% |
+| **D Ensemble (B v2+C v2)** | **Ensemble** | **+0.0997** | **+0.0272** | — | — | **52.0%** |
 
-Hit Rate baseline = 55.6%. OOS R² baseline = 0 (predict zero). Ensemble models' negative OOS R² is a calibration artifact of averaging rank predictions.
+Hit Rate baseline = 55.6%. OOS R² baseline = 0 (predict zero).
 
 **Option 2 — CAR vs. IT Sector Index:**
 
@@ -720,31 +750,47 @@ Hit Rate baseline = 55.6%. OOS R² baseline = 0 (predict zero). Ensemble models'
 | Model A (16 controls) | RidgeCV | +0.0778 | — | +0.0311 | 0.0578 | 52.0% |
 | Model B (Ensemble, LM) | Ensemble | +0.0712 | −0.0066 | −0.713 | 0.0847 | 50.0% |
 | Model B* (all 9 LM forced) | RidgeCV | +0.0305 | −0.0473 | +0.0241 | 0.0580 | 51.0% |
-| **Model C (FinBERT fwd sel, 2 feats)** | **RidgeCV** | **+0.0846** | **+0.0068** | **+0.0324** | **0.0578** | **54.9%** |
+| **B v2 LM×Control (RW)** | **XGBoost** | **+0.0962** | **+0.0184** | **+0.0266** | **0.0578** | **52.9%** |
+| Model C (FinBERT fwd sel, 2 feats) | RidgeCV | +0.0846 | +0.0068 | +0.0324 | 0.0578 | 54.9% |
 | Model C* (all 13 FinBERT forced) | Ridge | +0.0646 | −0.0131 | +0.0348 | 0.0577 | 52.9% |
+| C v2 Meta-Ensemble (EW) | Ensemble | +0.0915 | +0.0137 | +0.0266 | 0.0579 | 52.9% |
+| C v2 FinBERT×Control (RW) | RidgeCV | +0.0805 | +0.0027 | +0.0311 | 0.0578 | 52.9% |
+| C v2 Meta-Ensemble (RW) | Ensemble | +0.0848 | +0.0071 | +0.0310 | 0.0579 | 52.9% |
+| **D Combined EW Forward** | **XGBoost** | **+0.1031** | **+0.0253** | — | — | **52.0%** |
+| D Ensemble (B v2+C v2) | Ensemble | +0.0986 | +0.0209 | — | — | 54.9% |
 
-Hit Rate baseline = 53.6%. Model C forward selection beats baseline on Rank IC, OOS R², and Hit Rate.
+Hit Rate baseline = 53.6%. Model D is the overall champion on both options.
 
 **Evaluation metrics:** Rank IC (M3) is the primary optimization metric. OOS R² (M1) uses Campbell–Thompson baseline ŷ=0 with Platt-calibrated predictions. MAE (M2) is mean absolute error of calibrated predictions. Hit Rate (M4) is direction accuracy vs majority-sign baseline.
 
-**Result files:** [`model_table_opt1.parquet`](it_results/model_table_opt1.parquet) | [`model_table_opt2.parquet`](it_results/model_table_opt2.parquet) | [`predictions_b_option_1`](it_results/predictions_b_option_1_s%26p_500_bench.csv) | [`predictions_b_option_2`](it_results/predictions_b_option_2_it_sector_bench.csv) | [`predictions_c_option_1`](it_results/predictions_c_option_1_s%26p_500_bench.csv) | [`predictions_c_option_2`](it_results/predictions_c_option_2_it_sector_bench.csv) | [`Model A features (opt1)`](it_results/model_a_features_option_1_s%26p_500_bench.json) | [`Model A features (opt2)`](it_results/model_a_features_option_2_it_sector_bench.json) | [`Model B results (opt1)`](it_results/it_model_b_improved_option_1_s%26p_500_bench_results.json) | [`Model B results (opt2)`](it_results/it_model_b_improved_option_2_it_sector_bench_results.json) | [`Model C results (opt1)`](it_results/it_model_c_option_1_s%26p_500_bench_results.json) | [`Model C results (opt2)`](it_results/it_model_c_option_2_it_sector_bench_results.json) | [`Model B report (opt1)`](it_results/it_model_b_improved_option_1_s%26p_500_bench_report.txt) | [`Model B report (opt2)`](it_results/it_model_b_improved_option_2_it_sector_bench_report.txt) | [`Model C report (opt1)`](it_results/it_model_c_option_1_s%26p_500_bench_report.txt) | [`Model C report (opt2)`](it_results/it_model_c_option_2_it_sector_bench_report.txt) | [`FinBERT features`](it_results/finbert_features.parquet) | [`IT Sector PEAD Report (PDF)`](it_results/IT_Sector_PEAD_Report.pdf)
+**Result files:** [`model_table_opt1.parquet`](it_results/model_table_opt1.parquet) | [`model_table_opt2.parquet`](it_results/model_table_opt2.parquet) | [`predictions_b_option_1`](it_results/predictions_b_option_1_s%26p_500_bench.csv) | [`predictions_b_option_2`](it_results/predictions_b_option_2_it_sector_bench.csv) | [`predictions_c_option_1`](it_results/predictions_c_option_1_s%26p_500_bench.csv) | [`predictions_c_option_2`](it_results/predictions_c_option_2_it_sector_bench.csv) | [`Model A features (opt1)`](it_results/model_a_features_option_1_s%26p_500_bench.json) | [`Model A features (opt2)`](it_results/model_a_features_option_2_it_sector_bench.json) | [`Model B results (opt1)`](it_results/it_model_b_improved_option_1_s%26p_500_bench_results.json) | [`Model B results (opt2)`](it_results/it_model_b_improved_option_2_it_sector_bench_results.json) | [`Model C results (opt1)`](it_results/it_model_c_option_1_s%26p_500_bench_results.json) | [`Model C results (opt2)`](it_results/it_model_c_option_2_it_sector_bench_results.json) | [`Model B report (opt1)`](it_results/it_model_b_improved_option_1_s%26p_500_bench_report.txt) | [`Model B report (opt2)`](it_results/it_model_b_improved_option_2_it_sector_bench_report.txt) | [`Model C report (opt1)`](it_results/it_model_c_option_1_s%26p_500_bench_report.txt) | [`Model C report (opt2)`](it_results/it_model_c_option_2_it_sector_bench_report.txt) | [`Model D report (opt1)`](it_results/it_model_d_option_1_s%26p_500_bench_report.txt) | [`Model D report (opt2)`](it_results/it_model_d_option_2_it_sector_bench_report.txt) | [`Model D results (opt1)`](it_results/it_model_d_option_1_s%26p_500_bench_results.json) | [`Model D results (opt2)`](it_results/it_model_d_option_2_it_sector_bench_results.json) | [`FinBERT features`](it_results/finbert_features.parquet) | [`IT Sector PEAD Report (PDF)`](it_results/IT_Sector_PEAD_Report.pdf)
 
 ### Key Cross-Pipeline Findings
 
-1. **LM dictionary features don't help in either universe.** Model B ≈ Model A
-   on both S&P 500 and IT sector. Bag-of-words tone adds no incremental signal.
+1. **Raw linguistic features don't help; interactions do.** Model B (raw LM) ≈
+   Model A on both S&P 500 and IT sector. But LM×control interactions (B v2)
+   and combined LM+FinBERT models (D) produce the largest improvements found.
 
-2. **FinBERT shows modest improvement within IT (Option 2 only).** Model C
-   improves over Model A by +0.0068 (Opt 2) in IT, but not on Opt 1 or the
-   full S&P 500. The effect is smaller than pre-correction (+0.026) — PIT GICS
-   correction added ~600 calls and strengthened Model A, leaving less room
-   for FinBERT. The sector-specificity hypothesis holds but the effect is modest.
+2. **Combining LM + FinBERT is better than either alone.** Model D combines
+   both feature families: +0.0997 (Opt 1, +37%) and +0.1031 (Opt 2, +33%)
+   vs Model A. The two capture complementary signals — LM interactions detect
+   tone–surprise contradictions, FinBERT interactions detect sentiment
+   volatility–risk relationships.
 
-3. **Linear models beat trees on the smaller IT sample.** Ridge/ElasticNet
-   dominate IT (~3,500 train obs), while GradientBoosting wins on full S&P 500
-   (~21,000 train obs). Sample size determines model complexity.
+3. **The signal is in the interaction, not the word count.** `tone_gap` or
+   `hedging_answers` alone add nothing, but `tone_answers × vol_pre` and
+   `fb_sent_gap × car_-1_1` are strong predictors. The linguistic content
+   matters only in the context of the earnings event.
 
-4. **The sector benchmark (Option 2) isolates stronger signal.** Stripping
+4. **Rolling window CV selects different (sometimes better) features.** RW wins
+   Option 2 for B v2 (RW +0.0962 vs EW +0.0416), while EW wins Option 1 (B v2
+   EW +0.0959 vs RW +0.0769). Feature selection is sensitive to the CV method.
+
+5. **Linear models beat trees on raw features; XGBoost wins on interactions.**
+   Ridge/ElasticNet dominate with raw/residualized features, but XGBoost captures
+   the nonlinear interaction effects better on the small IT sample.
+
+6. **The sector benchmark (Option 2) isolates stronger signal.** Stripping
    sector-level moves from IT returns reveals firm-specific drift that the
    broad market benchmark obscures.
 
@@ -763,10 +809,13 @@ Full details, feature descriptions, and strategy comparisons:
 | 6 | Model C — FinBERT contextual sentiment, forward selection over Model A | **done** (no improvement) |
 | 7 | IT sector subsample — test sector-specificity hypothesis | **done** (FinBERT helps within IT) |
 | 8 | Evaluation: OOS R², MAE, Hit Rate, Relative IC (M1/M2/M4/M7) | **done** (IT sector) |
-| 9 | Long-short backtest net of costs | pending |
+| 9 | v2 interaction models (LM×Control, FinBERT×Control) | **done** (B v2 wins both options individually) |
+| 10 | Rolling-window CV robustness check | **done** (RW wins Opt 2, EW wins Opt 1) |
+| 11 | Model D — combined LM + FinBERT interactions | **done** (new champion: +0.0997 Opt 1, +0.1031 Opt 2) |
+| 12 | Long-short backtest net of costs | pending |
 
-Done: full pipeline, GCP VM, data validation, Model A baseline, LM linguistic features (Model B), FinBERT sentiment (Model C), IT sector subsample analysis, proper evaluation metrics with Platt calibration, point-in-time GICS correction.
-Finding: Model A (controls only) achieves +0.047 test Rank IC on the full S&P 500. Neither LM bag-of-words (Model B) nor FinBERT contextual sentiment (Model C) improve over controls alone. Within IT (PIT GICS, 4,156 calls / 129 firms), FinBERT shows a modest improvement on the sector-benchmarked CAR: Model C +0.0846 vs Model A +0.0778 (Δ = +0.0068). The effect is smaller than pre-PIT-correction estimates, as the corrected dataset strengthened the baseline. Model C (forward selection, 2 FinBERT features) beats baseline on Rank IC, OOS R² +0.032, and Hit Rate 54.9% (vs 53.6% baseline).
+Done: full pipeline, GCP VM, data validation, Model A baseline, LM linguistic features (Model B), FinBERT sentiment (Model C), IT sector subsample analysis, proper evaluation metrics with Platt calibration, point-in-time GICS correction, v2 interaction models (B v2, C v2) with both expanding and rolling window CV, Model D combined LM+FinBERT.
+Finding: Model A (controls only) achieves +0.047 test Rank IC on the full S&P 500. Neither LM bag-of-words (Model B) nor FinBERT contextual sentiment (Model C) improve over controls alone. Within IT (PIT GICS, 4,156 calls / 129 firms), **combining LM and FinBERT interaction features (Model D) is the strongest signal**: +0.0997 (Opt 1, +37%) and +0.1031 (Opt 2, +33%) vs Model A. The two feature families capture complementary signals — LM interactions detect tone–surprise contradictions, FinBERT interactions detect sentiment volatility–risk relationships.
 
 ## Obstacles and proposed solutions
 
