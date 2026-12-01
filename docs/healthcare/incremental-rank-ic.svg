@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 688" width="900" height="688" role="img" font-family="Arial, sans-serif"><title>Model scoreboard · incremental Rank IC</title><desc>Mean annual Rank IC minus matched Model A. Sign color describes the value.</desc>
+<rect x="0.000" y="0.000" width="900.000" height="688.000" rx="12" fill="#ffffff" stroke="none"/>
+<rect x="1.000" y="1.000" width="898.000" height="686.000" rx="12" fill="none" stroke="#d4e3e9"/>
+<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#08786f" stroke="none"/>
+<text x="35.000" y="37.000" fill="#142e45" font-size="26" font-weight="750" text-anchor="start">Model scoreboard · incremental Rank IC</text>
+<text x="35.000" y="62.000" fill="#486477" font-size="15" font-weight="400" text-anchor="start">Mean annual Rank IC minus matched Model A. Sign color describes the value.</text>
+<text x="26.000" y="100.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="26.000" y="122.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="158.222" y1="137.000" x2="158.222" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="158.222" y="362.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.08</text>
+<line x1="207.111" y1="137.000" x2="207.111" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="207.111" y="362.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.04</text>
+<line x1="256.000" y1="137.000" x2="256.000" y2="343.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="256.000" y="362.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="304.889" y1="137.000" x2="304.889" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="304.889" y="362.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.04</text>
+<line x1="353.778" y1="137.000" x2="353.778" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="353.778" y="362.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.08</text>
+<text x="26.000" y="150.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">A</text>
+<circle cx="256.000" cy="145.000" r="3.6" fill="#667085" stroke="white" stroke-width="1"/>
+<text x="428.000" y="150.000" fill="#667085" font-size="15" font-weight="700" text-anchor="end">0.0000</text>
+<text x="26.000" y="174.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B</text>
+<rect x="240.106" y="163.000" width="15.894" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="174.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0130</text>
+<text x="26.000" y="198.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B*</text>
+<rect x="229.140" y="187.000" width="26.860" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="198.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0220</text>
+<text x="26.000" y="222.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2</text>
+<rect x="170.707" y="211.000" width="85.293" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="222.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0698</text>
+<text x="26.000" y="246.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C</text>
+<rect x="256.000" y="235.000" width="33.960" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="246.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0278</text>
+<text x="26.000" y="270.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C*</text>
+<rect x="256.000" y="259.000" width="37.662" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="270.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0308</text>
+<text x="26.000" y="294.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2</text>
+<circle cx="256.000" cy="289.000" r="3.6" fill="#667085" stroke="white" stroke-width="1"/>
+<text x="428.000" y="294.000" fill="#667085" font-size="15" font-weight="700" text-anchor="end">0.0000</text>
+<text x="26.000" y="318.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">D</text>
+<rect x="215.586" y="307.000" width="40.414" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="318.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0331</text>
+<text x="465.000" y="100.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="465.000" y="122.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="597.222" y1="137.000" x2="597.222" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="597.222" y="362.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.08</text>
+<line x1="646.111" y1="137.000" x2="646.111" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="646.111" y="362.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.04</text>
+<line x1="695.000" y1="137.000" x2="695.000" y2="343.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="695.000" y="362.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="743.889" y1="137.000" x2="743.889" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="743.889" y="362.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.04</text>
+<line x1="792.778" y1="137.000" x2="792.778" y2="343.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="792.778" y="362.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.08</text>
+<text x="465.000" y="150.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">A</text>
+<circle cx="695.000" cy="145.000" r="3.6" fill="#667085" stroke="white" stroke-width="1"/>
+<text x="867.000" y="150.000" fill="#667085" font-size="15" font-weight="700" text-anchor="end">0.0000</text>
+<text x="465.000" y="174.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B</text>
+<rect x="667.295" y="163.000" width="27.705" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="174.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0227</text>
+<text x="465.000" y="198.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B*</text>
+<rect x="665.453" y="187.000" width="29.547" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="198.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0242</text>
+<text x="465.000" y="222.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2</text>
+<rect x="637.833" y="211.000" width="57.167" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="222.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0468</text>
+<text x="465.000" y="246.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C</text>
+<rect x="686.480" y="235.000" width="8.520" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="246.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0070</text>
+<text x="465.000" y="270.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C*</text>
+<rect x="695.000" y="259.000" width="35.952" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="270.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0294</text>
+<text x="465.000" y="294.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2</text>
+<rect x="695.000" y="283.000" width="10.546" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="294.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0086</text>
+<text x="465.000" y="318.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">D</text>
+<rect x="695.000" y="307.000" width="24.127" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="318.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0197</text>
+<text x="26.000" y="394.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="26.000" y="416.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="158.222" y1="431.000" x2="158.222" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="158.222" y="656.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.08</text>
+<line x1="207.111" y1="431.000" x2="207.111" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="207.111" y="656.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.04</text>
+<line x1="256.000" y1="431.000" x2="256.000" y2="637.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="256.000" y="656.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="304.889" y1="431.000" x2="304.889" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="304.889" y="656.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.04</text>
+<line x1="353.778" y1="431.000" x2="353.778" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="353.778" y="656.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.08</text>
+<text x="26.000" y="444.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">A</text>
+<circle cx="256.000" cy="439.000" r="3.6" fill="#667085" stroke="white" stroke-width="1"/>
+<text x="428.000" y="444.000" fill="#667085" font-size="15" font-weight="700" text-anchor="end">0.0000</text>
+<text x="26.000" y="468.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B</text>
+<rect x="256.000" y="457.000" width="25.586" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="468.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0209</text>
+<text x="26.000" y="492.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B*</text>
+<rect x="256.000" y="481.000" width="5.256" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="492.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0043</text>
+<text x="26.000" y="516.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2</text>
+<rect x="256.000" y="505.000" width="0.599" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="516.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0005</text>
+<text x="26.000" y="540.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C</text>
+<rect x="256.000" y="529.000" width="11.468" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="540.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0094</text>
+<text x="26.000" y="564.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C*</text>
+<rect x="256.000" y="553.000" width="48.076" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="564.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0393</text>
+<text x="26.000" y="588.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2</text>
+<rect x="235.636" y="577.000" width="20.364" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="588.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0167</text>
+<text x="26.000" y="612.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">D</text>
+<rect x="256.000" y="601.000" width="4.256" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="428.000" y="612.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0035</text>
+<text x="465.000" y="394.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="465.000" y="416.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="597.222" y1="431.000" x2="597.222" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="597.222" y="656.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.08</text>
+<line x1="646.111" y1="431.000" x2="646.111" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="646.111" y="656.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.04</text>
+<line x1="695.000" y1="431.000" x2="695.000" y2="637.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="695.000" y="656.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="743.889" y1="431.000" x2="743.889" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="743.889" y="656.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.04</text>
+<line x1="792.778" y1="431.000" x2="792.778" y2="637.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="792.778" y="656.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.08</text>
+<text x="465.000" y="444.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">A</text>
+<circle cx="695.000" cy="439.000" r="3.6" fill="#667085" stroke="white" stroke-width="1"/>
+<text x="867.000" y="444.000" fill="#667085" font-size="15" font-weight="700" text-anchor="end">0.0000</text>
+<text x="465.000" y="468.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B</text>
+<rect x="695.000" y="457.000" width="16.870" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="468.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0138</text>
+<text x="465.000" y="492.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B*</text>
+<rect x="695.000" y="481.000" width="19.658" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="492.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0161</text>
+<text x="465.000" y="516.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2</text>
+<rect x="695.000" y="505.000" width="67.396" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="516.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0551</text>
+<text x="465.000" y="540.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C</text>
+<rect x="695.000" y="529.000" width="28.645" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="540.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0234</text>
+<text x="465.000" y="564.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C*</text>
+<rect x="695.000" y="553.000" width="96.119" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="564.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0786</text>
+<text x="465.000" y="588.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2</text>
+<rect x="679.340" y="577.000" width="15.660" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="588.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0128</text>
+<text x="465.000" y="612.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">D</text>
+<rect x="671.241" y="601.000" width="23.759" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="612.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0194</text>
+</svg>

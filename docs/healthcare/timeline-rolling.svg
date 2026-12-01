@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" width="900" height="530" role="img" font-family="Arial, sans-serif"><title>Rolling 5Y · annual selection and quarterly refits</title><desc>Prior five calendar years at each annual boundary; the start advances again each quarterly refit.</desc>
+<rect x="0.000" y="0.000" width="900.000" height="530.000" rx="12" fill="#ffffff" stroke="none"/>
+<rect x="1.000" y="1.000" width="898.000" height="528.000" rx="12" fill="none" stroke="#d4e3e9"/>
+<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#08786f" stroke="none"/>
+<text x="35.000" y="37.000" fill="#142e45" font-size="26" font-weight="750" text-anchor="start">Rolling 5Y · annual selection and quarterly refits</text>
+<text x="35.000" y="62.000" fill="#486477" font-size="15" font-weight="400" text-anchor="start">Prior five calendar years at each annual boundary; the start advances again each quarterly refit.</text>
+<text x="142.000" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2016</text>
+<line x1="142.000" y1="118.000" x2="142.000" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="197.201" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2017</text>
+<line x1="197.201" y1="118.000" x2="197.201" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="252.250" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2018</text>
+<line x1="252.250" y1="118.000" x2="252.250" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="307.300" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2019</text>
+<line x1="307.300" y1="118.000" x2="307.300" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="362.350" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2020</text>
+<line x1="362.350" y1="118.000" x2="362.350" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="417.551" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2021</text>
+<line x1="417.551" y1="118.000" x2="417.551" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="472.600" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2022</text>
+<line x1="472.600" y1="118.000" x2="472.600" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="527.650" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2023</text>
+<line x1="527.650" y1="118.000" x2="527.650" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="582.700" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2024</text>
+<line x1="582.700" y1="118.000" x2="582.700" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="637.900" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2025</text>
+<line x1="637.900" y1="118.000" x2="637.900" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="692.950" y="107.000" fill="#486477" font-size="12" font-weight="650" text-anchor="middle">2026</text>
+<line x1="692.950" y1="118.000" x2="692.950" y2="425.000" stroke="#d4e3e9" stroke-width="0.7" stroke-dasharray=""/>
+<text x="35.000" y="145.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">2022</text>
+<text x="35.000" y="164.000" fill="#486477" font-size="13" font-weight="400" text-anchor="start">Jan 03, 2022</text>
+<rect x="197.201" y="129.000" width="275.400" height="20.000" rx="4" fill="#142e45" stroke="none"/>
+<rect x="308.300" y="130.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="334.825" y="143.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F1</text>
+<rect x="363.350" y="130.000" width="53.201" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="389.950" y="143.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F2</text>
+<rect x="418.551" y="130.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="445.075" y="143.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F3</text>
+<rect x="472.902" y="129.000" width="54.748" height="20.000" rx="3" fill="#d8ece8" stroke="#08786f"/>
+<polygon points="472.9019412643106,134 477.9019412643106,139 472.9019412643106,144 467.9019412643106,139" fill="#c87f27" stroke="white" stroke-width="1"/>
+<text x="875.000" y="144.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="end">206 calls</text>
+<circle cx="486.174" cy="139.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="499.899" cy="139.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="514.076" cy="139.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="875.000" y="162.000" fill="#486477" font-size="12" font-weight="400" text-anchor="end">4 quarterly refits</text>
+<text x="35.000" y="205.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">2023</text>
+<text x="35.000" y="224.000" fill="#486477" font-size="13" font-weight="400" text-anchor="start">Jan 03, 2023</text>
+<rect x="252.250" y="189.000" width="275.400" height="20.000" rx="4" fill="#142e45" stroke="none"/>
+<rect x="363.350" y="190.000" width="53.201" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="389.950" y="203.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F1</text>
+<rect x="418.551" y="190.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="445.075" y="203.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F2</text>
+<rect x="473.600" y="190.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="500.125" y="203.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F3</text>
+<rect x="527.952" y="189.000" width="54.748" height="20.000" rx="3" fill="#d8ece8" stroke="#08786f"/>
+<polygon points="527.9517172722748,194 532.9517172722748,199 527.9517172722748,204 522.9517172722748,199" fill="#c87f27" stroke="white" stroke-width="1"/>
+<text x="875.000" y="204.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="end">208 calls</text>
+<circle cx="541.526" cy="199.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="555.250" cy="199.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="568.975" cy="199.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="875.000" y="222.000" fill="#486477" font-size="12" font-weight="400" text-anchor="end">4 quarterly refits</text>
+<text x="35.000" y="265.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">2024</text>
+<text x="35.000" y="284.000" fill="#486477" font-size="13" font-weight="400" text-anchor="start">Jan 02, 2024</text>
+<rect x="307.300" y="249.000" width="275.400" height="20.000" rx="4" fill="#142e45" stroke="none"/>
+<rect x="418.551" y="250.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="445.075" y="263.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F1</text>
+<rect x="473.600" y="250.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="500.125" y="263.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F2</text>
+<rect x="528.650" y="250.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="555.175" y="263.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F3</text>
+<rect x="582.851" y="249.000" width="55.050" height="20.000" rx="3" fill="#d8ece8" stroke="#08786f"/>
+<polygon points="582.8506719761075,254 587.8506719761075,259 582.8506719761075,264 577.8506719761075,259" fill="#c87f27" stroke="white" stroke-width="1"/>
+<text x="875.000" y="264.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="end">204 calls</text>
+<circle cx="596.425" cy="259.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="610.149" cy="259.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="624.025" cy="259.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="875.000" y="282.000" fill="#486477" font-size="12" font-weight="400" text-anchor="end">4 quarterly refits</text>
+<text x="35.000" y="325.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">2025</text>
+<text x="35.000" y="344.000" fill="#486477" font-size="13" font-weight="400" text-anchor="start">Jan 02, 2025</text>
+<rect x="362.350" y="309.000" width="275.551" height="20.000" rx="4" fill="#142e45" stroke="none"/>
+<rect x="473.600" y="310.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="500.125" y="323.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F1</text>
+<rect x="528.650" y="310.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="555.175" y="323.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F2</text>
+<rect x="583.700" y="310.000" width="53.201" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="610.300" y="323.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F3</text>
+<rect x="638.051" y="309.000" width="54.899" height="20.000" rx="3" fill="#d8ece8" stroke="#08786f"/>
+<polygon points="638.051269288203,314 643.051269288203,319 638.051269288203,324 633.051269288203,319" fill="#c87f27" stroke="white" stroke-width="1"/>
+<text x="875.000" y="324.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="end">211 calls</text>
+<circle cx="651.474" cy="319.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="665.199" cy="319.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<circle cx="679.075" cy="319.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="875.000" y="342.000" fill="#486477" font-size="12" font-weight="400" text-anchor="end">4 quarterly refits</text>
+<text x="35.000" y="385.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">2026 partial</text>
+<text x="35.000" y="404.000" fill="#486477" font-size="13" font-weight="400" text-anchor="start">Jan 02, 2026</text>
+<rect x="417.551" y="369.000" width="275.400" height="20.000" rx="4" fill="#142e45" stroke="none"/>
+<rect x="528.650" y="370.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="555.175" y="383.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F1</text>
+<rect x="583.700" y="370.000" width="53.201" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="610.300" y="383.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F2</text>
+<rect x="638.900" y="370.000" width="53.050" height="18.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="665.425" y="383.000" fill="#ffffff" font-size="11" font-weight="750" text-anchor="middle">F3</text>
+<rect x="693.101" y="369.000" width="21.869" height="20.000" rx="3" fill="#d8ece8" stroke="#08786f"/>
+<polygon points="693.1010452961673,374 698.1010452961673,379 693.1010452961673,384 688.1010452961673,379" fill="#c87f27" stroke="white" stroke-width="1"/>
+<text x="875.000" y="384.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="end">104 calls</text>
+<circle cx="706.524" cy="379.000" r="3.4" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="875.000" y="402.000" fill="#486477" font-size="12" font-weight="400" text-anchor="end">2 quarterly refits</text>
+<rect x="35.000" y="448.000" width="15.000" height="11.000" rx="2" fill="#142e45" stroke="none"/>
+<text x="58.000" y="458.000" fill="#142e45" font-size="13" font-weight="400" text-anchor="start">Eligible history</text>
+<rect x="182.000" y="448.000" width="15.000" height="11.000" rx="2" fill="#388e87" stroke="none"/>
+<text x="205.000" y="458.000" fill="#142e45" font-size="13" font-weight="400" text-anchor="start">Three validation years</text>
+<polygon points="388,448 393,453 388,458 383,453" fill="#c87f27" stroke="white" stroke-width="1"/>
+<text x="401.000" y="458.000" fill="#142e45" font-size="13" font-weight="400" text-anchor="start">Selection + Q1 refit</text>
+<circle cx="565.000" cy="453.000" r="4" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="577.000" y="458.000" fill="#142e45" font-size="13" font-weight="400" text-anchor="start">Later quarterly refits</text>
+<rect x="742.000" y="448.000" width="15.000" height="11.000" rx="2" fill="#d8ece8" stroke="#08786f"/>
+<text x="766.000" y="458.000" fill="#142e45" font-size="13" font-weight="400" text-anchor="start">OOS period</text>
+<rect x="35.000" y="475.000" width="830.000" height="40.000" rx="6" fill="#f1f6f8" stroke="none"/>
+<text x="49.000" y="500.000" fill="#142e45" font-size="15" font-weight="650" text-anchor="start">Label maturity: call → Day +20 close bound → eligible for fitting only if the label matures before the cutoff.</text>
+</svg>

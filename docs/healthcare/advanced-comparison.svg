@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 448" width="900" height="448" role="img" font-family="Arial, sans-serif"><title>Do advanced variants add to their language families?</title><desc>Difference in 2022–2025 mean annual Rank IC. Positive values favor the advanced variant.</desc>
+<rect x="0.000" y="0.000" width="900.000" height="448.000" rx="12" fill="#ffffff" stroke="none"/>
+<rect x="1.000" y="1.000" width="898.000" height="446.000" rx="12" fill="none" stroke="#d4e3e9"/>
+<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#08786f" stroke="none"/>
+<text x="35.000" y="37.000" fill="#142e45" font-size="26" font-weight="750" text-anchor="start">Do advanced variants add to their language families?</text>
+<text x="35.000" y="62.000" fill="#486477" font-size="15" font-weight="400" text-anchor="start">Difference in 2022–2025 mean annual Rank IC. Positive values favor the advanced variant.</text>
+<text x="26.000" y="100.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="26.000" y="122.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="151.238" y1="137.000" x2="151.238" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="151.238" y="242.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.10</text>
+<line x1="203.619" y1="137.000" x2="203.619" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="203.619" y="242.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.05</text>
+<line x1="256.000" y1="137.000" x2="256.000" y2="223.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="256.000" y="242.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="308.381" y1="137.000" x2="308.381" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="308.381" y="242.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.05</text>
+<line x1="360.762" y1="137.000" x2="360.762" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="360.762" y="242.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.10</text>
+<text x="26.000" y="150.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2 − B</text>
+<rect x="196.515" y="139.000" width="59.485" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="150.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0568</text>
+<text x="26.000" y="174.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C</text>
+<rect x="226.853" y="163.000" width="29.147" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="174.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0278</text>
+<text x="26.000" y="198.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C*</text>
+<rect x="223.680" y="187.000" width="32.320" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="198.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0309</text>
+<text x="465.000" y="100.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="465.000" y="122.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="590.238" y1="137.000" x2="590.238" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="590.238" y="242.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.10</text>
+<line x1="642.619" y1="137.000" x2="642.619" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="642.619" y="242.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.05</text>
+<line x1="695.000" y1="137.000" x2="695.000" y2="223.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="695.000" y="242.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="747.381" y1="137.000" x2="747.381" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="747.381" y="242.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.05</text>
+<line x1="799.762" y1="137.000" x2="799.762" y2="223.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="799.762" y="242.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.10</text>
+<text x="465.000" y="150.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2 − B</text>
+<rect x="669.747" y="139.000" width="25.253" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="150.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0241</text>
+<text x="465.000" y="174.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C</text>
+<rect x="695.000" y="163.000" width="16.343" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="174.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0156</text>
+<text x="465.000" y="198.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C*</text>
+<rect x="673.224" y="187.000" width="21.776" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="198.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0208</text>
+<text x="26.000" y="274.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="26.000" y="296.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="151.238" y1="311.000" x2="151.238" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="151.238" y="416.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.10</text>
+<line x1="203.619" y1="311.000" x2="203.619" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="203.619" y="416.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.05</text>
+<line x1="256.000" y1="311.000" x2="256.000" y2="397.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="256.000" y="416.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="308.381" y1="311.000" x2="308.381" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="308.381" y="416.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.05</text>
+<line x1="360.762" y1="311.000" x2="360.762" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="360.762" y="416.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.10</text>
+<text x="26.000" y="324.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2 − B</text>
+<rect x="234.583" y="313.000" width="21.417" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="324.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0204</text>
+<text x="26.000" y="348.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C</text>
+<rect x="228.715" y="337.000" width="27.285" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="348.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0260</text>
+<text x="26.000" y="372.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C*</text>
+<rect x="197.337" y="361.000" width="58.663" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="428.000" y="372.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0560</text>
+<text x="465.000" y="274.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="465.000" y="296.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="590.238" y1="311.000" x2="590.238" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="590.238" y="416.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.10</text>
+<line x1="642.619" y1="311.000" x2="642.619" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="642.619" y="416.000" fill="#b94444" font-size="12" font-weight="700" text-anchor="middle">−0.05</text>
+<line x1="695.000" y1="311.000" x2="695.000" y2="397.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="695.000" y="416.000" fill="#667085" font-size="12" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="747.381" y1="311.000" x2="747.381" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="747.381" y="416.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.05</text>
+<line x1="799.762" y1="311.000" x2="799.762" y2="397.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="799.762" y="416.000" fill="#16835d" font-size="12" font-weight="700" text-anchor="middle">+0.10</text>
+<text x="465.000" y="324.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">B v2 − B</text>
+<rect x="695.000" y="313.000" width="43.307" height="12.000" rx="2" fill="#16835d" stroke="none"/>
+<text x="867.000" y="324.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+0.0413</text>
+<text x="465.000" y="348.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C</text>
+<rect x="657.025" y="337.000" width="37.975" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="348.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0362</text>
+<text x="465.000" y="372.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">C v2 − C*</text>
+<rect x="599.190" y="361.000" width="95.810" height="12.000" rx="2" fill="#b94444" stroke="none"/>
+<text x="867.000" y="372.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−0.0915</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" font-family="Arial, sans-serif"><title>Two candidates feed one Model D</title><desc>20 annual choices across both benchmarks and both training windows.</desc>
+<rect x="0.000" y="0.000" width="900.000" height="400.000" rx="12" fill="#ffffff" stroke="none"/>
+<rect x="1.000" y="1.000" width="898.000" height="398.000" rx="12" fill="none" stroke="#d4e3e9"/>
+<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#08786f" stroke="none"/>
+<text x="35.000" y="37.000" fill="#142e45" font-size="26" font-weight="750" text-anchor="start">Two candidates feed one Model D</text>
+<text x="35.000" y="62.000" fill="#486477" font-size="15" font-weight="400" text-anchor="start">20 annual choices across both benchmarks and both training windows.</text>
+<rect x="40.000" y="89.000" width="386.000" height="97.000" rx="7" fill="#f1f6f8" stroke="#d4e3e9"/>
+<text x="53.000" y="113.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Joint interaction model</text>
+<text x="53.000" y="135.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">9 selections · LM9 and FinBERT13 × financial controls</text>
+<text x="53.000" y="152.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Fold-local screening and joint forward selection.</text>
+<rect x="474.000" y="89.000" width="386.000" height="97.000" rx="7" fill="#f1f6f8" stroke="#d4e3e9"/>
+<text x="487.000" y="113.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Prediction ensemble</text>
+<text x="487.000" y="135.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">11 selections · B v2 and C v2 forecasts</text>
+<text x="487.000" y="152.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Equal weighting on a shared training-rank scale.</text>
+<line x1="233.000" y1="189.000" x2="355.000" y2="222.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="355.000" y1="222.000" x2="348.284" y2="223.974" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="355.000" y1="222.000" x2="350.195" y2="216.910" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="666.000" y1="189.000" x2="550.000" y2="222.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="550.000" y1="222.000" x2="554.739" y2="216.848" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="550.000" y1="222.000" x2="556.741" y2="223.886" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<rect x="272.000" y="226.000" width="356.000" height="63.000" rx="7" fill="#e3f2ee" stroke="#d4e3e9"/>
+<text x="285.000" y="250.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Historical selection · best mean fold Rank IC</text>
+<text x="285.000" y="272.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Freeze strategy for the test year; refit quarterly.</text>
+<line x1="450.000" y1="293.000" x2="450.000" y2="322.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="450.000" y1="322.000" x2="446.341" y2="316.032" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="450.000" y1="322.000" x2="453.659" y2="316.032" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<rect x="272.000" y="326.000" width="356.000" height="54.000" rx="7" fill="#e3f2ee" stroke="#d4e3e9"/>
+<text x="285.000" y="350.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Model D · one reported model</text>
+</svg>

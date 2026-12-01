@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 567" width="900" height="567" role="img" font-family="Arial, sans-serif"><title>Annual Rank IC · A and C*</title><desc>Four complete test years. Partial 2026 is reported separately in the README.</desc>
+<rect x="0.000" y="0.000" width="900.000" height="567.000" rx="12" fill="#ffffff" stroke="none"/>
+<rect x="1.000" y="1.000" width="898.000" height="565.000" rx="12" fill="none" stroke="#d4e3e9"/>
+<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#08786f" stroke="none"/>
+<text x="35.000" y="37.000" fill="#142e45" font-size="26" font-weight="750" text-anchor="start">Annual Rank IC · A and C*</text>
+<text x="35.000" y="62.000" fill="#486477" font-size="15" font-weight="400" text-anchor="start">Four complete test years. Partial 2026 is reported separately in the README.</text>
+<text x="28.000" y="99.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="28.000" y="121.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="90.000" y1="266.000" x2="421.000" y2="266.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="271.000" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.30</text>
+<line x1="90.000" y1="236.250" x2="421.000" y2="236.250" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="241.250" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.15</text>
+<line x1="90.000" y1="206.500" x2="421.000" y2="206.500" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="82.000" y="211.500" fill="#667085" font-size="13" font-weight="700" text-anchor="end">0.00</text>
+<line x1="90.000" y1="176.750" x2="421.000" y2="176.750" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="181.750" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.15</text>
+<line x1="90.000" y1="147.000" x2="421.000" y2="147.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="152.000" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.30</text>
+<text x="90.000" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2022</text>
+<text x="200.333" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2023</text>
+<text x="310.667" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2024</text>
+<text x="421.000" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2025</text>
+<circle cx="90.000" cy="225.812" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="90.000" y1="225.812" x2="200.333" y2="220.058" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="200.333" cy="220.058" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="200.333" y1="220.058" x2="310.667" y2="170.323" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="310.667" cy="170.323" r="4.7" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="310.667" y1="170.323" x2="421.000" y2="243.898" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="421.000" cy="243.898" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<polygon points="90.0,220.36480099203695 94.7,225.06480099203694 90.0,229.76480099203692 85.3,225.06480099203694" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="90.000" y1="225.065" x2="200.333" y2="220.008" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="200.33333333333331,215.30844521611112 205.0333333333333,220.0084452161111 200.33333333333331,224.7084452161111 195.63333333333333,220.0084452161111" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="200.333" y1="220.008" x2="310.667" y2="157.657" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="310.66666666666663,152.956994673395 315.3666666666666,157.656994673395 310.66666666666663,162.35699467339498 305.96666666666664,157.656994673395" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="310.667" y1="157.657" x2="421.000" y2="232.915" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="421.0,228.2153924111002 425.7,232.91539241110019 421.0,237.61539241110017 416.3,232.91539241110019" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="463.000" y="99.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="463.000" y="121.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="525.000" y1="266.000" x2="856.000" y2="266.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="271.000" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.30</text>
+<line x1="525.000" y1="236.250" x2="856.000" y2="236.250" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="241.250" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.15</text>
+<line x1="525.000" y1="206.500" x2="856.000" y2="206.500" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="517.000" y="211.500" fill="#667085" font-size="13" font-weight="700" text-anchor="end">0.00</text>
+<line x1="525.000" y1="176.750" x2="856.000" y2="176.750" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="181.750" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.15</text>
+<line x1="525.000" y1="147.000" x2="856.000" y2="147.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="152.000" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.30</text>
+<text x="525.000" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2022</text>
+<text x="635.333" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2023</text>
+<text x="745.667" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2024</text>
+<text x="856.000" y="287.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2025</text>
+<circle cx="525.000" cy="219.908" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="525.000" y1="219.908" x2="635.333" y2="212.498" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="635.333" cy="212.498" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="635.333" y1="212.498" x2="745.667" y2="219.015" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="745.667" cy="219.015" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="745.667" y1="219.015" x2="856.000" y2="228.646" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="856.000" cy="228.646" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<polygon points="525.0,212.0967771383075 529.7,216.79677713830748 525.0,221.49677713830746 520.3,216.79677713830748" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="525.000" y1="216.797" x2="635.333" y2="219.717" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="635.3333333333334,215.01724995065956 640.0333333333334,219.71724995065955 635.3333333333334,224.41724995065954 630.6333333333333,219.71724995065955" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="635.333" y1="219.717" x2="745.667" y2="195.745" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="745.6666666666666,191.04474348191758 750.3666666666667,195.74474348191757 745.6666666666666,200.44474348191756 740.9666666666666,195.74474348191757" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="745.667" y1="195.745" x2="856.000" y2="224.472" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="856.0,219.77189185966796 860.7,224.47189185966795 856.0,229.17189185966794 851.3,224.47189185966795" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="28.000" y="314.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="28.000" y="336.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="90.000" y1="481.000" x2="421.000" y2="481.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="486.000" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.30</text>
+<line x1="90.000" y1="451.250" x2="421.000" y2="451.250" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="456.250" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.15</text>
+<line x1="90.000" y1="421.500" x2="421.000" y2="421.500" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="82.000" y="426.500" fill="#667085" font-size="13" font-weight="700" text-anchor="end">0.00</text>
+<line x1="90.000" y1="391.750" x2="421.000" y2="391.750" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="396.750" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.15</text>
+<line x1="90.000" y1="362.000" x2="421.000" y2="362.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="82.000" y="367.000" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.30</text>
+<text x="90.000" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2022</text>
+<text x="200.333" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2023</text>
+<text x="310.667" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2024</text>
+<text x="421.000" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2025</text>
+<circle cx="90.000" cy="426.449" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="90.000" y1="426.449" x2="200.333" y2="442.530" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="200.333" cy="442.530" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="200.333" y1="442.530" x2="310.667" y2="403.361" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="310.667" cy="403.361" r="4.7" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="310.667" y1="403.361" x2="421.000" y2="399.472" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="421.000" cy="399.472" r="4.7" fill="#16835d" stroke="white" stroke-width="1"/>
+<polygon points="90.0,433.6675255473534 94.7,438.3675255473534 90.0,443.0675255473534 85.3,438.3675255473534" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="90.000" y1="438.368" x2="200.333" y2="434.360" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="200.33333333333331,429.6604630177857 205.0333333333333,434.36046301778566 200.33333333333331,439.06046301778565 195.63333333333333,434.36046301778566" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="200.333" y1="434.360" x2="310.667" y2="388.270" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="310.66666666666663,383.5698345948977 315.3666666666666,388.2698345948977 310.66666666666663,392.9698345948977 305.96666666666664,388.2698345948977" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="310.667" y1="388.270" x2="421.000" y2="379.608" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="421.0,374.9083191749382 425.7,379.6083191749382 421.0,384.30831917493816 416.3,379.6083191749382" fill="#16835d" stroke="white" stroke-width="1"/>
+<text x="463.000" y="314.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="463.000" y="336.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="525.000" y1="481.000" x2="856.000" y2="481.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="486.000" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.30</text>
+<line x1="525.000" y1="451.250" x2="856.000" y2="451.250" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="456.250" fill="#b94444" font-size="13" font-weight="700" text-anchor="end">−0.15</text>
+<line x1="525.000" y1="421.500" x2="856.000" y2="421.500" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="517.000" y="426.500" fill="#667085" font-size="13" font-weight="700" text-anchor="end">0.00</text>
+<line x1="525.000" y1="391.750" x2="856.000" y2="391.750" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="396.750" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.15</text>
+<line x1="525.000" y1="362.000" x2="856.000" y2="362.000" stroke="#d4e3e9" stroke-width="0.8" stroke-dasharray=""/>
+<text x="517.000" y="367.000" fill="#16835d" font-size="13" font-weight="700" text-anchor="end">+0.30</text>
+<text x="525.000" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2022</text>
+<text x="635.333" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2023</text>
+<text x="745.667" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2024</text>
+<text x="856.000" y="502.000" fill="#486477" font-size="13" font-weight="600" text-anchor="middle">2025</text>
+<circle cx="525.000" cy="432.342" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="525.000" y1="432.342" x2="635.333" y2="445.333" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="635.333" cy="445.333" r="4.7" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="635.333" y1="445.333" x2="745.667" y2="412.192" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="745.667" cy="412.192" r="4.7" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="745.667" y1="412.192" x2="856.000" y2="418.932" stroke="#142e45" stroke-width="2.1" stroke-dasharray=""/>
+<circle cx="856.000" cy="418.932" r="4.7" fill="#16835d" stroke="white" stroke-width="1"/>
+<polygon points="525.0,434.0625763446322 529.7,438.7625763446322 525.0,443.46257634463217 520.3,438.7625763446322" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="525.000" y1="438.763" x2="635.333" y2="433.544" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="635.3333333333334,428.8440054478956 640.0333333333334,433.5440054478956 635.3333333333334,438.2440054478956 630.6333333333333,433.5440054478956" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="635.333" y1="433.544" x2="745.667" y2="393.364" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="745.6666666666666,388.6643117465658 750.3666666666667,393.36431174656576 745.6666666666666,398.06431174656575 740.9666666666666,393.36431174656576" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="745.667" y1="393.364" x2="856.000" y2="380.739" stroke="#08786f" stroke-width="2.1" stroke-dasharray="6 4"/>
+<polygon points="856.0,376.03906822856123 860.7,380.7390682285612 856.0,385.4390682285612 851.3,380.7390682285612" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="35.000" y1="541.000" x2="63.000" y2="541.000" stroke="#142e45" stroke-width="2" stroke-dasharray=""/>
+<circle cx="49.000" cy="541.000" r="4" fill="#142e45" stroke="white" stroke-width="1"/>
+<text x="73.000" y="546.000" fill="#486477" font-size="15" font-weight="700" text-anchor="start">A</text>
+<line x1="123.000" y1="541.000" x2="151.000" y2="541.000" stroke="#08786f" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="137,536.5 141.5,541 137,545.5 132.5,541" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="161.000" y="546.000" fill="#486477" font-size="15" font-weight="700" text-anchor="start">C*</text>
+<text x="227.000" y="546.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Point color indicates sign.</text>
+</svg>

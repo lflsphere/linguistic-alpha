@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 522" width="900" height="522" role="img" font-family="Arial, sans-serif"><title>A versus C* · realized Q5−Q1</title><desc>Basis points. Mean of annual event spreads, 2022–2025. C*−A paired spread intervals are unavailable.</desc>
+<rect x="0.000" y="0.000" width="900.000" height="522.000" rx="12" fill="#ffffff" stroke="none"/>
+<rect x="1.000" y="1.000" width="898.000" height="520.000" rx="12" fill="none" stroke="#d4e3e9"/>
+<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#08786f" stroke="none"/>
+<text x="35.000" y="37.000" fill="#142e45" font-size="26" font-weight="750" text-anchor="start">A versus C* · realized Q5−Q1</text>
+<text x="35.000" y="62.000" fill="#486477" font-size="15" font-weight="400" text-anchor="start">Basis points. Mean of annual event spreads, 2022–2025. C*−A paired spread intervals are unavailable.</text>
+<line x1="290.281" y1="105.000" x2="290.281" y2="368.000" stroke="#d4e3e9" stroke-width="1.2" stroke-dasharray=""/>
+<text x="290.281" y="388.000" fill="#b94444" font-size="13" font-weight="700" text-anchor="middle">−150</text>
+<line x1="404.891" y1="105.000" x2="404.891" y2="368.000" stroke="#d4e3e9" stroke-width="1.2" stroke-dasharray=""/>
+<text x="404.891" y="388.000" fill="#b94444" font-size="13" font-weight="700" text-anchor="middle">−75</text>
+<line x1="519.500" y1="105.000" x2="519.500" y2="368.000" stroke="#667085" stroke-width="1.2" stroke-dasharray=""/>
+<text x="519.500" y="388.000" fill="#667085" font-size="13" font-weight="700" text-anchor="middle">0</text>
+<line x1="634.109" y1="105.000" x2="634.109" y2="368.000" stroke="#d4e3e9" stroke-width="1.2" stroke-dasharray=""/>
+<text x="634.109" y="388.000" fill="#16835d" font-size="13" font-weight="700" text-anchor="middle">+75</text>
+<line x1="748.719" y1="105.000" x2="748.719" y2="368.000" stroke="#d4e3e9" stroke-width="1.2" stroke-dasharray=""/>
+<text x="748.719" y="388.000" fill="#16835d" font-size="13" font-weight="700" text-anchor="middle">+150</text>
+<text x="32.000" y="125.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="32.000" y="147.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="519.500" y1="123.000" x2="320.301" y2="123.000" stroke="#b94444" stroke-width="3" stroke-dasharray=""/>
+<circle cx="320.301" cy="123.000" r="5" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="791.000" y="127.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">A</text>
+<text x="861.000" y="127.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−130.4</text>
+<line x1="519.500" y1="145.000" x2="400.736" y2="145.000" stroke="#b94444" stroke-width="3" stroke-dasharray=""/>
+<polygon points="400.7361033632177,140 405.7361033632177,145 400.7361033632177,150 395.7361033632177,145" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="791.000" y="149.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">C*</text>
+<text x="861.000" y="149.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−77.7</text>
+<text x="32.000" y="190.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">S&amp;P 500 Benchmark</text>
+<text x="32.000" y="212.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="519.500" y1="188.000" x2="371.942" y2="188.000" stroke="#b94444" stroke-width="3" stroke-dasharray=""/>
+<circle cx="371.942" cy="188.000" r="5" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="791.000" y="192.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">A</text>
+<text x="861.000" y="192.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−96.6</text>
+<line x1="519.500" y1="210.000" x2="429.090" y2="210.000" stroke="#b94444" stroke-width="3" stroke-dasharray=""/>
+<polygon points="429.0897935669845,205 434.0897935669845,210 429.0897935669845,215 424.0897935669845,210" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="791.000" y="214.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">C*</text>
+<text x="861.000" y="214.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−59.2</text>
+<text x="32.000" y="255.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="32.000" y="277.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Rolling 5Y</text>
+<line x1="519.500" y1="253.000" x2="460.477" y2="253.000" stroke="#b94444" stroke-width="3" stroke-dasharray=""/>
+<circle cx="460.477" cy="253.000" r="5" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="791.000" y="257.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">A</text>
+<text x="861.000" y="257.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−38.6</text>
+<line x1="519.500" y1="275.000" x2="665.335" y2="275.000" stroke="#16835d" stroke-width="3" stroke-dasharray=""/>
+<polygon points="665.3350145135396,270 670.3350145135396,275 665.3350145135396,280 660.3350145135396,275" fill="#16835d" stroke="white" stroke-width="1"/>
+<text x="791.000" y="279.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">C*</text>
+<text x="861.000" y="279.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+95.4</text>
+<text x="32.000" y="320.000" fill="#142e45" font-size="18" font-weight="750" text-anchor="start">Healthcare Benchmark</text>
+<text x="32.000" y="342.000" fill="#486477" font-size="15" font-weight="600" text-anchor="start">Expanding</text>
+<line x1="519.500" y1="318.000" x2="307.962" y2="318.000" stroke="#b94444" stroke-width="3" stroke-dasharray=""/>
+<circle cx="307.962" cy="318.000" r="5" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="791.000" y="322.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">A</text>
+<text x="861.000" y="322.000" fill="#b94444" font-size="15" font-weight="700" text-anchor="end">−138.4</text>
+<line x1="519.500" y1="340.000" x2="565.231" y2="340.000" stroke="#16835d" stroke-width="3" stroke-dasharray=""/>
+<polygon points="565.2307649973155,335 570.2307649973155,340 565.2307649973155,345 560.2307649973155,340" fill="#16835d" stroke="white" stroke-width="1"/>
+<text x="791.000" y="344.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">C*</text>
+<text x="861.000" y="344.000" fill="#16835d" font-size="15" font-weight="700" text-anchor="end">+29.9</text>
+<circle cx="42.000" cy="416.000" r="4" fill="#142e45" stroke="white" stroke-width="1"/>
+<text x="54.000" y="421.000" fill="#486477" font-size="14" font-weight="700" text-anchor="start">A</text>
+<polygon points="104,411 109,416 104,421 99,416" fill="#08786f" stroke="white" stroke-width="1"/>
+<text x="118.000" y="421.000" fill="#486477" font-size="14" font-weight="700" text-anchor="start">C*</text>
+<text x="180.000" y="421.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Circle and diamond distinguish models; color marks the sign of the spread.</text>
+<rect x="31.000" y="443.000" width="838.000" height="62.000" rx="6" fill="#f1f6f8" stroke="none"/>
+<text x="44.000" y="465.000" fill="#142e45" font-size="15" font-weight="750" text-anchor="start">Healthcare Benchmark example</text>
+<text x="44.000" y="489.000" fill="#142e45" font-size="14" font-weight="700" text-anchor="start">Expanding</text>
+<text x="198.000" y="489.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.0786</text>
+<text x="210.000" y="489.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">IC lift</text>
+<text x="339.000" y="489.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+29.9</text>
+<text x="351.000" y="489.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">bp spread</text>
+<text x="477.000" y="489.000" fill="#142e45" font-size="14" font-weight="700" text-anchor="start">Rolling 5Y</text>
+<text x="631.000" y="489.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.0393</text>
+<text x="642.000" y="489.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">IC lift</text>
+<text x="778.000" y="489.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+95.4</text>
+<text x="790.000" y="489.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">bp spread</text>
+</svg>
