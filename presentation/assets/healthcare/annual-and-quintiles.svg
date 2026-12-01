@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 292" width="900" height="292" role="img" font-family="Arial, sans-serif"><title>Healthcare benchmark annual IC and quintile spreads</title><desc>C* ranks calls better in 2024–2025 than in 2022–2023. C* spreads exceed A in both windows.</desc>
+<rect x="1.000" y="1.000" width="898.000" height="290.000" rx="9" fill="#ffffff" stroke="#d4e3e9"/>
+<line x1="450.000" y1="15.000" x2="450.000" y2="273.000" stroke="#d4e3e9" stroke-width="1" stroke-dasharray=""/>
+<text x="23.000" y="33.000" fill="#142e45" font-size="22" font-weight="750" text-anchor="start">C* annual Rank IC</text>
+<text x="470.000" y="33.000" fill="#142e45" font-size="22" font-weight="750" text-anchor="start">Realized Q5−Q1 spreads · bp</text>
+<line x1="832.000" y1="62.000" x2="832.000" y2="238.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<line x1="764.500" y1="62.000" x2="764.500" y2="238.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<line x1="697.000" y1="62.000" x2="697.000" y2="238.000" stroke="#667085" stroke-width="1.3" stroke-dasharray=""/>
+<line x1="629.500" y1="62.000" x2="629.500" y2="238.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<line x1="562.000" y1="62.000" x2="562.000" y2="238.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<line x1="69.000" y1="183.000" x2="412.000" y2="183.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<text x="60.000" y="188.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.20</text>
+<line x1="69.000" y1="154.000" x2="412.000" y2="154.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<text x="60.000" y="159.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.10</text>
+<line x1="69.000" y1="125.000" x2="412.000" y2="125.000" stroke="#667085" stroke-width="1.3" stroke-dasharray=""/>
+<text x="60.000" y="130.000" fill="#667085" font-size="14" font-weight="700" text-anchor="end">0.00</text>
+<line x1="69.000" y1="96.000" x2="412.000" y2="96.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<text x="60.000" y="101.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.10</text>
+<line x1="69.000" y1="67.000" x2="412.000" y2="67.000" stroke="#d4e3e9" stroke-width="1.3" stroke-dasharray=""/>
+<text x="60.000" y="72.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.20</text>
+<text x="130.000" y="204.000" fill="#142e45" font-size="15" font-weight="650" text-anchor="middle">2022</text>
+<text x="216.000" y="204.000" fill="#142e45" font-size="15" font-weight="650" text-anchor="middle">2023</text>
+<text x="302.000" y="204.000" fill="#142e45" font-size="15" font-weight="650" text-anchor="middle">2024</text>
+<text x="388.000" y="204.000" fill="#142e45" font-size="15" font-weight="650" text-anchor="middle">2025</text>
+<circle cx="130.000" cy="149.663" r="4.5" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="130.000" y1="149.663" x2="216.000" y2="143.804" stroke="#142e45" stroke-width="2" stroke-dasharray=""/>
+<circle cx="216.000" cy="143.804" r="4.5" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="216.000" y1="143.804" x2="302.000" y2="76.411" stroke="#142e45" stroke-width="2" stroke-dasharray=""/>
+<circle cx="302.000" cy="76.411" r="4.5" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="302.000" y1="76.411" x2="388.000" y2="63.747" stroke="#142e45" stroke-width="2" stroke-dasharray=""/>
+<circle cx="388.000" cy="63.747" r="4.5" fill="#16835d" stroke="white" stroke-width="1"/>
+<text x="17.000" y="237.000" fill="#142e45" font-size="13" font-weight="700" text-anchor="start">Rolling 5Y</text>
+<text x="152.000" y="237.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.0850</text>
+<text x="238.000" y="237.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.0648</text>
+<text x="324.000" y="237.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.1675</text>
+<text x="410.000" y="237.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.2112</text>
+<text x="470.000" y="80.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="start">Rolling 5Y</text>
+<text x="470.000" y="104.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="start">A</text>
+<line x1="697.000" y1="99.000" x2="662.238" y2="99.000" stroke="#b94444" stroke-width="4" stroke-dasharray=""/>
+<circle cx="662.238" cy="99.000" r="5" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="875.000" y="104.000" fill="#b94444" font-size="19" font-weight="700" text-anchor="end">−38.6</text>
+<text x="470.000" y="131.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="start">C*</text>
+<line x1="697.000" y1="126.000" x2="782.891" y2="126.000" stroke="#16835d" stroke-width="4" stroke-dasharray=""/>
+<polygon points="782.8905606950908,121 787.8905606950908,126 782.8905606950908,131 777.8905606950908,126" fill="#16835d" stroke="white" stroke-width="1"/>
+<text x="875.000" y="131.000" fill="#16835d" font-size="19" font-weight="700" text-anchor="end">+95.4</text>
+<polygon points="130,145.741078016521 134.5,150.241078016521 130,154.741078016521 125.5,150.241078016521" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="130.000" y1="150.241" x2="216.000" y2="142.611" stroke="#5c1a44" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="216,138.11056258767928 220.5,142.61056258767928 216,147.11056258767928 211.5,142.61056258767928" fill="#b94444" stroke="white" stroke-width="1"/>
+<line x1="216.000" y1="142.611" x2="302.000" y2="83.860" stroke="#5c1a44" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="302,79.36042221766755 306.5,83.86042221766755 302,88.36042221766755 297.5,83.86042221766755" fill="#16835d" stroke="white" stroke-width="1"/>
+<line x1="302.000" y1="83.860" x2="388.000" y2="65.400" stroke="#5c1a44" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="388,60.89998211571134 392.5,65.39998211571134 388,69.89998211571134 383.5,65.39998211571134" fill="#16835d" stroke="white" stroke-width="1"/>
+<text x="17.000" y="262.000" fill="#5c1a44" font-size="13" font-weight="700" text-anchor="start">Expanding</text>
+<text x="152.000" y="262.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.0870</text>
+<text x="238.000" y="262.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.0607</text>
+<text x="324.000" y="262.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.1419</text>
+<text x="410.000" y="262.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.2055</text>
+<text x="470.000" y="168.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="start">Expanding</text>
+<text x="470.000" y="192.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="start">A</text>
+<line x1="697.000" y1="187.000" x2="572.413" y2="187.000" stroke="#b94444" stroke-width="4" stroke-dasharray=""/>
+<circle cx="572.413" cy="187.000" r="5" fill="#b94444" stroke="white" stroke-width="1"/>
+<text x="875.000" y="192.000" fill="#b94444" font-size="19" font-weight="700" text-anchor="end">−138.4</text>
+<text x="470.000" y="219.000" fill="#142e45" font-size="15" font-weight="700" text-anchor="start">C*</text>
+<line x1="697.000" y1="214.000" x2="723.933" y2="214.000" stroke="#16835d" stroke-width="4" stroke-dasharray=""/>
+<polygon points="723.9334566855355,209 728.9334566855355,214 723.9334566855355,219 718.9334566855355,214" fill="#16835d" stroke="white" stroke-width="1"/>
+<text x="875.000" y="219.000" fill="#16835d" font-size="19" font-weight="700" text-anchor="end">+29.9</text>
+<text x="562.000" y="262.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="middle">−150</text>
+<text x="629.500" y="262.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="middle">−75</text>
+<text x="697.000" y="262.000" fill="#667085" font-size="14" font-weight="700" text-anchor="middle">0</text>
+<text x="764.500" y="262.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="middle">+75</text>
+<text x="832.000" y="262.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="middle">+150</text>
+</svg>
