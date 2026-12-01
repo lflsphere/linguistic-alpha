@@ -1,0 +1,576 @@
+configuration,model_label,benchmark,window,kind,selection,annual_cutoffs
+market_expanding,A,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,3
+market_expanding,A,S&P 500 Benchmark,Expanding,estimator,Ridge,2
+market_expanding,A,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,3
+market_expanding,A,S&P 500 Benchmark,Expanding,leaf_estimators,Ridge,2
+market_expanding,A,S&P 500 Benchmark,Expanding,strategy,A.controls,5
+market_expanding,B,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,3
+market_expanding,B,S&P 500 Benchmark,Expanding,estimator,Ridge,1
+market_expanding,B,S&P 500 Benchmark,Expanding,estimator,Ensemble,1
+market_expanding,B,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,3
+market_expanding,B,S&P 500 Benchmark,Expanding,leaf_estimators,Ridge,1
+market_expanding,B,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,1
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,uncertainty_answers,4
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,tone_prepared,2
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,hedging_answers,2
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,hedging_answers_chg,1
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,hedging_prepared,1
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,tone_answers,1
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,tone_answers_chg,1
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,tone_gap,1
+market_expanding,B,S&P 500 Benchmark,Expanding,linguistic_features,tone_prepared_chg,1
+market_expanding,B,S&P 500 Benchmark,Expanding,strategy,B.forward,2
+market_expanding,B,S&P 500 Benchmark,Expanding,strategy,B.pca,1
+market_expanding,B,S&P 500 Benchmark,Expanding,strategy,B.controls_fallback,1
+market_expanding,B,S&P 500 Benchmark,Expanding,strategy,B.ensemble,1
+market_expanding,B v2,S&P 500 Benchmark,Expanding,estimator,XGB_depth_1,2
+market_expanding,B v2,S&P 500 Benchmark,Expanding,estimator,XGB_depth_2,2
+market_expanding,B v2,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,1
+market_expanding,B v2,S&P 500 Benchmark,Expanding,leaf_estimators,XGB_depth_1,2
+market_expanding,B v2,S&P 500 Benchmark,Expanding,leaf_estimators,XGB_depth_2,2
+market_expanding,B v2,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,1
+market_expanding,B v2,S&P 500 Benchmark,Expanding,linguistic_features,tone_gap,3
+market_expanding,B v2,S&P 500 Benchmark,Expanding,linguistic_features,hedging_answers_chg,2
+market_expanding,B v2,S&P 500 Benchmark,Expanding,linguistic_features,tone_prepared_chg,1
+market_expanding,B v2,S&P 500 Benchmark,Expanding,linguistic_features,uncertainty_answers,1
+market_expanding,B v2,S&P 500 Benchmark,Expanding,linguistic_features,tone_answers_chg,1
+market_expanding,B v2,S&P 500 Benchmark,Expanding,strategy,B v2.xgb,4
+market_expanding,B v2,S&P 500 Benchmark,Expanding,strategy,B v2.standard_fallback,1
+market_expanding,B*,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,2
+market_expanding,B*,S&P 500 Benchmark,Expanding,estimator,RidgeCV:0.1,1
+market_expanding,B*,S&P 500 Benchmark,Expanding,estimator,EN_strong,1
+market_expanding,B*,S&P 500 Benchmark,Expanding,estimator,RidgeCV:50,1
+market_expanding,B*,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,2
+market_expanding,B*,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,1
+market_expanding,B*,S&P 500 Benchmark,Expanding,leaf_estimators,EN_strong,1
+market_expanding,B*,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:50,1
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,hedging_answers,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,hedging_answers_chg,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,hedging_prepared,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,tone_answers,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,tone_answers_chg,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,tone_gap,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,tone_prepared,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,tone_prepared_chg,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,linguistic_features,uncertainty_answers,5
+market_expanding,B*,S&P 500 Benchmark,Expanding,strategy,B*.all,5
+market_expanding,C,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,3
+market_expanding,C,S&P 500 Benchmark,Expanding,estimator,RidgeCV:50,1
+market_expanding,C,S&P 500 Benchmark,Expanding,estimator,RidgeCV:0.1,1
+market_expanding,C,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,3
+market_expanding,C,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:50,1
+market_expanding,C,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,1
+market_expanding,C,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_std_answers,3
+market_expanding,C,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,2
+market_expanding,C,S&P 500 Benchmark,Expanding,linguistic_features,fb_neg_pct_answers,2
+market_expanding,C,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_prepared_chg,2
+market_expanding,C,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_gap,1
+market_expanding,C,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_prepared,1
+market_expanding,C,S&P 500 Benchmark,Expanding,linguistic_features,fb_neg_pct_prepared,1
+market_expanding,C,S&P 500 Benchmark,Expanding,strategy,C.forward,5
+market_expanding,C v2,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,estimator,Ensemble,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,estimator,RidgeCV:0.1,1
+market_expanding,C v2,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,4
+market_expanding,C v2,S&P 500 Benchmark,Expanding,leaf_estimators,XGB_depth_2,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,1
+market_expanding,C v2,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_answers_chg,4
+market_expanding,C v2,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,4
+market_expanding,C v2,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_gap,3
+market_expanding,C v2,S&P 500 Benchmark,Expanding,linguistic_features,fb_n_sent_answers,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_std_answers,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,linguistic_features,fb_pos_pct_answers,1
+market_expanding,C v2,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_prepared_chg,1
+market_expanding,C v2,S&P 500 Benchmark,Expanding,interactions,fb_sent_answers_chg × car_-1_1,4
+market_expanding,C v2,S&P 500 Benchmark,Expanding,interactions,fb_sent_gap × vol_pre,3
+market_expanding,C v2,S&P 500 Benchmark,Expanding,interactions,fb_sent_std_prepared × car_-1_1,3
+market_expanding,C v2,S&P 500 Benchmark,Expanding,interactions,fb_sent_std_prepared × surprise_pct,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,interactions,fb_n_sent_answers × car_-1_1,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,strategy,C v2.interactions,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,strategy,C v2.meta,2
+market_expanding,C v2,S&P 500 Benchmark,Expanding,strategy,C v2.standard_fallback,1
+market_expanding,C*,S&P 500 Benchmark,Expanding,estimator,RidgeCV:0.1,4
+market_expanding,C*,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,1
+market_expanding,C*,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,4
+market_expanding,C*,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,1
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_n_sent_answers,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_n_sent_prepared,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_neg_pct_answers,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_neg_pct_prepared,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_pos_pct_answers,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_pos_pct_prepared,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_answers,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_answers_chg,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_gap,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_prepared,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_prepared_chg,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_std_answers,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,5
+market_expanding,C*,S&P 500 Benchmark,Expanding,strategy,C*.all,5
+market_expanding,D,S&P 500 Benchmark,Expanding,estimator,RidgeCV:100,4
+market_expanding,D,S&P 500 Benchmark,Expanding,estimator,ElasticNet,1
+market_expanding,D,S&P 500 Benchmark,Expanding,leaf_estimators,RidgeCV:100,4
+market_expanding,D,S&P 500 Benchmark,Expanding,leaf_estimators,ElasticNet,1
+market_expanding,D,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_answers_chg,4
+market_expanding,D,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_gap,4
+market_expanding,D,S&P 500 Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,3
+market_expanding,D,S&P 500 Benchmark,Expanding,linguistic_features,fb_n_sent_answers,2
+market_expanding,D,S&P 500 Benchmark,Expanding,interactions,fb_sent_answers_chg × car_-1_1,4
+market_expanding,D,S&P 500 Benchmark,Expanding,interactions,fb_sent_gap × vol_pre,4
+market_expanding,D,S&P 500 Benchmark,Expanding,interactions,fb_sent_std_prepared × car_-1_1,3
+market_expanding,D,S&P 500 Benchmark,Expanding,interactions,fb_sent_std_prepared × surprise_pct,2
+market_expanding,D,S&P 500 Benchmark,Expanding,interactions,fb_n_sent_answers × car_-1_1,2
+market_expanding,D,S&P 500 Benchmark,Expanding,strategy,D-Joint,5
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,estimator,ElasticNet,1
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:50,1
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,ElasticNet,1
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:50,1
+market_rolling,A,S&P 500 Benchmark,Rolling 5Y,strategy,A.controls,5
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,estimator,Ridge_a10,1
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,estimator,ElasticNet,1
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,Ridge_a10,1
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,ElasticNet,1
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,3
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,2
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,2
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,linguistic_features,uncertainty_answers,2
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_gap,2
+market_rolling,B,S&P 500 Benchmark,Rolling 5Y,strategy,B.forward,5
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,estimator,XGB_depth_2,2
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,estimator,Ensemble,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,estimator,ElasticNet,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,estimator,XGB_depth_1,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_2,3
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,ElasticNet,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_1,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,uncertainty_answers,3
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,3
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_prepared,2
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_answers,2
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,interactions,tone_answers_chg × surprise_pct,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,interactions,tone_prepared_chg × surprise_pct,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,interactions,uncertainty_answers × surprise_pct,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,interactions,hedging_prepared × car_-1_1,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,interactions,hedging_prepared × vol_pre,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,strategy,B v2.xgb,3
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,strategy,B v2.meta,1
+market_rolling,B v2,S&P 500 Benchmark,Rolling 5Y,strategy,B v2.interactions,1
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:100,3
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,3
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,hedging_answers,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,hedging_answers_chg,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_answers,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_gap,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_prepared,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,uncertainty_answers,5
+market_rolling,B*,S&P 500 Benchmark,Rolling 5Y,strategy,B*.all,5
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,3
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,estimator,Ridge_a10,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,3
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,Ridge_a10,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,3
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_prepared,3
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,3
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_answers,2
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,2
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,2
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_answers,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_gap,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared,1
+market_rolling,C,S&P 500 Benchmark,Rolling 5Y,strategy,C.forward,5
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,estimator,XGB_depth_2,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,estimator,Ridge_a10,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_2,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,Ridge_a10,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_gap,3
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers_chg,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_answers,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_prepared,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_answers_chg × car_-1_1,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_gap × vol_pre,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_std_answers × vol_pre,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_answers_chg × sue,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_prepared_chg × car_-1_1,1
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,strategy,C v2.interactions,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,strategy,C v2.standard_fallback,2
+market_rolling,C v2,S&P 500 Benchmark,Rolling 5Y,strategy,C v2.xgb,1
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,estimator,Ridge_a10,2
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,estimator,EN_strong,1
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,1
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,Ridge_a10,2
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,EN_strong,1
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,1
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_prepared,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_answers,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_answers,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers_chg,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_gap,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_answers,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,5
+market_rolling,C*,S&P 500 Benchmark,Rolling 5Y,strategy,C*.all,5
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,estimator,Ensemble,4
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_2,2
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,ElasticNet,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,Ridge_a10,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_1,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_gap,3
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,uncertainty_answers,3
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,3
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,2
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,2
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,2
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_prepared,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,tone_answers,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers_chg,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_answers,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_prepared,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_gap × vol_pre,2
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,tone_answers_chg × surprise_pct,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,tone_prepared_chg × surprise_pct,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_answers_chg × car_-1_1,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,uncertainty_answers × surprise_pct,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_answers_chg × sue,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,fb_sent_prepared_chg × car_-1_1,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,hedging_prepared × car_-1_1,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,interactions,hedging_prepared × vol_pre,1
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,strategy,D-Ensemble,4
+market_rolling,D,S&P 500 Benchmark,Rolling 5Y,strategy,D-Joint,1
+sector_expanding,A,Healthcare Benchmark,Expanding,estimator,Ridge,2
+sector_expanding,A,Healthcare Benchmark,Expanding,estimator,RidgeCV:50,1
+sector_expanding,A,Healthcare Benchmark,Expanding,estimator,EN_strong,1
+sector_expanding,A,Healthcare Benchmark,Expanding,estimator,Ridge_a10,1
+sector_expanding,A,Healthcare Benchmark,Expanding,leaf_estimators,Ridge,2
+sector_expanding,A,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:50,1
+sector_expanding,A,Healthcare Benchmark,Expanding,leaf_estimators,EN_strong,1
+sector_expanding,A,Healthcare Benchmark,Expanding,leaf_estimators,Ridge_a10,1
+sector_expanding,A,Healthcare Benchmark,Expanding,strategy,A.controls,5
+sector_expanding,B,Healthcare Benchmark,Expanding,estimator,RidgeCV:50,3
+sector_expanding,B,Healthcare Benchmark,Expanding,estimator,RidgeCV:0.1,1
+sector_expanding,B,Healthcare Benchmark,Expanding,estimator,RidgeCV:100,1
+sector_expanding,B,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:50,3
+sector_expanding,B,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,1
+sector_expanding,B,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:100,1
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,tone_prepared_chg,3
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,hedging_answers,1
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,uncertainty_answers,1
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,tone_answers,1
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,hedging_prepared,1
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,tone_answers_chg,1
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,hedging_answers_chg,1
+sector_expanding,B,Healthcare Benchmark,Expanding,linguistic_features,tone_gap,1
+sector_expanding,B,Healthcare Benchmark,Expanding,strategy,B.forward,4
+sector_expanding,B,Healthcare Benchmark,Expanding,strategy,B.controls_fallback,1
+sector_expanding,B v2,Healthcare Benchmark,Expanding,estimator,XGB_depth_1,3
+sector_expanding,B v2,Healthcare Benchmark,Expanding,estimator,XGB_depth_2,2
+sector_expanding,B v2,Healthcare Benchmark,Expanding,leaf_estimators,XGB_depth_1,3
+sector_expanding,B v2,Healthcare Benchmark,Expanding,leaf_estimators,XGB_depth_2,2
+sector_expanding,B v2,Healthcare Benchmark,Expanding,linguistic_features,tone_gap,2
+sector_expanding,B v2,Healthcare Benchmark,Expanding,linguistic_features,tone_answers,2
+sector_expanding,B v2,Healthcare Benchmark,Expanding,linguistic_features,tone_answers_chg,1
+sector_expanding,B v2,Healthcare Benchmark,Expanding,linguistic_features,hedging_answers_chg,1
+sector_expanding,B v2,Healthcare Benchmark,Expanding,linguistic_features,tone_prepared_chg,1
+sector_expanding,B v2,Healthcare Benchmark,Expanding,linguistic_features,uncertainty_answers,1
+sector_expanding,B v2,Healthcare Benchmark,Expanding,strategy,B v2.xgb,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,estimator,RidgeCV:0.1,3
+sector_expanding,B*,Healthcare Benchmark,Expanding,estimator,RidgeCV:100,2
+sector_expanding,B*,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,3
+sector_expanding,B*,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:100,2
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,hedging_answers,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,hedging_answers_chg,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,hedging_prepared,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,tone_answers,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,tone_answers_chg,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,tone_gap,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,tone_prepared,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,tone_prepared_chg,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,linguistic_features,uncertainty_answers,5
+sector_expanding,B*,Healthcare Benchmark,Expanding,strategy,B*.all,5
+sector_expanding,C,Healthcare Benchmark,Expanding,estimator,RidgeCV:50,2
+sector_expanding,C,Healthcare Benchmark,Expanding,estimator,ElasticNet,1
+sector_expanding,C,Healthcare Benchmark,Expanding,estimator,RidgeCV:100,1
+sector_expanding,C,Healthcare Benchmark,Expanding,estimator,Ridge,1
+sector_expanding,C,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:50,2
+sector_expanding,C,Healthcare Benchmark,Expanding,leaf_estimators,ElasticNet,1
+sector_expanding,C,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:100,1
+sector_expanding,C,Healthcare Benchmark,Expanding,leaf_estimators,Ridge,1
+sector_expanding,C,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_prepared_chg,3
+sector_expanding,C,Healthcare Benchmark,Expanding,linguistic_features,fb_n_sent_prepared,2
+sector_expanding,C,Healthcare Benchmark,Expanding,linguistic_features,fb_n_sent_answers,2
+sector_expanding,C,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,2
+sector_expanding,C,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_prepared,1
+sector_expanding,C,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_answers,1
+sector_expanding,C,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_answers,1
+sector_expanding,C,Healthcare Benchmark,Expanding,strategy,C.forward,5
+sector_expanding,C v2,Healthcare Benchmark,Expanding,estimator,XGB_depth_1,3
+sector_expanding,C v2,Healthcare Benchmark,Expanding,estimator,Ensemble,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,estimator,RidgeCV:100,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,leaf_estimators,XGB_depth_1,3
+sector_expanding,C v2,Healthcare Benchmark,Expanding,leaf_estimators,EN_strong,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,leaf_estimators,XGB_depth_2,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:100,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,linguistic_features,fb_neg_pct_answers,3
+sector_expanding,C v2,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_answers,3
+sector_expanding,C v2,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_prepared_chg,3
+sector_expanding,C v2,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,2
+sector_expanding,C v2,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_prepared,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_gap,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_answers,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,interactions,fb_sent_std_prepared × surprise_pct,2
+sector_expanding,C v2,Healthcare Benchmark,Expanding,interactions,fb_pos_pct_prepared × car_-1_1,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,interactions,fb_sent_prepared_chg × car_-1_1,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,interactions,fb_sent_gap × vol_pre,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,interactions,fb_neg_pct_answers × sue,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,interactions,fb_pos_pct_answers × car_-1_1,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,strategy,C v2.xgb,3
+sector_expanding,C v2,Healthcare Benchmark,Expanding,strategy,C v2.meta,1
+sector_expanding,C v2,Healthcare Benchmark,Expanding,strategy,C v2.interactions,1
+sector_expanding,C*,Healthcare Benchmark,Expanding,estimator,RidgeCV:0.1,4
+sector_expanding,C*,Healthcare Benchmark,Expanding,estimator,RidgeCV:100,1
+sector_expanding,C*,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:0.1,4
+sector_expanding,C*,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:100,1
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_n_sent_answers,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_n_sent_prepared,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_neg_pct_answers,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_neg_pct_prepared,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_answers,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_prepared,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_answers,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_answers_chg,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_gap,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_prepared,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_prepared_chg,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_answers,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,5
+sector_expanding,C*,Healthcare Benchmark,Expanding,strategy,C*.all,5
+sector_expanding,D,Healthcare Benchmark,Expanding,estimator,Ensemble,4
+sector_expanding,D,Healthcare Benchmark,Expanding,estimator,RidgeCV:100,1
+sector_expanding,D,Healthcare Benchmark,Expanding,leaf_estimators,XGB_depth_1,3
+sector_expanding,D,Healthcare Benchmark,Expanding,leaf_estimators,XGB_depth_2,2
+sector_expanding,D,Healthcare Benchmark,Expanding,leaf_estimators,EN_strong,1
+sector_expanding,D,Healthcare Benchmark,Expanding,leaf_estimators,RidgeCV:100,1
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_neg_pct_answers,3
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_prepared_chg,3
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_answers,3
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,tone_gap,2
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,tone_answers,2
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_prepared,1
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_gap,1
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,tone_answers_chg,1
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_std_prepared,1
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_pos_pct_answers,1
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,fb_sent_answers_chg,1
+sector_expanding,D,Healthcare Benchmark,Expanding,linguistic_features,uncertainty_answers,1
+sector_expanding,D,Healthcare Benchmark,Expanding,interactions,fb_pos_pct_prepared × car_-1_1,1
+sector_expanding,D,Healthcare Benchmark,Expanding,interactions,fb_sent_prepared_chg × car_-1_1,1
+sector_expanding,D,Healthcare Benchmark,Expanding,interactions,fb_sent_gap × vol_pre,1
+sector_expanding,D,Healthcare Benchmark,Expanding,interactions,fb_sent_std_prepared × surprise_pct,1
+sector_expanding,D,Healthcare Benchmark,Expanding,interactions,fb_neg_pct_answers × sue,1
+sector_expanding,D,Healthcare Benchmark,Expanding,interactions,fb_pos_pct_answers × car_-1_1,1
+sector_expanding,D,Healthcare Benchmark,Expanding,interactions,fb_sent_answers_chg × car_-1_1,1
+sector_expanding,D,Healthcare Benchmark,Expanding,strategy,D-Ensemble,4
+sector_expanding,D,Healthcare Benchmark,Expanding,strategy,D-Joint,1
+sector_rolling,A,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+sector_rolling,A,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,2
+sector_rolling,A,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.5,1
+sector_rolling,A,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+sector_rolling,A,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,2
+sector_rolling,A,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.5,1
+sector_rolling,A,Healthcare Benchmark,Rolling 5Y,strategy,A.controls,5
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,3
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,estimator,EN_strong,1
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,3
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,leaf_estimators,EN_strong,1
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,3
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_gap,2
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,2
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_answers_chg,2
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_answers,1
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,1
+sector_rolling,B,Healthcare Benchmark,Rolling 5Y,strategy,B.forward,5
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,estimator,Ridge,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,estimator,XGB_depth_2,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,Ridge,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_2,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,3
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_answers_chg,2
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,2
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_answers,2
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_gap,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,interactions,hedging_prepared × vol_pre,2
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,interactions,hedging_answers_chg × vol_pre,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,interactions,tone_answers_chg × surprise_pct,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,interactions,hedging_prepared × car_-1_1,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,interactions,tone_gap × vol_pre,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,interactions,tone_answers × sue,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,strategy,B v2.interactions,3
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,strategy,B v2.xgb,1
+sector_rolling,B v2,Healthcare Benchmark,Rolling 5Y,strategy,B v2.standard_fallback,1
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,estimator,EN_strong,2
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,leaf_estimators,EN_strong,2
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_answers,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_answers_chg,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_answers,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_gap,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_prepared,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,linguistic_features,uncertainty_answers,5
+sector_rolling,B*,Healthcare Benchmark,Rolling 5Y,strategy,B*.all,5
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,2
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:50,1
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,estimator,Ridge,1
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,2
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:50,1
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,leaf_estimators,Ridge,1
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,3
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,3
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,3
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,3
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,2
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers_chg,2
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_answers,1
+sector_rolling,C,Healthcare Benchmark,Rolling 5Y,strategy,C.forward,5
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,estimator,XGB_depth_1,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,estimator,Ensemble,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,estimator,Ridge,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_1,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:50,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_2,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,Ridge,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,3
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,3
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,3
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,2
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,2
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_answers,2
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers_chg,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_answers,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,interactions,fb_n_sent_answers × car_-1_1,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,interactions,fb_pos_pct_answers × sue,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,interactions,fb_sent_prepared_chg × car_-1_1,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,strategy,C v2.standard_fallback,3
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,strategy,C v2.xgb,1
+sector_rolling,C v2,Healthcare Benchmark,Rolling 5Y,strategy,C v2.meta,1
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,4
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,estimator,EN_strong,1
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,4
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,leaf_estimators,EN_strong,1
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_prepared,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_answers,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_answers,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers_chg,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_gap,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_answers,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,5
+sector_rolling,C*,Healthcare Benchmark,Rolling 5Y,strategy,C*.all,5
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,estimator,Ensemble,3
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:100,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,estimator,RidgeCV:0.1,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:0.1,3
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:100,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_1,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,leaf_estimators,RidgeCV:50,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,leaf_estimators,XGB_depth_2,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,leaf_estimators,Ridge,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_std_prepared,3
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_prepared,3
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_n_sent_answers,2
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_prepared,2
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_answers,2
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_answers,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_answers_chg,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_gap,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_neg_pct_answers,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_gap,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_answers,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_sent_prepared_chg,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,tone_prepared_chg,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,fb_pos_pct_prepared,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,hedging_answers_chg,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,linguistic_features,uncertainty_answers,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,hedging_prepared × vol_pre,2
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,fb_sent_gap × vol_pre,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,fb_sent_std_prepared × car_-1_1,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,hedging_prepared × car_-1_1,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,tone_answers_chg × surprise_pct,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,tone_gap × vol_pre,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,fb_n_sent_answers × car_-1_1,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,fb_pos_pct_answers × sue,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,fb_sent_prepared_chg × car_-1_1,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,tone_answers × sue,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,fb_n_sent_answers × surprise_pct,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,fb_n_sent_answers × vol_pre,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,hedging_answers_chg × vol_pre,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,interactions,uncertainty_answers × car_-1_1,1
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,strategy,D-Ensemble,3
+sector_rolling,D,Healthcare Benchmark,Rolling 5Y,strategy,D-Joint,2

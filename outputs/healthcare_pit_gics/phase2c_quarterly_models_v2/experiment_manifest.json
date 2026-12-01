@@ -1,0 +1,457 @@
+{
+  "protocol": "phase2c-v1",
+  "git_head": "e5bc957f467ec7355ceea91e5366be7307aeab79",
+  "branch": "research/healthcare-pit-gics",
+  "planned_configurations": [
+    [
+      "A_primary",
+      "Rolling 5Y",
+      20,
+      "Quarterly"
+    ],
+    [
+      "B_rolling10",
+      "Rolling 10Y",
+      20,
+      "Quarterly"
+    ],
+    [
+      "B_expanding",
+      "Expanding",
+      20,
+      "Quarterly"
+    ],
+    [
+      "C_annual",
+      "Rolling 5Y",
+      20,
+      "Annual"
+    ],
+    [
+      "D_short",
+      "Rolling 5Y",
+      5,
+      "Quarterly"
+    ]
+  ],
+  "sector": "Strict historical PIT Healthcare",
+  "benchmark": "S&P 500 SPRTRN",
+  "primary": {
+    "window": "Rolling 5Y",
+    "horizon": [
+      2,
+      20
+    ],
+    "annual_selection": true,
+    "quarterly_refit": true,
+    "outer_quarters": [
+      "2022Q1",
+      "2022Q2",
+      "2022Q3",
+      "2022Q4",
+      "2023Q1",
+      "2023Q2",
+      "2023Q3",
+      "2023Q4",
+      "2024Q1",
+      "2024Q2",
+      "2024Q3",
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2"
+    ],
+    "primary_contrast": "C-A",
+    "complementarity": [
+      "D1-C",
+      "D1-B"
+    ],
+    "interactions": [
+      "B v2-B",
+      "C v2-C"
+    ],
+    "full_years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "partial_year": 2026
+  },
+  "models": [
+    "A",
+    "B",
+    "B*",
+    "B v2",
+    "C",
+    "C*",
+    "C v2",
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "contrasts": [
+    [
+      "B",
+      "A"
+    ],
+    [
+      "B*",
+      "A"
+    ],
+    [
+      "B v2",
+      "A"
+    ],
+    [
+      "B v2",
+      "B"
+    ],
+    [
+      "C",
+      "A"
+    ],
+    [
+      "C*",
+      "A"
+    ],
+    [
+      "C v2",
+      "A"
+    ],
+    [
+      "C v2",
+      "C"
+    ],
+    [
+      "C",
+      "B"
+    ],
+    [
+      "D1",
+      "A"
+    ],
+    [
+      "D1",
+      "B"
+    ],
+    [
+      "D1",
+      "C"
+    ],
+    [
+      "D1",
+      "C*"
+    ],
+    [
+      "D2",
+      "D1"
+    ],
+    [
+      "D3",
+      "D3 LM"
+    ],
+    [
+      "D3",
+      "D3 FinBERT"
+    ],
+    [
+      "D2",
+      "C"
+    ],
+    [
+      "D2",
+      "C v2"
+    ],
+    [
+      "D3",
+      "C"
+    ],
+    [
+      "D3",
+      "C v2"
+    ]
+  ],
+  "outer_cutoffs": {
+    "2022Q1": "2022-01-03T21:00:00+00:00",
+    "2022Q2": "2022-04-01T20:00:00+00:00",
+    "2022Q3": "2022-07-01T20:00:00+00:00",
+    "2022Q4": "2022-10-03T20:00:00+00:00",
+    "2023Q1": "2023-01-03T21:00:00+00:00",
+    "2023Q2": "2023-04-03T20:00:00+00:00",
+    "2023Q3": "2023-07-03T20:00:00+00:00",
+    "2023Q4": "2023-10-02T20:00:00+00:00",
+    "2024Q1": "2024-01-02T21:00:00+00:00",
+    "2024Q2": "2024-04-01T20:00:00+00:00",
+    "2024Q3": "2024-07-01T20:00:00+00:00",
+    "2024Q4": "2024-10-01T20:00:00+00:00",
+    "2025Q1": "2025-01-02T21:00:00+00:00",
+    "2025Q2": "2025-04-01T20:00:00+00:00",
+    "2025Q3": "2025-07-01T20:00:00+00:00",
+    "2025Q4": "2025-10-01T20:00:00+00:00",
+    "2026Q1": "2026-01-02T21:00:00+00:00",
+    "2026Q2": "2026-04-01T20:00:00+00:00"
+  },
+  "feature_version": "corrected_lm9",
+  "controls": [
+    "sue",
+    "surprise_pct",
+    "vol_pre",
+    "car_-1_1",
+    "mom",
+    "bm",
+    "size",
+    "dispersion",
+    "avg_answer_words",
+    "words_prepared",
+    "words_questions",
+    "words_answers",
+    "n_questions",
+    "n_answers",
+    "n_analysts",
+    "prior_calls_observed"
+  ],
+  "lm": [
+    "tone_prepared",
+    "tone_answers",
+    "hedging_prepared",
+    "hedging_answers",
+    "uncertainty_answers",
+    "tone_gap",
+    "tone_prepared_chg",
+    "tone_answers_chg",
+    "hedging_answers_chg"
+  ],
+  "finbert": [
+    "fb_sent_prepared",
+    "fb_sent_answers",
+    "fb_pos_pct_prepared",
+    "fb_neg_pct_prepared",
+    "fb_pos_pct_answers",
+    "fb_neg_pct_answers",
+    "fb_sent_std_prepared",
+    "fb_sent_std_answers",
+    "fb_sent_gap",
+    "fb_sent_prepared_chg",
+    "fb_sent_answers_chg",
+    "fb_n_sent_prepared",
+    "fb_n_sent_answers"
+  ],
+  "finbert_gap": "prepared minus answers",
+  "grid_provenance": "Historical Healthcare get_algos six named candidates. Preserve the separate four-candidate frozen annual research.",
+  "cv_grid": {
+    "Ridge": {
+      "alpha": 1.0
+    },
+    "Ridge_a5": {
+      "alpha": 5.0
+    },
+    "Ridge_a10": {
+      "alpha": 10.0
+    },
+    "RidgeCV:0.1": {
+      "alpha": 0.1
+    },
+    "RidgeCV:0.5": {
+      "alpha": 0.5
+    },
+    "RidgeCV:1": {
+      "alpha": 1.0
+    },
+    "RidgeCV:5": {
+      "alpha": 5.0
+    },
+    "RidgeCV:10": {
+      "alpha": 10.0
+    },
+    "RidgeCV:50": {
+      "alpha": 50.0
+    },
+    "RidgeCV:100": {
+      "alpha": 100.0
+    },
+    "ElasticNet": {
+      "alpha": 0.01,
+      "l1_ratio": 0.5,
+      "max_iter": 5000
+    },
+    "EN_strong": {
+      "alpha": 0.05,
+      "l1_ratio": 0.7,
+      "max_iter": 5000
+    }
+  },
+  "advanced_grid": {
+    "XGB_depth_1": {
+      "max_depth": 1,
+      "eta": 0.05,
+      "min_child_weight": 8,
+      "reg_lambda": 10.0,
+      "tree_method": "hist",
+      "nthread": 1,
+      "seed": 18431,
+      "objective": "reg:squarederror",
+      "rounds": 40
+    },
+    "XGB_depth_2": {
+      "max_depth": 2,
+      "eta": 0.05,
+      "min_child_weight": 8,
+      "reg_lambda": 10.0,
+      "tree_method": "hist",
+      "nthread": 1,
+      "seed": 18431,
+      "objective": "reg:squarederror",
+      "rounds": 40
+    }
+  },
+  "interaction_candidates": [
+    "tone_prepared × sue",
+    "tone_prepared × surprise_pct",
+    "tone_prepared × vol_pre",
+    "tone_prepared × car_-1_1",
+    "tone_answers × sue",
+    "tone_answers × surprise_pct",
+    "tone_answers × vol_pre",
+    "tone_answers × car_-1_1",
+    "hedging_prepared × sue",
+    "hedging_prepared × surprise_pct",
+    "hedging_prepared × vol_pre",
+    "hedging_prepared × car_-1_1",
+    "hedging_answers × sue",
+    "hedging_answers × surprise_pct",
+    "hedging_answers × vol_pre",
+    "hedging_answers × car_-1_1",
+    "uncertainty_answers × sue",
+    "uncertainty_answers × surprise_pct",
+    "uncertainty_answers × vol_pre",
+    "uncertainty_answers × car_-1_1",
+    "tone_gap × sue",
+    "tone_gap × surprise_pct",
+    "tone_gap × vol_pre",
+    "tone_gap × car_-1_1",
+    "tone_prepared_chg × sue",
+    "tone_prepared_chg × surprise_pct",
+    "tone_prepared_chg × vol_pre",
+    "tone_prepared_chg × car_-1_1",
+    "tone_answers_chg × sue",
+    "tone_answers_chg × surprise_pct",
+    "tone_answers_chg × vol_pre",
+    "tone_answers_chg × car_-1_1",
+    "hedging_answers_chg × sue",
+    "hedging_answers_chg × surprise_pct",
+    "hedging_answers_chg × vol_pre",
+    "hedging_answers_chg × car_-1_1",
+    "fb_sent_prepared × sue",
+    "fb_sent_prepared × surprise_pct",
+    "fb_sent_prepared × vol_pre",
+    "fb_sent_prepared × car_-1_1",
+    "fb_sent_answers × sue",
+    "fb_sent_answers × surprise_pct",
+    "fb_sent_answers × vol_pre",
+    "fb_sent_answers × car_-1_1",
+    "fb_pos_pct_prepared × sue",
+    "fb_pos_pct_prepared × surprise_pct",
+    "fb_pos_pct_prepared × vol_pre",
+    "fb_pos_pct_prepared × car_-1_1",
+    "fb_neg_pct_prepared × sue",
+    "fb_neg_pct_prepared × surprise_pct",
+    "fb_neg_pct_prepared × vol_pre",
+    "fb_neg_pct_prepared × car_-1_1",
+    "fb_pos_pct_answers × sue",
+    "fb_pos_pct_answers × surprise_pct",
+    "fb_pos_pct_answers × vol_pre",
+    "fb_pos_pct_answers × car_-1_1",
+    "fb_neg_pct_answers × sue",
+    "fb_neg_pct_answers × surprise_pct",
+    "fb_neg_pct_answers × vol_pre",
+    "fb_neg_pct_answers × car_-1_1",
+    "fb_sent_std_prepared × sue",
+    "fb_sent_std_prepared × surprise_pct",
+    "fb_sent_std_prepared × vol_pre",
+    "fb_sent_std_prepared × car_-1_1",
+    "fb_sent_std_answers × sue",
+    "fb_sent_std_answers × surprise_pct",
+    "fb_sent_std_answers × vol_pre",
+    "fb_sent_std_answers × car_-1_1",
+    "fb_sent_gap × sue",
+    "fb_sent_gap × surprise_pct",
+    "fb_sent_gap × vol_pre",
+    "fb_sent_gap × car_-1_1",
+    "fb_sent_prepared_chg × sue",
+    "fb_sent_prepared_chg × surprise_pct",
+    "fb_sent_prepared_chg × vol_pre",
+    "fb_sent_prepared_chg × car_-1_1",
+    "fb_sent_answers_chg × sue",
+    "fb_sent_answers_chg × surprise_pct",
+    "fb_sent_answers_chg × vol_pre",
+    "fb_sent_answers_chg × car_-1_1",
+    "fb_n_sent_prepared × sue",
+    "fb_n_sent_prepared × surprise_pct",
+    "fb_n_sent_prepared × vol_pre",
+    "fb_n_sent_prepared × car_-1_1",
+    "fb_n_sent_answers × sue",
+    "fb_n_sent_answers × surprise_pct",
+    "fb_n_sent_answers × vol_pre",
+    "fb_n_sent_answers × car_-1_1"
+  ],
+  "interaction_controls": [
+    "sue",
+    "surprise_pct",
+    "vol_pre",
+    "car_-1_1"
+  ],
+  "interaction_screen": "Fold-train LASSO alpha .008 on normalized rank residual from Ridge 1 controls. Max 16 per block/26 joint per fold. A named term must pass all three. Forward at most four with both parent main effects.",
+  "screening": "Fold-train absolute partial correlation, top seven nonzero in each fold; intersection then named forward up to four.",
+  "standard": "Forward and top-four distinct single-feature predictions exceeding A by .001; PCA 2/4/6 exploratory candidate for B. All preserve 16 controls.",
+  "advanced": "Interactions, Ridge 1 residualization of raw language on controls and forward cap 4, named screen, XGB forward cap 2, meta ensemble of >=2 distinct advanced recipes clearing selected standard by .001.",
+  "combination": "D1 named raw forward cap 8; D2 joint LASSO screened interactions cap 4 with strong hierarchy; D3 equal mean of selected B/C rank scores normalized by shared training count.",
+  "preprocessing": "Five frozen log1p transforms; training 1/99 winsorization, training median and StandardScaler; all-missing training columns zero. PCA and residualization fitted by fold/refit. No model-specific row deletion.",
+  "cv": "Three prior annual validation folds equally weighted; fit mature strictly before earliest validation Day +1 close, validation labels mature before annual selection. Require fit 100/25 and validation 50/20; degenerate realized targets fail; constant prediction scores zero.",
+  "selection": "Improvement strictly >0.001; ties 1e-12 prefer declared feature/strategy and estimator order. Standard and D forward may fall back to exact A. v2 may fall back to its standard. RidgeCV alphas are fixed candidates in chronology, never GCV.",
+  "held_out": "Annual ranks on unique events using (raw-.5)/n_train. Direction proxy compares raw with historical empirical zero-CAR rank and compares against training majority. No return-scale calibration, R2 or MAE.",
+  "inference": {
+    "draws": 999,
+    "seed": 18431,
+    "confidence": 0.95,
+    "cluster": "GVKEY",
+    "block_months": 2,
+    "min_events": 50,
+    "min_issuers": 30,
+    "min_blocks": 5
+  },
+  "environment": {
+    "numpy": "2.5.4",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.1",
+    "xgboost": "2.1.4",
+    "python": "3.12.10"
+  },
+  "input_sha256": {
+    "outputs\\healthcare_pit_gics\\phase1_pit\\selected_market_inputs_local.parquet": "52754e6fd75217ec5a2fee465be32e2cd27dbdb041f6616748e009597f89b7ab",
+    "outputs\\healthcare_pit_gics\\corrected_lm9\\corrected_lm9_features.csv": "5979f8fe89476dcb72013ced42d643870cd61afb161bf9ca1c32c36e96cd5cc8",
+    "outputs\\healthcare_unified_research\\frozen_unified_spec.json": "dcf3d9944c2350339427b02ce08a28656d0357c6a3160a3d51feb62b2295c7ca",
+    "data\\derived\\finbert\\call_features.parquet": "c21c8d4a60e4791a0bdb6ca50ac1ae57141cfaa6fd9ae545002c51c2f72ad1d7",
+    "data\\raw\\crsp_dsi.parquet": "ed45f017691eb0ce398d29c61d1bf5c6598b75a176fe567a261870c066050823",
+    "data\\team_pit\\sp500_pit\\crsp_dsp500_v2.parquet": "9aaf29a766bf6399fcec36be952e6bb969fa32a0a8190066de392dc8931131d7",
+    "outputs\\healthcare_pit_gics\\phase2b_feasibility\\feature_pit_coverage.csv": "666d7abe918e57c90c88f22fa8355f0866fe56bfddeb9f6d54c5cffcff195056",
+    "outputs\\healthcare_pit_gics\\phase2b_feasibility\\label_maturity_boundary_audit.csv": "eee9e7f29a0e834155caf0036ff19ff165adee01fb6f5a005d4f04ca2bbade3e",
+    "outputs\\healthcare_pit_gics\\phase2b_feasibility\\outer_test_coverage.csv": "fcde1d3d24438ddf9bc880b64d5e7d460bbebe57758265a453a0c09b8de9a5c6",
+    "outputs\\healthcare_pit_gics\\phase2b_feasibility\\quarterly_fold_feasibility.csv": "203fa4b65f0698e3497c1a8679e9c617f0751630ff43b1dff169dd8ad375fc87",
+    "outputs\\healthcare_pit_gics\\phase2b_feasibility\\training_window_feasibility.csv": "6f88d921a7b2ea5fc494786e38a00925017fc7976cdb8be0f9a125846aa44396",
+    "outputs\\healthcare_pit_gics\\phase2b_feasibility\\recommended_phase2c_spec.json": "ccc77ad5d81e87fed793c03e2f3daeffdbe4d76dacba66ec4740d428243e8c34",
+    "outputs\\healthcare_pit_gics\\phase2a_expanding_sp500_v1\\prediction_comparison.csv": "ee0bf77942a0b9449e4fb30cc69129e3b7a9ea18660bdbbede229302fca07849",
+    "outputs\\healthcare_window_horizon_comparison\\matched_predictions_local.csv": "cc8019efa0643f1c8cffbafcc641ede4a5a3717b2ae66e359de921f62744232c",
+    "outputs\\healthcare_unified_research\\five_model_predictions_local.parquet": "6e20bd63da1a19c0bda2124805a343c6683e7354d3cabb6e68a808e2b1565ec1",
+    "data\\derived\\finbert\\feature_manifest.json": "08b3ab2e9c45d13f0a9a05cb21dc66b58a1e65ef0f042798a81a8a41c12902dd",
+    "experiments\\legacy_pipeline\\sector_model_b.py": "e2f9986a8f809e5b368b97eac0421adfa6009e49a07c3bafa9a4d416afa124f2",
+    "scripts\\healthcare_phase2c.py": "b276dda64a619dc7d8c26ed1a967d3afecc361068ba4c4710664a41a489f9585",
+    "src\\linguistic_alpha\\models\\healthcare_phase2c.py": "9395ac466a1afc40a916aa6781227469abf2a1541c27f7342bdce4929995ce8a",
+    "tests\\test_healthcare_phase2c.py": "8ae5bfb7ff851b206a5304541000ac523702e98b06ad6d241b58b5f190fe374f"
+  }
+}

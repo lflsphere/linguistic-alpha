@@ -1,0 +1,5 @@
+configuration,benchmark,window,status,quarters,matched_events,forecasts,retained_forecasts,new_forecasts
+market_expanding,S&P 500 Benchmark,Expanding,complete,18,933,7464,6531,933
+market_rolling,S&P 500 Benchmark,Rolling 5Y,complete,18,933,7464,6531,933
+sector_expanding,Healthcare Benchmark,Expanding,complete,18,933,7464,0,7464
+sector_rolling,Healthcare Benchmark,Rolling 5Y,complete,18,933,7464,6531,933

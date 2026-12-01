@@ -1,12 +1,25 @@
 # Healthcare Linguistic Alpha
 
-Healthcare research branch of the broader Linguistic Alpha project.
+Healthcare research branch of the broader Linguistic Alpha project. The study predicts post-earnings abnormal stock returns from financial and call-structure controls, dictionary-based language features, and FinBERT sentiment in earnings-call transcripts.
 
-[Final English report](outputs/healthcare_unified_research/Healthcare_Linguistic_Alpha_Unified_Research_Report.pdf) · [Interactive dashboard](outputs/healthcare_unified_research/dashboard.html) · [Annual results](outputs/healthcare_unified_research/annual_model_performance.csv)
+## Final Healthcare study
+
+**Research design.** The study uses a date-effective historical Healthcare universe, CAR[+2,+20], and two target benchmarks, the S&P 500 Benchmark and the Healthcare Benchmark. Rolling 5Y and Expanding training histories use annual chronological model selection and quarterly refitting. Eight model categories share the same out-of-sample calls. These are A (controls), B, B\*, and B v2 (corrected LM9), C, C\*, and C v2 (FinBERT13), and D (combined language). The 933 matched events span 2022–2026. The primary Rank IC gives equal weight to the four complete years, with partial 2026 reported separately. The Healthcare Benchmark excludes constituents whose historical classification could not be verified.
+
+**Key findings.** Full FinBERT13 (C\*) improves mean annual Rank IC over A in all four benchmark/window settings. Advanced and combined models show no consistent additional improvement. The event-level quintile evidence remains insufficient to establish an implementable investment strategy.
+
+**Reports.** [Executive summary (PDF)](outputs/healthcare_pit_gics/final_alignment_v1/Healthcare_Linguistic_Alpha_Executive_Summary.pdf) · [Final research report (PDF)](outputs/healthcare_pit_gics/final_alignment_v1/Healthcare_Linguistic_Alpha_Final_Report.pdf) · [Final research report (Markdown)](outputs/healthcare_pit_gics/final_alignment_v1/Healthcare_Linguistic_Alpha_Final_Report.md)
+
+**Implementation.** The [historical classification and benchmark guide](docs/healthcare_pit_gics.md) covers the PIT pipeline and local replay prerequisites. [The LM9 builder](scripts/build_healthcare_lm9.py), [final alignment runner](scripts/healthcare_final_alignment.py), and [diagnostics](scripts/healthcare_final_diagnostics.py) implement the released specification. The [versioned results](outputs/healthcare_pit_gics/final_alignment_v1/) contain the reports, protocol and aggregate validation tables. Regression tests in [`tests/test_healthcare_*.py`](tests/) cover classification, LM9, historical validation and the combined model. Raw market and transcript inputs require separately authorized access.
+
+<details>
+<summary>Earlier Healthcare research, setup, and archive links</summary>
+
+The following notes describe the frozen five-model study and its original two-horizon evaluation.
 
 ## Research Overview
 
-Do the words used in Healthcare earnings calls help predict post-call abnormal returns after accounting for earnings surprises, stock characteristics, analyst forecasts, and call structure? The study compares financial controls alone with two representations of the same transcripts. Loughran–McDonald (LM) measures word use against finance-specific dictionaries. FinBERT scores sentences in context and supplies sentiment and sentence-count features. All five models share the same controls, realized returns, and eligible events within each test setting.
+Do the words used in Healthcare earnings calls help predict post-call abnormal returns after accounting for earnings surprises, stock characteristics, analyst forecasts, and call structure? The study compares financial controls alone with two representations of the same transcripts. The LM dictionary measures word use against finance-specific categories. FinBERT scores sentences in context and supplies sentiment and sentence-count features. All five models share the same controls, realized returns, and eligible events within each test setting.
 
 ## Data and Event-Time Definitions
 
@@ -27,7 +40,7 @@ Counts are per benchmark. In partial 2026, the last eligible calls are June 4 fo
 ## Feature Engineering
 
 - **Financial and structural controls.** The 16 controls cover standardized and relative earnings surprise, analyst dispersion and count, pre-event volatility, early CAR[−1,+1], momentum, book-to-market, size, word and turn counts, average answer length, and the number of previously observed calls.
-- **LM8.** Prepared and answer tone, prepared hedging, answer uncertainty, the tone gap, and three changes in tone or hedging. The corrected feature set retains the answer-uncertainty level because the archived answer-hedging level has identical values and missingness.
+- **Frozen `legacy_lm8`.** Prepared and answer tone, prepared hedging, answer uncertainty, the tone gap, and three changes in tone or hedging. The archived answer-hedging level duplicates answer uncertainty, so the frozen models use the uncertainty level alone.
 - **FinBERT13.** The pinned `ProsusAI/finbert` checkpoint scores prepared remarks and management answers from Q&A. Each section contributes mean and standard deviation of signed sentiment, positive and negative sentence shares, and a sentence count. The remaining three features are the prepared-minus-answer sentiment gap and the two section-level sentiment changes. Analyst questions are excluded from answer sentiment.
 - **Call history.** Each language change compares the current call with the observed mean over up to four strictly earlier calls for the same PERMNO. Archived LM changes use call dates, which have no same-PERMNO ties in the Healthcare archive. FinBERT changes enforce strict UTC ordering. The prior-call control counts past calls independently of whether they later received a CAR label.
 
@@ -49,7 +62,7 @@ Test 2024, Test 2025, and Test 2026 (Partial) are evaluated separately. For each
 
 The outer training cohort ends before the test year. Each fit uses three chronological inner validation folds. A training label must mature strictly before the applicable fold or refit cutoff. Winsorization, imputation, scaling, and target midranks are fitted within each training fold. The estimator grid consists of Ridge at α = 1, 10, and 50 and Elastic Net at α = 0.05 with an L1 ratio of 0.7. The forward searches require a mean inner-fold Rank IC gain greater than 0.001 per step.
 
-The historical Pierre pipeline compared several strategies or estimators on holdout Rank IC when choosing what to report. The corrected pipeline freezes the model recipes using inner validation before scoring the annual test predictors. It retains Pierre’s preprocessing and event-time helpers from `06273f1`. The final unified run carries forward the saved A/B/B* forecasts and fits C/C* on the same cohorts. [Frozen A/B/B* protocol](outputs/healthcare_window_horizon_comparison/frozen_research_spec.json) · [Frozen unified protocol](outputs/healthcare_unified_research/frozen_unified_spec.json) · [Historical methodology comparison](outputs/healthcare_original_pierre_replication/methodology_comparison.md)
+The historical pipeline compared several strategies or estimators on holdout Rank IC when choosing what to report. The corrected pipeline freezes the model recipes using inner validation before scoring the annual test predictors. It retains the historical preprocessing and event-time helpers from `06273f1`. The unified run carries forward the saved A/B/B* forecasts and fits C/C* on the same cohorts. [Frozen A/B/B* protocol](outputs/healthcare_window_horizon_comparison/frozen_research_spec.json) · [Frozen unified protocol](outputs/healthcare_unified_research/frozen_unified_spec.json) · [Historical methodology comparison](outputs/healthcare_original_pierre_replication/methodology_comparison.md)
 
 ## Empirical Results
 
@@ -119,3 +132,5 @@ python outputs/healthcare_unified_research/render_unified.py --results data/cach
 - **Statistical uncertainty.** The study is retrospective. Overlapping return windows, repeated issuers, and many comparisons limit the strength of the evidence. The intervals condition on the fitted models, so uncertainty from feature and estimator selection remains. Partial 2026 has too few independent calendar blocks for time-block inference.
 - **Tradability.** The study reports event-level predictive performance. Transaction costs and portfolio construction are outside its scope, and tradable alpha remains unconfirmed.
 - **Next comparison.** Separate FinBERT sentiment scores from sentence counts and other transcript structure to measure each block’s contribution on matched events.
+
+</details>

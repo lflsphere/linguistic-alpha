@@ -8,3 +8,13 @@
 /outputs/healthcare_window_horizon_comparison/*.py -text
 /outputs/healthcare_window_horizon_comparison/*.csv -text
 /outputs/healthcare_window_horizon_comparison/*.json -text
+
+# Preserve final Healthcare research manifests and their recorded source digests.
+/outputs/healthcare_pit_gics/** -text
+/scripts/healthcare_phase2c.py text eol=lf
+/scripts/healthcare_phase2c_report.py text eol=lf
+/scripts/healthcare_phase2f_models.py text eol=lf
+/scripts/healthcare_phase2f_diagnostics.py text eol=lf
+/scripts/healthcare_final_alignment.py text eol=lf
+/src/linguistic_alpha/models/healthcare_phase2c.py text eol=lf
+/tests/test_healthcare_phase2c.py text eol=lf

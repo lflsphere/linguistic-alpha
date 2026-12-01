@@ -1,0 +1,141 @@
+benchmark,horizon,specification,feature_family,feature,fits,sign_positive,sign_negative,sign_zero,median_coefficient_bp,nominal_p_under_05,fdr_under_05
+Healthcare Benchmark,20,Controls,Controls,avg_answer_words,5,2,3,0,-39.86219876346608,0,0
+Healthcare Benchmark,20,Controls,Controls,bm,5,1,4,0,-18.986880804146644,0,0
+Healthcare Benchmark,20,Controls,Controls,car_-1_1,5,3,2,0,1.8568851420897694,0,0
+Healthcare Benchmark,20,Controls,Controls,dispersion,5,3,2,0,4.3281767625060485,0,0
+Healthcare Benchmark,20,Controls,Controls,mom,5,1,4,0,-13.241456410833901,0,0
+Healthcare Benchmark,20,Controls,Controls,n_analysts,5,0,5,0,-24.914000191766718,0,0
+Healthcare Benchmark,20,Controls,Controls,n_answers,5,3,2,0,31.187744323614652,0,0
+Healthcare Benchmark,20,Controls,Controls,n_questions,5,0,5,0,-84.84129619870325,3,0
+Healthcare Benchmark,20,Controls,Controls,prior_calls_observed,5,5,0,0,31.136207129107795,1,0
+Healthcare Benchmark,20,Controls,Controls,size,5,1,4,0,-4.789708945836648,0,0
+Healthcare Benchmark,20,Controls,Controls,sue,5,3,2,0,3.6660174323539096,1,1
+Healthcare Benchmark,20,Controls,Controls,surprise_pct,5,2,3,0,-15.007699231259322,0,0
+Healthcare Benchmark,20,Controls,Controls,vol_pre,5,5,0,0,55.52924536503372,3,2
+Healthcare Benchmark,20,Controls,Controls,words_answers,5,3,2,0,28.699825666731087,0,0
+Healthcare Benchmark,20,Controls,Controls,words_prepared,5,3,2,0,1.8489881612631496,0,0
+Healthcare Benchmark,20,Controls,Controls,words_questions,5,4,1,0,27.903359115606037,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,avg_answer_words,5,2,3,0,-66.26753803754693,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,bm,5,1,4,0,-20.840889376039026,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,car_-1_1,5,4,1,0,6.641416345682058,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,dispersion,5,1,4,0,-12.755708849017001,1,0
+Healthcare Benchmark,20,FinBERT13,Controls,mom,5,1,4,0,-8.80009426899585,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,n_analysts,5,0,5,0,-30.154570160922955,1,0
+Healthcare Benchmark,20,FinBERT13,Controls,n_answers,5,2,3,0,-1.0190243383237767,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,n_questions,5,1,4,0,-85.67848674029666,3,0
+Healthcare Benchmark,20,FinBERT13,Controls,prior_calls_observed,5,5,0,0,27.3830033285084,2,0
+Healthcare Benchmark,20,FinBERT13,Controls,size,5,1,4,0,-11.639874268290727,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,sue,5,3,2,0,8.728725826874793,1,0
+Healthcare Benchmark,20,FinBERT13,Controls,surprise_pct,5,2,3,0,-7.012370052397173,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,vol_pre,5,5,0,0,38.834540139654244,2,1
+Healthcare Benchmark,20,FinBERT13,Controls,words_answers,5,3,2,0,41.841387719115225,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,words_prepared,5,0,5,0,-21.45781434036955,0,0
+Healthcare Benchmark,20,FinBERT13,Controls,words_questions,5,5,0,0,31.543857281446954,1,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_n_sent_answers,5,4,1,0,25.47857955508554,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_n_sent_prepared,5,5,0,0,46.30971657343502,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_neg_pct_answers,5,4,1,0,70.31159854415422,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_neg_pct_prepared,5,5,0,0,219.2478583789465,2,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_pos_pct_answers,5,0,5,0,-164.64775272346023,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_pos_pct_prepared,5,0,5,0,-84.32618741639149,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_sent_answers,5,3,2,0,72.4229093708796,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_sent_answers_chg,5,3,2,0,3.333120785186929,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_sent_gap,5,0,5,0,-245.15162960641948,1,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_sent_prepared,5,5,0,0,417.2928333967272,3,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_sent_prepared_chg,5,0,5,0,-42.299127874419135,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_sent_std_answers,5,1,4,0,-9.22845136072852,0,0
+Healthcare Benchmark,20,FinBERT13,FinBERT13,fb_sent_std_prepared,5,0,5,0,-141.85471774834141,2,0
+Healthcare Benchmark,20,LM9,Controls,avg_answer_words,5,2,3,0,-44.216550830317516,0,0
+Healthcare Benchmark,20,LM9,Controls,bm,5,1,4,0,-15.231828348073885,0,0
+Healthcare Benchmark,20,LM9,Controls,car_-1_1,5,3,2,0,2.5589519970883963,0,0
+Healthcare Benchmark,20,LM9,Controls,dispersion,5,2,3,0,-0.017020732797672244,0,0
+Healthcare Benchmark,20,LM9,Controls,mom,5,1,4,0,-10.441480664245343,0,0
+Healthcare Benchmark,20,LM9,Controls,n_analysts,5,0,5,0,-21.798556004800865,0,0
+Healthcare Benchmark,20,LM9,Controls,n_answers,5,3,2,0,17.595815454485162,0,0
+Healthcare Benchmark,20,LM9,Controls,n_questions,5,0,5,0,-86.20829167727908,3,0
+Healthcare Benchmark,20,LM9,Controls,prior_calls_observed,5,5,0,0,39.732843676684055,2,0
+Healthcare Benchmark,20,LM9,Controls,size,5,1,4,0,-15.621719371576184,0,0
+Healthcare Benchmark,20,LM9,Controls,sue,5,3,2,0,8.424121744689996,1,0
+Healthcare Benchmark,20,LM9,Controls,surprise_pct,5,2,3,0,-16.201577342818236,0,0
+Healthcare Benchmark,20,LM9,Controls,vol_pre,5,5,0,0,43.281969320426114,2,1
+Healthcare Benchmark,20,LM9,Controls,words_answers,5,3,2,0,28.691715747322935,0,0
+Healthcare Benchmark,20,LM9,Controls,words_prepared,5,3,2,0,5.053410541208877,0,0
+Healthcare Benchmark,20,LM9,Controls,words_questions,5,5,0,0,42.792979878269,0,0
+Healthcare Benchmark,20,LM9,LM9,hedging_answers,5,5,0,0,68.24130540586609,4,0
+Healthcare Benchmark,20,LM9,LM9,hedging_answers_chg,5,1,4,0,-12.346010421131247,0,0
+Healthcare Benchmark,20,LM9,LM9,hedging_prepared,5,0,5,0,-10.324264398342418,0,0
+Healthcare Benchmark,20,LM9,LM9,tone_answers,5,1,4,0,-234.54374383384487,3,1
+Healthcare Benchmark,20,LM9,LM9,tone_answers_chg,5,4,1,0,38.5105849606368,0,0
+Healthcare Benchmark,20,LM9,LM9,tone_gap,5,4,1,0,261.17079372790033,3,1
+Healthcare Benchmark,20,LM9,LM9,tone_prepared,5,4,1,0,273.0368018744245,3,1
+Healthcare Benchmark,20,LM9,LM9,tone_prepared_chg,5,0,5,0,-46.062699869774455,2,1
+Healthcare Benchmark,20,LM9,LM9,uncertainty_answers,5,0,5,0,-36.98719840551417,0,0
+S&P 500 Benchmark,20,Controls,Controls,avg_answer_words,5,2,3,0,-15.821865254242933,0,0
+S&P 500 Benchmark,20,Controls,Controls,bm,5,1,4,0,-20.03125756127211,0,0
+S&P 500 Benchmark,20,Controls,Controls,car_-1_1,5,4,1,0,2.8358502504298015,0,0
+S&P 500 Benchmark,20,Controls,Controls,dispersion,5,0,5,0,-36.08083590171287,0,0
+S&P 500 Benchmark,20,Controls,Controls,mom,5,1,4,0,-9.378516076646422,0,0
+S&P 500 Benchmark,20,Controls,Controls,n_analysts,5,2,3,0,-5.284089869883101,0,0
+S&P 500 Benchmark,20,Controls,Controls,n_answers,5,3,2,0,68.55680565796153,0,0
+S&P 500 Benchmark,20,Controls,Controls,n_questions,5,0,5,0,-92.27758758621484,3,0
+S&P 500 Benchmark,20,Controls,Controls,prior_calls_observed,5,2,3,0,-7.811759850478176,0,0
+S&P 500 Benchmark,20,Controls,Controls,size,5,0,5,0,-19.960738631783677,0,0
+S&P 500 Benchmark,20,Controls,Controls,sue,5,1,4,0,-5.390867948206093,0,0
+S&P 500 Benchmark,20,Controls,Controls,surprise_pct,5,1,4,0,-46.23696875143336,1,0
+S&P 500 Benchmark,20,Controls,Controls,vol_pre,5,3,2,0,0.19360749843248853,1,0
+S&P 500 Benchmark,20,Controls,Controls,words_answers,5,2,3,0,-10.26871749950124,0,0
+S&P 500 Benchmark,20,Controls,Controls,words_prepared,5,2,3,0,-7.991784749759943,0,0
+S&P 500 Benchmark,20,Controls,Controls,words_questions,5,4,1,0,46.70954097283931,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,avg_answer_words,5,2,3,0,-35.707171619636135,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,bm,5,1,4,0,-21.055285640750828,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,car_-1_1,5,2,3,0,-1.1899179210136472,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,dispersion,5,0,5,0,-47.40897906081854,2,0
+S&P 500 Benchmark,20,FinBERT13,Controls,mom,5,0,5,0,-13.358324734422386,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,n_analysts,5,1,4,0,-6.890582408374856,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,n_answers,5,3,2,0,43.23525883208205,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,n_questions,5,0,5,0,-79.97742387464554,2,0
+S&P 500 Benchmark,20,FinBERT13,Controls,prior_calls_observed,5,4,1,0,7.902938332944982,1,0
+S&P 500 Benchmark,20,FinBERT13,Controls,size,5,0,5,0,-36.94606836174768,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,sue,5,1,4,0,-7.923376998568844,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,surprise_pct,5,1,4,0,-37.56083217238353,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,vol_pre,5,2,3,0,-12.89992763048277,1,0
+S&P 500 Benchmark,20,FinBERT13,Controls,words_answers,5,3,2,0,26.968097839618054,0,0
+S&P 500 Benchmark,20,FinBERT13,Controls,words_prepared,5,0,5,0,-72.58542764153128,2,0
+S&P 500 Benchmark,20,FinBERT13,Controls,words_questions,5,5,0,0,55.07459235682118,1,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_n_sent_answers,5,1,4,0,-13.87048843280855,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_n_sent_prepared,5,5,0,0,87.31951440102152,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_neg_pct_answers,5,3,2,0,14.220889526610156,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_neg_pct_prepared,5,5,0,0,270.13065634107255,4,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_pos_pct_answers,5,1,4,0,-62.7668887930717,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_pos_pct_prepared,5,0,5,0,-200.1128273461094,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_sent_answers,5,3,2,0,5.623915795353081,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_sent_answers_chg,5,4,1,0,4.9340806985962615,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_sent_gap,5,0,5,0,-172.7415560774617,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_sent_prepared,5,5,0,0,529.7837765026195,4,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_sent_prepared_chg,5,0,5,0,-49.657346195944655,1,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_sent_std_answers,5,2,3,0,-5.853583463213361,0,0
+S&P 500 Benchmark,20,FinBERT13,FinBERT13,fb_sent_std_prepared,5,0,5,0,-128.78658881806743,3,0
+S&P 500 Benchmark,20,LM9,Controls,avg_answer_words,5,2,3,0,-33.344648366947595,0,0
+S&P 500 Benchmark,20,LM9,Controls,bm,5,1,4,0,-11.616714825991922,0,0
+S&P 500 Benchmark,20,LM9,Controls,car_-1_1,5,2,3,0,-0.12409534796206384,0,0
+S&P 500 Benchmark,20,LM9,Controls,dispersion,5,0,5,0,-35.2967905895851,0,0
+S&P 500 Benchmark,20,LM9,Controls,mom,5,1,4,0,-15.517428112234464,0,0
+S&P 500 Benchmark,20,LM9,Controls,n_analysts,5,2,3,0,-4.791603147891825,0,0
+S&P 500 Benchmark,20,LM9,Controls,n_answers,5,3,2,0,56.45138294376866,0,0
+S&P 500 Benchmark,20,LM9,Controls,n_questions,5,0,5,0,-88.94681736803196,3,0
+S&P 500 Benchmark,20,LM9,Controls,prior_calls_observed,5,3,2,0,5.248897427105506,0,0
+S&P 500 Benchmark,20,LM9,Controls,size,5,0,5,0,-33.59917173444053,0,0
+S&P 500 Benchmark,20,LM9,Controls,sue,5,1,4,0,-5.8129115104922775,0,0
+S&P 500 Benchmark,20,LM9,Controls,surprise_pct,5,1,4,0,-47.147692256204756,0,0
+S&P 500 Benchmark,20,LM9,Controls,vol_pre,5,2,3,0,-4.760648582703104,0,0
+S&P 500 Benchmark,20,LM9,Controls,words_answers,5,3,2,0,5.682950298507549,0,0
+S&P 500 Benchmark,20,LM9,Controls,words_prepared,5,2,3,0,-3.4136171821273247,0,0
+S&P 500 Benchmark,20,LM9,Controls,words_questions,5,5,0,0,51.422705145044915,0,0
+S&P 500 Benchmark,20,LM9,LM9,hedging_answers,5,5,0,0,50.270286173124305,1,0
+S&P 500 Benchmark,20,LM9,LM9,hedging_answers_chg,5,0,5,0,-21.2027341127563,0,0
+S&P 500 Benchmark,20,LM9,LM9,hedging_prepared,5,3,2,0,8.033540670700646,0,0
+S&P 500 Benchmark,20,LM9,LM9,tone_answers,5,1,4,0,-241.9700008704359,3,1
+S&P 500 Benchmark,20,LM9,LM9,tone_answers_chg,5,5,0,0,35.36756682804605,0,0
+S&P 500 Benchmark,20,LM9,LM9,tone_gap,5,4,1,0,277.8413827138018,3,2
+S&P 500 Benchmark,20,LM9,LM9,tone_prepared,5,4,1,0,334.6740703116646,3,2
+S&P 500 Benchmark,20,LM9,LM9,tone_prepared_chg,5,0,5,0,-62.49411764240936,4,1
+S&P 500 Benchmark,20,LM9,LM9,uncertainty_answers,5,0,5,0,-25.888633110522175,0,0

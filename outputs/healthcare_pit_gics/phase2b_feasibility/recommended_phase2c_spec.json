@@ -1,0 +1,243 @@
+{
+  "status": "proposed_not_executed",
+  "repository_branch": "research/healthcare-pit-gics",
+  "baseline_git": "e5bc957f467ec7355ceea91e5366be7307aeab79",
+  "readiness": {
+    "archival_research": "feasible",
+    "historically_verified_text_availability": "insufficient",
+    "requires_separate_untouched_future_test": true
+  },
+  "primary": {
+    "sector": "strict effective-date PIT Healthcare",
+    "benchmark": "S&P 500 CRSP SPRTRN",
+    "primary_horizon": [
+      2,
+      20
+    ],
+    "window": "Rolling 5Y",
+    "schedule": "B",
+    "main_contrast": "C-A",
+    "secondary_contrast": "C-B",
+    "support": [
+      "B-A",
+      "B*-A",
+      "C*-A"
+    ],
+    "sample_type": "retrospective matched annual walk-forward with quarterly refits"
+  },
+  "windows": {
+    "primary": "Rolling 5Y",
+    "robustness": [
+      "Rolling 10Y",
+      "Expanding from 2010"
+    ],
+    "exploratory": "Rolling 2Y needs externally locked recipe or a distinct predeclared development-CV history",
+    "bounds": "Include the calendar quarter start minus N years and exclude start of test quarter. Annual selection anchors to Q1. Expanding starts 2010-01-01."
+  },
+  "outer": {
+    "years_full": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "year_partial": 2026,
+    "last_scored_period": "2026Q2",
+    "archive_period_key": "frozen call_date",
+    "classification_date": "New York local call date",
+    "common_schedule_cutoff": "First CRSP session of annual/quarterly period at 16:00 America/New_York",
+    "alternate_frozen_A": "First eligible annual Day +1 bound. Preserve frozen results separately.",
+    "day0": "Trading-day call before 16:00 ET uses that session. At or after 16:00 and nontrading dates roll to the next session. Preserve frozen labels and vintage.",
+    "age_of_label": "Require saved eligibility, finite CAR and maturity strictly before fit/selection cutoff. +h trading-session close is bound, not call date.",
+    "eligibility": "Events with frozen legacy/CIZ targets; for test use target presence only at scoring. Model selection receives history only.",
+    "signal": "Frozen Day +1 16:00 ET + 1 microsecond, after cohort fit, before Day +2 open. Prior-quarter carryover stays in its call quarter.",
+    "data_vintages": {
+      "legacy": {
+        "path": "data\\raw\\crsp_dsi.parquet",
+        "first": "2008-01-02",
+        "last": "2024-12-31",
+        "total_sessions": 4279,
+        "missing_sprtrn_since_2010": 0
+      },
+      "ciz": {
+        "path": "data\\team_pit\\sp500_pit\\crsp_dsp500_v2.parquet",
+        "first": "2004-01-02",
+        "last": "2026-06-30",
+        "total_sessions": 5658,
+        "missing_sprtrn_since_2010": 0
+      },
+      "legacy_stock": {
+        "path": "data\\raw\\crsp_dsf_2024.parquet",
+        "first": "2024-01-02",
+        "last": "2024-12-31",
+        "rows": 168949
+      },
+      "ciz_stock_2025": {
+        "path": "data\\team_pit\\sp500_pit\\crsp_dsf_v2_2025.parquet",
+        "first": "2025-01-02",
+        "last": "2025-12-31",
+        "rows": 163590
+      },
+      "ciz_stock_2026": {
+        "path": "data\\team_pit\\sp500_pit\\crsp_dsf_v2_2026.parquet",
+        "first": "2026-01-02",
+        "last": "2026-06-30",
+        "rows": 78938
+      }
+    }
+  },
+  "models": {
+    "A": {
+      "common_controls": 16,
+      "language": "none"
+    },
+    "B": {
+      "common_controls": 16,
+      "language": "train-only selected LM8"
+    },
+    "B*": {
+      "common_controls": 16,
+      "language": "all LM8"
+    },
+    "C": {
+      "common_controls": 16,
+      "language": "train-only selected FinBERT13"
+    },
+    "C*": {
+      "common_controls": 16,
+      "language": "all FinBERT13"
+    }
+  },
+  "feature_fields": {
+    "Controls16": [
+      "sue",
+      "surprise_pct",
+      "vol_pre",
+      "car_-1_1",
+      "mom",
+      "bm",
+      "size",
+      "dispersion",
+      "avg_answer_words",
+      "words_prepared",
+      "words_questions",
+      "words_answers",
+      "n_questions",
+      "n_answers",
+      "n_analysts",
+      "prior_calls_observed"
+    ],
+    "LM8": [
+      "tone_prepared",
+      "tone_answers",
+      "hedging_prepared",
+      "uncertainty_answers",
+      "tone_gap",
+      "tone_prepared_chg",
+      "tone_answers_chg",
+      "hedging_answers_chg"
+    ],
+    "FinBERT13": [
+      "fb_sent_prepared",
+      "fb_sent_answers",
+      "fb_pos_pct_prepared",
+      "fb_neg_pct_prepared",
+      "fb_pos_pct_answers",
+      "fb_neg_pct_answers",
+      "fb_sent_std_prepared",
+      "fb_sent_std_answers",
+      "fb_sent_gap",
+      "fb_sent_prepared_chg",
+      "fb_sent_answers_chg",
+      "fb_n_sent_prepared",
+      "fb_n_sent_answers"
+    ]
+  },
+  "cv": {
+    "primary": "Last three complete calendar validation years; score training-only at annual deadline; each earlier fit ends strictly before first validation Day +1 bound.",
+    "mindata": {
+      "fit_events": 100,
+      "fit_issuers": 25,
+      "validation_events": 50,
+      "validation_issuers": 20
+    },
+    "quarterly_exploration": "Last eight consecutive elapsed calendar quarters, each validation begins after first session 16:00 ET. Each fold must independently pass and scores are averaged equally. Stop selection on failure.",
+    "train_only_preprocessing": "Fit original log, 1st/99th-percentile winsorization, training median, scaling and unnormalized average target midranks separately within each inner fold and final refit. Fold all-missing inputs contribute a zero standardized column.",
+    "estimator_grid": {
+      "Ridge 1": {
+        "family": "ridge",
+        "alpha": 1.0
+      },
+      "Ridge 10": {
+        "family": "ridge",
+        "alpha": 10.0
+      },
+      "Ridge 50": {
+        "family": "ridge",
+        "alpha": 50.0
+      },
+      "Elastic Net .05": {
+        "family": "elastic",
+        "alpha": 0.05,
+        "l1_ratio": 0.7,
+        "max_iter": 5000
+      }
+    },
+    "lm_selection": "Mean inner-fold Spearman Rank IC. A and B* choose estimators independently. B compares greedy forward and jointly fitted positive univariate LM subsets against A. Require >0.001 mean IC gain. Greedy steps also require >0.001. Ties within 1e-12 follow declared feature and estimator order, then prefer the shorter subset and forward route. Empty selection uses the exact A model.",
+    "finbert_subset": "Greedy forward only. At each step, maximize the mean of the three inner fold Spearman ICs across candidate features and the original estimator grid. Require >0.001 gain each step. Ties within 1e-12 follow declared feature and estimator order. Empty selection copies stored A.",
+    "finbert_full": "All thirteen features, estimator selected on the same inner chronological folds.",
+    "new_refit": "No reselection under B. Refit preprocessing, train target ranks and all coefficients on current mature history. Test labels never enter training/selection or preprocessing."
+  },
+  "sensitivity": {
+    "windows": [
+      "Rolling 10Y",
+      "Expanding from 2010"
+    ],
+    "horizons": [
+      [
+        2,
+        5
+      ]
+    ],
+    "schedule": [
+      "A full overlap",
+      "C only if viable, exploratory"
+    ],
+    "timing": "Proxy at signal for current and historic input versions, with matched comparison and explicit missing treatment. Historical vendor delivery and score processing remain unverified.",
+    "cross_vintage_scores": "Use fixed (score-0.5)/n_train across quarterly fits. Log raw scores and equal-quarter diagnostic. No test-fit scaling."
+  },
+  "reporting": {
+    "annual": "Annual Spearman on unique matched events, exact five model definitions; A-relative and C-B increments.",
+    "summaries": "Equal-year mean and median, sign counts for 2022–2025. Display 2026 Partial separately.",
+    "quarterly": "Within-quarter absolute and incremental IC, feature stability, maturity and paired counts. Do not combine with annual rows as additional observations.",
+    "inference": {
+      "bootstrap_draws": 999,
+      "min_events": 50,
+      "min_issuers": 30,
+      "time_block_months": 2,
+      "min_nominal_time_blocks": 5,
+      "min_valid_draw_fraction": 0.95,
+      "conditional_and_pointwise": true
+    },
+    "primary_outcome_locked_before_new_fits": true,
+    "use_outer_metrics_to_select_configuration": false
+  },
+  "audit_counts": {
+    "outer_observed_quarters": 18,
+    "outer_h5": 936,
+    "outer_h20": 933,
+    "phase2a_expanding_prediction_target_rows": 1041,
+    "phase2a_reconciled_refits": 12,
+    "phase2a_reconciled_inner_folds": 36,
+    "h20_current_creation_after_signal": 273,
+    "h20_creation_at_or_after_open": 250,
+    "h20_finbert_reference_creation_after_signal": 92,
+    "tables": {
+      "outer_test_coverage": 25,
+      "training_window_feasibility": 320,
+      "quarterly_fold_feasibility": 1272,
+      "label_maturity_boundary_audit": 62,
+      "feature_pit_coverage": 2850
+    }
+  }
+}

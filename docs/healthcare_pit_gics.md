@@ -1,0 +1,77 @@
+# Healthcare historical GICS integration
+
+## Final study and reproducibility
+
+The [final release](../outputs/healthcare_pit_gics/final_alignment_v1/Healthcare_Linguistic_Alpha_Final_Report.md) uses historical Healthcare classification and a benchmark with documented coverage gaps. It compares CAR[+2,+20] under the S&P 500 Benchmark and Healthcare Benchmark, two training windows, and eight model categories on 933 matched events. Selection is annual and chronological, followed by quarterly refits. The [release manifest](../outputs/healthcare_pit_gics/final_alignment_v1/experiment_manifest.json) records the final settings, input hashes and environment. The revision it records is the base revision at fit time.
+
+| Entry point | Role |
+| --- | --- |
+| `scripts/healthcare_pit_gics.py`, `scripts/healthcare_phase2f_benchmark.py` | Date-effective cohort construction and Healthcare Benchmark aggregation with previous-session capitalization weights. |
+| `scripts/build_healthcare_lm9.py` | Corrected answer hedging and prior-call change. The frozen LM8 inputs remain separate. |
+| `scripts/healthcare_phase2c.py`, `scripts/healthcare_phase2f_models.py`, `scripts/healthcare_final_alignment.py` | Historical validation, baseline and benchmark-specific fits, and final A/B/C/D alignment for Rolling 5Y and Expanding. |
+| `scripts/healthcare_final_diagnostics.py` | Forecast reconciliation, Rank IC and paired inference, coefficient checks and quintile diagnostics. |
+
+The released tables are aggregate. They support comparisons, inference review and figure rendering from saved tables. The original report preserves its references to local forecasts, ensemble components, quintile memberships and the daily unresolved-weight ledger. Those files are available only in an authorized research checkout. The Healthcare Benchmark excludes 7,214 unresolved security-days and 28 confirmed constituent-days without a usable prior capitalization or return. The unresolved-weight scenario has a median potential exposure of 2.25%, with incomplete upper bounds on 71 sessions. See the [benchmark construction and audit](../outputs/healthcare_pit_gics/phase2f_verified_benchmark_v1/index_methodology_and_validation.md).
+
+To replay the study, use a separate local checkout on `research/healthcare-pit-gics` with the manifest’s Python and package versions. Restore the licensed CRSP, Compustat, Capital IQ and I/B/E/S inputs and the local Phase 1 cohort, corrected LM9 features, benchmark bridge and prior model-run artifacts listed in the manifests. Benchmark replay also requires the separately prepared historical coverage audit and its unresolved security-day ledger. FinBERT inputs come from the authorized cached `data/derived/finbert/call_features.parquet`. The prior score and cohort files are needed to reuse the compatible fits exactly. A public checkout therefore supports reviewing the saved results, but an end-to-end replay depends on the authorized archive.
+
+Keep published and frozen results in place. In the replay checkout, prepare fresh run destinations and put the final `specification_checklist.md` into a fresh final-alignment directory before invoking `python scripts/healthcare_final_alignment.py`. Then run `python scripts/healthcare_final_diagnostics.py`, `python scripts/healthcare_final_figures.py`, and `python scripts/healthcare_final_report.py` against the replay results. The release PDF layouts are also available as self-contained editable HTML sources.
+
+Run the regression suite with `python -m pytest -q` after installing the project with its `models` and `dev` extras. Two integration tests in `tests/test_healthcare_phase2c.py` exercise the licensed archive directly. For a checkout without those inputs, deselect `test_version_sign_controls_and_interaction_universe` and `test_maturity_and_later_labels_do_not_enter_annual_selection` with pytest’s `-k` option.
+
+## Historical Phase 1 notes
+
+Phase 1 prepares cohort and label inputs for the existing Healthcare research. The original entry point, specs and saved analyses remain at `e5bc957`. The separate data-preparation command defaults to `static`; `pit` applies the historical filter. Both commands audit both views. Event-level outputs stay in the ignored `outputs/healthcare_pit_gics/` directory.
+
+## Source mapping
+
+| Concern | Reference timing implementation at `5a9d6c6` | Healthcare implementation at `e5bc957` | Phase 1 |
+| --- | --- | --- | --- |
+| Classification | `src/linguistic_alpha/events/build.py:116` resolves `comp.co_hgic` by GVKEY on the event date, sorts by `indfrom` and keeps the latest matching row. `data/linking.py:36` treats both missing bounds as open. The event builder calls it at line 205. | `outputs/healthcare_extended_oos/evaluate.py:144` filters on the archived `sector` column. | `src/linguistic_alpha/data/historical_gics.py` adapts effective-date matching. It requires an observed start and treats conflicting effective codes as unknown. |
+| Event anchor and universe | `events/build.py:128` and `configs/default.yaml:45` default to the matched I/B/E/S release, use its session for membership, and treat a midnight UTC CIQ clock as a placeholder. | `outputs/healthcare_window_horizon_comparison/run_comparison.py:115` uses the call-based clock and maturity ledger. `evaluate.py:312` verifies links and dated membership for modern candidates. | GICS is looked up on the New York calendar date of the call. The lookup adds fields to the archive; existing call clocks, Day 0, security matching, membership gates, offsets and maturity dates are retained. |
+| Model selection | `models/splits.py:60` and `models/walkforward.py:60` implement a different walk-forward workflow with residual terms and C nested within B. | `run_comparison.py:248`, `:335`, `:354` and `outputs/healthcare_unified_research/fit_finbert.py:70` implement the frozen Healthcare preprocessing, chronological CV and five distinct specifications. | The adapter calls frozen input preparation and cohort helpers only. It reads the existing FinBERT13 cache. |
+| Benchmark | `data/universe.py` checks dated index membership, with a prior-session cap helper in `events/build.py:89`. The branch produces targets and GICS fields. The audited code has no historical Healthcare return series. | `experiments/legacy_pipeline/sector_extract.py:90` and `evaluate.py:190` apply daily S&P 500 membership to a static-sector basket. The legacy construction uses same-session cap and does not resolve each CCM link by the return session. | Audit dated member, security-link and GICS coverage before computing returns. Preserve the existing series under `legacy_static_sector_benchmark`. |
+
+All cases use the same model controls, LM8, FinBERT13, training windows, estimator grid, inner CV and paired inference definitions from the frozen research. No model-facing source files change. For timing, a Friday call at 4:30 p.m. ET before a Monday holiday maps to Tuesday's trading session. It still uses Friday's GICS. An I/B/E/S release earlier that Friday could give the reference release-based path Friday Day 0. A call recorded at 01:00 UTC converts to the previous New York calendar day. The contractual 4 p.m. ET cut applies to the Healthcare call clock. The first target return is close-to-close and can begin before the Day +1 signal is available. That existing trading-timing limitation remains relevant to any future interpretation.
+
+## Effective dates and audit views
+
+- Start and end dates are inclusive, following INDFROM and INDTHRU as effective-from and effective-through dates. A missing end is open in the extract. A missing start cannot establish historical eligibility. Effective dates do not establish publication time, availability at the time of the call, or freedom from revisions. [CRSP GICS-history dictionary](https://www.crsp.org/wp-content/uploads/ccm_files/GICSHistory.html)
+- The primary event record is `data/raw/comp_co_hgic.parquet`. The team extract is a corroborating snapshot. A conflicting effective classification across the two snapshots is flagged unknown. Agreement within overlapping spells resolves one row and records the overlap. Competing codes within a snapshot stay unknown. There is no fallback to current GICS or to the next record.
+- Event identities are read as strings. A trailing `.0` on an integer-valued archive key is removed textually. `transcriptid` and `keydevid` must be unique after canonicalization. The audit retains source IDs, UTC call timing, source Day 0 and static sector/industry separately from the effective classification. `study_day0` is read from the frozen study inputs where those inputs exist. The PIT rule is sector 35 on the event date and never requires an issuer to appear in training.
+- **View A, common events.** `matched_event_validation.csv` compares exact Day 0, signal, maturity, S&P 500 and saved legacy benchmark CAR, controls, LM8 and cached FinBERT13. `annual_label_cohorts.csv` reports common eligible counts by test year and horizon. A historical-sector CAR comparison requires a validated historical benchmark.
+- **View B, full eligible universes.** `classification_summary.csv` counts static, PIT, common, added, removed and unknown observations from the full S&P 500 model archive, including events without mature labels. `annual_label_cohorts.csv` separately applies the frozen label and timing gates to both samples. `annual_training_cohorts.csv` uses the frozen refit dates and the existing maturity filter to measure training-sample changes. It compares input cohorts, with no fitting. A classification-eligible event without any frozen market input remains in the audit and is counted separately from model-ready inputs.
+
+## Benchmark gate
+
+`benchmark_coverage.csv` counts S&P 500 security sessions with dated membership, using the legacy index membership through 2024 and CIZ from 2025. It checks both local CCM and GICS snapshots for candidate coverage. Each security-session requires one date-valid eligible GVKEY and an effective GICS classification. Unlinked or ambiguous securities and absent effective classifications are counted separately. Potential historical coverage is evaluated before allocating any weights. A historical Healthcare benchmark requires knowledge of whether unresolved index constituents belong to Healthcare. The available snapshots do not establish this on any study session, so the historical field remains unavailable. The legacy benchmark is usable for a classification-only sensitivity analysis and remains explicitly identified as static.
+
+A defensible version needs full dated index-constituent-to-GVKEY coverage, effective classifications and a verified session convention for membership and reclassifications. Then use the immediately preceding eligible session's capitalization aligned to each return session, plus an explicit policy for unavailable caps or returns, share classes and delistings. The local CIZ pull has daily cap, without the pre-aligned `DlyPrevCap` and `DlyPrevDt` fields. Exact lag alignment would need to be verified against the trading calendar. The S&P 500 SPRTRN benchmark and return vintages are reused unchanged. [CRSP CIZ format guide](https://www.crsp.org/wp-content/uploads/guides/CRSP_US_Stock_%26_Indexes_Database_Guide_Flat_File_Format_2.0.pdf)
+
+## Run Phase 1
+
+From the repository root with the hydrated research data:
+
+```powershell
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe scripts/healthcare_pit_gics.py --sector-classification-mode pit --out outputs/healthcare_pit_gics/phase1_pit
+.\.venv\Scripts\python.exe scripts/healthcare_pit_gics.py --out outputs/healthcare_pit_gics/phase1_static
+```
+
+Choose a fresh destination for each execution. `event_audit_local.parquet` holds row-level classifications, identity and availability. `selected_market_inputs_local.parquet` holds data-ready events for the selected mode. These files contain licensed data. The only benchmark candidates used by this command are the frozen S&P 500 and legacy static sector inputs. Their previously published outputs remain the baseline.
+
+## Phase 1 verification
+
+The full archive has 29,698 events from 766 issuers. Effective-date history resolved 29,672 events. The 26 unknown events (0.0875%) lack a record effective at the call date and are outside the static Healthcare cohort. The two snapshots agree on the observed event classifications. Across resolved archive events, 81 issuers exhibit sector changes and 124 exhibit industry changes.
+
+Static Healthcare has 3,551 events and PIT Healthcare has 3,492. Both include 96 issuers. The intersection has 3,492 events. All 59 removals occur in 2010–2018 across three issuers that also have retained events. Thirty-three removals were classified as Consumer Staples, 22 as Industrials and four as Information Technology. The PIT rule adds zero events in this archive. Ninety PIT archive events lack frozen market inputs under the original gates. The two input frames share 3,402 events with exact targets, controls, language features and timing.
+
+The saved 2024, 2025 and partial-2026 label cohorts have identical counts under both filters, 205/204, 211/211 and 106/104 at the short/long horizons, respectively. Each expanding training setting loses 59 events at the frozen cutoff. Each rolling five-year setting keeps its original training sample. All 4,164 frozen static evaluation rows across 24 settings were reconciled without refitting. Of 4,147 audited trading sessions, zero have a fully resolved constituent map. Each has 2–9 unresolved securities. Across constituent-sessions, 17,336 lack an eligible CCM link and 1,928 have a link but lack a usable effective GICS classification.
+
+Final checks used the project virtual environment. The new test suite passed 9/9, the extended-research suite passed 4/4 and the window/horizon suite passed 6/6. The six functions in `tests/test_timing.py` passed via `runpy` because pytest is absent from this environment. The 16-control, LM8 and FinBERT13 definitions matched the frozen manifests, and `scripts/healthcare_research.py check` passed. The two data-preparation commands above completed. Output readback found identical audit tables across the commands and exact equality between the PIT market frame and the corresponding rows in the static market frame. The first attempts exposed a timing-test fixture dtype mismatch and integer archive IDs with a trailing `.0`. The final checks use value comparison for the fixture and lossless textual normalization for those identifiers. Research refits and live FinBERT inference were outside this phase.
+
+## Proposed Phase 2
+
+Start with the expanding S&P 500 settings for 2024 through partial 2026 at both horizons. These settings isolate the effect of changing historical training membership because their test cohorts and market targets agree exactly. Use the rolling five-year settings as a regression control. Reuse the frozen annual refit, fold-level transforms, feature and estimator selection, maturity rules and paired evaluation. Report A/B/B*/C/C* Rank IC and the prespecified increments on identical test events first, then assess the full eligible samples separately. Add 2022 and 2023 as separately labeled retrospective tests after confirming training, feature coverage and fold minimums. Evaluate historical Healthcare-adjusted CAR after the benchmark gate is resolved.

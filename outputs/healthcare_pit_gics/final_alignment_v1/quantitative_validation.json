@@ -1,0 +1,17 @@
+{
+  "matrix_cells": 32,
+  "annual_ic_checks": 160,
+  "quarterly_ic_checks": 576,
+  "matched_events_per_configuration": 933,
+  "forecasts": 29856,
+  "reused_forecasts": 19593,
+  "new_forecasts": 10263,
+  "d_annual_decisions": 20,
+  "eligible_d_joint": 20,
+  "quintile_spreads_reconciled": 727,
+  "frozen_quintile_checks": 322,
+  "coefficient_rows_reconciled": 700,
+  "protected_files_rechecked": 212,
+  "available_spread_intervals": 344,
+  "available_ic_intervals": 308
+}

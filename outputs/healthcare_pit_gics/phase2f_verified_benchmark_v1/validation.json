@@ -1,0 +1,20 @@
+{
+  "status": "passed_coverage_limited_proxy",
+  "benchmark": "healthcare_pit_verified_constituents",
+  "market": "sp500_sprtrn",
+  "legacy": "healthcare_legacy_static",
+  "sessions": 4147,
+  "excluded_unresolved": 7214,
+  "excluded_confirmed_market_gaps": 28,
+  "eligible_targets": {
+    "5": 3402,
+    "20": 3399
+  },
+  "matched_oos": {
+    "5": 936,
+    "20": 933
+  },
+  "legacy_frozen_checks": 1041,
+  "maximum_market_car_replay_error": 2.220446049250313e-15,
+  "data_stop": "2026-06-30"
+}

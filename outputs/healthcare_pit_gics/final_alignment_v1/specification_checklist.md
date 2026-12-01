@@ -1,0 +1,20 @@
+# Final specification checklist
+
+The branch is `research/healthcare-pit-gics`. The experiment is limited to CAR[+2,+20], annual chronological selection, and quarterly refits on historical Healthcare events with mature labels. Use 2022–2025 for the equal-year primary result. Display 2026 separately as partial. Keep existing index, features, labels, and outputs frozen.
+
+| Benchmark | Window | Reuse | New execution |
+|---|---|---|---|
+| S&P 500 Benchmark | Rolling 5Y | A, B, B\*, B v2, C, C\*, C v2 | Model D |
+| S&P 500 Benchmark | Expanding | A, B, B\*, B v2, C, C\*, C v2 | Model D |
+| Healthcare Benchmark | Rolling 5Y | A, B, B\*, B v2, C, C\*, C v2 | Model D |
+| Healthcare Benchmark | Expanding | Existing CAR, eligibility, and feature inputs | All eight categories |
+
+Existing Phase 2C and Phase 2F recipes agree on the 16 fixed financial and structural controls, corrected LM9, cached FinBERT13, family structure, estimator pool, preprocessing, and target clock. Verify each reused recipe against its saved historical fold mean and preserve the saved outer scores. Early market CAR remains a shared control under both target benchmarks. The corrected hedging definition and prepared-minus-answers FinBERT sentiment gap are preserved.
+
+The available cross-sector records share controls-plus-language, forward selection, full feature blocks, and single-feature ensembles. They differ in controls selection, features, PCA and interaction scope, estimator breadth, and chronological safeguards. Consumer Discretionary's chronological rerun uses a 35-calendar-day purge and a single post-2023 holdout. The archived Information Technology implementation uses chronological checks for some selection steps and also ranks final candidates with holdout outcomes. Neither procedure replaces the Healthcare protocol. Conceptual correspondence does not establish exact code equivalence. Read-only reference revisions are `84cb650716c500539283bed390e03d4dfe38eb82` and `82a050fe409d39cb91f4177020dccfd3d27c711d`.
+
+Use the frozen candidate families and chronological ridge alpha grid. Keep PCA within standard B, and use fold-local interaction screening, residualized forward selection, marginal screening, scoped shallow XGBoost, and qualified meta-ensembles for the advanced families. Preserve the historical 0.001 incremental eligibility threshold and the standard-model fallback in each advanced family. Treat training percentiles of fitted rank predictions as scores.
+
+Model D has two declared candidates. D-Joint screens the previously frozen joint pool of 88 feature–control products with LASSO on each fit fold, keeps the intersection of terms in the top 26 nonzero terms per fold, then tries up to four interaction additions with their language parents and a 0.001 mean chronological IC gain at each step. The pool contains both language blocks. The selected terms may come from either or both. If no term clears the rule, D-Joint is unavailable. D-Ensemble averages the annual Model B v2 and Model C v2 recipes' predictions equally, on their shared training-target rank scale. D-Rolling is omitted because the defined selection already uses chronological rolling-origin folds and there is no distinct prespecified selection rule. D candidates use the same three historical validation years and mean fold Spearman IC. Eligible ties within 1e−12 favor the first candidate, D-Joint. Freeze the winning strategy and recipe for quarterly refits within each test year. Previous combined-language variants stay in their existing archives.
+
+Use matched event-level predictions to reconcile annual ICs, the four-year equal-weight mean, and both annual and quarterly quintiles. Use the frozen Rolling 5Y explanatory OLS estimates for both benchmarks and compute Expanding quintiles on the final cohort. Use paired issuer-clustered and eligible two-month moving-block resamples. Apply the same rules across benchmarks and windows. The benchmark index, FinBERT inference, short-horizon fits, and longer-window experiments are outside this run.

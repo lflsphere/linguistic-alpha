@@ -1,0 +1,161 @@
+configuration,benchmark,window,test_year,model_label,strategy,estimator,leaf_estimators,linguistic_features,interactions,feature_count,interaction_count
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,A,A.controls,RidgeCV:100,RidgeCV:100,,,0,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,B,B.forward,RidgeCV:0.1,RidgeCV:0.1,hedging_prepared|tone_answers_chg|tone_prepared_chg,,3,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,B v2,B v2.meta,Ensemble,RidgeCV:100|XGB_depth_2,tone_answers|tone_answers_chg|tone_prepared|tone_prepared_chg|uncertainty_answers,tone_answers_chg × surprise_pct|tone_prepared_chg × surprise_pct|uncertainty_answers × surprise_pct,5,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,C,C.forward,RidgeCV:100,RidgeCV:100,fb_neg_pct_answers,,1,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,C*,C*.all,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,C v2,C v2.interactions,RidgeCV:100,RidgeCV:100,fb_sent_answers_chg|fb_sent_gap|fb_sent_std_answers,fb_sent_answers_chg × car_-1_1|fb_sent_gap × vol_pre|fb_sent_std_answers × vol_pre,3,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2022,D,D-Joint,RidgeCV:100,RidgeCV:100,fb_sent_gap|tone_answers_chg|tone_prepared_chg|uncertainty_answers,fb_sent_gap × vol_pre|tone_answers_chg × surprise_pct|tone_prepared_chg × surprise_pct|uncertainty_answers × surprise_pct,4,4
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,A,A.controls,RidgeCV:0.1,RidgeCV:0.1,,,0,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,B,B.forward,RidgeCV:0.1,RidgeCV:0.1,hedging_prepared|tone_answers_chg|uncertainty_answers,,3,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,B v2,B v2.xgb,XGB_depth_2,XGB_depth_2,tone_answers|tone_prepared,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,C,C.forward,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers,,3,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,C*,C*.all,EN_strong,EN_strong,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,C v2,C v2.interactions,RidgeCV:0.1,RidgeCV:0.1,fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared_chg,fb_sent_answers_chg × car_-1_1|fb_sent_answers_chg × sue|fb_sent_gap × vol_pre|fb_sent_prepared_chg × car_-1_1,3,4
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2023,D,D-Ensemble,Ensemble,RidgeCV:0.1|XGB_depth_2,fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared_chg|tone_answers|tone_prepared,fb_sent_answers_chg × car_-1_1|fb_sent_answers_chg × sue|fb_sent_gap × vol_pre|fb_sent_prepared_chg × car_-1_1,5,4
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,A,A.controls,RidgeCV:0.1,RidgeCV:0.1,,,0,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,B,B.forward,Ridge_a10,Ridge_a10,tone_gap|uncertainty_answers,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,B v2,B v2.xgb,XGB_depth_2,XGB_depth_2,hedging_prepared|uncertainty_answers,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,C,C.forward,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_sent_gap|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,6,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,C*,C*.all,Ridge_a10,Ridge_a10,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,C v2,C v2.xgb,XGB_depth_2,XGB_depth_2,fb_sent_gap|fb_sent_std_answers,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2024,D,D-Ensemble,Ensemble,XGB_depth_2,fb_sent_gap|fb_sent_std_answers|hedging_prepared|uncertainty_answers,,4,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,A,A.controls,ElasticNet,ElasticNet,,,0,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,B,B.forward,ElasticNet,ElasticNet,tone_gap,,1,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,B v2,B v2.interactions,ElasticNet,ElasticNet,hedging_prepared,hedging_prepared × car_-1_1|hedging_prepared × vol_pre,1,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,C,C.forward,Ridge_a10,Ridge_a10,fb_pos_pct_prepared|fb_sent_std_prepared,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,C v2,C v2.standard_fallback,Ridge_a10,Ridge_a10,fb_pos_pct_prepared|fb_sent_std_prepared,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2025,D,D-Ensemble,Ensemble,ElasticNet|Ridge_a10,fb_pos_pct_prepared|fb_sent_std_prepared|hedging_prepared,hedging_prepared × car_-1_1|hedging_prepared × vol_pre,3,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,A,A.controls,RidgeCV:50,RidgeCV:50,,,0,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,B,B.forward,RidgeCV:100,RidgeCV:100,hedging_prepared|tone_prepared_chg,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,B v2,B v2.xgb,XGB_depth_1,XGB_depth_1,hedging_prepared|uncertainty_answers,,2,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,C,C.forward,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_prepared,,7,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,C*,C*.all,Ridge_a10,Ridge_a10,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,C v2,C v2.standard_fallback,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_prepared,,7,0
+market_rolling,S&P 500 Benchmark,Rolling 5Y,2026,D,D-Ensemble,Ensemble,RidgeCV:0.1|XGB_depth_1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_prepared|hedging_prepared|uncertainty_answers,,9,0
+market_expanding,S&P 500 Benchmark,Expanding,2022,A,A.controls,RidgeCV:100,RidgeCV:100,,,0,0
+market_expanding,S&P 500 Benchmark,Expanding,2022,B,B.forward,RidgeCV:100,RidgeCV:100,tone_prepared|uncertainty_answers,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2022,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_expanding,S&P 500 Benchmark,Expanding,2022,B v2,B v2.xgb,XGB_depth_1,XGB_depth_1,tone_gap|tone_prepared_chg,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2022,C,C.forward,RidgeCV:50,RidgeCV:50,fb_neg_pct_answers|fb_sent_gap|fb_sent_prepared|fb_sent_std_answers|fb_sent_std_prepared,,5,0
+market_expanding,S&P 500 Benchmark,Expanding,2022,C*,C*.all,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_expanding,S&P 500 Benchmark,Expanding,2022,C v2,C v2.interactions,RidgeCV:100,RidgeCV:100,fb_sent_answers_chg|fb_sent_gap|fb_sent_std_prepared,fb_sent_answers_chg × car_-1_1|fb_sent_gap × vol_pre|fb_sent_std_prepared × car_-1_1|fb_sent_std_prepared × surprise_pct,3,4
+market_expanding,S&P 500 Benchmark,Expanding,2022,D,D-Joint,RidgeCV:100,RidgeCV:100,fb_sent_answers_chg|fb_sent_gap|fb_sent_std_prepared,fb_sent_answers_chg × car_-1_1|fb_sent_gap × vol_pre|fb_sent_std_prepared × car_-1_1|fb_sent_std_prepared × surprise_pct,3,4
+market_expanding,S&P 500 Benchmark,Expanding,2023,A,A.controls,RidgeCV:100,RidgeCV:100,,,0,0
+market_expanding,S&P 500 Benchmark,Expanding,2023,B,B.pca,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_expanding,S&P 500 Benchmark,Expanding,2023,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_expanding,S&P 500 Benchmark,Expanding,2023,B v2,B v2.xgb,XGB_depth_1,XGB_depth_1,tone_gap,,1,0
+market_expanding,S&P 500 Benchmark,Expanding,2023,C,C.forward,RidgeCV:100,RidgeCV:100,fb_neg_pct_answers|fb_neg_pct_prepared,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2023,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_expanding,S&P 500 Benchmark,Expanding,2023,C v2,C v2.interactions,RidgeCV:100,RidgeCV:100,fb_sent_answers_chg|fb_sent_gap|fb_sent_std_prepared,fb_sent_answers_chg × car_-1_1|fb_sent_gap × vol_pre|fb_sent_std_prepared × car_-1_1|fb_sent_std_prepared × surprise_pct,3,4
+market_expanding,S&P 500 Benchmark,Expanding,2023,D,D-Joint,RidgeCV:100,RidgeCV:100,fb_sent_answers_chg|fb_sent_gap|fb_sent_std_prepared,fb_sent_answers_chg × car_-1_1|fb_sent_gap × vol_pre|fb_sent_std_prepared × car_-1_1|fb_sent_std_prepared × surprise_pct,3,4
+market_expanding,S&P 500 Benchmark,Expanding,2024,A,A.controls,RidgeCV:100,RidgeCV:100,,,0,0
+market_expanding,S&P 500 Benchmark,Expanding,2024,B,B.forward,RidgeCV:100,RidgeCV:100,uncertainty_answers,,1,0
+market_expanding,S&P 500 Benchmark,Expanding,2024,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_expanding,S&P 500 Benchmark,Expanding,2024,B v2,B v2.standard_fallback,RidgeCV:100,RidgeCV:100,uncertainty_answers,,1,0
+market_expanding,S&P 500 Benchmark,Expanding,2024,C,C.forward,RidgeCV:100,RidgeCV:100,fb_sent_prepared_chg|fb_sent_std_prepared,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2024,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_expanding,S&P 500 Benchmark,Expanding,2024,C v2,C v2.meta,Ensemble,RidgeCV:100|XGB_depth_2,fb_n_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_std_answers|fb_sent_std_prepared,fb_n_sent_answers × car_-1_1|fb_sent_answers_chg × car_-1_1|fb_sent_gap × vol_pre|fb_sent_std_prepared × car_-1_1,5,4
+market_expanding,S&P 500 Benchmark,Expanding,2024,D,D-Joint,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_std_prepared,fb_n_sent_answers × car_-1_1|fb_sent_answers_chg × car_-1_1|fb_sent_gap × vol_pre|fb_sent_std_prepared × car_-1_1,4,4
+market_expanding,S&P 500 Benchmark,Expanding,2025,A,A.controls,Ridge,Ridge,,,0,0
+market_expanding,S&P 500 Benchmark,Expanding,2025,B,B.controls_fallback,Ridge,Ridge,,,0,0
+market_expanding,S&P 500 Benchmark,Expanding,2025,B*,B*.all,EN_strong,EN_strong,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_expanding,S&P 500 Benchmark,Expanding,2025,B v2,B v2.xgb,XGB_depth_2,XGB_depth_2,hedging_answers_chg|tone_answers_chg,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2025,C,C.forward,RidgeCV:100,RidgeCV:100,fb_sent_std_answers,,1,0
+market_expanding,S&P 500 Benchmark,Expanding,2025,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_expanding,S&P 500 Benchmark,Expanding,2025,C v2,C v2.meta,Ensemble,RidgeCV:100|XGB_depth_2,fb_n_sent_answers|fb_pos_pct_answers|fb_sent_answers_chg|fb_sent_std_prepared,fb_n_sent_answers × car_-1_1|fb_sent_answers_chg × car_-1_1,4,2
+market_expanding,S&P 500 Benchmark,Expanding,2025,D,D-Joint,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_sent_answers_chg,fb_n_sent_answers × car_-1_1|fb_sent_answers_chg × car_-1_1,2,2
+market_expanding,S&P 500 Benchmark,Expanding,2026,A,A.controls,Ridge,Ridge,,,0,0
+market_expanding,S&P 500 Benchmark,Expanding,2026,B,B.ensemble,Ensemble,RidgeCV:0.1,hedging_answers|uncertainty_answers,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2026,B*,B*.all,RidgeCV:50,RidgeCV:50,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+market_expanding,S&P 500 Benchmark,Expanding,2026,B v2,B v2.xgb,XGB_depth_2,XGB_depth_2,hedging_answers_chg|tone_gap,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2026,C,C.forward,RidgeCV:0.1,RidgeCV:0.1,fb_sent_prepared_chg|fb_sent_std_answers,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2026,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+market_expanding,S&P 500 Benchmark,Expanding,2026,C v2,C v2.standard_fallback,RidgeCV:0.1,RidgeCV:0.1,fb_sent_prepared_chg|fb_sent_std_answers,,2,0
+market_expanding,S&P 500 Benchmark,Expanding,2026,D,D-Joint,ElasticNet,ElasticNet,fb_sent_gap,fb_sent_gap × vol_pre,1,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,A,A.controls,RidgeCV:0.1,RidgeCV:0.1,,,0,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,B,B.forward,RidgeCV:0.1,RidgeCV:0.1,tone_gap,,1,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,B v2,B v2.interactions,Ridge,Ridge,hedging_answers_chg|hedging_prepared|tone_answers_chg,hedging_answers_chg × vol_pre|hedging_prepared × car_-1_1|tone_answers_chg × surprise_pct,3,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,C,C.forward,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_answers_chg|fb_sent_std_prepared,,5,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,C*,C*.all,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,C v2,C v2.standard_fallback,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_answers_chg|fb_sent_std_prepared,,5,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2022,D,D-Joint,RidgeCV:100,RidgeCV:100,fb_sent_gap|fb_sent_std_prepared|hedging_prepared|tone_answers_chg,fb_sent_gap × vol_pre|fb_sent_std_prepared × car_-1_1|hedging_prepared × car_-1_1|tone_answers_chg × surprise_pct,4,4
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,A,A.controls,RidgeCV:0.1,RidgeCV:0.1,,,0,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,B,B.forward,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_gap,,4,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,B v2,B v2.interactions,RidgeCV:0.1,RidgeCV:0.1,hedging_prepared|tone_gap,hedging_prepared × vol_pre|tone_gap × vol_pre,2,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,C,C.forward,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_sent_answers_chg|fb_sent_prepared_chg|fb_sent_std_prepared,,4,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,C*,C*.all,EN_strong,EN_strong,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,C v2,C v2.xgb,XGB_depth_1,XGB_depth_1,fb_sent_answers|fb_sent_std_prepared,,2,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2023,D,D-Ensemble,Ensemble,RidgeCV:0.1|XGB_depth_1,fb_sent_answers|fb_sent_std_prepared|hedging_prepared|tone_gap,hedging_prepared × vol_pre|tone_gap × vol_pre,4,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,A,A.controls,RidgeCV:100,RidgeCV:100,,,0,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,B,B.forward,EN_strong,EN_strong,tone_answers_chg|tone_prepared_chg,,2,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,B*,B*.all,EN_strong,EN_strong,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,B v2,B v2.xgb,XGB_depth_2,XGB_depth_2,tone_answers|tone_prepared_chg,,2,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,C,C.forward,RidgeCV:50,RidgeCV:50,fb_neg_pct_prepared|fb_sent_prepared_chg,,2,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,C*,C*.all,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,C v2,C v2.meta,Ensemble,RidgeCV:50|XGB_depth_2,fb_n_sent_answers|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_sent_prepared_chg,fb_n_sent_answers × car_-1_1|fb_pos_pct_answers × sue|fb_sent_prepared_chg × car_-1_1,5,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2024,D,D-Ensemble,Ensemble,RidgeCV:50|XGB_depth_2,fb_n_sent_answers|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_sent_prepared_chg|tone_answers|tone_prepared_chg,fb_n_sent_answers × car_-1_1|fb_pos_pct_answers × sue|fb_sent_prepared_chg × car_-1_1,7,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,A,A.controls,RidgeCV:0.5,RidgeCV:0.5,,,0,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,B,B.forward,RidgeCV:0.1,RidgeCV:0.1,hedging_prepared|tone_prepared_chg,,2,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,B*,B*.all,EN_strong,EN_strong,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,B v2,B v2.interactions,RidgeCV:0.1,RidgeCV:0.1,hedging_prepared|tone_answers,hedging_prepared × vol_pre|tone_answers × sue,2,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,C,C.forward,Ridge,Ridge,fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_std_prepared,,3,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,C*,C*.all,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,C v2,C v2.standard_fallback,Ridge,Ridge,fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_std_prepared,,3,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2025,D,D-Ensemble,Ensemble,Ridge|RidgeCV:0.1,fb_neg_pct_prepared|fb_pos_pct_prepared|fb_sent_std_prepared|hedging_prepared|tone_answers,hedging_prepared × vol_pre|tone_answers × sue,5,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,A,A.controls,RidgeCV:100,RidgeCV:100,,,0,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,B,B.forward,RidgeCV:100,RidgeCV:100,hedging_answers_chg|tone_prepared_chg,,2,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,B v2,B v2.standard_fallback,RidgeCV:100,RidgeCV:100,hedging_answers_chg|tone_prepared_chg,,2,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,C,C.forward,RidgeCV:100,RidgeCV:100,fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_prepared_chg,,3,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,C*,C*.all,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,C v2,C v2.standard_fallback,RidgeCV:100,RidgeCV:100,fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_prepared_chg,,3,0
+sector_rolling,Healthcare Benchmark,Rolling 5Y,2026,D,D-Joint,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|hedging_answers_chg|uncertainty_answers,fb_n_sent_answers × surprise_pct|fb_n_sent_answers × vol_pre|hedging_answers_chg × vol_pre|uncertainty_answers × car_-1_1,3,4
+sector_expanding,Healthcare Benchmark,Expanding,2022,A,A.controls,RidgeCV:50,RidgeCV:50,,,0,0
+sector_expanding,Healthcare Benchmark,Expanding,2022,B,B.controls_fallback,RidgeCV:50,RidgeCV:50,,,0,0
+sector_expanding,Healthcare Benchmark,Expanding,2022,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_expanding,Healthcare Benchmark,Expanding,2022,B v2,B v2.xgb,XGB_depth_2,XGB_depth_2,tone_answers_chg|tone_gap,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2022,C,C.forward,RidgeCV:50,RidgeCV:50,fb_n_sent_answers|fb_n_sent_prepared|fb_pos_pct_prepared,,3,0
+sector_expanding,Healthcare Benchmark,Expanding,2022,C*,C*.all,RidgeCV:100,RidgeCV:100,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_expanding,Healthcare Benchmark,Expanding,2022,C v2,C v2.meta,Ensemble,EN_strong|XGB_depth_2,fb_neg_pct_answers|fb_pos_pct_prepared|fb_sent_gap|fb_sent_prepared_chg|fb_sent_std_prepared,fb_pos_pct_prepared × car_-1_1|fb_sent_gap × vol_pre|fb_sent_prepared_chg × car_-1_1|fb_sent_std_prepared × surprise_pct,5,4
+sector_expanding,Healthcare Benchmark,Expanding,2022,D,D-Ensemble,Ensemble,EN_strong|XGB_depth_2,fb_neg_pct_answers|fb_pos_pct_prepared|fb_sent_gap|fb_sent_prepared_chg|fb_sent_std_prepared|tone_answers_chg|tone_gap,fb_pos_pct_prepared × car_-1_1|fb_sent_gap × vol_pre|fb_sent_prepared_chg × car_-1_1|fb_sent_std_prepared × surprise_pct,7,4
+sector_expanding,Healthcare Benchmark,Expanding,2023,A,A.controls,EN_strong,EN_strong,,,0,0
+sector_expanding,Healthcare Benchmark,Expanding,2023,B,B.forward,RidgeCV:50,RidgeCV:50,hedging_answers|uncertainty_answers,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2023,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_expanding,Healthcare Benchmark,Expanding,2023,B v2,B v2.xgb,XGB_depth_1,XGB_depth_1,tone_answers,,1,0
+sector_expanding,Healthcare Benchmark,Expanding,2023,C,C.forward,RidgeCV:50,RidgeCV:50,fb_n_sent_prepared,,1,0
+sector_expanding,Healthcare Benchmark,Expanding,2023,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_expanding,Healthcare Benchmark,Expanding,2023,C v2,C v2.xgb,XGB_depth_1,XGB_depth_1,fb_neg_pct_answers|fb_sent_std_answers,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2023,D,D-Ensemble,Ensemble,XGB_depth_1,fb_neg_pct_answers|fb_sent_std_answers|tone_answers,,3,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,A,A.controls,Ridge_a10,Ridge_a10,,,0,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,B,B.forward,RidgeCV:50,RidgeCV:50,tone_answers|tone_prepared_chg,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,B*,B*.all,RidgeCV:0.1,RidgeCV:0.1,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,B v2,B v2.xgb,XGB_depth_1,XGB_depth_1,tone_answers,,1,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,C,C.forward,ElasticNet,ElasticNet,fb_sent_prepared_chg|fb_sent_std_prepared,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,C v2,C v2.xgb,XGB_depth_1,XGB_depth_1,fb_sent_prepared_chg|fb_sent_std_answers,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2024,D,D-Ensemble,Ensemble,XGB_depth_1,fb_sent_prepared_chg|fb_sent_std_answers|tone_answers,,3,0
+sector_expanding,Healthcare Benchmark,Expanding,2025,A,A.controls,Ridge,Ridge,,,0,0
+sector_expanding,Healthcare Benchmark,Expanding,2025,B,B.forward,RidgeCV:0.1,RidgeCV:0.1,hedging_prepared|tone_answers_chg|tone_prepared_chg,,3,0
+sector_expanding,Healthcare Benchmark,Expanding,2025,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_expanding,Healthcare Benchmark,Expanding,2025,B v2,B v2.xgb,XGB_depth_1,XGB_depth_1,hedging_answers_chg|tone_prepared_chg,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2025,C,C.forward,RidgeCV:100,RidgeCV:100,fb_sent_prepared_chg|fb_sent_std_answers,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2025,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_expanding,Healthcare Benchmark,Expanding,2025,C v2,C v2.interactions,RidgeCV:100,RidgeCV:100,fb_neg_pct_answers|fb_pos_pct_answers|fb_sent_std_prepared,fb_neg_pct_answers × sue|fb_pos_pct_answers × car_-1_1|fb_sent_std_prepared × surprise_pct,3,3
+sector_expanding,Healthcare Benchmark,Expanding,2025,D,D-Joint,RidgeCV:100,RidgeCV:100,fb_neg_pct_answers|fb_pos_pct_answers|fb_sent_answers_chg,fb_neg_pct_answers × sue|fb_pos_pct_answers × car_-1_1|fb_sent_answers_chg × car_-1_1,3,3
+sector_expanding,Healthcare Benchmark,Expanding,2026,A,A.controls,Ridge,Ridge,,,0,0
+sector_expanding,Healthcare Benchmark,Expanding,2026,B,B.forward,RidgeCV:100,RidgeCV:100,hedging_answers_chg|tone_gap|tone_prepared_chg,,3,0
+sector_expanding,Healthcare Benchmark,Expanding,2026,B*,B*.all,RidgeCV:100,RidgeCV:100,hedging_answers|hedging_answers_chg|hedging_prepared|tone_answers|tone_answers_chg|tone_gap|tone_prepared|tone_prepared_chg|uncertainty_answers,,9,0
+sector_expanding,Healthcare Benchmark,Expanding,2026,B v2,B v2.xgb,XGB_depth_2,XGB_depth_2,tone_gap|uncertainty_answers,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2026,C,C.forward,Ridge,Ridge,fb_n_sent_answers|fb_pos_pct_answers|fb_sent_prepared_chg|fb_sent_std_prepared,,4,0
+sector_expanding,Healthcare Benchmark,Expanding,2026,C*,C*.all,RidgeCV:0.1,RidgeCV:0.1,fb_n_sent_answers|fb_n_sent_prepared|fb_neg_pct_answers|fb_neg_pct_prepared|fb_pos_pct_answers|fb_pos_pct_prepared|fb_sent_answers|fb_sent_answers_chg|fb_sent_gap|fb_sent_prepared|fb_sent_prepared_chg|fb_sent_std_answers|fb_sent_std_prepared,,13,0
+sector_expanding,Healthcare Benchmark,Expanding,2026,C v2,C v2.xgb,XGB_depth_1,XGB_depth_1,fb_sent_prepared_chg|fb_sent_std_answers,,2,0
+sector_expanding,Healthcare Benchmark,Expanding,2026,D,D-Ensemble,Ensemble,XGB_depth_1|XGB_depth_2,fb_sent_prepared_chg|fb_sent_std_answers|tone_gap|uncertainty_answers,,4,0

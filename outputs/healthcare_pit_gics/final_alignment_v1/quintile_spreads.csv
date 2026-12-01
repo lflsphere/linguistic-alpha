@@ -1,0 +1,737 @@
+configuration,benchmark,window,model_label,scope,period,partial,events,issuers,status,q5_minus_q1_bp,monotonicity
+market_expanding,S&P 500 Benchmark,Expanding,A,Annual,2022,False,206,63,available,-159.51348432055735,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Annual,2023,False,208,64,available,-28.05500000000058,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Annual,2024,False,204,62,available,-74.81073170731798,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Annual,2025,False,211,61,available,-123.86539313399777,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Annual,2026,True,104,59,available,73.07952380952383,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2022Q1,False,53,53,available,-216.76454545454422,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2022Q2,False,50,50,available,43.38200000000004,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2022Q3,False,53,53,available,178.97181818181875,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2022Q4,False,50,50,available,-607.8550000000023,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2023Q1,False,55,55,available,-18.07818181818341,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2023Q2,False,47,47,available,247.63699999999875,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2023Q3,False,53,53,available,-169.58636363636438,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2023Q4,False,53,53,available,-379.8590909090909,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2024Q1,False,52,52,available,160.3190909090881,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2024Q2,False,52,52,available,-579.273636363637,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2024Q3,False,47,47,available,225.60400000000007,increasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2024Q4,False,53,53,available,-239.73909090909066,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2025Q1,False,52,52,available,-316.2554545454545,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2025Q2,False,51,51,available,218.76136363636365,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2025Q3,False,53,53,available,3.810909090909056,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2025Q4,False,55,55,available,-279.82000000000005,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2026Q1,True,55,55,available,-112.4536363636364,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,A,Quarterly,2026Q2,True,49,49,available,400.1240000000001,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Annual,2022,False,206,63,available,-169.4870150987228,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Annual,2023,False,208,64,available,-156.83452380952454,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Annual,2024,False,204,62,available,-121.91804878048856,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Annual,2025,False,211,61,available,-123.86539313399777,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Annual,2026,True,104,59,available,107.04809523809526,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2022Q1,False,53,53,available,143.043636363637,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2022Q2,False,50,50,available,-189.24200000000204,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2022Q3,False,53,53,available,31.644545454546474,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2022Q4,False,50,50,available,-775.0619999999998,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2023Q1,False,55,55,available,3.6163636363623075,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2023Q2,False,47,47,available,-95.86800000000034,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2023Q3,False,53,53,available,-287.7045454545459,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2023Q4,False,53,53,available,-266.61818181818205,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2024Q1,False,52,52,available,146.71272727272583,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2024Q2,False,52,52,available,-459.857272727273,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2024Q3,False,47,47,available,206.21000000000006,increasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2024Q4,False,53,53,available,-82.26999999999984,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2025Q1,False,52,52,available,-316.2554545454545,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2025Q2,False,51,51,available,218.76136363636365,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2025Q3,False,53,53,available,3.810909090909056,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2025Q4,False,55,55,available,-279.82000000000005,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2026Q1,True,55,55,available,-112.4536363636364,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B,Quarterly,2026Q2,True,49,49,available,400.1240000000001,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Annual,2022,False,206,63,available,-327.16113821138265,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Annual,2023,False,208,64,available,-207.2466666666678,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Annual,2024,False,204,62,available,-121.91804878048856,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Annual,2025,False,211,61,available,-270.35248062015506,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Annual,2026,True,104,59,available,274.95619047619044,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2022Q1,False,53,53,available,-142.70463636363667,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2022Q2,False,50,50,available,-68.88881818181886,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2022Q3,False,53,53,available,-653.8602777777774,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2022Q4,False,50,50,available,-583.6592222222223,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2023Q1,False,55,55,available,-290.00090909090903,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2023Q2,False,47,47,available,0.9281730769231111,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2023Q3,False,53,53,available,-156.96272727273112,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2023Q4,False,53,53,available,144.09090909090912,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2024Q1,False,52,52,available,146.71272727272583,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2024Q2,False,52,52,available,-459.857272727273,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2024Q3,False,47,47,available,206.21000000000006,increasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2024Q4,False,53,53,available,-82.26999999999984,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2025Q1,False,52,52,available,-341.4554545454545,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2025Q2,False,51,51,available,-600.4438181818183,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2025Q3,False,53,53,available,58.01545454545441,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2025Q4,False,55,55,available,10.279090909090932,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2026Q1,True,55,55,available,61.78090909090908,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B v2,Quarterly,2026Q2,True,49,49,available,788.819,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Annual,2022,False,206,63,available,-151.33434378629516,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Annual,2023,False,208,64,available,-167.75999999999993,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Annual,2024,False,204,62,available,-137.55268292682987,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Annual,2025,False,211,61,available,-94.67754152823922,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Annual,2026,True,104,59,available,87.13619047619048,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2022Q1,False,53,53,available,99.63727272727391,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2022Q2,False,50,50,available,-289.220000000002,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2022Q3,False,53,53,available,147.64545454545467,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2022Q4,False,50,50,available,-592.0070000000006,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2023Q1,False,55,55,available,-60.6845454545454,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2023Q2,False,47,47,available,137.7839999999999,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2023Q3,False,53,53,available,-115.10636363636382,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2023Q4,False,53,53,available,-593.0654545454539,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2024Q1,False,52,52,available,-38.64090909091076,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2024Q2,False,52,52,available,-501.67727272727376,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2024Q3,False,47,47,available,369.372000000001,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2024Q4,False,53,53,available,-83.64181818181784,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2025Q1,False,52,52,available,-345.4754545454545,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2025Q2,False,51,51,available,903.1603636363636,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2025Q3,False,53,53,available,-127.32727272727274,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2025Q4,False,55,55,available,-515.1554545454545,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2026Q1,True,55,55,available,-356.6118181818182,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,B*,Quarterly,2026Q2,True,49,49,available,594.4070000000002,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Annual,2022,False,206,63,available,-88.0880545876886,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Annual,2023,False,208,64,available,-188.7111904761908,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Annual,2024,False,204,62,available,-73.4475609756105,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Annual,2025,False,211,61,available,-228.05112403100773,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Annual,2026,True,104,59,available,23.22095238095241,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2022Q1,False,53,53,available,346.7381818181823,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2022Q2,False,50,50,available,-428.5870000000008,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2022Q3,False,53,53,available,137.371818181819,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2022Q4,False,50,50,available,-514.5099999999993,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2023Q1,False,55,55,available,59.057272727272014,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2023Q2,False,47,47,available,8.107999999998686,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2023Q3,False,53,53,available,-244.18090909091035,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2023Q4,False,53,53,available,-570.2154545454536,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2024Q1,False,52,52,available,-90.1300000000023,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2024Q2,False,52,52,available,-175.62181818181907,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2024Q3,False,47,47,available,208.3390000000014,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2024Q4,False,53,53,available,26.39909090909158,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2025Q1,False,52,52,available,-240.23818181818172,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2025Q2,False,51,51,available,667.9975454545453,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2025Q3,False,53,53,available,-396.2890909090909,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2025Q4,False,55,55,available,-265.18545454545455,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2026Q1,True,55,55,available,1.9963636363636712,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C,Quarterly,2026Q2,True,49,49,available,305.932,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Annual,2022,False,206,63,available,30.714099883856797,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Annual,2023,False,208,64,available,-195.76500000000112,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Annual,2024,False,204,62,available,-213.5165853658545,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Annual,2025,False,211,61,available,-316.03215393134,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Annual,2026,True,104,59,available,23.22095238095241,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2022Q1,False,53,53,available,29.336363636364368,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2022Q2,False,50,50,available,331.24400000000054,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2022Q3,False,53,53,available,41.25363636363899,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2022Q4,False,50,50,available,-286.9430000000004,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2023Q1,False,55,55,available,458.99999999999727,increasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2023Q2,False,47,47,available,-15.663999999999955,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2023Q3,False,53,53,available,-494.0172727272744,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2023Q4,False,53,53,available,-619.451818181817,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2024Q1,False,52,52,available,0.46090909090839216,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2024Q2,False,52,52,available,-441.6000000000003,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2024Q3,False,47,47,available,-67.55100000000063,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2024Q4,False,53,53,available,6.827272727272654,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2025Q1,False,52,52,available,-317.4672727272726,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2025Q2,False,51,51,available,41.47427272727266,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2025Q3,False,53,53,available,89.59818181818183,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2025Q4,False,55,55,available,-279.7518181818181,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2026Q1,True,55,55,available,1.9963636363636712,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C v2,Quarterly,2026Q2,True,49,49,available,305.932,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Annual,2022,False,206,63,available,-117.27490708478484,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Annual,2023,False,208,64,available,-63.122619047619295,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Annual,2024,False,204,62,available,165.27560975609737,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Annual,2025,False,211,61,available,-221.53465669988924,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Annual,2026,True,104,59,available,113.61380952380955,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2022Q1,False,53,53,available,310.2481818181821,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2022Q2,False,50,50,available,-446.72800000000063,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2022Q3,False,53,53,available,108.4554545454557,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2022Q4,False,50,50,available,-462.59299999999956,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2023Q1,False,55,55,available,-179.84727272727392,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2023Q2,False,47,47,available,155.09999999999934,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2023Q3,False,53,53,available,9.370000000000662,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2023Q4,False,53,53,available,-565.7990909090902,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2024Q1,False,52,52,available,67.2745454545437,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2024Q2,False,52,52,available,-193.84545454545477,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2024Q3,False,47,47,available,594.629000000001,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2024Q4,False,53,53,available,-119.40363636363607,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2025Q1,False,52,52,available,-101.14090909090906,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2025Q2,False,51,51,available,1287.4436363636362,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2025Q3,False,53,53,available,-295.11727272727285,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2025Q4,False,55,55,available,-262.2336363636363,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2026Q1,True,55,55,available,-130.85727272727271,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,C*,Quarterly,2026Q2,True,49,49,available,371.58500000000004,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Annual,2022,False,206,63,available,30.714099883856797,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Annual,2023,False,208,64,available,-195.76500000000112,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Annual,2024,False,204,62,available,-292.14780487804967,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Annual,2025,False,211,61,available,-159.99801218161682,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Annual,2026,True,104,59,available,251.1361904761905,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2022Q1,False,53,53,available,29.336363636364368,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2022Q2,False,50,50,available,331.24400000000054,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2022Q3,False,53,53,available,41.25363636363899,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2022Q4,False,50,50,available,-286.9430000000004,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2023Q1,False,55,55,available,458.99999999999727,increasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2023Q2,False,47,47,available,-15.663999999999955,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2023Q3,False,53,53,available,-494.0172727272744,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2023Q4,False,53,53,available,-619.451818181817,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2024Q1,False,52,52,available,-159.07090909091028,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2024Q2,False,52,52,available,-449.8236363636373,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2024Q3,False,47,47,available,21.86799999999999,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2024Q4,False,53,53,available,20.23454545454495,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2025Q1,False,52,52,available,-363.98727272727257,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2025Q2,False,51,51,available,438.2643636363636,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2025Q3,False,53,53,available,101.78545454545454,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2025Q4,False,55,55,available,-146.96999999999994,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2026Q1,True,55,55,available,-50.44909090909089,mixed or decreasing
+market_expanding,S&P 500 Benchmark,Expanding,D,Quarterly,2026Q2,True,49,49,available,256.61600000000004,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Annual,2022,False,206,63,available,-292.3238792102211,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Annual,2023,False,208,64,available,-107.2945238095227,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Annual,2024,False,204,62,available,319.7282926829259,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Annual,2025,False,211,61,available,-441.530088593577,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Annual,2026,True,104,59,available,294.49142857142857,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2022Q1,False,53,53,available,28.43454545454472,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2022Q2,False,50,50,available,-727.6930000000012,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2022Q3,False,53,53,available,105.5409090909083,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2022Q4,False,50,50,available,-80.12800000000203,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2023Q1,False,55,55,available,-264.03545454545326,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2023Q2,False,47,47,available,92.41699999999922,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2023Q3,False,53,53,available,502.9200000000025,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2023Q4,False,53,53,available,-848.9072727272719,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2024Q1,False,52,52,available,356.17090909090604,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2024Q2,False,52,52,available,-59.10999999999875,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2024Q3,False,47,47,available,-11.212000000000218,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2024Q4,False,53,53,available,553.1109090909076,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2025Q1,False,52,52,available,-60.580000000000005,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2025Q2,False,51,51,available,-548.2559090909091,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2025Q3,False,53,53,available,128.0390909090909,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2025Q4,False,55,55,available,-199.72454545454542,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2026Q1,True,55,55,available,482.7718181818181,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,A,Quarterly,2026Q2,True,49,49,available,124.76699999999998,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Annual,2022,False,206,63,available,-138.78358885017434,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Annual,2023,False,208,64,available,-263.1199999999989,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Annual,2024,False,204,62,available,365.5878048780489,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Annual,2025,False,211,61,available,-698.6230730897009,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Annual,2026,True,104,59,available,306.3490476190476,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2022Q1,False,53,53,available,161.1927272727272,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2022Q2,False,50,50,available,-582.1690000000012,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2022Q3,False,53,53,available,277.32909090909095,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2022Q4,False,50,50,available,-47.84600000000056,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2023Q1,False,55,55,available,-174.140909090909,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2023Q2,False,47,47,available,-208.0149999999998,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2023Q3,False,53,53,available,352.4181818181859,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2023Q4,False,53,53,available,-789.9754545454534,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2024Q1,False,52,52,available,359.4890909090912,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2024Q2,False,52,52,available,-195.11090909090822,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2024Q3,False,47,47,available,-74.80100000000058,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2024Q4,False,53,53,available,727.5799999999988,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2025Q1,False,52,52,available,-16.33636363636358,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2025Q2,False,51,51,available,-561.2222727272729,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2025Q3,False,53,53,available,45.48,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2025Q4,False,55,55,available,-250.17090909090916,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2026Q1,True,55,55,available,647.8518181818182,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B,Quarterly,2026Q2,True,49,49,available,-57.60899999999996,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Annual,2022,False,206,63,available,-93.69366434378658,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Annual,2023,False,208,64,available,-301.667857142857,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Annual,2024,False,204,62,available,-4.210000000000012,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Annual,2025,False,211,61,available,-576.5447951273533,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Annual,2026,True,104,59,available,486.50706521739124,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2022Q1,False,53,53,available,29.580000000000613,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2022Q2,False,50,50,available,-405.9210000000006,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2022Q3,False,53,53,available,-44.603636363636376,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2022Q4,False,50,50,available,389.13699999999926,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2023Q1,False,55,55,available,-288.5581818181813,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2023Q2,False,47,47,available,259.3650000000019,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2023Q3,False,53,53,available,164.91818181818135,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2023Q4,False,53,53,available,-1006.8772727272714,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2024Q1,False,52,52,available,-79.07272727272806,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2024Q2,False,52,52,available,-273.0609090909095,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2024Q3,False,47,47,available,-610.2089999999989,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2024Q4,False,53,53,available,560.5163636363626,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2025Q1,False,52,52,available,2.0090909090908493,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2025Q2,False,51,51,available,-962.0272727272727,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2025Q3,False,53,53,available,145.33818181818182,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2025Q4,False,55,55,available,-164.60909090909092,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2026Q1,True,55,55,available,840.010606060606,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B v2,Quarterly,2026Q2,True,49,49,available,262.09055555555545,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Annual,2022,False,206,63,available,-193.72907084785194,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Annual,2023,False,208,64,available,-229.01071428571353,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Annual,2024,False,204,62,available,99.60341463414609,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Annual,2025,False,211,61,available,-452.22916943521597,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Annual,2026,True,104,59,available,199.79285714285714,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2022Q1,False,53,53,available,-10.419090909091558,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2022Q2,False,50,50,available,-468.38000000000113,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2022Q3,False,53,53,available,492.1590909090905,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2022Q4,False,50,50,available,-349.32699999999863,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2023Q1,False,55,55,available,-124.22818181818282,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2023Q2,False,47,47,available,184.9350000000008,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2023Q3,False,53,53,available,454.8736363636384,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2023Q4,False,53,53,available,-911.4672727272731,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2024Q1,False,52,52,available,98.64909090909126,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2024Q2,False,52,52,available,-28.270000000000447,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2024Q3,False,47,47,available,-97.93300000000012,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2024Q4,False,53,53,available,573.1181818181809,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2025Q1,False,52,52,available,48.77818181818178,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2025Q2,False,51,51,available,-813.2528181818182,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2025Q3,False,53,53,available,146.6281818181818,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2025Q4,False,55,55,available,-186.2163636363636,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2026Q1,True,55,55,available,339.68909090909085,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,B*,Quarterly,2026Q2,True,49,49,available,45.907,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Annual,2022,False,206,63,available,-171.0640766550534,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Annual,2023,False,208,64,available,-211.45357142856977,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Annual,2024,False,204,62,available,272.13707317073073,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Annual,2025,False,211,61,available,-426.61827796234775,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Annual,2026,True,104,59,available,559.1314285714286,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2022Q1,False,53,53,available,40.260909090908406,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2022Q2,False,50,50,available,-509.50900000000104,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2022Q3,False,53,53,available,20.536363636363234,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2022Q4,False,50,50,available,-36.933000000000206,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2023Q1,False,55,55,available,-100.18090909090772,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2023Q2,False,47,47,available,143.59399999999917,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2023Q3,False,53,53,available,606.8200000000038,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2023Q4,False,53,53,available,-1313.8290909090895,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2024Q1,False,52,52,available,-64.62454545454821,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2024Q2,False,52,52,available,402.9754545454548,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2024Q3,False,47,47,available,311.3550000000004,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2024Q4,False,53,53,available,490.20545454545413,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2025Q1,False,52,52,available,-48.15909090909086,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2025Q2,False,51,51,available,-705.0410909090908,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2025Q3,False,53,53,available,22.3281818181819,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2025Q4,False,55,55,available,-51.004545454545436,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2026Q1,True,55,55,available,421.4990909090909,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C,Quarterly,2026Q2,True,49,49,available,837.0670000000001,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Annual,2022,False,206,63,available,56.848019744482855,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Annual,2023,False,208,64,available,-88.1271428571426,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Annual,2024,False,204,62,available,44.37682926829197,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Annual,2025,False,211,61,available,-426.61827796234775,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Annual,2026,True,104,59,available,559.1314285714286,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2022Q1,False,53,53,available,177.09090909090835,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2022Q2,False,50,50,available,-371.33100000000195,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2022Q3,False,53,53,available,25.83818181818378,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2022Q4,False,50,50,available,183.26500000000019,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2023Q1,False,55,55,available,-21.844545454547497,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2023Q2,False,47,47,available,54.81099999999968,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2023Q3,False,53,53,available,392.5309090909119,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2023Q4,False,53,53,available,-688.6509090909085,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2024Q1,False,52,52,available,183.29727272727044,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2024Q2,False,52,52,available,-335.06,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2024Q3,False,47,47,available,-332.37099999999896,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2024Q4,False,53,53,available,302.2145454545449,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2025Q1,False,52,52,available,-48.15909090909086,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2025Q2,False,51,51,available,-705.0410909090908,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2025Q3,False,53,53,available,22.3281818181819,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2025Q4,False,55,55,available,-51.004545454545436,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2026Q1,True,55,55,available,421.4990909090909,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C v2,Quarterly,2026Q2,True,49,49,available,837.0670000000001,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Annual,2022,False,206,63,available,-185.64250290360107,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Annual,2023,False,208,64,available,-139.49333333333192,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Annual,2024,False,204,62,available,292.87634146341406,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Annual,2025,False,211,61,available,-278.61532668881506,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Annual,2026,True,104,59,available,268.7204761904762,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2022Q1,False,53,53,available,149.9927272727271,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2022Q2,False,50,50,available,-418.21200000000067,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2022Q3,False,53,53,available,188.47181818181852,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2022Q4,False,50,50,available,-170.1920000000009,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2023Q1,False,55,55,available,-8.702727272726987,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2023Q2,False,47,47,available,-46.73300000000033,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2023Q3,False,53,53,available,739.1209090909133,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2023Q4,False,53,53,available,-1118.743636363635,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2024Q1,False,52,52,available,-11.848181818183159,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2024Q2,False,52,52,available,342.85363636363587,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2024Q3,False,47,47,available,506.9709999999996,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2024Q4,False,53,53,available,533.7609090909084,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2025Q1,False,52,52,available,690.0681818181819,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2025Q2,False,51,51,available,290.61845454545454,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2025Q3,False,53,53,available,-137.38363636363638,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2025Q4,False,55,55,available,-118.21636363636368,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2026Q1,True,55,55,available,326.10636363636354,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,C*,Quarterly,2026Q2,True,49,49,available,572.1120000000001,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Annual,2022,False,206,63,available,-148.52640534262503,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Annual,2023,False,208,64,available,-143.03809523809502,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Annual,2024,False,204,62,available,-41.73634146341481,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Annual,2025,False,211,61,available,-462.117984496124,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Annual,2026,True,104,59,available,494.8880952380953,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2022Q1,False,53,53,available,-218.49090909090867,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2022Q2,False,50,50,available,-720.0140000000005,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2022Q3,False,53,53,available,236.46545454545597,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2022Q4,False,50,50,available,-46.34499999999986,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2023Q1,False,55,55,available,-167.49363636363768,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2023Q2,False,47,47,available,208.54400000000064,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2023Q3,False,53,53,available,240.88363636363871,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2023Q4,False,53,53,available,-849.4663636363639,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2024Q1,False,52,52,available,-77.45363636363793,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2024Q2,False,52,52,available,-272.5709090909093,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2024Q3,False,47,47,available,-698.9609999999986,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2024Q4,False,53,53,available,554.128181818181,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2025Q1,False,52,52,available,-124.14363636363643,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2025Q2,False,51,51,available,-792.1278181818182,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2025Q3,False,53,53,available,-21.67363636363634,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2025Q4,False,55,55,available,-65.59727272727277,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2026Q1,True,55,55,available,753.8463636363637,mixed or decreasing
+market_rolling,S&P 500 Benchmark,Rolling 5Y,D,Quarterly,2026Q2,True,49,49,available,51.94500000000005,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Annual,2022,False,206,63,available,-305.36944201031673,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Annual,2023,False,208,64,available,-196.83746432588094,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Annual,2024,False,204,62,available,-74.18848797077706,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Annual,2025,False,211,61,available,22.676398275292627,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Annual,2026,True,104,59,available,680.5559618205868,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2022Q1,False,53,53,available,83.13357857953231,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2022Q2,False,50,50,available,-280.58365986301527,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2022Q3,False,53,53,available,-406.2201149139408,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2022Q4,False,50,50,available,-589.56620551514,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2023Q1,False,55,55,available,65.91834265609536,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2023Q2,False,47,47,available,55.579372420656675,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2023Q3,False,53,53,available,-308.9132648503284,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2023Q4,False,53,53,available,-406.7900727455818,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2024Q1,False,52,52,available,-10.136014942493492,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2024Q2,False,52,52,available,-312.04778314625247,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2024Q3,False,47,47,available,445.7575307414633,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2024Q4,False,53,53,available,-37.8222256863448,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2025Q1,False,52,52,available,-311.80571598836417,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2025Q2,False,51,51,available,71.3771679618995,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2025Q3,False,53,53,available,239.08067691287093,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2025Q4,False,55,55,available,-148.11519322386587,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2026Q1,True,55,55,available,741.1827950727386,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,A,Quarterly,2026Q2,True,49,49,available,599.8151123396034,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Annual,2022,False,206,63,available,-305.36944201031673,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Annual,2023,False,208,64,available,-258.5819211209135,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Annual,2024,False,204,62,available,43.678858264399885,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Annual,2025,False,211,61,available,80.75732211445622,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Annual,2026,True,104,59,available,568.6677729999633,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2022Q1,False,53,53,available,83.13357857953231,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2022Q2,False,50,50,available,-280.58365986301527,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2022Q3,False,53,53,available,-406.2201149139408,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2022Q4,False,50,50,available,-589.56620551514,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2023Q1,False,55,55,available,248.91098818726024,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2023Q2,False,47,47,available,123.07626836497525,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2023Q3,False,53,53,available,-375.98912708502644,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2023Q4,False,53,53,available,-312.52021046755317,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2024Q1,False,52,52,available,-24.362863744370692,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2024Q2,False,52,52,available,-247.71065448983373,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2024Q3,False,47,47,available,583.3047756725264,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2024Q4,False,53,53,available,-49.92219733336252,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2025Q1,False,52,52,available,-362.19266536313853,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2025Q2,False,51,51,available,171.80646204058488,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2025Q3,False,53,53,available,387.8897559205436,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2025Q4,False,55,55,available,-130.71887427724596,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2026Q1,True,55,55,available,744.9692695627327,increasing
+sector_expanding,Healthcare Benchmark,Expanding,B,Quarterly,2026Q2,True,49,49,available,338.26354399190075,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Annual,2022,False,206,63,available,-103.12992890304841,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Annual,2023,False,208,64,available,-337.1081572225555,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Annual,2024,False,204,62,available,102.47978321195176,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Annual,2025,False,211,61,available,365.73663674411,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Annual,2026,True,104,59,available,804.9729777377875,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2022Q1,False,53,53,available,252.02111299968675,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2022Q2,False,50,50,available,357.91977593075814,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2022Q3,False,53,53,available,-121.6175307919402,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2022Q4,False,50,50,available,-360.00521061203517,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2023Q1,False,55,55,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2023Q2,False,47,47,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2023Q3,False,53,53,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2023Q4,False,53,53,available,237.03861175522408,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2024Q1,False,52,52,available,12.638656301889837,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2024Q2,False,52,52,available,-240.06721529149317,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2024Q3,False,47,47,available,222.08084057318368,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2024Q4,False,53,53,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2025Q1,False,52,52,available,250.13069083981915,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2025Q2,False,51,51,available,77.34453995636652,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2025Q3,False,53,53,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2025Q4,False,55,55,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2026Q1,True,55,55,available,954.993330024288,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B v2,Quarterly,2026Q2,True,49,49,available,449.8484560350174,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Annual,2022,False,206,63,available,-222.82149045841678,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Annual,2023,False,208,64,available,-240.03544506971537,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Annual,2024,False,204,62,available,64.23814147720843,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Annual,2025,False,211,61,available,168.73316428750957,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Annual,2026,True,104,59,available,652.2937621396222,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2022Q1,False,53,53,available,178.48230891038156,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2022Q2,False,50,50,available,-31.612605684449882,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2022Q3,False,53,53,available,52.9696498965843,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2022Q4,False,50,50,available,-645.3987320849764,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2023Q1,False,55,55,available,71.88794718669983,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2023Q2,False,47,47,available,138.5232012020738,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2023Q3,False,53,53,available,-275.7010147235742,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2023Q4,False,53,53,available,-683.337389528744,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2024Q1,False,52,52,available,81.10309994959253,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2024Q2,False,52,52,available,-209.38029616395636,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2024Q3,False,47,47,available,548.7458971719368,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2024Q4,False,53,53,available,129.62840385152884,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2025Q1,False,52,52,available,-140.64720698275346,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2025Q2,False,51,51,available,273.8780891885082,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2025Q3,False,53,53,available,239.0845071175335,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2025Q4,False,55,55,available,100.46859666752641,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2026Q1,True,55,55,available,648.3597269759633,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,B*,Quarterly,2026Q2,True,49,49,available,560.7070233019778,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Annual,2022,False,206,63,available,-289.35331956939507,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Annual,2023,False,208,64,available,-194.59232486107103,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Annual,2024,False,204,62,available,176.03306044783787,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Annual,2025,False,211,61,available,138.70349511785497,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Annual,2026,True,104,59,available,466.43653979876314,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2022Q1,False,53,53,available,258.06145660612896,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2022Q2,False,50,50,available,-204.3792226664229,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2022Q3,False,53,53,available,-425.0066225675028,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2022Q4,False,50,50,available,-629.3437825584988,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2023Q1,False,55,55,available,77.9576456715983,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2023Q2,False,47,47,available,55.579372420656675,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2023Q3,False,53,53,available,-376.38574244143075,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2023Q4,False,53,53,available,-247.71188218847848,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2024Q1,False,52,52,available,8.334918198534096,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2024Q2,False,52,52,available,125.65423076928114,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2024Q3,False,47,47,available,460.09016222421815,increasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2024Q4,False,53,53,available,120.8375722902077,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2025Q1,False,52,52,available,-33.36719316048703,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2025Q2,False,51,51,available,197.32660941425755,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2025Q3,False,53,53,available,-27.444017002068165,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2025Q4,False,55,55,available,-46.098049356405596,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2026Q1,True,55,55,available,785.8054394478345,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C,Quarterly,2026Q2,True,49,49,available,125.74580399494697,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Annual,2022,False,206,63,available,43.159404811275415,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Annual,2023,False,208,64,available,-314.9514184806837,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Annual,2024,False,204,62,available,159.96925245494398,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Annual,2025,False,211,61,available,-292.2344769160035,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Annual,2026,True,104,59,available,727.7782791490421,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2022Q1,False,53,53,available,484.57870625572633,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2022Q2,False,50,50,available,460.2431786255054,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2022Q3,False,53,53,available,102.39831023100378,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2022Q4,False,50,50,available,-494.5831395225492,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2023Q1,False,55,55,available,-16.569050612225315,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2023Q2,False,47,47,available,-161.18730735541487,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2023Q3,False,53,53,available,-130.4628086017899,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2023Q4,False,53,53,available,-184.6520555658586,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2024Q1,False,52,52,available,-100.41182486034121,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2024Q2,False,52,52,available,5.893390544785271,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2024Q3,False,47,47,available,452.6076320438558,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2024Q4,False,53,53,available,346.6805287519513,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2025Q1,False,52,52,available,-698.4980338944904,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2025Q2,False,51,51,available,-294.2134265087688,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2025Q3,False,53,53,available,-334.21530169648815,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2025Q4,False,55,55,available,-208.48511236927212,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2026Q1,True,55,55,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,C v2,Quarterly,2026Q2,True,49,49,insufficient data or distinct scores,,
+sector_expanding,Healthcare Benchmark,Expanding,C*,Annual,2022,False,206,63,available,-270.22924645153023,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Annual,2023,False,208,64,available,-177.26060840544324,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Annual,2024,False,204,62,available,209.90001516298346,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Annual,2025,False,211,61,available,357.2940916297035,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Annual,2026,True,104,59,available,584.0284953768702,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2022Q1,False,53,53,available,82.77440713828972,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2022Q2,False,50,50,available,-138.9722539639793,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2022Q3,False,53,53,available,-199.44349880775323,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2022Q4,False,50,50,available,-604.6795236994062,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2023Q1,False,55,55,available,-224.7477024786464,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2023Q2,False,47,47,available,246.83631157426478,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2023Q3,False,53,53,available,-179.94883001639099,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2023Q4,False,53,53,available,-275.73591658007825,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2024Q1,False,52,52,available,-90.29668937468132,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2024Q2,False,52,52,available,330.8551736571612,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2024Q3,False,47,47,available,656.0798576064172,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2024Q4,False,53,53,available,222.76341314079644,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2025Q1,False,52,52,available,-4.30305818318738,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2025Q2,False,51,51,available,757.5412215661286,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2025Q3,False,53,53,available,166.2165097047278,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2025Q4,False,55,55,available,135.7650269232202,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2026Q1,True,55,55,available,546.2038108624532,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,C*,Quarterly,2026Q2,True,49,49,available,692.1463644686235,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Annual,2022,False,206,63,available,-60.84687602654399,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Annual,2023,False,208,64,available,-373.1712902131229,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Annual,2024,False,204,62,available,42.093651450885574,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Annual,2025,False,211,61,available,-216.44098572020854,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Annual,2026,True,104,59,available,817.7115624121162,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2022Q1,False,53,53,available,312.2506769262041,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2022Q2,False,50,50,available,467.81257098242895,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2022Q3,False,53,53,available,-268.9424868914725,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2022Q4,False,50,50,available,-350.35564736361414,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2023Q1,False,55,55,available,-71.84373919664613,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2023Q2,False,47,47,available,-121.22016819345005,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2023Q3,False,53,53,available,-436.7160667286045,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2023Q4,False,53,53,available,270.77242413336455,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2024Q1,False,52,52,available,-185.065015845359,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2024Q2,False,52,52,available,-167.76704612125388,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2024Q3,False,47,47,available,425.2456158183829,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2024Q4,False,53,53,available,285.05557495246114,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2025Q1,False,52,52,available,-75.73569453187486,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2025Q2,False,51,51,available,-106.35600070462353,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2025Q3,False,53,53,available,-159.6494753982009,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2025Q4,False,55,55,available,-366.8457357579743,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2026Q1,True,55,55,available,1066.4205756123579,mixed or decreasing
+sector_expanding,Healthcare Benchmark,Expanding,D,Quarterly,2026Q2,True,49,49,available,537.6964407189612,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Annual,2022,False,206,63,available,-196.55729994217208,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Annual,2023,False,208,64,available,-150.29183105313837,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Annual,2024,False,204,62,available,152.2032809867519,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Annual,2025,False,211,61,available,40.14756425785269,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Annual,2026,True,104,59,available,505.822990394821,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2022Q1,False,53,53,available,364.88516358849694,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2022Q2,False,50,50,available,-249.2848394687816,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2022Q3,False,53,53,available,-204.59751198879945,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2022Q4,False,50,50,available,-385.9515374680446,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2023Q1,False,55,55,available,50.397768907720454,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2023Q2,False,47,47,available,-213.89194112527298,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2023Q3,False,53,53,available,261.38136117107024,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2023Q4,False,53,53,available,-637.7913279848831,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2024Q1,False,52,52,available,-66.4328010603091,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2024Q2,False,52,52,available,115.83109247732173,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2024Q3,False,47,47,available,87.39845003110983,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2024Q4,False,53,53,available,515.1881910704196,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2025Q1,False,52,52,available,-77.42597237384581,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2025Q2,False,51,51,available,-550.343863932893,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2025Q3,False,53,53,available,343.3182543620466,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2025Q4,False,55,55,available,-353.8377936274371,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2026Q1,True,55,55,available,632.1980807133037,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,A,Quarterly,2026Q2,True,49,49,available,441.27159317128235,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Annual,2022,False,206,63,available,-65.4357347347394,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Annual,2023,False,208,64,available,-27.400535658116834,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Annual,2024,False,204,62,available,137.7431457881454,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Annual,2025,False,211,61,available,100.92219845027208,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Annual,2026,True,104,59,available,566.4064353713302,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2022Q1,False,53,53,available,362.49320120752134,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2022Q2,False,50,50,available,-88.06997147877671,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2022Q3,False,53,53,available,-279.199198966461,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2022Q4,False,50,50,available,-323.22675313376,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2023Q1,False,55,55,available,190.37517349347948,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2023Q2,False,47,47,available,-101.54933747292839,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2023Q3,False,53,53,available,337.7686784628525,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2023Q4,False,53,53,available,-588.4491708563057,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2024Q1,False,52,52,available,40.34194399109431,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2024Q2,False,52,52,available,-120.86953362964742,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2024Q3,False,47,47,available,263.8333203517234,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2024Q4,False,53,53,available,598.0782358188819,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2025Q1,False,52,52,available,-124.44970922296348,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2025Q2,False,51,51,available,-543.0714522075805,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2025Q3,False,53,53,available,444.57031200745047,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2025Q4,False,55,55,available,-113.88006407058643,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2026Q1,True,55,55,available,730.2722788473944,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B,Quarterly,2026Q2,True,49,49,available,608.2925386661022,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Annual,2022,False,206,63,available,-124.1707614603807,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Annual,2023,False,208,64,available,-45.54815679938154,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Annual,2024,False,204,62,available,212.92087571803043,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Annual,2025,False,211,61,available,113.25530282301625,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Annual,2026,True,104,59,available,566.4064353713302,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2022Q1,False,53,53,available,234.0267477963598,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2022Q2,False,50,50,available,-312.6158950804943,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2022Q3,False,53,53,available,-245.48550696686294,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2022Q4,False,50,50,available,-308.3850808719234,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2023Q1,False,55,55,available,164.59417524720442,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2023Q2,False,47,47,available,-215.7385907450878,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2023Q3,False,53,53,available,366.3449814335627,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2023Q4,False,53,53,available,-348.67262553708133,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2024Q1,False,52,52,available,-214.9587367913822,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2024Q2,False,52,52,available,503.9127102023749,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2024Q3,False,47,47,available,169.11074016470914,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2024Q4,False,53,53,available,250.3176499487745,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2025Q1,False,52,52,available,-286.1320801911926,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2025Q2,False,51,51,available,-797.0068229303745,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2025Q3,False,53,53,available,188.60848680014513,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2025Q4,False,55,55,available,-418.04512958656017,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2026Q1,True,55,55,available,730.2722788473944,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B v2,Quarterly,2026Q2,True,49,49,available,608.2925386661022,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Annual,2022,False,206,63,available,-63.664876783247124,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Annual,2023,False,208,64,available,-124.5257840997116,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Annual,2024,False,204,62,available,159.30250673630064,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Annual,2025,False,211,61,available,46.80337566010405,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Annual,2026,True,104,59,available,425.9795892458125,increasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2022Q1,False,53,53,available,223.30434926478037,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2022Q2,False,50,50,available,-291.24923189289945,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2022Q3,False,53,53,available,-174.13496823338988,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2022Q4,False,50,50,available,-303.6155286181732,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2023Q1,False,55,55,available,8.368802573701771,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2023Q2,False,47,47,available,-50.13889651665397,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2023Q3,False,53,53,available,224.99119279512664,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2023Q4,False,53,53,available,-658.9138616096918,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2024Q1,False,52,52,available,-82.34582440637364,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2024Q2,False,52,52,available,-39.2728166728876,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2024Q3,False,47,47,available,-127.66856747294075,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2024Q4,False,53,53,available,547.2707878537951,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2025Q1,False,52,52,available,76.01190720949124,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2025Q2,False,51,51,available,-182.88822816863157,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2025Q3,False,53,53,available,310.5381090232827,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2025Q4,False,55,55,available,-138.276721591583,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2026Q1,True,55,55,available,817.9185397016961,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,B*,Quarterly,2026Q2,True,49,49,available,268.62106161580243,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Annual,2022,False,206,63,available,-265.70088242520995,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Annual,2023,False,208,64,available,-49.0627808197229,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Annual,2024,False,204,62,available,152.80165663984573,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Annual,2025,False,211,61,available,-2.923259095496955,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Annual,2026,True,104,59,available,452.1890804718188,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2022Q1,False,53,53,available,164.1633452331131,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2022Q2,False,50,50,available,-435.2681579092397,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2022Q3,False,53,53,available,-346.2205579280586,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2022Q4,False,50,50,available,-422.6192893548798,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2023Q1,False,55,55,available,-213.22974016968567,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2023Q2,False,47,47,available,-192.34079195917366,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2023Q3,False,53,53,available,446.9468349515802,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2023Q4,False,53,53,available,-324.9732388816328,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2024Q1,False,52,52,available,-30.215983374492634,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2024Q2,False,52,52,available,420.9449644492213,increasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2024Q3,False,47,47,available,130.32906436483057,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2024Q4,False,53,53,available,748.1324079035928,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2025Q1,False,52,52,available,166.20156719256136,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2025Q2,False,51,51,available,-598.5074685807709,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2025Q3,False,53,53,available,188.38128506982102,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2025Q4,False,55,55,available,-276.3709137288668,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2026Q1,True,55,55,available,946.3106617961688,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C,Quarterly,2026Q2,True,49,49,available,309.4067267288962,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Annual,2022,False,206,63,available,-265.70088242520995,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Annual,2023,False,208,64,available,86.38794410112526,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Annual,2024,False,204,62,available,146.36216269181705,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Annual,2025,False,211,61,available,-2.923259095496955,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Annual,2026,True,104,59,available,452.1890804718188,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2022Q1,False,53,53,available,164.1633452331131,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2022Q2,False,50,50,available,-435.2681579092397,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2022Q3,False,53,53,available,-346.2205579280586,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2022Q4,False,50,50,available,-422.6192893548798,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2023Q1,False,55,55,available,37.62050976293759,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2023Q2,False,47,47,available,-163.7474015365309,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2023Q3,False,53,53,available,-146.98052685166942,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2023Q4,False,53,53,insufficient data or distinct scores,,
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2024Q1,False,52,52,available,-14.43499332106784,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2024Q2,False,52,52,available,-41.12368593201331,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2024Q3,False,47,47,available,115.01117626947884,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2024Q4,False,53,53,available,589.8631421835955,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2025Q1,False,52,52,available,166.20156719256136,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2025Q2,False,51,51,available,-598.5074685807709,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2025Q3,False,53,53,available,188.38128506982102,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2025Q4,False,55,55,available,-276.3709137288668,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2026Q1,True,55,55,available,946.3106617961688,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C v2,Quarterly,2026Q2,True,49,49,available,309.4067267288962,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Annual,2022,False,206,63,available,-176.1929444586864,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Annual,2023,False,208,64,available,-56.86624894812587,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Annual,2024,False,204,62,available,316.25805729692786,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Annual,2025,False,211,61,available,298.53696142139916,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Annual,2026,True,104,59,available,403.4675965579742,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2022Q1,False,53,53,available,14.68585950132004,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2022Q2,False,50,50,available,-156.4931378236145,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2022Q3,False,53,53,available,-38.01852721147924,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2022Q4,False,50,50,available,-328.3160509048434,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2023Q1,False,55,55,available,-28.28797196305386,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2023Q2,False,47,47,available,-83.63963332740289,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2023Q3,False,53,53,available,295.92543074689996,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2023Q4,False,53,53,available,-235.03184250148564,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2024Q1,False,52,52,available,-138.335727086705,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2024Q2,False,52,52,available,409.5810311517563,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2024Q3,False,47,47,available,492.03109768057624,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2024Q4,False,53,53,available,703.7765219985044,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2025Q1,False,52,52,available,490.4211861902599,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2025Q2,False,51,51,available,-156.7538730843341,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2025Q3,False,53,53,available,54.625279185384436,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2025Q4,False,55,55,available,-121.919784701143,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2026Q1,True,55,55,available,446.5873474669192,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,C*,Quarterly,2026Q2,True,49,49,available,189.41534544445915,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Annual,2022,False,206,63,available,-197.77315055578077,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Annual,2023,False,208,64,available,-66.41042296880416,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Annual,2024,False,204,62,available,188.63975914756773,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Annual,2025,False,211,61,available,-10.358978253676693,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Annual,2026,True,104,59,available,423.86083777427535,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2022Q1,False,53,53,available,98.63836659317852,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2022Q2,False,50,50,available,291.08424333847296,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2022Q3,False,53,53,available,-78.24293014817265,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2022Q4,False,50,50,available,-182.962007493717,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2023Q1,False,55,55,available,115.91887771587054,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2023Q2,False,47,47,available,-118.08304609389239,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2023Q3,False,53,53,available,205.07168918330547,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2023Q4,False,53,53,available,-50.53759391206086,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2024Q1,False,52,52,available,-117.47136441215336,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2024Q2,False,52,52,available,235.3154020994151,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2024Q3,False,47,47,available,164.61495274247633,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2024Q4,False,53,53,available,438.93964813616986,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2025Q1,False,52,52,available,60.984232400784315,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2025Q2,False,51,51,available,-457.55312796038896,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2025Q3,False,53,53,available,254.4490716172917,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2025Q4,False,55,55,available,-280.1005569884446,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2026Q1,True,55,55,available,506.05905737602353,mixed or decreasing
+sector_rolling,Healthcare Benchmark,Rolling 5Y,D,Quarterly,2026Q2,True,49,49,available,644.2369400002151,mixed or decreasing

@@ -1,0 +1,337 @@
+configuration,period,left,right,method,seed,confidence,requested_draws,valid_draws,events,issuers,min_occupied_blocks,point,lower,upper,available,estimand,benchmark,window
+market_expanding,2022,B,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.008497290544876746,-0.08717261691743154,0.0691032644137263,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,B*,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.0113237721655393,-0.08698742316210982,0.06455361587006907,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,B v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.1200032391210054,-0.25275148251365986,0.012103263690731503,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,C,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.02790515705916874,-0.06012385193540712,0.12226641197879705,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,C*,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.015689100749175497,-0.07226701350197243,0.11296891216313411,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,C v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.10492437891875754,0.0076501990217669345,0.19803059527620412,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,D,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.10492437891875754,0.0076501990217669345,0.19803059527620412,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,B,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.008497290544876746,-0.06972451623591973,0.0413575347786965,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,B*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.0113237721655393,-0.06196458787885656,0.03700400764982692,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,B v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.1200032391210054,-0.26509813228311846,0.06363267249550776,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,C,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.02790515705916874,-0.09449117471707393,0.1209912229342659,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,C*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.015689100749175497,-0.09822012400517557,0.10596236834187255,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,C v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.10492437891875754,-0.036396953847705305,0.2815937833681867,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022,D,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.10492437891875754,-0.036396953847705305,0.2815937833681867,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,B,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.07707509881422926,-0.13086255015150997,-0.0210167432398696,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,B*,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.0863524347506041,-0.16188266205643806,-0.0067559818474691785,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,B v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.05894089990362414,-0.17653960358128828,0.05311308604419682,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,C,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.06341446501629569,-0.14840751551933762,0.02698162666265636,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,C*,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.03639990825345517,-0.11978877524141202,0.051470368673617636,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,C v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.0018122609655790468,-0.10868807062209586,0.1062656690890729,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,D,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.0018122609655790468,-0.10868807062209586,0.1062656690890729,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,B,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.07707509881422926,-0.11465067970226434,-0.036191793245934405,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,B*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.0863524347506041,-0.12340772993313473,-0.044732296857580206,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,B v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.05894089990362414,-0.2164367773496051,0.12377876816721652,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,C,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.06341446501629569,-0.15212257737860274,0.018033284905748112,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,C*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.03639990825345517,-0.11956814144667512,0.05902178824952651,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,C v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.0018122609655790468,-0.12726789287119813,0.1452535375344343,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2023,D,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.0018122609655790468,-0.12726789287119813,0.1452535375344343,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,B,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.005098557505424373,-0.03263644924083718,0.028743258813089777,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,B*,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.001209970952216033,-0.07495323953036967,0.06980631583616945,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,B v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.005098557505424373,-0.03263644924083718,0.028743258813089777,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,C,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.007464785746089858,-0.042735986724454465,0.06190368399736086,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,C*,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.1173276038758649,0.019710297351705795,0.22882050008461158,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,C v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.033366079821331385,-0.13284559151734773,0.07244476519237462,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,D,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.04369323843919401,-0.15330462230549685,0.056739486063867736,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,B,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.005098557505424373,-0.04507358866994598,0.036225060647908716,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,B*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.001209970952216033,-0.035489157965055265,0.047704913841444437,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,B v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.005098557505424373,-0.04507358866994598,0.036225060647908716,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,C,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.007464785746089858,-0.032023656368209835,0.07007489372632913,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,C*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.1173276038758649,0.011845603204237928,0.2347568102611095,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,C v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.033366079821331385,-0.14776332580485457,0.0623042858478438,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2024,D,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.04369323843919401,-0.16796984592059958,0.08001293693307568,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,B,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.0,0.0,0.0,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,B*,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.002185715563163479,-0.0494235340687696,0.055733894151440304,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,B v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.0030497108159013714,-0.13115575383793804,0.12223898299709499,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,C,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.0001596811486823113,-0.08305599836198134,0.08441176425536273,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,C*,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.021043420497949702,-0.08970384856934005,0.12927962536982684,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,C v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.035230771196075664,-0.12213457956676295,0.061545332267113645,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,D,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.019542417700335976,-0.060612883157507666,0.09870664863235376,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,B,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.0,0.0,0.0,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,B*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.002185715563163479,-0.03595967842484903,0.042445298162271716,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,B v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.0030497108159013714,-0.14113493755361847,0.14687114957269343,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,C,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.0001596811486823113,-0.10367878203246586,0.07163182382514267,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,C*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.021043420497949702,-0.10585057011053914,0.13157570240272218,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,C v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.035230771196075664,-0.13857404053426758,0.07350581498670831,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2025,D,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.019542417700335976,-0.03076717159133701,0.08015828749360075,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,B,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.0006081297343433264,-0.014098536839971944,0.01047914799896167,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,B*,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.008823215619332124,-0.06564516476108274,0.051700055202093725,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,B v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.16096233863224155,-0.05120271618848195,0.36400556842590226,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,C,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.015800704150218715,-0.13623736711596968,0.10899575680227849,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,C*,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.0109356662754721,-0.15978439405519002,0.18953001763266983,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,C v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.015800704150218715,-0.13623736711596968,0.10899575680227849,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,D,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.017038301504320924,-0.09860582727292545,0.14394512757911163,True,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,B,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.0006081297343433264,,,False,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,B*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.008823215619332124,,,False,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,B v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.16096233863224155,,,False,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,C,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.015800704150218715,,,False,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,C*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.0109356662754721,,,False,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,C v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.015800704150218715,,,False,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2026,D,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.017038301504320924,,,False,Paired Rank IC difference,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,B,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.022667736716132605,-0.046331900898495315,-0.0005567085613091478,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,B*,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.02417511557629899,-0.05991154272058293,0.011191484026926992,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,B v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.046773101836488834,-0.10127466986279347,0.011376233677380854,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,C,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.006971210265588695,-0.04483143672633119,0.029959288004663936,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,C*,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.029415054217383732,-0.019346163059356613,0.07840763386862824,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,C v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.008628816733942862,-0.047584800046090246,0.06039117759870326,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,D,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.01974032430358011,-0.036498418330168376,0.07691680482160973,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,B,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.022667736716132605,-0.0451103722373338,-0.0016828256552097467,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,B*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.02417511557629899,-0.046259319015926344,-0.0016284508857755046,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,B v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.046773101836488834,-0.10731288313187043,0.04137975197950876,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,C,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.006971210265588695,-0.055973253164999154,0.030974143536646074,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,C*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.029415054217383732,-0.028407475947113143,0.08228048522940684,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,C v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.008628816733942862,-0.052385885819841375,0.07916678946701233,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_expanding,2022–2025 mean,D,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.01974032430358011,-0.03840872444124489,0.08852232955234375,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Expanding
+market_rolling,2022,B,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.08198855817177844,-0.017137189561218322,0.1816195756504497,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,B*,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.040082776513708576,-0.06556942463230157,0.15010756155807223,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,B v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.022913856829577167,-0.08708468255369942,0.14761908512447725,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,C,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.04506721301911205,-0.057941876320907686,0.15364629644206373,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,C*,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.003769557324108483,-0.11754693022504246,0.1240273577108725,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,C v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.06340845679457217,-0.048244932173430156,0.1779932350485516,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,D,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.05330368204484072,-0.049428825463918726,0.15917154262458924,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,B,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.08198855817177844,0.013174874441101127,0.16441473581626767,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,B*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.040082776513708576,-0.035067968138148616,0.10689041351325586,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,B v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.022913856829577167,-0.020370217551313546,0.10114623524951832,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,C,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.04506721301911205,-0.028559028003487086,0.09834513871905635,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,C*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.003769557324108483,-0.05877185149004368,0.06387959640042562,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,C v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.06340845679457217,-0.03511221380319919,0.17979170038701367,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022,D,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.05330368204484072,-0.07377340245621468,0.1971018230728026,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,B,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.07951811727555436,-0.16226440065069989,-0.005306633713739985,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,B*,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.04202871880217418,-0.14827846337668038,0.06059883499856372,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,B v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.06909792490249206,-0.21299349414996377,0.054642978039444005,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,C,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.021060366026041083,-0.12995470335361226,0.09072678846987378,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,C*,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.00024936924250426595,-0.11220494499922833,0.12192084298390428,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,C v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.051659438959210144,-0.057223914024544034,0.15909990981676003,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,D,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.0005987528870824155,-0.10026849757867208,0.09573657478308882,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,B,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.07951811727555436,-0.14270800635711084,-0.02558683795789559,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,B*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.04202871880217418,-0.1417195043607083,0.04685140274920442,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,B v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.06909792490249206,-0.13500039706162942,0.010447741817226377,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,C,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.021060366026041083,-0.17801743538985546,0.11769729138172484,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,C*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.00024936924250426595,-0.12379005105975362,0.13394401458665547,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,C v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.051659438959210144,-0.07542114522253351,0.15485635925858396,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2023,D,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.0005987528870824155,-0.0837823958036799,0.09361548116833782,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,B,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.031097384285926316,-0.09264249442249482,0.031930403397177766,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,B*,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.079647468743595,-0.19221619256585226,0.03469622139164502,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,B v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.22776300877787903,-0.38732682907011606,-0.05220116689966878,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,C,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.04957347110416915,-0.03495993433283987,0.13698888222736325,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,C*,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.06386130566608475,-0.022870240091056048,0.1599619888773406,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,C v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.15277567974868186,-0.31190650163627365,0.019912539325496185,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,D,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.20108278738021465,-0.3587337100700727,-0.02653366160055591,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,B,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.031097384285926316,-0.09450189042422547,0.017878484790862792,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,B*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.079647468743595,-0.10934996590272833,-0.0278945656630261,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,B v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.22776300877787903,-0.2948821632449181,-0.1639000092047724,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,C,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.04957347110416915,-0.028609215532882783,0.172156022848897,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,C*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.06386130566608475,-0.05396285191018523,0.21757611303630506,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,C v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.15277567974868186,-0.256581428179011,-0.050276283476736905,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2024,D,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.20108278738021465,-0.28762490511269884,-0.1214204550814731,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,B,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.023390094658984922,-0.04785069885525398,0.001519362280336189,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,B*,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.006313153894303841,-0.06341467866228319,0.046694178900239976,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,B v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.005192830955148747,-0.04957832803998323,0.037399472635835686,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,C,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.03756211596683742,-0.04932167224994625,0.11512540120365301,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,C*,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.05537614491383605,-0.047044897502759406,0.1603440514094506,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,C v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.03756211596683742,-0.04932167224994625,0.11512540120365301,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,D,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.014916774185306791,-0.035351820247423046,0.06631526738328818,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,B,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.023390094658984922,-0.06409925548433627,0.003472533330108504,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,B*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.006313153894303841,-0.07740408326721138,0.04023530446174754,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,B v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.005192830955148747,-0.05368946677600412,0.04048683522937329,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,C,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.03756211596683742,-0.05542619527402378,0.08205093212529582,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,C*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.05537614491383605,-0.14085345855892606,0.2371510256711549,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,C v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.03756211596683742,-0.05542619527402378,0.08205093212529582,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2025,D,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.014916774185306791,-0.03181271794776238,0.04447474127108123,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,B,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.037319961591806255,-0.030070595817435316,0.10530007170396984,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,B*,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.029894377467193006,-0.12609117003613182,0.06599166608408867,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,B v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.04864939290707446,-0.18778474975877776,0.26966615882973605,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,C,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.057281553398058266,-0.09008179860070183,0.19941682365165098,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,C*,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.0017817134321988642,-0.1677941624711127,0.17272924035594328,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,C v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.057281553398058266,-0.09008179860070183,0.19941682365165098,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,D,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.07267683772538142,-0.05452686276404124,0.20139810059100693,True,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,B,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.037319961591806255,,,False,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,B*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.029894377467193006,,,False,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,B v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.04864939290707446,,,False,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,C,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.057281553398058266,,,False,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,C*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.0017817134321988642,,,False,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,C v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.057281553398058266,,,False,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2026,D,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.07267683772538142,,,False,Paired Rank IC difference,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,B,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.013004259512171788,-0.049100995357451306,0.023345359752860347,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,B*,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.021976641231591112,-0.06533782614152531,0.024941828635359292,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,B v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.06978497695148565,-0.13198447357830323,-0.0062555541795605565,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,C,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.02778560851601939,-0.01361402090225028,0.07008984952701484,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,C*,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.03081409428663339,-0.01731245942060716,0.08051435790953808,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,C v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,-3.641700701552397e-05,-0.05438345877513384,0.06130412468156728,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,D,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.033065894565746184,-0.09089487164315185,0.02371227701086144,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,B,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.013004259512171788,-0.0442685042349288,0.016848502261081155,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,B*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.021976641231591112,-0.058997501006601706,0.012325331847712255,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,B v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.06978497695148565,-0.0950036137170114,-0.03379057204161759,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,C,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.02778560851601939,-0.02166775404760283,0.07734993902389367,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,C*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.03081409428663339,-0.03625903485027733,0.10101097533263687,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,C v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-3.641700701552397e-05,-0.05333177657333065,0.04616631444689714,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+market_rolling,2022–2025 mean,D,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.033065894565746184,-0.07939280018062754,0.01390594091694671,True,Equal-year mean of paired Rank IC differences,S&P 500 Benchmark,Rolling 5Y
+sector_expanding,2022,B,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.0,0.0,0.0,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,B*,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.001817514165010796,-0.05725143156080566,0.054384977127744906,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,B v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.049998720359844866,-0.08796054032632637,0.18415875438122292,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,C,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.019486112970036412,-0.0468850250580519,0.007024499106491791,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,C*,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.03237206876078892,-0.09722809775830699,0.0238709370988337,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,C v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.06073709534056085,-0.03890523218015697,0.16009775850258842,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,D,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.04793350424006562,-0.05131600886125984,0.1437624260535018,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,B,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.0,0.0,0.0,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,B*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.001817514165010796,-0.051665484468787916,0.052147259608462705,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,B v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.049998720359844866,-0.044964769033528994,0.1449701692791591,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,C,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.019486112970036412,-0.04853791028375851,0.0077176922527373345,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,C*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.03237206876078892,-0.08201384122255072,0.0051153554236283635,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,C v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.06073709534056085,-0.11127072221236577,0.2189300984995863,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022,D,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.04793350424006562,-0.08168287650600915,0.16009803602649436,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,B,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.007301051351394597,-0.03265616488550439,0.0491207690627961,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,B*,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.01591429165799875,-0.04560468287410147,0.0774025857755734,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,B v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.04810915732782295,-0.19764438904176918,0.09838407215891713,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,C,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.0026030415046433414,-0.012481025079492936,0.007690358104501413,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,C*,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.05944189296592044,-0.03684538326402003,0.15981903073776751,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,C v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.06655005338822045,-0.1796250337510344,0.044947862717403864,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,D,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.07726318484320202,-0.19564554814170845,0.04976134781775001,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,B,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.007301051351394597,-0.06404559538489253,0.06154149484454207,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,B*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.01591429165799875,-0.0763065114771743,0.0995404156033297,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,B v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.04810915732782295,-0.11149142615165686,0.06561886774894818,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,C,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.0026030415046433414,-0.01819029986489867,0.013446257312434071,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,C*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.05944189296592044,-0.03461013533263654,0.1586030757246696,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,C v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.06655005338822045,-0.19519911950618737,0.07174763301580861,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2023,D,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.07726318484320202,-0.1654507326689386,0.02860101169784867,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,B,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.015718314239068207,-0.037317649017324574,0.0774992970446773,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,B*,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.014359923952760242,-0.08505054300071699,0.05996643848747857,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,B v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.004189721464768613,-0.17364320835028565,0.18247076198776552,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,C,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.04077291135125202,-0.01666249458848558,0.09929351230996172,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,C*,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.09493041960266024,-0.009132428268413656,0.18830839863833745,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,C v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.08403058063119598,-0.08255270245751839,0.2547850104512077,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,D,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.03878804276814701,-0.12998965503882634,0.21500144970637436,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,B,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.015718314239068207,-0.023552689828371238,0.07944912652174967,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,B*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.014359923952760242,-0.040330989690311424,0.029682567114468802,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,B v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.004189721464768613,-0.08560677389620308,0.11527313997626076,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,C,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.04077291135125202,-0.012014534540371559,0.12171301889012706,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,C*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.09493041960266024,-0.007912481985151721,0.18885987122689601,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,C v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.08403058063119598,-0.016316088915963773,0.20804688953467457,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2024,D,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.03878804276814701,-0.04697126482599132,0.15231288173697105,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,B,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.032192997023543383,-0.012153583051264629,0.07436541942371595,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,B*,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.06459805061253689,-0.013686496953644153,0.1473329052142536,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,B v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.2144883191439236,0.06329478244376442,0.3641428799707242,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,C,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.07506419182177029,-0.008254275929916816,0.15596538085743242,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,C*,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.19257163296329888,0.08132144749637317,0.2958989130747193,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,C v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.12946692045323896,-0.2884005439744747,0.012648129603126255,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,D,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.08721401106270998,-0.24266602262091935,0.05550886496849549,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,B,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.032192997023543383,-0.021384908150354823,0.08005499629289654,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,B*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.06459805061253689,-0.04557399512464125,0.15591011206931826,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,B v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.2144883191439236,0.04987709012955786,0.3408660237827838,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,C,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.07506419182177029,-0.07670078854640648,0.1872645238616505,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,C*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.19257163296329888,0.026062369876295066,0.3225358029190105,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,C v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.12946692045323896,-0.25377964943135245,0.012405651888472117,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2025,D,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.08721401106270998,-0.21495502958593068,0.019208970388323362,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,B,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.022500800170703106,-0.06220183000350811,0.11745655120676056,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,B*,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.02422916888936305,-0.05594604793551371,0.11373770530239431,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,B v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.012669412702115801,-0.16104653016799372,0.15645687419677157,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,C,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.022095380347807503,-0.11910519989305067,0.08215874849651514,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,C*,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.024730609196628617,-0.17988687419349958,0.15304671310363863,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,C v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.03558307961593127,-0.13440738854274514,0.20540983419085904,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,D,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.013609027564306153,-0.13259665013216082,0.16977716389475767,True,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,B,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.022500800170703106,,,False,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,B*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.02422916888936305,,,False,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,B v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.012669412702115801,,,False,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,C,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.022095380347807503,,,False,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,C*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.024730609196628617,,,False,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,C v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.03558307961593127,,,False,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2026,D,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.013609027564306153,,,False,Paired Rank IC difference,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,B,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.01380309065350155,-0.006060652381460958,0.03510950031403734,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,B*,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.016083726038191148,-0.017477773379379634,0.0489763859107192,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,B v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.05514190091017854,-0.023932918511608444,0.12672708291483037,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,C,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.023436987174585637,-0.0035198857671113978,0.04797188628794655,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,C*,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.07864296919277267,0.03984674254427815,0.11623336250260077,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,C v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.012812324467425654,-0.07935391780401732,0.048523113561766154,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,D,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.019438912224424842,-0.09101049183036382,0.048966018045173046,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,B,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.01380309065350155,-0.00987348341934069,0.03627166310216521,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,B*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.016083726038191148,-0.023339878463790337,0.05239160984581264,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,B v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.05514190091017854,0.0024615460293563227,0.11505213508634661,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,C,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.023436987174585637,-0.015849001663075166,0.06256740944265406,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,C*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.07864296919277267,0.021044444549089866,0.12704903597562534,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,C v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.012812324467425654,-0.07808548140747829,0.06058069663230877,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_expanding,2022–2025 mean,D,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.019438912224424842,-0.07521616721372842,0.040477492355064586,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Expanding
+sector_rolling,2022,B,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.015177066924742699,-0.04057273585328435,0.07933179496580837,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,B*,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.033886206316685374,-0.03785780964022398,0.11041575267770917,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,B v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,0.0018024139717969581,-0.07239832580083298,0.08324836642323429,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,C,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.04952314276203126,-0.1275136378803913,0.02375486521105291,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,C*,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.060093278011716385,-0.1307867688749182,0.012796035247160444,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,C v2,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.04952314276203126,-0.1275136378803913,0.02375486521105291,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,D,A,issuer_cluster,18431,0.95,999,999,206,63,6,-0.0046920418549901005,-0.10860589584819871,0.11478657793525984,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,B,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.015177066924742699,-0.07951077113032724,0.09783850501689632,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,B*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.033886206316685374,-0.041855963738147255,0.13238620423497993,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,B v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,0.0018024139717969581,-0.05615682626811508,0.04419136146904254,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,C,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.04952314276203126,-0.1512565334025482,0.06708242646256742,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,C*,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.060093278011716385,-0.12398789098530984,0.010861622033553843,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,C v2,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.04952314276203126,-0.1512565334025482,0.06708242646256742,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022,D,A,two_month_moving_block,18431,0.95,999,999,206,63,6,-0.0046920418549901005,-0.1744293989619791,0.15290743750749916,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,B,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.049688488475673843,-0.02445691414234939,0.11717455997864398,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,B*,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.04456241698804629,-0.053176703056696514,0.14046052411271484,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,B v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.08143439321929026,0.01203556941794164,0.14865626405409296,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,C,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.016926437406986614,-0.06795262522357005,0.08516615859204066,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,C*,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.041191264875475406,-0.05277643808521395,0.1235547459955611,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,C v2,A,issuer_cluster,18431,0.95,999,999,208,64,6,-0.005914399739514589,-0.17770693459197495,0.1561169948213673,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,D,A,issuer_cluster,18431,0.95,999,999,208,64,6,0.04651869869261175,-0.031122165676865085,0.1142100590060834,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,B,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.049688488475673843,-0.009087242468199178,0.11438901150608491,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,B*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.04456241698804629,-0.04428543627026683,0.13189445057464894,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,B v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.08143439321929026,0.0244979894220873,0.1349363353559453,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,C,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.016926437406986614,-0.026192751028477273,0.0671162233016262,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,C*,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.041191264875475406,-0.012787193375443753,0.11876594074033979,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,C v2,A,two_month_moving_block,18431,0.95,999,999,208,64,6,-0.005914399739514589,-0.1793945113314374,0.23100371727969624,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2023,D,A,two_month_moving_block,18431,0.95,999,999,208,64,6,0.04651869869261175,-0.005580119240207098,0.09935894375817096,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,B,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.0009993568495522687,-0.07584138973967286,0.08623482193953341,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,B*,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.06445215596751735,-0.14227618428988287,0.024655766506566867,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,B v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.007836183665306487,-0.1562806187282087,0.15576342655770978,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,C,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.047601614236947934,-0.023608073576059607,0.12268058101437691,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,C*,A,issuer_cluster,18431,0.95,999,999,204,62,6,0.07609105879525906,-0.00740145707944183,0.15794167731361491,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,C v2,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.03373500788035988,-0.13474917012251578,0.06819303911931535,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,D,A,issuer_cluster,18431,0.95,999,999,204,62,6,-0.025806588404916203,-0.135139594393498,0.09843206378120997,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,B,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.0009993568495522687,-0.07509033437372861,0.0682739171780357,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,B*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.06445215596751735,-0.15815754771770274,0.02061552113698164,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,B v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.007836183665306487,-0.11426068690076091,0.14497246706883823,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,C,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.047601614236947934,-0.01113814737561926,0.09966687492441527,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,C*,A,two_month_moving_block,18431,0.95,999,999,204,62,6,0.07609105879525906,-0.01772767878387642,0.1772677888160529,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,C v2,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.03373500788035988,-0.113344150970896,0.014430602976511497,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2024,D,A,two_month_moving_block,18431,0.95,999,999,204,62,6,-0.025806588404916203,-0.10381585461747272,0.0583545776552294,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,B,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.019868167243647872,-0.008365100142926511,0.048714908673522406,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,B*,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.0032038425671618853,-0.0689608995061707,0.07286770845157652,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,B v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.07343927645277909,-0.17630467953758133,0.013791748748152227,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,C,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.022525261557721554,-0.047087243585680456,0.09547975352187663,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,C*,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.10015073900435609,0.02460983620509834,0.17958522436924923,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,C v2,A,issuer_cluster,18431,0.95,999,999,211,61,6,0.022525261557721554,-0.047087243585680456,0.09547975352187663,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,D,A,issuer_cluster,18431,0.95,999,999,211,61,6,-0.002089906873954092,-0.07215191701965948,0.06030889839942822,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,B,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.019868167243647872,-0.006137448479698976,0.03256296536450819,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,B*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.0032038425671618853,-0.08455668285598149,0.0540055415953573,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,B v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.07343927645277909,-0.14402152562173917,-0.019269030675006706,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,C,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.022525261557721554,-0.0735507591938449,0.08766245572039152,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,C*,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.10015073900435609,-0.035099183969977646,0.1680492894467218,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,C v2,A,two_month_moving_block,18431,0.95,999,999,211,61,6,0.022525261557721554,-0.0735507591938449,0.08766245572039152,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2025,D,A,two_month_moving_block,18431,0.95,999,999,211,61,6,-0.002089906873954092,-0.0630990178153577,0.036029137069714896,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,B,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.007831003947508824,-0.059349825204080865,0.06955466568266133,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,B*,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.014840499306518706,-0.10853568661709571,0.07486060297790376,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,B v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,0.007831003947508824,-0.059349825204080865,0.06955466568266133,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,C,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.0031260002133788323,-0.09451387364729857,0.09301623181015063,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,C*,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.012770724421209856,-0.12628415341205015,0.10659164061135817,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,C v2,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.0031260002133788323,-0.09451387364729857,0.09301623181015063,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,D,A,issuer_cluster,18431,0.95,999,999,104,59,3,-0.05760162167929156,-0.16808372688166143,0.04179878917468956,True,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,B,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.007831003947508824,,,False,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,B*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.014840499306518706,,,False,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,B v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,0.007831003947508824,,,False,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,C,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.0031260002133788323,,,False,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,C*,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.012770724421209856,,,False,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,C v2,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.0031260002133788323,,,False,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2026,D,A,two_month_moving_block,18431,0.95,999,0,104,59,3,-0.05760162167929156,,,False,Paired Rank IC difference,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,B,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.020933591448628035,-0.007214468023737325,0.05206619927769947,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,B*,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.0043000774760940455,-0.03497275252498011,0.04768410591925733,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,B v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.0004903367682504087,-0.03984645113271148,0.041282468884738494,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,C,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.009382542609906206,-0.023685620568191814,0.046569359326258684,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,C*,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.03933494616584354,0.0008437247569785779,0.07993275154620574,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,C v2,A,issuer_cluster,18431,0.95,999,999,829,67,6,-0.01666182220604605,-0.06532998871944215,0.03226695985585447,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,D,A,issuer_cluster,18431,0.95,999,999,829,67,6,0.003482540389687837,-0.03997586315867794,0.04767156953004175,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,B,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.020933591448628035,-0.012262538029385834,0.052858611734963895,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,B*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.0043000774760940455,-0.04219090053291861,0.044433711645107545,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,B v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.0004903367682504087,-0.03909879850328725,0.041892394988779516,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,C,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.009382542609906206,-0.03377663957216586,0.04538380812090194,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,C*,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.03933494616584354,-0.01050852400755995,0.07813575512636597,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,C v2,A,two_month_moving_block,18431,0.95,999,999,829,67,6,-0.01666182220604605,-0.08110518143404165,0.04586361753526998,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y
+sector_rolling,2022–2025 mean,D,A,two_month_moving_block,18431,0.95,999,999,829,67,6,0.003482540389687837,-0.048529790028590994,0.05120434514615848,True,Equal-year mean of paired Rank IC differences,Healthcare Benchmark,Rolling 5Y

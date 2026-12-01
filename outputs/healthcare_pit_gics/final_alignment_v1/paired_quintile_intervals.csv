@@ -1,0 +1,577 @@
+configuration,benchmark,window,scope,period,model_label,baseline,method,point_bp,lower_bp,upper_bp,available,issuers,seed,requested_draws,valid_draws,minimum_occupied_blocks
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2022,B,A,issuer_cluster,-9.97353077816544,-319.86753573454433,234.182519684805,True,63,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2022,C,A,issuer_cluster,71.42542973286875,-215.2840728689324,379.7061727237111,True,63,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2022,D,A,issuer_cluster,190.22758420441414,-77.18577150757487,416.5755161730544,True,63,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2022,B,A,two_month_moving_block,-9.97353077816544,-238.07386851922593,165.01497777777578,True,63,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2022,C,A,two_month_moving_block,71.42542973286875,-316.09376010015984,361.74190470860793,True,63,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2022,D,A,two_month_moving_block,190.22758420441414,-105.31026415701231,529.5392756535965,True,63,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2023,B,A,issuer_cluster,-128.77952380952397,-383.0430550999214,92.00759574733068,True,64,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2023,C,A,issuer_cluster,-160.65619047619023,-409.89281047533075,103.253659020069,True,64,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2023,D,A,issuer_cluster,-167.71000000000055,-474.0855948119166,192.72823152510352,True,64,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2023,B,A,two_month_moving_block,-128.77952380952397,-394.96583589290174,45.052079389564675,True,64,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2023,C,A,two_month_moving_block,-160.65619047619023,-410.06451926169194,62.247812222222095,True,64,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2023,D,A,two_month_moving_block,-167.71000000000055,-448.7914846522199,173.48729117682115,True,64,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2024,B,A,issuer_cluster,-47.10731707317058,-154.00880195195194,141.31073750000004,True,62,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2024,C,A,issuer_cluster,1.3631707317074842,-108.61754560886226,301.90215097817,True,62,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2024,D,A,issuer_cluster,-217.33707317073168,-375.12142053863545,168.65239277294927,True,62,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2024,B,A,two_month_moving_block,-47.10731707317058,-102.48244871794827,126.561051755787,True,62,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2024,C,A,two_month_moving_block,1.3631707317074842,-127.07612020194928,333.5807386458605,True,62,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2024,D,A,two_month_moving_block,-217.33707317073168,-351.4409081654916,151.36748902064087,True,62,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2025,B,A,issuer_cluster,0.0,0.0,0.0,True,61,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2025,C,A,issuer_cluster,-104.18573089700996,-337.48611417748907,235.38043493785148,True,61,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2025,D,A,issuer_cluster,-36.132619047619045,-285.6508740231298,283.0958045404204,True,61,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2025,B,A,two_month_moving_block,0.0,0.0,0.0,True,61,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2025,C,A,two_month_moving_block,-104.18573089700996,-295.7279945761502,278.61313373899173,True,61,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2025,D,A,two_month_moving_block,-36.132619047619045,-160.126443108233,161.20460487804826,True,61,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2026,B,A,issuer_cluster,33.96857142857142,-102.0795934210527,154.3778568181818,True,59,18431,999,999,3
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2026,C,A,issuer_cluster,-49.85857142857142,-455.5611744465331,303.8616416666667,True,59,18431,999,999,3
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2026,D,A,issuer_cluster,178.05666666666667,-300.72293152074843,599.5737238095234,True,59,18431,999,999,3
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2026,B,A,two_month_moving_block,33.96857142857142,,,False,59,18431,999,0,3
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2026,C,A,two_month_moving_block,-49.85857142857142,,,False,59,18431,999,0,3
+market_expanding,S&P 500 Benchmark,Expanding,Annual,2026,D,A,two_month_moving_block,178.05666666666667,,,False,59,18431,999,0,3
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q1,B,A,issuer_cluster,359.8081818181812,-242.22737080419668,687.5766376623366,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q1,C,A,issuer_cluster,563.5027272727265,-66.93363199300705,1097.339071969695,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q1,D,A,issuer_cluster,246.1009090909086,-368.5843840909091,627.910265656564,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q1,B,A,two_month_moving_block,359.8081818181812,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q1,C,A,two_month_moving_block,563.5027272727265,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q1,D,A,two_month_moving_block,246.1009090909086,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q2,B,A,issuer_cluster,-232.62400000000207,-843.7274479797991,671.8732652777753,True,50,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q2,C,A,issuer_cluster,-471.96900000000085,-1153.6580912337704,279.50609747474743,True,50,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q2,D,A,issuer_cluster,287.8620000000005,-201.79402297979792,1123.5517752525257,True,50,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q2,B,A,two_month_moving_block,-232.62400000000207,,,False,50,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q2,C,A,two_month_moving_block,-471.96900000000085,,,False,50,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q2,D,A,two_month_moving_block,287.8620000000005,,,False,50,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q3,B,A,issuer_cluster,-147.32727272727226,-689.8472690365226,381.44721911421374,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q3,C,A,issuer_cluster,-41.59999999999974,-468.16542575757603,494.6436031468537,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q3,D,A,issuer_cluster,-137.71818181817974,-712.4665272727291,350.419265734269,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q3,B,A,two_month_moving_block,-147.32727272727226,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q3,C,A,two_month_moving_block,-41.59999999999974,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q3,D,A,two_month_moving_block,-137.71818181817974,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q4,B,A,issuer_cluster,-167.2069999999975,-554.1891281565615,359.2454114899009,True,50,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q4,C,A,issuer_cluster,93.34500000000298,-493.5887979797958,598.894963636363,True,50,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q4,D,A,issuer_cluster,320.9120000000019,-172.76474545453883,972.5081318181832,True,50,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q4,B,A,two_month_moving_block,-167.2069999999975,,,False,50,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q4,C,A,two_month_moving_block,93.34500000000298,,,False,50,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2022Q4,D,A,two_month_moving_block,320.9120000000019,,,False,50,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q1,B,A,issuer_cluster,21.694545454545718,-391.89263434343417,400.4374078282837,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q1,C,A,issuer_cluster,77.13545454545542,-402.40472733100216,537.6201424242433,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q1,D,A,issuer_cluster,477.07818181818067,-236.77321818182145,1025.2899772727164,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q1,B,A,two_month_moving_block,21.694545454545718,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q1,C,A,two_month_moving_block,77.13545454545542,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q1,D,A,two_month_moving_block,477.07818181818067,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q2,B,A,issuer_cluster,-343.5049999999991,-806.7945499999963,176.11518888888992,True,47,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q2,C,A,issuer_cluster,-239.52900000000005,-742.530608585858,323.68893472222305,True,47,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q2,D,A,issuer_cluster,-263.3009999999987,-799.4516152777742,289.71892222222505,True,47,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q2,B,A,two_month_moving_block,-343.5049999999991,,,False,47,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q2,C,A,two_month_moving_block,-239.52900000000005,,,False,47,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q2,D,A,two_month_moving_block,-263.3009999999987,,,False,47,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q3,B,A,issuer_cluster,-118.11818181818151,-583.4144833333344,167.32289090909194,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q3,C,A,issuer_cluster,-74.59454545454597,-602.6762651515166,363.50310813908465,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q3,D,A,issuer_cluster,-324.43090909091006,-1075.7190470279777,388.0341484848472,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q3,B,A,two_month_moving_block,-118.11818181818151,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q3,C,A,two_month_moving_block,-74.59454545454597,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q3,D,A,two_month_moving_block,-324.43090909091006,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q4,B,A,issuer_cluster,113.24090909090887,-455.83563611111134,324.3991313131309,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q4,C,A,issuer_cluster,-190.35636363636263,-827.727859848482,382.4222000000002,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q4,D,A,issuer_cluster,-239.59272727272605,-1062.8024045454524,274.74711666666485,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q4,B,A,two_month_moving_block,113.24090909090887,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q4,C,A,two_month_moving_block,-190.35636363636263,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2023Q4,D,A,two_month_moving_block,-239.59272727272605,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q1,B,A,issuer_cluster,-13.60636363636226,-377.85261401514884,247.9081909090928,True,52,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q1,C,A,issuer_cluster,-250.4490909090904,-636.8103090909111,70.02711287878725,True,52,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q1,D,A,issuer_cluster,-319.3899999999984,-798.2484363636346,115.66274621212128,True,52,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q1,B,A,two_month_moving_block,-13.60636363636226,,,False,52,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q1,C,A,two_month_moving_block,-250.4490909090904,,,False,52,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q1,D,A,two_month_moving_block,-319.3899999999984,,,False,52,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q2,B,A,issuer_cluster,119.416363636364,-531.4913647727275,273.91087779720334,True,52,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q2,C,A,issuer_cluster,403.65181818181793,-259.66763181818453,636.7503484848479,True,52,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q2,D,A,issuer_cluster,129.4499999999997,-479.2672583916095,601.1261829545452,True,52,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q2,B,A,two_month_moving_block,119.416363636364,,,False,52,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q2,C,A,two_month_moving_block,403.65181818181793,,,False,52,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q2,D,A,two_month_moving_block,129.4499999999997,,,False,52,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q3,B,A,issuer_cluster,-19.394000000000005,-288.43082525252623,229.83917727272762,True,47,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q3,C,A,issuer_cluster,-17.26499999999868,-193.28228888888643,536.4778702020211,True,47,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q3,D,A,issuer_cluster,-203.73600000000008,-796.6911479797993,394.36085454545287,True,47,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q3,B,A,two_month_moving_block,-19.394000000000005,,,False,47,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q3,C,A,two_month_moving_block,-17.26499999999868,,,False,47,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q3,D,A,two_month_moving_block,-203.73600000000008,,,False,47,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q4,B,A,issuer_cluster,157.46909090909082,-251.2468181818183,315.8193617424224,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q4,C,A,issuer_cluster,266.13818181818226,-362.4470944444428,651.1936030303032,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q4,D,A,issuer_cluster,259.9736363636356,-377.0187840909096,641.6516969696954,True,53,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q4,B,A,two_month_moving_block,157.46909090909082,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q4,C,A,two_month_moving_block,266.13818181818226,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2024Q4,D,A,two_month_moving_block,259.9736363636356,,,False,53,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q1,B,A,issuer_cluster,0.0,0.0,0.0,True,52,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q1,C,A,issuer_cluster,76.01727272727277,-486.08713181818183,518.1578863636364,True,52,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q1,D,A,issuer_cluster,-47.731818181818085,-704.117609090909,541.4562477272729,True,52,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q1,B,A,two_month_moving_block,0.0,,,False,52,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q1,C,A,two_month_moving_block,76.01727272727277,,,False,52,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q1,D,A,two_month_moving_block,-47.731818181818085,,,False,52,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q2,B,A,issuer_cluster,0.0,0.0,0.0,True,51,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q2,C,A,issuer_cluster,449.23618181818165,-515.5245844905095,1024.8068431818167,True,51,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q2,D,A,issuer_cluster,219.50299999999996,-440.65578250777,1068.0746671911409,True,51,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q2,B,A,two_month_moving_block,0.0,,,False,51,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q2,C,A,two_month_moving_block,449.23618181818165,,,False,51,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q2,D,A,two_month_moving_block,219.50299999999996,,,False,51,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q3,B,A,issuer_cluster,0.0,0.0,0.0,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q3,C,A,issuer_cluster,-400.0999999999999,-877.5411675990676,-79.32746818181816,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q3,D,A,issuer_cluster,97.97454545454549,-418.1423598484848,640.3866200216446,True,53,18431,999,999,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q3,B,A,two_month_moving_block,0.0,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q3,C,A,two_month_moving_block,-400.0999999999999,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q3,D,A,two_month_moving_block,97.97454545454549,,,False,53,18431,999,0,1
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q4,B,A,issuer_cluster,0.0,0.0,0.0,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q4,C,A,issuer_cluster,14.634545454545503,-348.8508467948718,587.5641492424235,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q4,D,A,issuer_cluster,132.8500000000001,-414.2952449494951,590.4757552447543,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q4,B,A,two_month_moving_block,0.0,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q4,C,A,two_month_moving_block,14.634545454545503,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2025Q4,D,A,two_month_moving_block,132.8500000000001,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q1,B,A,issuer_cluster,0.0,-287.86826136363635,115.5309454545451,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q1,C,A,issuer_cluster,114.45000000000007,-466.02403455710953,536.3343007575754,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q1,D,A,issuer_cluster,62.004545454545514,-392.7548357864356,920.7357276515147,True,55,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q1,B,A,two_month_moving_block,0.0,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q1,C,A,two_month_moving_block,114.45000000000007,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q1,D,A,two_month_moving_block,62.004545454545514,,,False,55,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q2,B,A,issuer_cluster,0.0,-198.02400000000003,90.80499999999995,True,49,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q2,C,A,issuer_cluster,-94.19200000000006,-649.9763732323233,466.871911111111,True,49,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q2,D,A,issuer_cluster,-143.50800000000004,-595.4905995129868,554.2638487373732,True,49,18431,999,999,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q2,B,A,two_month_moving_block,0.0,,,False,49,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q2,C,A,two_month_moving_block,-94.19200000000006,,,False,49,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Quarterly,2026Q2,D,A,two_month_moving_block,-143.50800000000004,,,False,49,18431,999,0,2
+market_expanding,S&P 500 Benchmark,Expanding,Equal-year,2022–2025 mean,B,A,issuer_cluster,-46.46509291521501,-147.69158289070478,49.05209167326569,True,67,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Equal-year,2022–2025 mean,C,A,issuer_cluster,-48.013330227155976,-154.03028753538567,99.68734013787952,True,67,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Equal-year,2022–2025 mean,D,A,issuer_cluster,-57.73802700348428,-192.15390922055397,136.1387389469918,True,67,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Equal-year,2022–2025 mean,B,A,two_month_moving_block,-46.46509291521501,-124.8701034807387,31.4442871643513,True,67,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Equal-year,2022–2025 mean,C,A,two_month_moving_block,-48.013330227155976,-156.1570870440403,112.97027166439788,True,67,18431,999,999,6
+market_expanding,S&P 500 Benchmark,Expanding,Equal-year,2022–2025 mean,D,A,two_month_moving_block,-57.73802700348428,-149.69966106170648,119.58307279364767,True,67,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2022,B,A,issuer_cluster,153.54029036004675,-66.9293887867,453.168720150006,True,63,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2022,C,A,issuer_cluster,121.25980255516768,-154.5341807181286,356.7268452632628,True,63,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2022,D,A,issuer_cluster,143.79747386759607,-128.85208734340202,390.7824524095216,True,63,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2022,B,A,two_month_moving_block,153.54029036004675,39.63885417806563,328.58591709401753,True,63,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2022,C,A,two_month_moving_block,121.25980255516768,-200.8813731981987,293.0465713792369,True,63,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2022,D,A,two_month_moving_block,143.79747386759607,-186.8946407843174,534.0020671245444,True,63,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2023,B,A,issuer_cluster,-155.82547619047622,-374.9022937970993,79.67911357150868,True,64,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2023,C,A,issuer_cluster,-104.15904761904707,-340.46168880560697,177.43945149051578,True,64,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2023,D,A,issuer_cluster,-35.743571428572324,-284.9993711605276,198.37295298800692,True,64,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2023,B,A,two_month_moving_block,-155.82547619047622,-388.23961169467674,47.042770095553976,True,64,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2023,C,A,two_month_moving_block,-104.15904761904707,-465.91757108949696,187.8992470069237,True,64,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2023,D,A,two_month_moving_block,-35.743571428572324,-209.47915634103234,164.7486609287598,True,64,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2024,B,A,issuer_cluster,45.859512195123045,-231.72396335246785,151.2099481941841,True,62,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2024,C,A,issuer_cluster,-47.59121951219515,-267.00578863316736,130.68391536240972,True,62,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2024,D,A,issuer_cluster,-361.4646341463407,-680.9646845293934,-80.11950660400268,True,62,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2024,B,A,two_month_moving_block,45.859512195123045,-356.3482692106108,184.79415534420306,True,62,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2024,C,A,two_month_moving_block,-47.59121951219515,-247.51053292682894,180.71920013650632,True,62,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2024,D,A,two_month_moving_block,-361.4646341463407,-642.672092060141,-199.5883399732619,True,62,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2025,B,A,issuer_cluster,-257.09298449612396,-275.75239489371467,110.46321713440388,True,61,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2025,C,A,issuer_cluster,14.91181063122923,-172.5244826953392,354.77684185144125,True,61,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2025,D,A,issuer_cluster,-20.587895902547018,-211.00733106773737,220.28398117386482,True,61,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2025,B,A,two_month_moving_block,-257.09298449612396,-328.7012765534262,98.60686918403303,True,61,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2025,C,A,two_month_moving_block,14.91181063122923,-123.65367569358173,269.6898931814297,True,61,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2025,D,A,two_month_moving_block,-20.587895902547018,-157.68183925213927,163.16124313264723,True,61,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2026,B,A,issuer_cluster,11.857619047619039,-376.7012280208921,360.5198979437228,True,59,18431,999,999,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2026,C,A,issuer_cluster,264.64000000000004,-148.4421741812534,685.374690379605,True,59,18431,999,999,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2026,D,A,issuer_cluster,200.3966666666667,-205.19047867259556,705.4264993459433,True,59,18431,999,999,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2026,B,A,two_month_moving_block,11.857619047619039,,,False,59,18431,999,0,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2026,C,A,two_month_moving_block,264.64000000000004,,,False,59,18431,999,0,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Annual,2026,D,A,two_month_moving_block,200.3966666666667,,,False,59,18431,999,0,3
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q1,B,A,issuer_cluster,132.7581818181825,-387.030635314685,456.07021103896176,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q1,C,A,issuer_cluster,11.826363636363688,-388.0179409090907,489.1394580808073,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q1,D,A,issuer_cluster,-246.9254545454534,-722.6986441919161,68.28287413419987,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q1,B,A,two_month_moving_block,132.7581818181825,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q1,C,A,two_month_moving_block,11.826363636363688,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q1,D,A,two_month_moving_block,-246.9254545454534,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q2,B,A,issuer_cluster,145.524,-332.6927839646477,747.5731277777776,True,50,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q2,C,A,issuer_cluster,218.1840000000002,-283.3818285714285,729.763526587302,True,50,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q2,D,A,issuer_cluster,7.679000000000769,-352.96152499999874,1071.6713816919203,True,50,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q2,B,A,two_month_moving_block,145.524,,,False,50,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q2,C,A,two_month_moving_block,218.1840000000002,,,False,50,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q2,D,A,two_month_moving_block,7.679000000000769,,,False,50,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q3,B,A,issuer_cluster,171.78818181818264,-231.65597474747298,915.9192878787858,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q3,C,A,issuer_cluster,-85.00454545454507,-411.12007803030264,381.2210870629359,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q3,D,A,issuer_cluster,130.92454545454768,-212.70226893938903,1030.92924318182,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q3,B,A,two_month_moving_block,171.78818181818264,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q3,C,A,two_month_moving_block,-85.00454545454507,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q3,D,A,two_month_moving_block,130.92454545454768,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q4,B,A,issuer_cluster,32.282000000001474,-287.73547692307807,767.7529340909116,True,50,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q4,C,A,issuer_cluster,43.195000000001826,-482.45974722222047,635.5163601689976,True,50,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q4,D,A,issuer_cluster,33.783000000002176,-441.62127012985894,762.1533994949497,True,50,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q4,B,A,two_month_moving_block,32.282000000001474,,,False,50,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q4,C,A,two_month_moving_block,43.195000000001826,,,False,50,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2022Q4,D,A,two_month_moving_block,33.783000000002176,,,False,50,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q1,B,A,issuer_cluster,89.89454545454427,-351.30663636363766,660.3455659090895,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q1,C,A,issuer_cluster,163.85454545454553,-311.6200319055954,481.96633712121036,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q1,D,A,issuer_cluster,96.54181818181559,-481.7854287878818,651.6303959595949,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q1,B,A,two_month_moving_block,89.89454545454427,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q1,C,A,two_month_moving_block,163.85454545454553,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q1,D,A,two_month_moving_block,96.54181818181559,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q2,B,A,issuer_cluster,-300.431999999999,-596.5114863636352,62.32682424242445,True,47,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q2,C,A,issuer_cluster,51.17699999999995,-244.46551111111228,263.53889841269745,True,47,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q2,D,A,issuer_cluster,116.12700000000142,-443.02361565656366,593.4485753968269,True,47,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q2,B,A,two_month_moving_block,-300.431999999999,,,False,47,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q2,C,A,two_month_moving_block,51.17699999999995,,,False,47,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q2,D,A,two_month_moving_block,116.12700000000142,,,False,47,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q3,B,A,issuer_cluster,-150.50181818181665,-793.1075425699289,407.44625252525367,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q3,C,A,issuer_cluster,103.90000000000128,-282.8137909090902,883.7709558857829,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q3,D,A,issuer_cluster,-262.03636363636383,-807.7082712121218,342.7212999999989,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q3,B,A,two_month_moving_block,-150.50181818181665,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q3,C,A,two_month_moving_block,103.90000000000128,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q3,D,A,two_month_moving_block,-262.03636363636383,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q4,B,A,issuer_cluster,58.93181818181847,-400.1597260794771,322.06313939393755,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q4,C,A,issuer_cluster,-464.92181818181757,-1065.9142058080804,-41.80510338272656,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q4,D,A,issuer_cluster,-0.5590909090919922,-458.3232627525243,423.8287138986024,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q4,B,A,two_month_moving_block,58.93181818181847,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q4,C,A,two_month_moving_block,-464.92181818181757,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2023Q4,D,A,two_month_moving_block,-0.5590909090919922,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q1,B,A,issuer_cluster,3.3181818181851668,-384.41820833333213,591.6639365259775,True,52,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q1,C,A,issuer_cluster,-420.7954545454543,-791.4920037878804,120.51799696969711,True,52,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q1,D,A,issuer_cluster,-433.624545454544,-765.5363977272688,313.18892626262704,True,52,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q1,B,A,two_month_moving_block,3.3181818181851668,,,False,52,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q1,C,A,two_month_moving_block,-420.7954545454543,,,False,52,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q1,D,A,two_month_moving_block,-433.624545454544,,,False,52,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q2,B,A,issuer_cluster,-136.0009090909095,-962.7118492424236,143.92641666666725,True,52,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q2,C,A,issuer_cluster,462.08545454545356,-73.95361713286832,942.8730931818166,True,52,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q2,D,A,issuer_cluster,-213.46090909091055,-976.7240181818199,328.12873621933414,True,52,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q2,B,A,two_month_moving_block,-136.0009090909095,,,False,52,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q2,C,A,two_month_moving_block,462.08545454545356,,,False,52,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q2,D,A,two_month_moving_block,-213.46090909091055,,,False,52,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q3,B,A,issuer_cluster,-63.58900000000037,-277.6960556818175,226.61644999999996,True,47,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q3,C,A,issuer_cluster,322.56700000000063,-138.3193949494956,727.1581583333323,True,47,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q3,D,A,issuer_cluster,-687.7489999999984,-1154.8321275252501,78.0682090909106,True,47,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q3,B,A,two_month_moving_block,-63.58900000000037,,,False,47,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q3,C,A,two_month_moving_block,322.56700000000063,,,False,47,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q3,D,A,two_month_moving_block,-687.7489999999984,,,False,47,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q4,B,A,issuer_cluster,174.46909090909116,-226.06414627039624,508.1734606060608,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q4,C,A,issuer_cluster,-62.905454545453495,-464.10435227272825,428.3057474747463,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q4,D,A,issuer_cluster,1.0172727272733937,-732.8471073232323,579.9175078671345,True,53,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q4,B,A,two_month_moving_block,174.46909090909116,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q4,C,A,two_month_moving_block,-62.905454545453495,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2024Q4,D,A,two_month_moving_block,1.0172727272733937,,,False,53,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q1,B,A,issuer_cluster,44.243636363636426,-364.2128860139861,389.96214516317013,True,52,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q1,C,A,issuer_cluster,12.420909090909149,-534.5668454545456,880.6721707070708,True,52,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q1,D,A,issuer_cluster,-63.56363636363643,-578.8952234848483,839.385434090909,True,52,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q1,B,A,two_month_moving_block,44.243636363636426,,,False,52,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q1,C,A,two_month_moving_block,12.420909090909149,,,False,52,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q1,D,A,two_month_moving_block,-63.56363636363643,,,False,52,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q2,B,A,issuer_cluster,-12.96636363636378,-289.0063229797979,123.87666666666668,True,51,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q2,C,A,issuer_cluster,-156.78518181818174,-563.3435427641803,1159.2503797979778,True,51,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q2,D,A,issuer_cluster,-243.87190909090907,-604.8399999999999,270.1039492132866,True,51,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q2,B,A,two_month_moving_block,-12.96636363636378,,,False,51,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q2,C,A,two_month_moving_block,-156.78518181818174,,,False,51,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q2,D,A,two_month_moving_block,-243.87190909090907,,,False,51,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q3,B,A,issuer_cluster,-82.55909090909091,-260.49035297202806,305.3921818181817,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q3,C,A,issuer_cluster,-105.710909090909,-537.6414568181817,369.9949011904763,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q3,D,A,issuer_cluster,-149.71272727272725,-446.03966602564094,361.72437398018604,True,53,18431,999,999,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q3,B,A,two_month_moving_block,-82.55909090909091,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q3,C,A,two_month_moving_block,-105.710909090909,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q3,D,A,two_month_moving_block,-149.71272727272725,,,False,53,18431,999,0,1
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q4,B,A,issuer_cluster,-50.44636363636374,-648.0505818181817,238.56691666666688,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q4,C,A,issuer_cluster,148.71999999999997,-374.2843898601399,745.1078545454544,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q4,D,A,issuer_cluster,134.12727272727267,-447.23938636363624,510.45179825174773,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q4,B,A,two_month_moving_block,-50.44636363636374,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q4,C,A,two_month_moving_block,148.71999999999997,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2025Q4,D,A,two_month_moving_block,134.12727272727267,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q1,B,A,issuer_cluster,165.0800000000001,-315.28892323232316,597.6840964646464,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q1,C,A,issuer_cluster,-61.272727272727195,-560.6531871212121,453.00119696969693,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q1,D,A,issuer_cluster,271.07454545454556,-411.9244108585859,872.1248506493507,True,55,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q1,B,A,two_month_moving_block,165.0800000000001,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q1,C,A,two_month_moving_block,-61.272727272727195,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q1,D,A,two_month_moving_block,271.07454545454556,,,False,55,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q2,B,A,issuer_cluster,-182.37599999999995,-982.6918662337662,377.6836055555552,True,49,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q2,C,A,issuer_cluster,712.3000000000002,-180.22094305555567,1242.7097363636356,True,49,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q2,D,A,issuer_cluster,-72.82199999999993,-550.7973775252527,650.9121943181815,True,49,18431,999,999,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q2,B,A,two_month_moving_block,-182.37599999999995,,,False,49,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q2,C,A,two_month_moving_block,712.3000000000002,,,False,49,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Quarterly,2026Q2,D,A,two_month_moving_block,-72.82199999999993,,,False,49,18431,999,0,2
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,B,A,issuer_cluster,-53.37966453285759,-124.10436814553874,81.71268370873646,True,67,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,C,A,issuer_cluster,-3.8946634862113,-100.90400702632967,131.01219038870929,True,67,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,D,A,issuer_cluster,-68.49965690246597,-203.5963983746393,49.178188155789925,True,67,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,B,A,two_month_moving_block,-53.37966453285759,-143.4683248776256,79.67312170344672,True,67,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,C,A,two_month_moving_block,-3.8946634862113,-122.67699926006404,128.96749098628501,True,67,18431,999,999,6
+market_rolling,S&P 500 Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,D,A,two_month_moving_block,-68.49965690246597,-184.47065682087853,59.798759281208184,True,67,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2022,B,A,issuer_cluster,0.0,0.0,0.0,True,63,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2022,C,A,issuer_cluster,16.016122440921663,-158.54088652554125,213.75434716789385,True,63,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2022,D,A,issuer_cluster,244.52256598377275,-72.02183210904693,535.7815032411736,True,63,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2022,B,A,two_month_moving_block,0.0,0.0,0.0,True,63,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2022,C,A,two_month_moving_block,16.016122440921663,-114.02247159667377,187.2724499277641,True,63,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2022,D,A,two_month_moving_block,244.52256598377275,-74.64830505866308,686.7710172737392,True,63,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2023,B,A,issuer_cluster,-61.744456795032534,-201.57215901549282,130.2950081087443,True,64,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2023,C,A,issuer_cluster,2.2451394648099097,-89.62141544455423,101.6267050732838,True,64,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2023,D,A,issuer_cluster,-176.33382588724197,-509.7035046250153,93.95345177685098,True,64,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2023,B,A,two_month_moving_block,-61.744456795032534,-190.13422910501015,131.39412019651908,True,64,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2023,C,A,two_month_moving_block,2.2451394648099097,-71.52808072862214,94.00739135814912,True,64,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2023,D,A,two_month_moving_block,-176.33382588724197,-365.7725904843682,116.31976952604943,True,64,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2024,B,A,issuer_cluster,117.86734623517694,-78.80184315762025,276.10095760078036,True,62,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2024,C,A,issuer_cluster,250.22154841861493,-6.588584753255277,447.1308950139843,True,62,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2024,D,A,issuer_cluster,116.28213942166263,-279.79571634579906,472.3775824206863,True,62,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2024,B,A,two_month_moving_block,117.86734623517694,-12.039889853638002,252.44149219294837,True,62,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2024,C,A,two_month_moving_block,250.22154841861493,17.27202057663241,465.8638855119383,True,62,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2024,D,A,two_month_moving_block,116.28213942166263,-114.1623497353855,368.953852818588,True,62,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2025,B,A,issuer_cluster,58.08092383916359,-130.04288308577836,259.7727762399639,True,61,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2025,C,A,issuer_cluster,116.02709684256234,-156.63090614066908,402.51237120667935,True,61,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2025,D,A,issuer_cluster,-239.11738399550117,-600.8937832855122,138.22640604850668,True,61,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2025,B,A,two_month_moving_block,58.08092383916359,-151.40212095510253,274.10264178849474,True,61,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2025,C,A,two_month_moving_block,116.02709684256234,-120.66453970208207,387.4644129920082,True,61,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2025,D,A,two_month_moving_block,-239.11738399550117,-417.21335567641114,161.359886579169,True,61,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2026,B,A,issuer_cluster,-111.88818882062355,-415.67633869551423,229.87364381716063,True,59,18431,999,999,3
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2026,C,A,issuer_cluster,-214.1194220218237,-474.11374407206966,245.57699358030058,True,59,18431,999,999,3
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2026,D,A,issuer_cluster,137.15560059152938,-257.440536043508,521.4541972079691,True,59,18431,999,999,3
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2026,B,A,two_month_moving_block,-111.88818882062355,,,False,59,18431,999,0,3
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2026,C,A,two_month_moving_block,-214.1194220218237,,,False,59,18431,999,0,3
+sector_expanding,Healthcare Benchmark,Expanding,Annual,2026,D,A,two_month_moving_block,137.15560059152938,,,False,59,18431,999,0,3
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q1,B,A,issuer_cluster,0.0,0.0,0.0,True,53,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q1,C,A,issuer_cluster,174.92787802659666,-203.06449655103864,513.5136039857938,True,53,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q1,D,A,issuer_cluster,229.1170983466718,-368.66114661504616,696.2959587279385,True,53,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q1,B,A,two_month_moving_block,0.0,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q1,C,A,two_month_moving_block,174.92787802659666,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q1,D,A,two_month_moving_block,229.1170983466718,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q2,B,A,issuer_cluster,0.0,0.0,0.0,True,50,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q2,C,A,issuer_cluster,76.20443719659238,-637.309086918144,197.02977081838236,True,50,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q2,D,A,issuer_cluster,748.3962308454443,-246.53081326216173,1436.7785214220507,True,50,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q2,B,A,two_month_moving_block,0.0,,,False,50,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q2,C,A,two_month_moving_block,76.20443719659238,,,False,50,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q2,D,A,two_month_moving_block,748.3962308454443,,,False,50,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q3,B,A,issuer_cluster,0.0,0.0,0.0,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q3,C,A,issuer_cluster,-18.786507653562012,-220.74608993411198,533.0840321009106,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q3,D,A,issuer_cluster,137.27762802246826,-276.52476661272937,1253.2555701083468,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q3,B,A,two_month_moving_block,0.0,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q3,C,A,two_month_moving_block,-18.786507653562012,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q3,D,A,two_month_moving_block,137.27762802246826,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q4,B,A,issuer_cluster,0.0,0.0,0.0,True,50,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q4,C,A,issuer_cluster,-39.77757704335875,-258.45441601366343,280.7525890020593,True,50,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q4,D,A,issuer_cluster,239.2105581515259,-428.3476850587143,813.4794431644974,True,50,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q4,B,A,two_month_moving_block,0.0,,,False,50,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q4,C,A,two_month_moving_block,-39.77757704335875,,,False,50,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2022Q4,D,A,two_month_moving_block,239.2105581515259,,,False,50,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q1,B,A,issuer_cluster,182.9926455311649,-120.61650512014151,507.0646780080607,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q1,C,A,issuer_cluster,12.039303015502938,-102.73775856539206,89.76257902535606,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q1,D,A,issuer_cluster,-137.7620818527415,,,False,55,18431,999,871,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q1,B,A,two_month_moving_block,182.9926455311649,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q1,C,A,two_month_moving_block,12.039303015502938,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q1,D,A,two_month_moving_block,-137.7620818527415,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q2,B,A,issuer_cluster,67.49689594431857,-124.3124693118234,503.20298846071626,True,47,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q2,C,A,issuer_cluster,0.0,-286.41734505805834,270.83507954231936,True,47,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q2,D,A,issuer_cluster,-176.79954061410672,,,False,47,18431,999,872,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q2,B,A,two_month_moving_block,67.49689594431857,,,False,47,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q2,C,A,two_month_moving_block,0.0,,,False,47,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q2,D,A,two_month_moving_block,-176.79954061410672,,,False,47,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q3,B,A,issuer_cluster,-67.07586223469804,-479.06046819544883,222.68932862826517,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q3,C,A,issuer_cluster,-67.47247759110235,-198.02336198902196,111.51371489285663,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q3,D,A,issuer_cluster,-127.80280187827611,-701.7413013232847,528.0761316432267,True,53,18431,999,991,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q3,B,A,two_month_moving_block,-67.07586223469804,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q3,C,A,two_month_moving_block,-67.47247759110235,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q3,D,A,two_month_moving_block,-127.80280187827611,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q4,B,A,issuer_cluster,94.26986227802865,-405.450229095975,354.46260454659375,True,53,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q4,C,A,issuer_cluster,159.07819055710334,-161.6459738094116,447.07303552758145,True,53,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q4,D,A,issuer_cluster,677.5624968789464,-393.98806443312316,1222.5845050900818,True,53,18431,999,997,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q4,B,A,two_month_moving_block,94.26986227802865,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q4,C,A,two_month_moving_block,159.07819055710334,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2023Q4,D,A,two_month_moving_block,677.5624968789464,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q1,B,A,issuer_cluster,-14.2268488018772,-372.53892987958966,285.8977231018928,True,52,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q1,C,A,issuer_cluster,18.470933141027587,-476.31685914411037,208.4815834708164,True,52,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q1,D,A,issuer_cluster,-174.9290009028655,,,False,52,18431,999,845,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q1,B,A,two_month_moving_block,-14.2268488018772,,,False,52,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q1,C,A,two_month_moving_block,18.470933141027587,,,False,52,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q1,D,A,two_month_moving_block,-174.9290009028655,,,False,52,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q2,B,A,issuer_cluster,64.33712865641874,-257.6456366434191,818.1624222805332,True,52,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q2,C,A,issuer_cluster,437.7020139155336,-41.27946745391578,1032.0964021543352,True,52,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q2,D,A,issuer_cluster,144.2807370249986,-816.5399208028689,817.0125493864854,True,52,18431,999,972,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q2,B,A,two_month_moving_block,64.33712865641874,,,False,52,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q2,C,A,two_month_moving_block,437.7020139155336,,,False,52,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q2,D,A,two_month_moving_block,144.2807370249986,,,False,52,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q3,B,A,issuer_cluster,137.54724493106306,-332.89715784640646,499.3211621827579,True,47,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q3,C,A,issuer_cluster,14.332631482754834,-187.6227754440214,478.6340900645311,True,47,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q3,D,A,issuer_cluster,-20.51191492308044,-726.0239085429046,509.48828746557746,True,47,18431,999,978,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q3,B,A,two_month_moving_block,137.54724493106306,,,False,47,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q3,C,A,two_month_moving_block,14.332631482754834,,,False,47,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q3,D,A,two_month_moving_block,-20.51191492308044,,,False,47,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q4,B,A,issuer_cluster,-12.099971647017718,-191.8340212055589,471.81330725257226,True,53,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q4,C,A,issuer_cluster,158.6597979765525,-154.48085067213242,701.8691572206791,True,53,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q4,D,A,issuer_cluster,322.8778006388059,,,False,53,18431,999,929,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q4,B,A,two_month_moving_block,-12.099971647017718,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q4,C,A,two_month_moving_block,158.6597979765525,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2024Q4,D,A,two_month_moving_block,322.8778006388059,,,False,53,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q1,B,A,issuer_cluster,-50.38694937477436,-517.2288444771724,508.15076330822546,True,52,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q1,C,A,issuer_cluster,278.43852282787714,-334.66908357378566,1020.479765889393,True,52,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q1,D,A,issuer_cluster,236.07002145648931,-628.5629380740803,959.00486043693,True,52,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q1,B,A,two_month_moving_block,-50.38694937477436,,,False,52,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q1,C,A,two_month_moving_block,278.43852282787714,,,False,52,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q1,D,A,two_month_moving_block,236.07002145648931,,,False,52,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q2,B,A,issuer_cluster,100.42929407868537,-315.68998483282576,649.9534027713994,True,51,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q2,C,A,issuer_cluster,125.94944145235804,-417.4104062058184,730.5023936696532,True,51,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q2,D,A,issuer_cluster,-177.73316866652303,-1221.186733024529,507.5176116198839,True,51,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q2,B,A,two_month_moving_block,100.42929407868537,,,False,51,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q2,C,A,two_month_moving_block,125.94944145235804,,,False,51,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q2,D,A,two_month_moving_block,-177.73316866652303,,,False,51,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q3,B,A,issuer_cluster,148.8090790076727,-299.9135159993224,490.80360699494406,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q3,C,A,issuer_cluster,-266.5246939149391,-767.4009061568456,185.64159383597317,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q3,D,A,issuer_cluster,-398.73015231107183,-958.4028666764871,92.70378299529597,True,53,18431,999,999,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q3,B,A,two_month_moving_block,148.8090790076727,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q3,C,A,two_month_moving_block,-266.5246939149391,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q3,D,A,two_month_moving_block,-398.73015231107183,,,False,53,18431,999,0,1
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q4,B,A,issuer_cluster,17.396318946619914,-416.9231120547858,590.5307148922697,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q4,C,A,issuer_cluster,102.01714386746028,-81.88698131311547,1006.4858302078903,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q4,D,A,issuer_cluster,-218.73054253410842,-798.8883401434106,584.813946525518,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q4,B,A,two_month_moving_block,17.396318946619914,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q4,C,A,two_month_moving_block,102.01714386746028,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2025Q4,D,A,two_month_moving_block,-218.73054253410842,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q1,B,A,issuer_cluster,3.7864744899941343,-413.49456702234113,444.91077940580925,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q1,C,A,issuer_cluster,44.62264437509589,-278.1134646956575,649.2422288321578,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q1,D,A,issuer_cluster,325.2377805396193,-227.20672538094016,899.6723371519289,True,55,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q1,B,A,two_month_moving_block,3.7864744899941343,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q1,C,A,two_month_moving_block,44.62264437509589,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q1,D,A,two_month_moving_block,325.2377805396193,,,False,55,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q2,B,A,issuer_cluster,-261.55156834770264,-774.6483885645575,391.95869149389387,True,49,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q2,C,A,issuer_cluster,-474.0693083446564,-1038.0588691556754,161.61402289431865,True,49,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q2,D,A,issuer_cluster,-62.1186716206422,-924.2349136957307,516.8151066366823,True,49,18431,999,999,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q2,B,A,two_month_moving_block,-261.55156834770264,,,False,49,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q2,C,A,two_month_moving_block,-474.0693083446564,,,False,49,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Quarterly,2026Q2,D,A,two_month_moving_block,-62.1186716206422,,,False,49,18431,999,0,2
+sector_expanding,Healthcare Benchmark,Expanding,Equal-year,2022–2025 mean,B,A,issuer_cluster,28.550953319826988,-47.37106990472215,120.77980525441947,True,67,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Equal-year,2022–2025 mean,C,A,issuer_cluster,96.1274767917272,-22.489774562995674,184.1173305276645,True,67,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Equal-year,2022–2025 mean,D,A,issuer_cluster,-13.661626119326968,-204.10905649627443,172.1499343678588,True,67,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Equal-year,2022–2025 mean,B,A,two_month_moving_block,28.550953319826988,-35.34486228277604,116.81700118324748,True,67,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Equal-year,2022–2025 mean,C,A,two_month_moving_block,96.1274767917272,4.677505039659679,195.44273367261144,True,67,18431,999,999,6
+sector_expanding,Healthcare Benchmark,Expanding,Equal-year,2022–2025 mean,D,A,two_month_moving_block,-13.661626119326968,-124.24639337237285,157.54664956360176,True,67,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2022,B,A,issuer_cluster,131.1215652074327,-123.68505434992343,256.97460946568145,True,63,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2022,C,A,issuer_cluster,-69.14358248303787,-318.9647384862699,140.2506617679309,True,63,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2022,D,A,issuer_cluster,-1.2158506136086942,-245.57698556588446,390.3471966589118,True,63,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2022,B,A,two_month_moving_block,131.1215652074327,-80.0393636361451,209.29375419470293,True,63,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2022,C,A,two_month_moving_block,-69.14358248303787,-192.838541079953,97.47278411028506,True,63,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2022,D,A,two_month_moving_block,-1.2158506136086942,-252.18412758306113,414.3203678318531,True,63,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2023,B,A,issuer_cluster,122.89129539502153,-120.38810109488506,283.5374664485337,True,64,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2023,C,A,issuer_cluster,101.22905023341546,-134.92174226004965,338.9911737355,True,64,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2023,D,A,issuer_cluster,83.88140808433421,-163.7643645633431,408.7645061938345,True,64,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2023,B,A,two_month_moving_block,122.89129539502153,-22.671292312191543,186.132825506195,True,64,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2023,C,A,two_month_moving_block,101.22905023341546,-124.2266677853697,287.3572235109653,True,64,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2023,D,A,two_month_moving_block,83.88140808433421,-56.09128889232305,387.68644473785804,True,64,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2024,B,A,issuer_cluster,-14.460135198606508,-328.8781166626984,187.69965357504353,True,62,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2024,C,A,issuer_cluster,0.5983756530938251,-267.71084641729817,280.061013077747,True,62,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2024,D,A,issuer_cluster,36.436478160815824,-276.909174419148,282.4925225799118,True,62,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2024,B,A,two_month_moving_block,-14.460135198606508,-350.99484550036016,106.70999508550337,True,62,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2024,C,A,two_month_moving_block,0.5983756530938251,-242.36872661332768,193.15973277573258,True,62,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2024,D,A,two_month_moving_block,36.436478160815824,-212.09603101494721,216.75457129406567,True,62,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2025,B,A,issuer_cluster,60.774634192419384,-90.30656942643479,261.05386156399084,True,61,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2025,C,A,issuer_cluster,-43.070823353349645,-270.71694455987034,219.7847658787936,True,61,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2025,D,A,issuer_cluster,-50.50654251152939,-306.8832005044669,200.06920034971375,True,61,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2025,B,A,two_month_moving_block,60.774634192419384,-67.87158726534237,232.19044362279027,True,61,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2025,C,A,two_month_moving_block,-43.070823353349645,-240.4223927691733,186.04812300043525,True,61,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2025,D,A,two_month_moving_block,-50.50654251152939,-229.67955014624368,104.92026164700127,True,61,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2026,B,A,issuer_cluster,60.58344497650921,-288.61570371922994,270.3786517832865,True,59,18431,999,999,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2026,C,A,issuer_cluster,-53.63390992300219,-444.5875369876291,351.15521501710344,True,59,18431,999,999,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2026,D,A,issuer_cluster,-81.96215262054562,-624.8607399632909,303.1972673006578,True,59,18431,999,999,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2026,B,A,two_month_moving_block,60.58344497650921,,,False,59,18431,999,0,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2026,C,A,two_month_moving_block,-53.63390992300219,,,False,59,18431,999,0,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Annual,2026,D,A,two_month_moving_block,-81.96215262054562,,,False,59,18431,999,0,3
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q1,B,A,issuer_cluster,-2.391962380975599,-666.1486670657599,405.8320934316246,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q1,C,A,issuer_cluster,-200.72181835538385,-800.1249263535166,253.3019780366437,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q1,D,A,issuer_cluster,-266.2467969953184,-1052.4899895708786,241.8233031382613,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q1,B,A,two_month_moving_block,-2.391962380975599,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q1,C,A,two_month_moving_block,-200.72181835538385,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q1,D,A,two_month_moving_block,-266.2467969953184,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q2,B,A,issuer_cluster,161.2148679900049,-323.3203845577873,480.5990540652017,True,50,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q2,C,A,issuer_cluster,-185.98331844045808,-736.318261556452,251.2782089323726,True,50,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q2,D,A,issuer_cluster,540.3690828072546,-261.47544470769503,1587.48434268196,True,50,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q2,B,A,two_month_moving_block,161.2148679900049,,,False,50,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q2,C,A,two_month_moving_block,-185.98331844045808,,,False,50,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q2,D,A,two_month_moving_block,540.3690828072546,,,False,50,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q3,B,A,issuer_cluster,-74.60168697766153,-314.49920112505936,294.9181889753797,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q3,C,A,issuer_cluster,-141.62304593925916,-534.8705077186876,164.710004772016,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q3,D,A,issuer_cluster,126.3545818406268,-358.26023781939296,537.8261828505098,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q3,B,A,two_month_moving_block,-74.60168697766153,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q3,C,A,two_month_moving_block,-141.62304593925916,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q3,D,A,two_month_moving_block,126.3545818406268,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q4,B,A,issuer_cluster,62.72478433428461,-221.6950821998516,682.7533391035063,True,50,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q4,C,A,issuer_cluster,-36.66775188683522,-381.3582217447345,511.19896361761573,True,50,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q4,D,A,issuer_cluster,202.98952997432758,-335.3458062708676,655.12407401541,True,50,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q4,B,A,two_month_moving_block,62.72478433428461,,,False,50,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q4,C,A,two_month_moving_block,-36.66775188683522,,,False,50,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2022Q4,D,A,two_month_moving_block,202.98952997432758,,,False,50,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q1,B,A,issuer_cluster,139.97740458575902,-483.1460786803956,401.06481480762477,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q1,C,A,issuer_cluster,-263.6275090774061,-637.3218416315493,304.5417686149893,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q1,D,A,issuer_cluster,65.52110880815007,-396.7284209414824,437.46422350156854,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q1,B,A,two_month_moving_block,139.97740458575902,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q1,C,A,two_month_moving_block,-263.6275090774061,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q1,D,A,two_month_moving_block,65.52110880815007,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q2,B,A,issuer_cluster,112.3426036523446,-97.43852396500202,369.27771517330217,True,47,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q2,C,A,issuer_cluster,21.55114916609932,-304.944298149122,406.35757849554705,True,47,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q2,D,A,issuer_cluster,95.80889503138059,-255.6360097474443,254.5460867305258,True,47,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q2,B,A,two_month_moving_block,112.3426036523446,,,False,47,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q2,C,A,two_month_moving_block,21.55114916609932,,,False,47,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q2,D,A,two_month_moving_block,95.80889503138059,,,False,47,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q3,B,A,issuer_cluster,76.38731729178227,-259.3563862609508,637.9958364745683,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q3,C,A,issuer_cluster,185.56547378050993,-186.32794387825535,699.8480407505201,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q3,D,A,issuer_cluster,-56.30967198776477,-473.2164590084045,437.3450357942777,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q3,B,A,two_month_moving_block,76.38731729178227,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q3,C,A,two_month_moving_block,185.56547378050993,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q3,D,A,two_month_moving_block,-56.30967198776477,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q4,B,A,issuer_cluster,49.342157128577355,-470.6123835682341,534.232932516669,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q4,C,A,issuer_cluster,312.81808910325026,-290.08642738380513,689.7500032362021,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q4,D,A,issuer_cluster,587.2537340728222,-299.7623812778498,1355.142344649751,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q4,B,A,two_month_moving_block,49.342157128577355,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q4,C,A,two_month_moving_block,312.81808910325026,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2023Q4,D,A,two_month_moving_block,587.2537340728222,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q1,B,A,issuer_cluster,106.77474505140341,-460.63819356518934,399.41582457387057,True,52,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q1,C,A,issuer_cluster,36.216817685816466,-483.3596343659828,370.7065398953143,True,52,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q1,D,A,issuer_cluster,-51.03856335184426,-621.4611378842947,500.8135401772079,True,52,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q1,B,A,two_month_moving_block,106.77474505140341,,,False,52,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q1,C,A,two_month_moving_block,36.216817685816466,,,False,52,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q1,D,A,two_month_moving_block,-51.03856335184426,,,False,52,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q2,B,A,issuer_cluster,-236.70062610696914,-641.2043367806796,359.7173386872763,True,52,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q2,C,A,issuer_cluster,305.1138719718996,-351.5633546904715,682.3074155297205,True,52,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q2,D,A,issuer_cluster,119.48430962209338,-512.5194238492517,534.5496112659154,True,52,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q2,B,A,two_month_moving_block,-236.70062610696914,,,False,52,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q2,C,A,two_month_moving_block,305.1138719718996,,,False,52,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q2,D,A,two_month_moving_block,119.48430962209338,,,False,52,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q3,B,A,issuer_cluster,176.43487032061356,-378.8234604197186,491.87694782828027,True,47,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q3,C,A,issuer_cluster,42.93061433372074,-529.721107926283,385.2589137352239,True,47,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q3,D,A,issuer_cluster,77.2165027113665,-708.5640962064625,708.0624067081828,True,47,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q3,B,A,two_month_moving_block,176.43487032061356,,,False,47,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q3,C,A,two_month_moving_block,42.93061433372074,,,False,47,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q3,D,A,two_month_moving_block,77.2165027113665,,,False,47,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q4,B,A,issuer_cluster,82.89004474846229,-405.5536968657266,441.4771795378686,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q4,C,A,issuer_cluster,232.9442168331732,-351.3445828272353,495.2875412627704,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q4,D,A,issuer_cluster,-76.24854293424977,-708.7430909052144,426.1896111208142,True,53,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q4,B,A,two_month_moving_block,82.89004474846229,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q4,C,A,two_month_moving_block,232.9442168331732,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2024Q4,D,A,two_month_moving_block,-76.24854293424977,,,False,53,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q1,B,A,issuer_cluster,-47.02373684911767,-373.3253518037594,681.5315950388599,True,52,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q1,C,A,issuer_cluster,243.62753956640717,-199.66008578575457,1054.4741820942259,True,52,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q1,D,A,issuer_cluster,138.41020477463013,-382.3696911665744,814.9426269044832,True,52,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q1,B,A,two_month_moving_block,-47.02373684911767,,,False,52,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q1,C,A,two_month_moving_block,243.62753956640717,,,False,52,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q1,D,A,two_month_moving_block,138.41020477463013,,,False,52,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q2,B,A,issuer_cluster,7.272411725312509,-337.3699314234784,328.03659947707996,True,51,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q2,C,A,issuer_cluster,-48.163604647877946,-459.38504774619634,726.0558603695091,True,51,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q2,D,A,issuer_cluster,92.79073597250402,-820.7900014047597,335.97760757958196,True,51,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q2,B,A,two_month_moving_block,7.272411725312509,,,False,51,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q2,C,A,two_month_moving_block,-48.163604647877946,,,False,51,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q2,D,A,two_month_moving_block,92.79073597250402,,,False,51,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q3,B,A,issuer_cluster,101.25205764540385,-166.7624034268634,344.67341126209277,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q3,C,A,issuer_cluster,-154.9369692922256,-561.5173958327038,329.93523422954195,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q3,D,A,issuer_cluster,-88.86918274475491,-475.1146608020799,177.47838549120183,True,53,18431,999,999,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q3,B,A,two_month_moving_block,101.25205764540385,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q3,C,A,two_month_moving_block,-154.9369692922256,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q3,D,A,two_month_moving_block,-88.86918274475491,,,False,53,18431,999,0,1
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q4,B,A,issuer_cluster,239.9577295568507,-107.90664803329221,633.4278292334069,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q4,C,A,issuer_cluster,77.46687989857031,-254.1333408355342,670.4258690445504,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q4,D,A,issuer_cluster,73.7372366389925,-269.10988922232923,453.21698430647274,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q4,B,A,two_month_moving_block,239.9577295568507,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q4,C,A,two_month_moving_block,77.46687989857031,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2025Q4,D,A,two_month_moving_block,73.7372366389925,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q1,B,A,issuer_cluster,98.0741981340907,-447.27799548083647,268.260919098457,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q1,C,A,issuer_cluster,314.11258108286506,-381.02598945117694,709.1508941507818,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q1,D,A,issuer_cluster,-126.13902333728021,-974.780905545846,412.14792170471503,True,55,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q1,B,A,two_month_moving_block,98.0741981340907,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q1,C,A,two_month_moving_block,314.11258108286506,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q1,D,A,two_month_moving_block,-126.13902333728021,,,False,55,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q2,B,A,issuer_cluster,167.0209454948199,-475.06143922713113,610.9911641733435,True,49,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q2,C,A,issuer_cluster,-131.86486644238613,-668.1486586761905,307.87668903135767,True,49,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q2,D,A,issuer_cluster,202.96534682893275,-439.8946440247944,669.8283419537207,True,49,18431,999,999,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q2,B,A,two_month_moving_block,167.0209454948199,,,False,49,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q2,C,A,two_month_moving_block,-131.86486644238613,,,False,49,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Quarterly,2026Q2,D,A,two_month_moving_block,202.96534682893275,,,False,49,18431,999,0,2
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,B,A,issuer_cluster,75.08183989906678,-61.107277517812065,144.40045508139238,True,67,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,C,A,issuer_cluster,-2.596744987469549,-129.30685239327605,132.60529641933505,True,67,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,D,A,issuer_cluster,17.148873280002995,-112.70508621546426,185.01072625287898,True,67,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,B,A,two_month_moving_block,75.08183989906678,-42.67868973146983,120.96707659866259,True,67,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,C,A,two_month_moving_block,-2.596744987469549,-98.39710396982993,95.13436373707778,True,67,18431,999,999,6
+sector_rolling,Healthcare Benchmark,Rolling 5Y,Equal-year,2022–2025 mean,D,A,two_month_moving_block,17.148873280002995,-87.82681949054665,153.11686845580363,True,67,18431,999,999,6
