@@ -71,13 +71,13 @@ We analyzed the full S&P 500, then three individual sectors: IT, Consumer Discre
 | **S&P 500** (all sectors) | 29,698 | A (controls only) | +0.047 | — |
 | **IT** (GICS 45) | 3,561 | D (LM + FinBERT interactions) | **+0.103** | **+33%** |
 | **Consumer Discr.** (GICS 25) | 4,246 | A (controls only) | −0.088 / −0.002 | — |
-| **Healthcare** (GICS 35) | 3,551 | C* (all FinBERT forced) | **+0.227** | **+145%** |
+| **Healthcare** (GICS 35) | 933 OOS | C* (full FinBERT13) | **<span style="color: #16835d">+0.0572</span>** | **<span style="color: #16835d">+0.0393</span> IC** |
 
 </div>
 
 <div class="mt-2 text-xs" style="color: #888">
 
-Rank IC = Spearman correlation between predicted and actual stock drift (CAR[+2,+20]). IT uses two benchmarks: Option 1 (stock return vs S&P 500) and Option 2 (vs IT sector index). HC result is 2025 annual cohort.
+Rank IC = Spearman correlation between predicted and actual stock drift (CAR[+2,+20]). IT uses two benchmarks: Option 1 (stock return vs S&P 500) and Option 2 (vs IT sector index). Healthcare shows the 2022–2025 mean annual Rank IC using Healthcare Benchmark / Rolling 5Y. The call count includes partial 2026.
 
 </div>
 
@@ -364,7 +364,7 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 <div class="p-2 rounded text-center" style="background: #f0e4ec; border: 2px solid #5c1a44">
 
 **Healthcare**
-3,551 calls · A–C*
+933 matched OOS calls · Eight model categories
 
 </div>
 </div>
@@ -717,57 +717,159 @@ layout: center
 <div class="text-center p-8 rounded-lg" style="border: 3px solid #5c1a44; background: linear-gradient(135deg, #faf6f9 0%, #f0e4ec 100%); min-width: 60%">
 <div class="text-2xl font-bold" style="color: #5c1a44">Healthcare</div>
 <div class="mt-2 text-sm" style="color: #5c1a44">GICS Sector 35</div>
-<div class="mt-3 text-xs" style="color: #666">3,551 calls · 2010–2026 · Models A–C*</div>
+<div class="mt-3 text-xs" style="color: #666">933 matched OOS calls · 2022–2025 and partial 2026 · Eight model categories</div>
 </div>
 
 ---
 
 <div style="border-top: 4px solid #5c1a44; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
 
-# Healthcare: FinBERT dominates, especially in recent years
+# Healthcare research design
 
-<div class="text-xs mt-1">
-
-3,551 calls, 2010–2026. Annual cohorts, expanding training, HC-adjusted CAR[+2,+20]. Ridge/ElasticNet.
-
+<div class="grid grid-cols-3 gap-3 mt-4 mb-3 text-sm" style="color: #5c1a44">
+  <div class="p-2 rounded" style="background: #f0e4ec"><b>933 matched OOS calls</b><br />2022–2025 + 104 in partial 2026</div>
+  <div class="p-2 rounded" style="background: #f0e4ec"><b>Two benchmarks</b><br />S&amp;P 500 and Healthcare</div>
+  <div class="p-2 rounded" style="background: #f0e4ec"><b>Rolling 5Y and Expanding</b><br />Eight models rank CAR[+2,+20]</div>
 </div>
 
-<div class="mt-2">
+<img src="./assets/healthcare/research-flow.svg" alt="Align earnings-call timestamps to New York time and CRSP trading sessions, apply historical S&amp;P 500 membership and date-effective Healthcare GICS, build features and mature CAR labels, and compare models on matched calls." style="display: block; width: 100%; height: 302px; object-fit: contain" />
 
-| Year | Calls | A | B | B* | C | C* |
-|------|------:|----:|----:|-----:|----:|-----:|
-| **2024** | 204 | 0.020 | 0.054 | 0.040 | 0.070 | **0.101** |
-| **2025** | 211 | 0.092 | 0.097 | 0.098 | 0.156 | <span class="positive">**0.227**</span> |
-| **2026** | 104 | 0.273 | 0.271 | 0.268 | **0.306** | 0.262 |
-
-</div>
-
-<div class="grid grid-cols-3 gap-2 mt-2">
-<div class="p-2 rounded text-center text-xs" style="background: #f0e4ec; border: 1px solid #5c1a44">
-<div class="font-bold">C > B in 20/24 settings</div>
-FinBERT beats LM consistently
-</div>
-<div class="p-2 rounded text-center text-xs" style="background: #f0e4ec; border: 1px solid #5c1a44">
-<div class="font-bold">C* = 0.227 (2025)</div>
-+145% vs A — all 13 FinBERT forced
-</div>
-<div class="p-2 rounded text-center text-xs" style="background: #f0e4ec; border: 1px solid #5c1a44">
-<div class="font-bold">Most CIs include zero</div>
-Exploratory — small annual cohorts
-</div>
-</div>
-
-<div class="mt-1 text-xs" style="color: #666">
-
-2025 C* vs A: +0.134, 95% CI [+0.035, +0.231]. Interaction features not yet tested on HC.
-
+<div class="mt-3 p-2 rounded text-sm" style="background: #f0e4ec; border-left: 3px solid #5c1a44">
+  <b>Historical labels mature</b> → <b>Annual model selection</b> on chronological validation → <b>Quarterly refit</b> → <b>OOS return ranking</b>
 </div>
 
 <!--
-Healthcare is the strongest FinBERT result — C* at 0.227 in 2025 is remarkable.
-Unlike IT, forcing all 13 features in (C*) outperforms forward selection (C) in some years.
-This may reflect the richer language in healthcare: clinical trial outcomes, FDA decisions, pipeline updates.
-But the evidence is exploratory — confidence intervals are wide with annual cohorts of ~200 calls.
+Start with 933 matched earnings calls, including 104 in partial 2026. The four complete years carry equal weight in the primary score. The S&P 500 benchmark uses CRSP SPRTRN. The Healthcare benchmark weights historically eligible constituents by prior-session capitalization. Day 0 follows New York time and a 16:00 cutoff on the CRSP calendar. Only labels that mature before each fitting cutoff are eligible. Select a recipe each year on three historical validation folds, then refit it each quarter.
+-->
+
+---
+
+<div style="border-top: 4px solid #5c1a44; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# Full FinBERT13 leads in all four Healthcare configurations
+
+<div class="mt-2 text-sm" style="color: #555">Equal-weighted mean annual Spearman Rank IC, 2022–2025</div>
+
+<table class="mt-4" style="font-size: 16px; font-variant-numeric: tabular-nums">
+  <thead><tr><th scope="col" style="padding: 9px 7px">Benchmark / window</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f5f5f5">A</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f5f5f5">B</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f5f5f5">B*</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f5f5f5">B v2</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f5f5f5">C</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f0e4ec">C*</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f5f5f5">C v2</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f5f5f5">D</th>
+  <th scope="col" style="text-align: right; padding: 9px 7px; background: #f0e4ec">C*−A</th>
+  </tr></thead>
+  <tbody>
+    <tr><th scope="row" style="padding: 9px 7px; white-space: nowrap">S&amp;P 500 / Rolling 5Y</th>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 700"><span style="color: #b94444">−0.0430</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0560</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0649</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.1128</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0152</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #b94444">−0.0122</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0430</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0760</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #16835d">+0.0308</span></td>
+    </tr>
+    <tr><th scope="row" style="padding: 9px 7px; white-space: nowrap">S&amp;P 500 / Expanding</th>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 700"><span style="color: #b94444">−0.0682</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0908</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0923</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.1149</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0751</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #b94444">−0.0387</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0595</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0484</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #16835d">+0.0294</span></td>
+    </tr>
+    <tr><th scope="row" style="padding: 9px 7px; white-space: nowrap">Healthcare / Rolling 5Y</th>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 700"><span style="color: #16835d">+0.0179</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #16835d">+0.0388</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #16835d">+0.0222</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #16835d">+0.0184</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #16835d">+0.0273</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #16835d">+0.0572</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #16835d">+0.0012</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #16835d">+0.0214</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #16835d">+0.0393</span></td>
+    </tr>
+    <tr><th scope="row" style="padding: 9px 7px; white-space: nowrap">Healthcare / Expanding</th>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 700"><span style="color: #b94444">−0.0287</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0149</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0127</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #16835d">+0.0264</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0053</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #16835d">+0.0499</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0416</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #ffffff; font-weight: 400"><span style="color: #b94444">−0.0482</span></td>
+      <td style="text-align: right; padding: 9px 7px; background: #f0e4ec; font-weight: 700"><span style="color: #16835d">+0.0786</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="mt-4 p-3 rounded" style="background: #f0e4ec; border-left: 3px solid #5c1a44; font-size: 17px">
+  <b>C* improves on A in all four configurations.</b> Its absolute IC stays negative under the S&amp;P 500 Benchmark.
+</div>
+
+<div class="mt-3 text-sm" style="color: #555">Both pointwise paired 95% IC intervals exclude zero for Healthcare Benchmark Expanding. Other settings have at least one interval that includes zero.</div>
+
+<!--
+The first eight model columns show absolute performance. The last column subtracts A from C* within each matched configuration. The four positive differences are distinct from the two negative absolute values under the market benchmark. The paired intervals use issuer clustering and moving two-month time blocks, and are unadjusted across configurations. Partial 2026 is excluded from this mean.
+-->
+
+---
+
+<div style="border-top: 4px solid #5c1a44; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# Full FinBERT13 leads selected and advanced alternatives
+
+<div class="grid gap-4 mt-4" style="grid-template-columns: 59fr 41fr; align-items: start">
+  <img src="./assets/healthcare/model-architecture.svg" alt="A uses 16 financial and call-structure controls. B, B* and B v2 use selected, full and advanced corrected LM9. C, C* and C v2 use selected, full and advanced FinBERT13. D combines the language families." style="display: block; width: 100%" />
+  <div class="p-3 rounded" style="background: #f0e4ec; border-left: 3px solid #5c1a44; font-size: 16px">
+    <b>Recurring FinBERT selections</b>
+    <ul style="font-size: 15px; margin: 8px 0 0">
+      <li>Change in prepared sentiment</li>
+      <li>Prepared sentiment dispersion</li>
+      <li>Answer sentence count</li>
+    </ul>
+    <div class="mt-2" style="font-size: 14px">FinBERT13 summarizes sentence-level scores and call sections into engineered features.</div>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-4" style="font-size: 16px">
+  <div class="p-3 rounded" style="background: #f0e4ec"><b>Model D · 20 historical choices</b><br />Joint interactions (9) or an equal-weight B v2 / C v2 forecast (11).</div>
+  <div class="p-3 rounded" style="background: #f0e4ec"><b>C* outranks C, C v2 and D</b><br />The four-year mean IC is higher in every configuration.</div>
+</div>
+
+<div class="mt-4 text-sm" style="color: #555">The B family uses corrected LM9. No individual linguistic feature reached nominal 5% significance in all five historical explanatory fits.</div>
+
+<!--
+Models B and C select features on historical folds. Their starred versions include the full feature block. Advanced recipes consider interactions and other strategies, with historical selection. Model D uses the higher historical mean validation IC to choose one candidate for each annual setting. FinBERT produces sentence-level sentiment scores. The 13 inputs are engineered aggregates, gaps, counts and changes. The frequency evidence describes model inclusion. The explanatory fits test conditional associations.
+-->
+
+---
+
+<div style="border-top: 4px solid #5c1a44; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# Healthcare ranking gains and economic evidence
+
+<div class="mt-2 text-sm" style="color: #555">Healthcare Benchmark · 2022–2025. In partial 2026, C* trails A in both windows.</div>
+
+<img class="mt-3" src="./assets/healthcare/annual-and-quintiles.svg" alt="C* annual Rank IC is negative in 2022 and 2023 and positive in 2024 and 2025 for both windows. Q5 minus Q1 spreads are minus 38.6 versus plus 95.4 basis points in Rolling 5Y, and minus 138.4 versus plus 29.9 in Expanding." style="display: block; width: 100%" />
+
+<div class="mt-2 text-sm" style="color: #555">Rolling 5Y has the higher four-year C* IC. Paired C*−A spread intervals are unavailable. Spreads are event-level estimates without execution or costs.</div>
+
+<div class="grid grid-cols-3 gap-3 mt-4" style="font-size: 15px">
+  <div class="p-2 rounded" style="background: #f0e4ec"><b>Full FinBERT13</b><br />Adds ranking information.</div>
+  <div class="p-2 rounded" style="background: #f0e4ec"><b>Model complexity</b><br />Shows uneven gains.</div>
+  <div class="p-2 rounded" style="background: #f0e4ec"><b>Economic validation</b><br />Requires a prospective portfolio test with executable timing.</div>
+</div>
+
+<!--
+Under the Healthcare benchmark, C* is negative in 2022 and 2023 and positive in 2024 and 2025 for both windows. Partial 2026 has 104 calls. C* trails A in both Healthcare Benchmark windows during that partial period. The quintile chart compares average annual mean CAR in the top and bottom prediction quintiles. The larger point estimates for C* are event diagnostics and do not account for executable entry, position overlap, risk controls, or costs.
 -->
 
 ---
@@ -778,20 +880,20 @@ But the evidence is exploratory — confidence intervals are wide with annual co
 
 | | IT (GICS 45) | Consumer Discr. (GICS 25) | Healthcare (GICS 35) |
 |---|:---:|:---:|:---:|
-| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | ~3,200 / ~200 per year |
-| **Opt 1 Baseline A** | +0.0725 | −0.088 | 0.020 (2024) |
-| **Opt 2 Baseline A** | +0.0778 | −0.002 | — |
-| **LM helps?** | No (raw) / Yes (interactions) | No | No |
-| **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | Yes — C* +145% vs A (2025) |
-| **Interactions tested?** | Yes — **+37% (Model D)** | Not yet | Not yet |
-| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.051 (C) | 0.070 (C, 2024) |
-| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | — |
+| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | Rolling or expanding / 933 matched OOS |
+| **Opt 1 Baseline A** | +0.0725 | −0.088 | <span style="color: #b94444">−0.0430</span> / <span style="color: #b94444">−0.0682</span> |
+| **Opt 2 Baseline A** | +0.0778 | −0.002 | <span style="color: #16835d">+0.0179</span> / <span style="color: #b94444">−0.0287</span> |
+| **LM helps?** | No (raw) / Yes (interactions) | No | B / B* lift under Healthcare Benchmark |
+| **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | C* lift <span style="color: #16835d">+0.0294</span> to <span style="color: #16835d">+0.0786</span> |
+| **Interactions tested?** | Yes — **+37% (Model D)** | Not yet | Yes · B v2 / C v2 / D |
+| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.051 (C) | C* <span style="color: #b94444">−0.0122</span> / <span style="color: #b94444">−0.0387</span> |
+| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | C* <span style="color: #16835d">+0.0572</span> / <span style="color: #16835d">+0.0499</span> |
 
 </div>
 
 <div class="mt-1 p-1 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-**Pattern:** (1) Within sectors, **FinBERT > LM** consistently. (2) **Interactions** (NLP × financial state) produce the largest gains — only tested on IT so far. (3) **Option 2** (sector benchmark) isolates stronger signal than Option 1 (S&P benchmark). (4) **Methodology matters** — CD gains vanished under corrected protocol.
+**Pattern:** (1) **FinBERT > LM** for IT Option 2 and Healthcare C*. (2) **Interactions** (NLP × financial state) produce the largest gains in IT. (3) **Option 2** (sector benchmark) isolates stronger signal than Option 1 (S&P benchmark). (4) **Methodology matters** — CD gains vanished under corrected protocol. Healthcare ICs average 2022–2025 (Rolling 5Y / Expanding).
 
 </div>
 
@@ -819,7 +921,7 @@ Pooling 11 sectors drowns signal. Within sectors — shared vocabulary and dynam
 
 ### 2. Interactions are the key mechanism
 
-Raw NLP adds little. But `tone × surprise` and `sentiment_gap × car` capture contradictions the market underweights.
+Raw NLP adds little. But `tone × surprise` and `sentiment_gap × car` capture contradictions the market underweights. Healthcare’s full FinBERT13 outperforms its advanced variants.
 
 </div>
 <div class="p-2 rounded" style="background: #f5f5f5; border-left: 3px solid #1a5c5c">
@@ -833,7 +935,7 @@ Context-aware classification outperforms bag-of-words. FinBERT captures hedging,
 
 ### 4. Parsimony beats kitchen-sink
 
-Forcing all features hurts (B* worst in IT & S&P 500). Forward selection picks 2–7 and wins.
+Forcing all features hurts (B* worst in IT & S&P 500). Forward selection picks 2–7 and wins. Healthcare C* leads with the full FinBERT13 block.
 
 </div>
 </div>
@@ -870,7 +972,7 @@ what the market already knows (earnings surprise, announcement return, volatilit
 
 <div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-**1. Interactions on CD & HC** — Run B v2 / C v2 / D. Do interactions generalize beyond IT?
+**1. Interactions on CD** — Run B v2 / C v2 / D. Do interactions generalize beyond IT?
 
 </div>
 <div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
