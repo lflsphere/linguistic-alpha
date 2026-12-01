@@ -848,83 +848,59 @@ what the market already knows (earnings surprise, announcement return, volatilit
 
 ---
 
-# Limitations
+# Limitations & next steps
 
-<div class="mt-4">
+<div class="grid grid-cols-2 gap-3 mt-2">
+<div>
+
+**Limitations**
 
 | Limitation | Mitigation |
 |-----------|------------|
-| **Small test sets** (IT: 204, CD: 166, HC: ~200/yr) | Report CIs; interpret cautiously |
-| **No live backtest** — Rank IC ≠ tradable profit | Measure statistical predictability only |
-| **Overlapping return windows** in same quarter | Standard in PEAD literature |
-| **Single methodology** — no causal claims | Transparent protocol; all choices train-only |
-| **Partial 2026** in HC and IT test periods | Report call counts; note data vintage |
-| **CD index concentration** (AMZN 41%, TSLA 13%) | Firm-clustered bootstrap CIs |
+| **Small test sets** (IT: 204, CD: 166) | Report CIs; interpret cautiously |
+| **No live backtest** — Rank IC ≠ profit | Statistical predictability only |
+| **Overlapping return windows** | Standard in PEAD literature |
+| **Single methodology** — no causal claims | All choices train-only |
+| **Partial 2026** test periods | Report call counts + data vintage |
 
 </div>
-
-<div class="mt-2 text-xs" style="color: #666">
-
-WRDS data requires institutional access. Real-time transcript availability is unverified. All models assume simultaneous access to the full transcript — partial or delayed availability would reduce the signal.
-
-</div>
-
-<!--
-The small test set is the most important caveat. 204 IT calls means ~50 firms × ~4 calls each.
-The CD correction is itself a finding: holdout-based strategy selection inflates results.
-No transaction costs are modeled — this is research, not a backtest.
--->
-
----
-
-# Next steps
-
-<div class="grid grid-cols-2 gap-4 mt-3">
 <div>
 
-**Immediate priorities**
+**Next steps**
 
-<div class="p-2 rounded mt-1" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
 **1. Interactions on CD & HC** — Run B v2 / C v2 / D. Do interactions generalize beyond IT?
 
 </div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-<div class="p-2 rounded mt-1" style="background: #e8ecf1; border-left: 3px solid #1a2744">
-
-**2. Additional sectors** — Comm Services, Financials, Industrials. Pipeline reusable, days not weeks.
-
-</div>
-
-<div class="p-2 rounded mt-1" style="background: #e8ecf1; border-left: 3px solid #1a2744">
-
-**3. Cost-aware backtest** — Portfolio capacity, turnover, net returns if signal persists.
+**2. Additional sectors** — Comm Services, Financials, Industrials. Pipeline reusable.
 
 </div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+
+**3. Cost-aware backtest** — Portfolio capacity, turnover, net returns.
 
 </div>
-<div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #f5f5f5; border-left: 3px solid #999">
 
-**Research extensions**
+**Research:** new features (readability, evasion detection), rolling window tuning, temporal decay, cross-sector transfer.
 
-- **New features**: readability, question aggressiveness, evasion detection
-- **Rolling window tuning**: optimal length by sector
-- **Temporal decay**: does signal weaken as NLP adoption grows?
-- **Cross-sector transfer**: IT interactions → Healthcare?
+</div>
 
 </div>
 </div>
 
-<div class="mt-2 text-xs text-center" style="color: #666">
+<div class="mt-1 text-xs text-center" style="color: #666">
 
 The reusable pipeline is the key deliverable — any new feature, sector, or horizon can be tested in days.
 
 </div>
 
 <!--
+The small test set is the most important caveat. 204 IT calls means ~50 firms × ~4 calls each.
 The interaction model is the most promising lead. The pipeline makes testing cheap.
-The sponsor's key deliverable is the reusable infrastructure, not just the IT result.
-Cross-sector transfer is an interesting question — if tone×sue works in IT, does it work in healthcare?
 -->
 
 ---
