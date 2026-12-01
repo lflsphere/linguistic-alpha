@@ -142,3 +142,38 @@ for ax, o, name in [(axs[0], O1, "Option 1"), (axs[1], O2, "Option 2")]:
     ax.axhline(0, color=MUTED, lw=1); ax.set_xticks([2021, 2022, 2023]); ax.set_title(f"{name}: validation-year Rank IC"); ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
 axs[0].set_ylabel("Rank IC"); axs[0].legend(frameon=False, loc="upper right", fontsize=13); save(fig, "res_folds")
 print("ok", fam)
+
+# 9 feature significance (train, firm-clustered OLS t-stats) and 10 holdout quintiles, from cd_feature_significance.py
+import os
+if os.path.exists(f"{wt}/cd_results/cd_feature_significance.json"):
+    SG = json.load(open(f"{wt}/cd_results/cd_feature_significance.json"))
+    fig, axs = plt.subplots(1, 2, figsize=(13, 8.6), sharex=True, gridspec_kw={"width_ratios": [1, 1]})
+    for ax, spec, title in [(axs[0], "LM (B* spec)", "Dictionary (LM) features"), (axs[1], "FinBERT (C* spec)", "FinBERT features")]:
+        rows = [r for r in SG[O1]["significance"][spec] if r["text"]]
+        rows2 = {r["feature"]: r for r in SG[O2]["significance"][spec]}
+        ys = np.arange(len(rows))[::-1]
+        ax.axvspan(-1.96, 1.96, color="#ECEBE6", zorder=0)
+        ax.barh(ys + 0.19, [r["t"] for r in rows], 0.36, color=GRAY, label="Option 1: vs S&P 500")
+        ax.barh(ys - 0.19, [rows2[r["feature"]]["t"] for r in rows], 0.36, color=BLUE, label="Option 2: vs CD index")
+        lab = [r["feature"] + (" (= hedging_answers)" if r["feature"] == "uncertainty_answers" else "") for r in rows]
+        ax.set_yticks(ys); ax.set_yticklabels(lab, fontsize=13); ax.axvline(0, color=MUTED, lw=1)
+        ax.set_title(title); ax.set_xlim(-3, 3); ax.grid(axis="x", color=GRID); ax.set_axisbelow(True)
+        ax.set_xlabel("t-statistic (firm-clustered)")
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, loc="upper center", ncol=2, fontsize=14, bbox_to_anchor=(0.5, 1.03))
+    fig.text(0.5, -0.01, "Shaded band: t between −1.96 and +1.96, not significant at 5%. OLS of ranked CAR[+2,+20] on controls + the feature group, training calls.", ha="center", fontsize=13, color=SOFT)
+    fig.tight_layout(); save(fig, "feat_significance")
+
+    fig, axs = plt.subplots(1, 2, figsize=(13, 5.2), sharey=True)
+    for ax, o, name in [(axs[0], O1, "Option 1: vs S&P 500"), (axs[1], O2, "Option 2: vs CD index")]:
+        q = SG[o]["holdout_quintile_mean_car"]; x = np.arange(5)
+        for k, c, off in [("A", GRAY, -0.2), ("B*", BLUE, 0.2)]:
+            v = np.array(q[k]) * 100
+            ax.bar(x + off, v, 0.38, color=c, label={"A": "A: controls", "B*": "B*: controls + all LM"}[k])
+        ax.axhline(0, color=MUTED, lw=1); ax.set_xticks(x); ax.set_xticklabels(["Q1\nlowest", "Q2", "Q3", "Q4", "Q5\nhighest"])
+        sa = (q["A"][-1] - q["A"][0]) * 100; sb = (q["B*"][-1] - q["B*"][0]) * 100
+        ax.set_title(f"{name}  ·  Q5−Q1: A {sa:+.2f}%, B* {sb:+.2f}%", fontsize=15)
+        ax.set_xlabel("2024 calls grouped by predicted drift"); ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
+    axs[0].set_ylabel("mean CAR[+2,+20], %"); axs[0].legend(frameon=False, loc="lower left", fontsize=13)
+    save(fig, "best_vs_baseline_quintiles")
+print("extra plots done")
