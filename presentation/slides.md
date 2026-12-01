@@ -19,7 +19,7 @@ css: style.css
 # Linguistic Alpha from Earnings Calls
 
 <div class="mt-4 text-center p-6 rounded-lg" style="border: 3px solid #1a2744; background: linear-gradient(135deg, #f8f9fb 0%, #e8ecf1 100%)">
-<div class="text-lg font-semibold" style="color: #1a2744">Predicting Post-Earnings Drift with NLP Features</div>
+<div class="text-lg font-semibold" style="color: #1a2744">Predicting Post-Earnings Drift with Linguistic Features</div>
 <div class="mt-4 text-sm" style="color: #555">
 
 **Orchid AI — Capstone Presentation** · Fall 2026
@@ -252,9 +252,13 @@ Both approaches generate features for prepared remarks and Q&A separately, plus 
 
 # Methodology: cross-validation, feature selection, and algorithm search
 
+<div class="grid grid-cols-2 gap-2 mt-1">
+<div>
+
+<div class="text-xs font-bold mb-0" style="color: #1a2744">Expanding Window — training grows each fold</div>
+
 ```mermaid
 gantt
-    title Expanding Window Cross-Validation + Hold-out Test
     dateFormat YYYY
     axisFormat %Y
     section Fold 1
@@ -271,23 +275,48 @@ gantt
     Hold-out  :crit, done, 2024, 2026
 ```
 
-<div class="grid grid-cols-2 gap-2 mt-1 text-xs">
-<div class="p-1 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
+</div>
+<div>
 
-**Expanding window (EW)** — each fold trains on *all data from 2010* up to the validation year. Training set grows with each fold. Preserves the full history.
+<div class="text-xs font-bold mb-0" style="color: #1a2744">Rolling 5-Year Window — fixed-size, recent data only</div>
+
+```mermaid
+gantt
+    dateFormat YYYY
+    axisFormat %Y
+    section Fold 1
+    Train :2016, 2021
+    Val   :crit, 2021, 2022
+    section Fold 2
+    Train :2017, 2022
+    Val   :crit, 2022, 2023
+    section Fold 3
+    Train :2018, 2023
+    Val   :crit, 2023, 2024
+    section Test
+    Train 5yr :2019, 2024
+    Hold-out  :crit, done, 2024, 2026
+```
 
 </div>
-<div class="p-1 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
-
-**Rolling 5-year window (RW)** — each fold trains on *only the most recent 5 years* before validation. Fixed window adapts to regime changes but uses less data.
-
-</div>
 </div>
 
-<div class="mt-1 text-xs">
+<div class="grid grid-cols-3 gap-2 mt-1 text-xs">
+<div class="p-1 rounded" style="background: #f5f5f5; border-left: 3px solid #1a2744">
 
-**Ranked target** — convert CAR to ranks, optimizes Rank IC directly. **Forward selection** — lock 16 controls, add language features one at a time, keep only if CV improves. **Algorithm search** — Ridge, ElasticNet, XGBoost, GBM, RF chosen by CV. **Test evaluated once** — no peeking at hold-out.
+**Ranked target** — convert raw CAR values to ranks before training. Model optimizes Rank IC (Spearman correlation) directly.
 
+</div>
+<div class="p-1 rounded" style="background: #f5f5f5; border-left: 3px solid #1a2744">
+
+**Forward selection** — start with 16 controls locked in. Add language features one at a time; keep only if CV score improves. Prevents overfitting.
+
+</div>
+<div class="p-1 rounded" style="background: #f5f5f5; border-left: 3px solid #1a2744">
+
+**Algorithm search** — Ridge, ElasticNet, XGBoost, GBM, RF tested. Best chosen by CV. **Test set evaluated once** — no peeking.
+
+</div>
 </div>
 
 <!--
@@ -345,6 +374,16 @@ IT is the deepest analysis — we tested all the way through interaction feature
 CD and Healthcare were tested with the base framework. CD also received a corrected protocol
 that eliminated look-ahead bias from algorithm and strategy selection.
 -->
+
+---
+layout: center
+---
+
+<div class="text-center p-8 rounded-lg" style="border: 3px solid #1a2744; background: linear-gradient(135deg, #f8f9fb 0%, #e8ecf1 100%); min-width: 60%">
+<div class="text-2xl font-bold" style="color: #1a2744">Information Technology</div>
+<div class="mt-2 text-sm" style="color: #1a2744">GICS Sector 45</div>
+<div class="mt-3 text-xs" style="color: #666">~106 firms · 3,561 calls · Models A–D</div>
+</div>
 
 ---
 
@@ -619,6 +658,16 @@ XGBoost captures the nonlinear thresholds; linear models work for raw features b
 -->
 
 ---
+layout: center
+---
+
+<div class="text-center p-8 rounded-lg" style="border: 3px solid #1a5c5c; background: linear-gradient(135deg, #f5fafa 0%, #e0efef 100%); min-width: 60%">
+<div class="text-2xl font-bold" style="color: #1a5c5c">Consumer Discretionary</div>
+<div class="mt-2 text-sm" style="color: #1a5c5c">GICS Sector 25</div>
+<div class="mt-3 text-xs" style="color: #666">~123 firms · 4,246 calls · Models A–C*</div>
+</div>
+
+---
 
 <div style="border-top: 4px solid #1a5c5c; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
 
@@ -660,6 +709,16 @@ The corrected protocol freezes all choices using train-only CV. Under this disci
 A placebo with random FinBERT labels gave Δ +0.029 on Option 2 under the old protocol.
 The 166-call test needs Rank IC ≈ ±0.15 to distinguish from zero.
 -->
+
+---
+layout: center
+---
+
+<div class="text-center p-8 rounded-lg" style="border: 3px solid #5c1a44; background: linear-gradient(135deg, #faf6f9 0%, #f0e4ec 100%); min-width: 60%">
+<div class="text-2xl font-bold" style="color: #5c1a44">Healthcare</div>
+<div class="mt-2 text-sm" style="color: #5c1a44">GICS Sector 35</div>
+<div class="mt-3 text-xs" style="color: #666">3,551 calls · 2010–2026 · Models A–C*</div>
+</div>
 
 ---
 
