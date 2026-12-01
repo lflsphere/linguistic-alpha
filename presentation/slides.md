@@ -3,7 +3,7 @@ theme: default
 title: 'Linguistic Alpha from Earnings Calls'
 info: |
   Post-Earnings Announcement Drift prediction using language features.
-  Orchid AI — Fall 2026
+  Orchid AI — Capstone Presentation, Fall 2026
 fonts:
   sans: 'Times New Roman'
   serif: 'Times New Roman'
@@ -18,669 +18,854 @@ css: style.css
 
 # Linguistic Alpha from Earnings Calls
 
-## Information Technology
+<div class="mt-4 text-center p-6 rounded-lg" style="border: 3px solid #1a2744; background: linear-gradient(135deg, #f8f9fb 0%, #e8ecf1 100%)">
+<div class="text-lg font-semibold" style="color: #1a2744">Predicting Post-Earnings Drift with NLP Features</div>
+<div class="mt-4 text-sm" style="color: #555">
 
-**Orchid AI — Capstone Presentation**
+**Orchid AI — Capstone Presentation** · Fall 2026
 
-Fall 2026
+</div>
+<div class="mt-3 text-xs" style="color: #666">
+
+Ariel · Pierre · Louis · Bhuvi
+
+**Mentor:** Andrea
+
+</div>
+</div>
 
 <!--
-Speaker notes:
-- Welcome to our capstone presentation on linguistic alpha from earnings calls
-- Today we focus on the Information Technology sector
-- We tested whether language features from earnings calls predict post-earnings stock drift
+Welcome to our capstone presentation on linguistic alpha from earnings calls.
+We tested whether the language used in earnings calls — tone, hedging, sentiment —
+predicts post-call stock drift beyond what financial controls already capture.
+We analyzed the full S&P 500, then three individual sectors: IT, Consumer Discretionary, and Healthcare.
 -->
 
 ---
 
-# FinBERT contextual sentiment adds +9% predictive power within IT — but only against the sector benchmark
+# Language features fail on broad S&P 500 — but succeed within sectors
 
-<div class="grid grid-cols-4 gap-4 mt-8">
-<div class="text-center p-4 border rounded">
-  <div class="text-3xl font-bold" style="color: #1a2744">4,156</div>
-  <div class="text-sm mt-1">IT earnings calls<br/>~129 firms, 2010–2026</div>
+<div class="grid grid-cols-4 gap-2 mt-3">
+<div class="text-center p-2 rounded" style="background: #e8ecf1; border: 2px solid #1a2744">
+  <div class="text-2xl font-bold" style="color: #1a2744">29,698</div>
+  <div class="text-xs">S&P 500 calls, 2010–2026</div>
 </div>
-<div class="text-center p-4 border rounded">
-  <div class="text-3xl font-bold" style="color: #1a2744">+0.0846</div>
-  <div class="text-sm mt-1">Best Rank IC<br/>Model C (FinBERT)</div>
+<div class="text-center p-2 rounded" style="background: #e8ecf1; border: 1px solid #ccc">
+  <div class="text-2xl font-bold" style="color: #1a2744">0%</div>
+  <div class="text-xs">Improvement on full S&P</div>
 </div>
-<div class="text-center p-4 border rounded">
-  <div class="text-3xl font-bold" style="color: #1a2744">+9%</div>
-  <div class="text-sm mt-1">vs controls-only<br/>(+0.0778 → +0.0846)</div>
+<div class="text-center p-2 rounded" style="background: #e8ecf1; border: 2px solid #1a2744">
+  <div class="text-2xl font-bold" style="color: #1a2744">+37%</div>
+  <div class="text-xs">Best IT (D vs controls)</div>
 </div>
-<div class="text-center p-4 border rounded">
-  <div class="text-3xl font-bold" style="color: #c0392b">0</div>
-  <div class="text-sm mt-1">LM dictionary features<br/>that helped</div>
+<div class="text-center p-2 rounded" style="background: #e8ecf1; border: 2px solid #1a2744">
+  <div class="text-2xl font-bold" style="color: #1a2744">+0.103</div>
+  <div class="text-xs">Best Rank IC (IT)</div>
 </div>
 </div>
 
-<div class="mt-6 text-sm">
+<div class="mt-3">
 
-- **Model C** (16 controls + 2 FinBERT features) beats Model A on Rank IC, OOS R², and Hit Rate
-- **Only on Option 2** (CAR vs IT sector index) — not against the broad S&P 500
-- **LM bag-of-words** features (Model B) add no value in either benchmark
+| Analysis | Calls | Best Model | Rank IC | vs Baseline |
+|----------|------:|------------|--------:|:-----------:|
+| **S&P 500** (all sectors) | 29,698 | A (controls only) | +0.047 | — |
+| **IT** (GICS 45) | 3,561 | D (LM + FinBERT interactions) | **+0.103** | **+33%** |
+| **Consumer Discr.** (GICS 25) | 4,246 | A (controls only) | −0.088 / −0.002 | — |
+| **Healthcare** (GICS 35) | 3,551 | C* (all FinBERT forced) | **+0.227** | **+145%** |
+
+</div>
+
+<div class="mt-2 text-xs" style="color: #888">
+
+Rank IC = Spearman correlation between predicted and actual stock drift (CAR[+2,+20]). IT uses two benchmarks: Option 1 (stock return vs S&P 500) and Option 2 (vs IT sector index). HC result is 2025 annual cohort.
+
 </div>
 
 <!--
-Key takeaway: contextual sentiment (FinBERT) matters, but only when you strip out sector-level moves.
-Bag-of-words tone counting is too coarse — it can't distinguish hedged optimism from genuine negativity.
-The improvement is modest (+0.0068 Rank IC) but consistent across metrics.
+The core story: language features add nothing when you pool all 11 sectors together.
+But within individual sectors — especially IT and Healthcare — they carry real signal.
+IT is our deepest analysis: interaction features (NLP × financial state) produce +37% improvement.
+Healthcare shows FinBERT dominance. Consumer Discretionary is a null result under corrected methodology.
 -->
 
 ---
 
-# We tested whether earnings-call language predicts post-call stock drift in IT
+# Can earnings-call language predict post-call stock drift?
 
-<div class="mt-4">
-
-**Question:** After an IT company reports earnings, does the language in the call predict the stock's drift over the next 20 trading days — beyond what the earnings surprise and standard controls already explain?
-
-</div>
-
-<div class="grid grid-cols-2 gap-6 mt-6">
+<div class="grid grid-cols-2 gap-4 mt-3">
 <div>
 
-**Model A** (baseline)
-- 16 financial controls
-- Earnings surprise (SUE), volatility, momentum, size, book-to-market, analyst coverage, call structure
-- No language features
+**The question**
+
+Can earnings-call *language* predict post-call stock drift beyond financial controls?
+
+**Post-Earnings Announcement Drift (PEAD)**
+
+$$\text{CAR}[+2,+20] = \sum_{t=2}^{20} (r_{i,t} - r_{\text{bench},t})$$
+
+Cumulative abnormal return from day +2 to +20, skipping announcement window.
 
 </div>
 <div>
 
-**Model B / C** (language)
-- Same 16 controls
-- **+ LM dictionary** (Model B): tone, hedging, uncertainty word counts
-- **+ FinBERT** (Model C): sentence-level contextual sentiment
+**Model hierarchy — each adds a layer of language**
+
+<div class="p-1 rounded mt-1 text-xs" style="background: #f5f5f5">
+
+**Model A** — 16 financial controls only (earnings surprise, volatility, momentum, firm size, book-to-market, analyst coverage, call length)
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
+
+**Model B** — A + LM dictionary features (word-count tone, hedging, uncertainty)
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
+
+**Model C** — A + FinBERT transformer features (sentence-level sentiment scores)
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
+
+**B v2 / C v2** — A + **interaction features**: NLP × financial state (e.g. tone × earnings surprise). Tests whether language is informative only in the context of the financial event.
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border: 1px solid #1a2744">
+
+**Model D** — Combines B v2 + C v2 (both LM and FinBERT interactions together)
 
 </div>
 </div>
-
-<div class="mt-4 text-sm bg-gray-50 p-3 rounded">
-
-**"Linguistic alpha"** = Model B or C's improvement over Model A. If language carries information the market hasn't priced, we expect positive linguistic alpha. Target: Cumulative Abnormal Return (CAR) from day +2 to day +20 after the call.
-
 </div>
 
 <!--
-CAR[+2,+20] starts at day +2 to avoid the announcement return itself (days 0-1).
-We use two benchmarks: (1) CAR vs S&P 500 and (2) CAR vs IT sector value-weighted index.
-The sector benchmark isolates firm-specific drift from sector-wide moves.
+PEAD is one of the most robust anomalies in finance — stocks continue to drift in the direction
+of the earnings surprise for weeks after the announcement. We test whether language adds
+information beyond the standard PEAD predictors.
+Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before our window opens.
 -->
 
 ---
 
-# Why Information Technology: intangibles and product cycles create room for language to matter
+# Pipeline: four WRDS databases → one row per earnings call
 
-<div class="mt-6">
+```mermaid
+flowchart LR
+    A["Data Pull"] --> B["Panel Build"]
+    B --> C["Return Targets"]
+    B --> D["NLP Scoring"]
+    C --> E["Merged Dataset"]
+    D --> E
+    E --> F["Sector Filter"]
+```
 
-- **IT firms derive value from intangibles** — R&D pipelines, product cycles, recurring revenue, cloud transitions — that financial statements capture poorly
-- **Management's language** may carry extra information about these forward-looking drivers that numbers alone miss
-- **Standard PEAD controls** (earnings surprise, momentum, volatility) work well for earnings-driven sectors but may leave residual drift in IT where the story matters
-- **The full S&P 500 result was null** — neither LM dictionary nor FinBERT features improved prediction when pooling all 11 sectors. Cross-sector noise dilutes the signal
+<div class="grid grid-cols-6 gap-2 mt-2 text-xs">
+<div class="p-1 rounded text-center" style="background: #e8ecf1">
+
+**14 WRDS tables** across 4 databases
 
 </div>
+<div class="p-1 rounded text-center" style="background: #e8ecf1">
 
-<div class="mt-4 text-sm bg-gray-50 p-3 rounded">
+**Identity joins** companyid → gvkey → permno
 
-**Hypothesis:** Within a homogeneous sector like IT — where firms use similar language about products, pipelines, and market conditions — tone and hedging differences should be more informative than in a cross-sector pool.
+</div>
+<div class="p-1 rounded text-center" style="background: #e8ecf1">
+
+**CAR windows** volatility, momentum, B/M
+
+</div>
+<div class="p-1 rounded text-center" style="background: #e8ecf1">
+
+**LM dictionary** (9) + **FinBERT** (13) features
+
+</div>
+<div class="p-1 rounded text-center" style="background: #e8ecf1">
+
+**29,698 calls** 54 columns, train/test
+
+</div>
+<div class="p-1 rounded text-center" style="background: #e8ecf1">
+
+**PIT GICS** sector subsample
+
+</div>
+</div>
+
+<div class="mt-2 text-xs" style="color: #666">
+
+**Safeguards:** unadjusted I/B/E/S (no split-rounding), delisting returns (survivorship-free), point-in-time GICS (no look-ahead), date-validated joins.
 
 </div>
 
 <!--
-The full S&P 500 test (29,698 calls, 11 sectors) found zero linguistic alpha.
-Two independent feature selection methods confirmed this: rank-based filtering and forward selection.
-But the same forward selection method DOES improve prediction on the IT subsample.
-This motivates the sector-specific analysis.
--->
-
----
-
-# Data sources: four WRDS databases linked by date-validated identifier chains
-
-<div class="mt-4">
-
-| Source | WRDS Table(s) | What it provides |
-|--------|--------------|-----------------|
-| **Capital IQ** | `ciq.ciqtranscript` | Earnings call transcripts (prepared remarks + Q&A) |
-| **CRSP** | `crsp.dsf`, `crsp.dsedelist` | Daily returns, delisting returns, prices → CAR, volatility, momentum |
-| **Compustat** | `comp.fundq`, `comp.company` | Book equity, GICS sector (point-in-time via `comp.co_hgic`) |
-| **I/B/E/S** | `ibes.actu_epsus`, `ibes.statsumu_epsus` | Unadjusted actual EPS, consensus, analyst coverage |
-
-</div>
-
-<div class="mt-4 text-sm">
-
-**Key safeguards:**
-- **Unadjusted I/B/E/S** data avoids split-adjustment rounding errors
-- **Delisting returns** folded into CAR to correct survivorship bias
-- **Point-in-time GICS** from `comp.co_hgic` — a firm's sector on each call date, not today's classification
-- **Date-validated joins** — every link active on the call date
-
-</div>
-
-<!--
-The dataset covers 29,698 S&P 500 calls total (2010-2026). We extract the IT sector subsample.
-Point-in-time GICS is critical: some firms changed sectors over time (e.g., Meta moved from IT to Communication Services).
+The pipeline runs on a GCP VM. FinBERT scoring of ~2.7M sentences needs a T4 GPU.
+Point-in-time GICS is critical — 13% of S&P 500 firms changed GICS sector after 2010.
 Using today's classification would introduce look-ahead bias.
 -->
 
 ---
 
-# Pipeline: from raw WRDS data to one row per earnings call
+# Two NLP approaches: dictionary word counting vs transformer sentence classification
 
-```mermaid
-flowchart LR
-    A["<b>PULL</b>\n14 WRDS tables"] --> B["<b>PANEL</b>\nIdentity joins\ncompanyid→gvkey→\npermno→ticker"]
-    B --> C["<b>TARGETS</b>\nCAR[−1,+1], CAR[+2,+20]\nvolatility, momentum"]
-    B --> D["<b>TEXT</b>\nLM tone/hedging\nFinBERT sentiment\nword counts"]
-    C --> E["<b>FINAL</b>\nMerge features\nΔ vs prior 4 calls\ntrain/test split"]
-    D --> E
-    E --> F["<b>SECTOR</b>\nIT subsample\n(GICS 45, PIT)\nsector benchmark"]
-```
+<div class="grid grid-cols-2 gap-3 mt-2">
+<div class="p-2 rounded" style="border: 1px solid #e0e0e0">
 
-<div class="mt-4 text-sm">
+**Loughran-McDonald Dictionary — 9 features** ⚠ No context
 
-| Stage | Output |
-|-------|--------|
-| **PULL** | 14 raw WRDS tables (CRSP, Compustat, I/B/E/S, Capital IQ) |
-| **PANEL** | Date-validated identity links: companyid → gvkey → permno → IBES ticker |
-| **TARGETS** | CAR windows, realized volatility, momentum, book-to-market |
-| **TEXT** | LM dictionary features (9) + FinBERT sentence-level features (13) |
-| **FINAL** | Full modeling table — one row per call, 54 columns |
-| **SECTOR** | IT subsample: 4,156 calls, PIT sector membership, sector VW benchmark |
-
-</div>
-
-<!--
-The pipeline runs on a GCP VM (e2-standard-8). FinBERT scoring (~2.7M sentences) needs a GPU.
-Point-in-time sector membership means the IT sector benchmark only includes stocks that were IT on each trading day.
--->
-
----
-
-# Linking datasets: four identifier chains validated on each call date
-
-```mermaid
-flowchart TD
-    CIQ["<b>Capital IQ</b><br/>companyid, keydevid<br/>call_date"]
-    COMP["<b>Compustat / CRSP</b><br/>gvkey, permno<br/>linkdt–linkenddt"]
-    IBES["<b>I/B/E/S</b><br/>ticker"]
-
-    A["CIQ calls<br/>(companyid, call_date)"]
-    B["+ gvkey → permno<br/>(CCM, primary link)"]
-    C["+ IBES ticker<br/>(left join, best score)"]
-    D["+ GICS sector (PIT)<br/>(left join)"]
-    E["<b>event_panel.parquet</b>"]
-
-    CIQ --> A
-    A -->|"inner join on companyid<br/>ciq.wrds_gvkey (date-valid)"| B
-    COMP --> B
-    B -->|"inner join:<br/>S&P 500 on call_date"| C
-    IBES --> C
-    C -->|"left join:<br/>GICS sector (PIT)"| D
-    D --> E
-
-    style E fill:#d4edda,stroke:#28a745,stroke-width:2px
-```
-
-<div class="text-sm mt-2">
-
-Calls failing any inner join are dropped. I/B/E/S ticker is a left join — missing tickers → missing SUE.
-
-</div>
-
-<!--
-The join chain ensures every call is for a firm that (a) was in the S&P 500 on the call date,
-(b) has a valid CRSP-Compustat link, and (c) has a transcript.
-Point-in-time S&P 500 membership uses crsp.msp500list.
--->
-
----
-
-# IT sample: 4,156 calls from ~129 firms with point-in-time sector membership
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-<div>
-
-| Metric | Value |
-|--------|-------|
-| Earnings calls | 4,156 |
-| IT firms (GICS 45) | ~129 |
-| Date range | 2010–2026 |
-| **Train** | 2010–2023 (3,487 calls) |
-| **Test** | 2024–2026 (204 calls) |
-| FinBERT coverage | 84.2% (3,501/4,156) |
-| ~Calls per year | ~268 |
-
-</div>
-<div>
-
-**Bias controls:**
-- **Point-in-time GICS** — sector on call date, not today
-- **Historical S&P 500 membership** — only members on call date
-- **Delisting returns** — survivorship-free CARs
-- **≥4 prior calls** required for change-based features
-- **Train/test split** — test evaluated once, all selection on train
-
-</div>
-</div>
-
-<div class="mt-4 text-sm">
-
-**Two CAR benchmarks:**
-- **Option 1:** firm return − S&P 500 return (comparable to full pipeline)
-- **Option 2:** firm return − IT sector value-weighted index (isolates firm-specific drift)
-
-</div>
-
-<!--
-The test set (204 calls, 2024-2026) is small — results should be interpreted with caution.
-~268 calls/year means ~67 per quarter across ~32 firms reporting each quarter.
-Point-in-time GICS correction added ~600 calls vs the original non-PIT analysis and strengthened Model A.
--->
-
----
-
-# Target: CAR[+2,+20] measures the post-call drift the market hasn't yet priced
-
-<div class="mt-4">
-
-**Day 0 rule:** First trading day whose close comes after the earnings release (4 PM ET cutoff). Ensures the market has the full call before our window opens.
-
-**CAR formula:**
-
-$$\text{CAR}[+2,+20] = \sum_{t=2}^{20} (r_{i,t} - r_{\text{bench},t})$$
-
-where $r_{i,t}$ is the firm's daily return and $r_{\text{bench}}$ is S&P 500 (Option 1) or IT sector VW index (Option 2).
-
-</div>
-
-<div class="mt-4">
-
-**16 control features (Model A):**
-
-| Category | Features |
-|----------|----------|
-| Earnings surprise | `sue`, `surprise_pct` |
-| Firm characteristics | `size`, `bm`, `mom`, `vol_pre` |
-| Analyst coverage | `dispersion`, `n_analysts` |
-| Announcement return | `car_−1_1` |
-| Call structure | `words_prepared`, `words_answers`, `words_questions`, `avg_answer_words`, `n_questions`, `n_answers` |
-| Data quality | `prior_calls_with_target` |
-
-</div>
-
-<!--
-Unlike the full S&P 500 (which selected 12 of 18 controls), the IT models use all 16 — no feature selection on controls.
-SUE is Standardized Unexpected Earnings: (actual - consensus) / std of past surprises, using unadjusted I/B/E/S.
-Announcement return CAR[-1,+1] is known at the start of our drift window.
--->
-
----
-
-# From transcript to features: prepared remarks are scripted, Q&A is live
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-<div>
-
-**Prepared Remarks**
-- Scripted by IR and legal teams
-- CEO/CFO read the script
-- Tone is deliberate, polished
-- Hedging may be legal boilerplate
-
-</div>
-<div>
-
-**Q&A Section**
-- Analysts ask live questions
-- Executives answer in real time
-- Less rehearsed, more revealing
-- Hedging signals genuine uncertainty
-
-</div>
-</div>
-
-<div class="mt-4 text-sm bg-gray-50 p-3 rounded">
-
-**Example exchange (illustrative):**
-
-> **Analyst:** "Can you give us more color on the pipeline for next quarter?"
->
-> **CFO:** "We're *cautiously optimistic* about the pipeline. There are *some headwinds* from macro, but we *believe* our product positioning is strong."
-
-LM dictionary: counts "optimistic" (+), "headwinds" (−), "believe" (weak modal).
-FinBERT: reads the full sentence and classifies it as *mildly positive with hedging*.
-
-</div>
-
-<!--
-The key insight is that Q&A is where executives reveal information they wouldn't put in the script.
-An analyst pressing on guidance can elicit hedging or uncertainty that the prepared remarks papered over.
-FinBERT captures this nuance; word counting cannot.
--->
-
----
-
-# Two families of language features: LM dictionary (bag-of-words) and FinBERT (contextual)
-
-<div class="grid grid-cols-2 gap-6 mt-4">
-<div>
-
-**LM Dictionary (9 features)**
-- Loughran-McDonald finance-specific word list
-- Counts positive/negative/uncertain/weak-modal words
-- `tone_prepared`, `tone_answers`, `tone_gap`
-- `hedging_prepared`, `hedging_answers`
-- `uncertainty_answers`
-- Year-over-year changes: `tone_prepared_chg`, `tone_answers_chg`, `hedging_answers_chg`
-
-</div>
-<div>
-
-**FinBERT (13 features)**
-- ProsusAI/finbert — BERT fine-tuned on financial text
-- Reads each sentence in context
-- Mean sentiment, positive/negative %, std dev
-- `fb_sent_prepared`, `fb_sent_answers`
-- `fb_pos_pct_*`, `fb_neg_pct_*`
-- `fb_sent_std_*`, `fb_sent_gap`
-- Changes and sentence counts
-
-</div>
-</div>
-
-<div class="mt-4 text-sm">
-
-**Why both?** LM dictionary is fast and interpretable but misses context — "not good" counts "good" as positive. FinBERT reads full sentences and distinguishes hedged optimism from genuine negativity.
-
-</div>
-
-<!--
-FinBERT scored ~2.7M sentences across all S&P 500 calls on a T4 GPU (~220 sentences/sec, ~90 min per sector).
-13 features per call: mean sentiment, positive/negative percentage, sentiment std, sentence count
-for prepared remarks and Q&A separately, plus the prepared-Q&A gap and year-over-year changes.
--->
-
----
-
-# Modeling: expanding-window CV with forward selection on ranked target
-
-<div class="mt-4">
-
-```mermaid
-gantt
-    title Expanding Window CV + Final Test
-    dateFormat YYYY
-    axisFormat %Y
-    section Fold 1
-    Train           :2010, 2021
-    Val             :crit, 2021, 2022
-    section Fold 2
-    Train           :2010, 2022
-    Val             :crit, 2022, 2023
-    section Fold 3
-    Train           :2010, 2023
-    Val             :crit, 2023, 2024
-    section Final
-    Train (all)     :2010, 2024
-    Test (holdout)  :crit, done, 2024, 2027
-```
-
-</div>
-
-<div class="mt-2 text-sm">
-
-- **Ranked target:** train on `rankdata(CAR)` to directly optimize Rank IC
-- **Forward selection:** lock 16 controls, greedily add language features that improve CV Rank IC
-- **Algorithm search:** Ridge, RidgeCV, ElasticNet, GBM, XGBoost, RandomForest per strategy
-- **Test set evaluated once** — all feature selection and model choices made on train only
-- **Linear models win** on the IT sample (~3,500 train obs) — trees overfit small samples
-
-</div>
-
-<!--
-The expanding window means Fold 1 trains on 2010-2020 and validates on 2021,
-Fold 2 trains on 2010-2021 and validates on 2022, etc.
-The final model trains on all data through 2023 and predicts 2024-2026.
-Training on the ranked target directly optimizes Rank IC rather than MSE.
--->
-
----
-
-# LM dictionary features do not improve over controls in IT
-
-<div class="mt-4">
-
-**Option 1 (CAR vs S&P 500)**
-
-| Model | Algorithm | Rank IC | Δ vs A |
-|-------|-----------|---------|--------|
-| **Model A** (16 controls) | RidgeCV | **+0.0725** | — |
-| Model B (Ensemble, 6 LM strategies) | Ensemble | +0.0704 | −0.0021 |
-| Model B* (all 9 LM forced) | RidgeCV | +0.0042 | −0.0683 |
-
-**Option 2 (CAR vs IT Sector Index)**
-
-| Model | Algorithm | Rank IC | Δ vs A |
-|-------|-----------|---------|--------|
-| **Model A** (16 controls) | RidgeCV | **+0.0778** | — |
-| Model B (Ensemble, LM) | Ensemble | +0.0712 | −0.0066 |
-| Model B* (all 9 LM forced) | RidgeCV | +0.0305 | −0.0473 |
-
-</div>
-
-<div class="mt-4 text-sm bg-gray-50 p-3 rounded">
-
-**Why?** Bag-of-words tone counting is too coarse — it counts words without context, can't distinguish sarcasm or hedged optimism, and the signal (if any) may already be captured by call structure features.
-
-</div>
-
-<!--
-Six strategies were tried for Model B: forward selection, interactions, residualized tone,
-all forced, PCA, and single-feature ensemble. None beat Model A.
-Forcing all 9 LM features is especially harmful — it introduces noise that overwhelms the signal.
-This matches the full S&P 500 finding: LM features add nothing.
--->
-
----
-
-# FinBERT contextual sentiment improves IT prediction on the sector benchmark
-
-<div class="mt-4">
-
-**Option 2 — CAR vs IT Sector Index (best model)**
-
-| Metric | Model A (Baseline) | Model C (FinBERT) | Δ |
-|--------|-------------------|-------------------|---|
-| **Rank IC** | +0.0778 | <span style="color: #1a2744; font-weight: 700">+0.0846</span> | **+0.0068 (+9%)** |
-| OOS R² | +0.0311 | **+0.0324** | +0.0013 |
-| MAE | 0.0578 | 0.0578 | 0.0000 |
-| Hit Rate | 52.0% | **54.9%** | +2.9pp |
-
-</div>
-
-<div class="mt-4">
-
-**The 2 selected FinBERT features (forward selection, Option 2):**
+Finance-specific word lists applied to **prepared remarks** (scripted) and **Q&A** (live).
 
 | Feature | What it measures |
 |---------|-----------------|
-| `fb_neg_pct_answers` | % of Q&A answer sentences classified negative by FinBERT |
-| `fb_n_sent_prepared` | Number of sentences in prepared remarks (call length proxy) |
+| `tone_prepared/ans` | (positive − negative) / total words per section |
+| `hedging_prepared/ans` | Weak-modal words ("might", "could") per 1,000 |
+| `uncertainty_answers` | Uncertain words ("risk", "unclear") per 1,000 |
+| `tone_gap` | Tone shift: prepared minus Q&A |
+| `*_chg` (×3) | Change vs prior 4-call average |
 
 </div>
+<div class="p-2 rounded" style="border: 1px solid #e0e0e0">
 
-<div class="mt-2 text-sm">
+**FinBERT Transformer — 13 features** ✓ Context-aware
 
-Model C is the **only model** that beats Model A on every metric. The margin is modest but consistent.
+Deep learning model fine-tuned on financial text. Classifies each sentence as positive, negative, or neutral. Scored ~2.7M sentences on a GPU.
 
+| Feature | What it measures |
+|---------|-----------------|
+| `fb_sent_prepared/ans` | Average sentence-level sentiment per section |
+| `fb_pos/neg_pct_*` | Fraction of sentences classified positive / negative |
+| `fb_sent_std_*` | Sentiment consistency within a section |
+| `fb_sent_gap` | Sentiment shift: prepared vs Q&A |
+| `fb_sent_*_chg` | Change vs prior earnings call |
+| `fb_n_sent_*` | Sentence counts per section (call length) |
+
+</div>
 </div>
 
 <!--
-Forward selection path: baseline CV Rank IC +0.0004, +fb_neg_pct_answers → +0.0037, +fb_n_sent_prepared → +0.0089 (stop).
-Different features selected per option: Option 1 selected fb_sent_prepared and fb_sent_answers (mean sentiment);
-Option 2 selected fb_neg_pct_answers and fb_n_sent_prepared (negativity + call length).
-The PIT GICS correction strengthened Model A, reducing the FinBERT lift from +0.026 to +0.0068.
+The key difference: LM counts words in isolation, FinBERT reads full sentences.
+Prepared remarks are scripted by IR teams — Q&A is where executives reveal information under pressure.
+Both approaches generate features for prepared remarks and Q&A separately, plus the gap between them.
 -->
 
 ---
 
-# Forward selection greedily adds the FinBERT feature that most improves CV Rank IC
+# Methodology: cross-validation, feature selection, and algorithm search
+
+```mermaid
+gantt
+    title Expanding Window Cross-Validation + Hold-out Test
+    dateFormat YYYY
+    axisFormat %Y
+    section Fold 1
+    Train :2010, 2021
+    Val   :crit, 2021, 2022
+    section Fold 2
+    Train :2010, 2022
+    Val   :crit, 2022, 2023
+    section Fold 3
+    Train :2010, 2023
+    Val   :crit, 2023, 2024
+    section Test
+    Train all :2010, 2024
+    Hold-out  :crit, done, 2024, 2026
+```
+
+<div class="grid grid-cols-2 gap-2 mt-1 text-xs">
+<div class="p-1 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
+
+**Expanding window (EW)** — each fold trains on *all data from 2010* up to the validation year. Training set grows with each fold. Preserves the full history.
+
+</div>
+<div class="p-1 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
+
+**Rolling 5-year window (RW)** — each fold trains on *only the most recent 5 years* before validation. Fixed window adapts to regime changes but uses less data.
+
+</div>
+</div>
+
+<div class="mt-1 text-xs">
+
+**Ranked target** — convert CAR to ranks, optimizes Rank IC directly. **Forward selection** — lock 16 controls, add language features one at a time, keep only if CV improves. **Algorithm search** — Ridge, ElasticNet, XGBoost, GBM, RF chosen by CV. **Test evaluated once** — no peeking at hold-out.
+
+</div>
+
+<!--
+The expanding window means each fold trains on all data up to the validation year.
+Rolling window is a robustness check — it uses less data but adapts to changing market regimes.
+Forward selection is parsimonious: it adds features one at a time and stops when nothing helps.
+-->
+
+---
+
+# Hypothesis: cross-sector noise dilutes the signal — test within sectors
+
+<div class="grid grid-cols-2 gap-4 mt-3">
+<div>
+
+**Why the full S&P 500 fails**
+
+- 11 sectors with **different languages** — pooling washes out patterns
+- Call structure features proxy for the same NLP information
+
+</div>
+<div>
+
+**Within-sector hypothesis**
+
+- Homogeneous language → tone differences more **informative**
+- Sector benchmark strips sector-level moves → **firm-specific** drift
+
+</div>
+</div>
+
+<div class="grid grid-cols-3 gap-2 mt-3 text-xs">
+<div class="p-2 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
+
+**Information Technology**
+~106 firms · 3,561 calls · A–D
+
+</div>
+<div class="p-2 rounded text-center" style="background: #e0efef; border: 2px solid #1a5c5c">
+
+**Consumer Discretionary**
+~123 firms · 4,246 calls · A–C
+
+</div>
+<div class="p-2 rounded text-center" style="background: #f0e4ec; border: 2px solid #5c1a44">
+
+**Healthcare**
+3,551 calls · A–C*
+
+</div>
+</div>
+
+<!--
+IT is the deepest analysis — we tested all the way through interaction features and Model D.
+CD and Healthcare were tested with the base framework. CD also received a corrected protocol
+that eliminated look-ahead bias from algorithm and strategy selection.
+-->
+
+---
+
+<div style="border-top: 4px solid #1a2744; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# IT baseline and direct features: LM adds nothing, FinBERT helps modestly
+
+<div class="text-xs mt-1">
+
+3,561 IT earnings calls from ~106 firms (point-in-time GICS sector 45). Train: 2,892 calls (2010–2023). Test: 204 calls (2024–2026, evaluated once).
+
+</div>
+
+<div class="grid grid-cols-2 gap-1 mt-1 text-xs">
+<div class="p-1 rounded" style="background: #e8ecf1">
+
+**Option 1** — Stock return measured against the **S&P 500 index**. Tests whether a stock drifts relative to the broad market after earnings.
+
+</div>
+<div class="p-1 rounded" style="background: #e8ecf1">
+
+**Option 2** — Stock return measured against the **IT sector index** (value-weighted). Strips sector-wide moves, isolating **firm-specific** drift.
+
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-1">
+<div>
+
+**Option 1 — CAR vs S&P 500**
+
+| Model | Algo | Rank IC | Δ vs A |
+|-------|------|--------:|-------:|
+| **A** (16 controls) | RidgeCV | +0.0725 | — |
+| B (6 LM features) | Ensemble | +0.0704 | −0.002 |
+| B* (all 9 LM forced) | RidgeCV | +0.0042 | <span class="negative">−0.068</span> |
+| C (2 FinBERT selected) | RidgeCV | +0.0719 | −0.001 |
+
+</div>
+<div>
+
+**Option 2 — CAR vs IT Sector Index**
+
+| Model | Algo | Rank IC | Δ vs A |
+|-------|------|--------:|-------:|
+| **A** (16 controls) | RidgeCV | +0.0778 | — |
+| B (LM selected) | Ensemble | +0.0712 | −0.007 |
+| B* (all 9 LM forced) | RidgeCV | +0.0305 | <span class="negative">−0.047</span> |
+| **C** (2 FinBERT sel.) | RidgeCV | **+0.0846** | <span class="positive">+0.007</span> |
+
+</div>
+</div>
+
+<div class="mt-1 p-1 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+
+**Pattern:** LM word counts flat or harmful. FinBERT shows +9% only under Option 2, where the sector benchmark strips out sector-wide noise. Can we do better with interaction features?
+
+</div>
+
+<!--
+Six LM strategies tested (forward selection, interactions, residualized tone, PCA, all forced, single-feature ensemble). None beat Model A.
+FinBERT forward selection picks fb_neg_pct_answers and fb_n_sent_prepared for Option 2.
+Linear models (Ridge/ElasticNet) dominate on this sample size — trees overfit ~3,500 observations.
+-->
+
+---
+
+# The breakthrough: interaction features (NLP × financial state)
+
+<div class="text-xs mt-1">
+
+**Key insight:** language features that add nothing on their own become powerful when **multiplied by financial variables** like earnings surprise or announcement return. These interactions capture *contradictions* — e.g. a CEO speaking optimistically after a bad earnings report.
+
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-2 text-xs">
+<div class="p-2 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
+
+**B v2 — LM × Control** | LASSO pre-screen + fwd sel
+
+| Setting | Rank IC | Δ vs A | Features |
+|---------|--------:|-------:|----------|
+| **EW Opt 1** | **+0.096** | +32% | `tone_ans×car_-1_1`, `tone_prep×sue` |
+| RW Opt 2 | +0.096 | +24% | `tone_gap×surp_pct`, `hedg_ans×sue` |
+
+</div>
+<div class="p-2 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
+
+**C v2 — FinBERT × Control** | Same method, FB × 4 controls
+
+| Setting | Rank IC | Δ vs A | Features |
+|---------|--------:|-------:|----------|
+| EW Opt 1 | +0.081 | +12% | `fb_std_prep×vol`, `fb_gap×sue` |
+| **EW Opt 2** | **+0.092** | +18% | Meta-ensemble of 3 strategies |
+
+</div>
+</div>
+
+<div class="mt-2 text-xs">
+
+**Why:** `tone × car_-1_1` = positive tone after negative announcement → underweighted contradiction. `hedging × sue` = heavy hedging on earnings beat → unsustainable. XGBoost captures nonlinear thresholds linear models miss.
+
+</div>
+
+<!--
+The interaction candidates cross every linguistic feature with sue, surprise_pct, car_-1_1, and vol_pre.
+LASSO pre-screening removes noise, then forward selection picks the best 2-3.
+EW = expanding window CV, RW = rolling 5-year window CV. Both are tested; different settings win.
+-->
+
+---
+
+# Model D Option 1: prediction ensemble reaches +0.0997 (+37% vs baseline)
+
+<div class="text-xs mt-1">
+
+**Option 1** measures stock drift against the **S&P 500 index**. Model D averages the predictions of two independently trained interaction models — each captures different signals, and the ensemble is better than either alone.
+
+</div>
+
+<div class="p-2 rounded mt-1" style="background: #e8ecf1; border: 2px solid #1a2744">
+<div class="grid grid-cols-2 gap-3 text-xs">
+<div>
+
+**B v2** (LM × Controls) — XGBoost | `tone_answers × car_-1_1` + `tone_prepared × sue` | Alone: +0.0876
+
+</div>
+<div>
+
+**C v2** (FinBERT × Controls) — ElasticNet | `fb_sent_std_prepared × vol_pre` + `fb_sent_gap × sue` | Alone: +0.0928
+
+</div>
+</div>
+</div>
+
+<div class="text-center text-xs mt-1">Equal-weight average of B v2 + C v2 predictions</div>
+
+<div class="grid grid-cols-3 gap-3 mt-2">
+<div class="p-2 rounded text-center" style="background: #f5f5f5">
+<div class="text-xl font-bold" style="color: #1a2744">+0.0725</div>
+<div class="text-xs">Model A</div>
+</div>
+<div class="p-2 rounded text-center" style="background: #f5f5f5">
+<div class="text-xl font-bold" style="color: #1a2744">+0.0997</div>
+<div class="text-xs">D Ensemble</div>
+</div>
+<div class="p-2 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
+<div class="text-xl font-bold" style="color: #1a2744">+37.5%</div>
+<div class="text-xs">Improvement</div>
+</div>
+</div>
+
+<!--
+Neither B v2 nor C v2 alone reaches +0.0997 — the ensemble is strictly better.
+LM interactions capture tone-surprise contradictions.
+FinBERT interactions capture sentiment volatility-risk relationships.
+The two feature families are complementary — they measure overlapping constructs through different lenses.
+-->
+
+---
+
+# Model D Option 2: combined forward selection reaches +0.1031 (+33% vs baseline)
+
+<div class="text-xs mt-1">
+
+**Option 2** measures stock drift against the **IT sector index**, isolating firm-specific signal. Instead of averaging two models, this approach pools all LM and FinBERT interaction candidates and greedily selects the best 7 (XGBoost, 16 controls + 7 interactions):
+
+</div>
+
+<div class="mt-2">
+
+| # | Feature | Type | Captures |
+|:-:|---------|:----:|----------|
+| 1 | `tone_answers × vol_pre` | LM | Tone in volatile stocks |
+| 2 | `fb_sent_gap × car_-1_1` | FB | Sentiment shift × announcement return |
+| 3 | `fb_neg_pct_answers × sue` | FB | Negativity × earnings surprise |
+| 4 | `fb_sent_std_answers × sue` | FB | Sentiment volatility × surprise |
+| 5–7 | `fb_{pos,neg,std}_ans × surprise_pct` | FB | Sentiment features × surprise magnitude |
+
+</div>
+
+<div class="mt-2 p-2 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+
+**1 LM + 6 FinBERT interactions.** FinBERT dominates, but LM selected **first** — captures signal FB misses. Rank IC: **+0.1031** vs A's +0.0778 (**+33%**).
+
+</div>
+
+<!--
+This is the single-model champion for Option 2.
+The forward selection path reveals that linguistic signal is primarily about how NLP features
+interact with earnings surprise (sue, surprise_pct) and market reaction (car_-1_1, vol_pre).
+XGBoost captures the nonlinear thresholds that Ridge/ElasticNet miss on interaction features.
+-->
+
+---
+
+# IT scoreboard: interactions and ensembles dominate
+
+<div class="text-xs mt-2">
+
+**Option 2 — CAR vs IT Sector Index** (all models, test 204 calls)
+
+</div>
+
+<div class="text-xs">
+
+| Rank | Model | Algo | Rank IC | Δ vs A |
+|:----:|-------|------|--------:|-------:|
+| 🥇 | **D Combined EW** (1 LM + 6 FB interactions) | XGBoost | **+0.1031** | **+33%** |
+| 🥈 | **D Pred. Ensemble** (B v2 RW + C v2 RW) | Ensemble | +0.0986 | +27% |
+| 3 | B v2 LM×Ctrl (RW) | XGBoost | +0.0962 | +24% |
+| 4 | C v2 Meta-Ensemble (EW) | Ensemble | +0.0915 | +18% |
+| 5 | C v2 Meta-Ensemble (RW) | Ensemble | +0.0848 | +9% |
+| 6 | C FinBERT fwd sel | RidgeCV | +0.0846 | +9% |
+| 7 | C v2 FB×Ctrl (RW) | RidgeCV | +0.0805 | +3% |
+| — | **A (baseline)** | RidgeCV | **+0.0778** | — |
+
+</div>
+
+<div class="mt-1 text-xs" style="color: #666">
+
+EW = expanding-window CV, RW = rolling 5-year. Below baseline: B ensemble +0.0712 (−8%), B* forced +0.0305 (−61%).
+
+</div>
+
+<!--
+Clear pattern: interactions beat raw features, ensembles beat individual models, Model D beats all.
+B v2 alone can beat C v2 alone — LM interactions are surprisingly strong when properly conditioned.
+The worst models are those forcing all features in without selection (B*).
+-->
+
+---
+
+# IT model hierarchy: from null result to +37% improvement
 
 ```mermaid
 flowchart LR
-    S0["<b>Baseline</b>\n16 controls\nCV Rank IC\n+0.0004"] -->|"+fb_neg_pct_answers"| S1["<b>Step 1</b>\n17 features\nCV Rank IC\n+0.0037"]
-    S1 -->|"+fb_n_sent_prepared"| S2["<b>Step 2</b>\n18 features\nCV Rank IC\n<b>+0.0089</b>"]
-    S2 -.->|"no further\nimprovement"| STOP(("STOP"))
+    A["A: +0.078"] --> B["B: +0.071"]
+    A --> Bv2["B v2: +0.096"]
+    A --> C["C: +0.085"]
+    A --> Cv2["C v2: +0.092"]
+    Bv2 --> D["D: +0.103"]
+    Cv2 --> D
 
-    style S2 fill:#d4edda,stroke:#28a745,stroke-width:2px
-    style STOP fill:#28a745,color:#fff,stroke:#28a745
+    style D fill:#c8d3e3,stroke:#1a2744,stroke-width:3px
+    style Bv2 fill:#dce2ed,stroke:#1a2744,stroke-width:2px
+    style Cv2 fill:#dce2ed,stroke:#1a2744,stroke-width:2px
+    style C fill:#e8ecf1,stroke:#1a2744,stroke-width:1px
+    style B fill:#f5f5f5,stroke:#999
 ```
 
-<div class="mt-6">
-
-- **Step 1:** `fb_neg_pct_answers` — high negativity in live Q&A answers predicts weaker drift
-- **Step 2:** `fb_n_sent_prepared` — unusually long/short prepared remarks signal more/less to disclose
-- **Step 3:** No remaining candidate improves CV Rank IC → selection stops at 2 features
-- 11 FinBERT candidates tested at each step; only the best is added
-
+<div class="grid grid-cols-6 gap-1 mt-1 text-xs text-center">
+<div>**A** Controls only</div>
+<div>**B** + LM dictionary</div>
+<div>**B v2** LM × Control</div>
+<div>**C** + FinBERT</div>
+<div>**C v2** FB × Control</div>
+<div>**D** Combined ↑33%</div>
 </div>
 
-<div class="mt-4 text-sm">
+<div class="mt-2 text-xs">
 
-**Interpretation:** Executives who give many negative answers under live questioning — and whose prepared scripts are unusually long — may be struggling with difficult results that the market underweights.
+**The signal is in the interaction, not the word count.** `tone_gap` alone adds nothing — but `tone_ans × vol_pre` and `fb_sent_gap × car_-1_1` are strong predictors. Linguistic content matters only in context of the earnings event.
 
 </div>
 
 <!--
-The low CV Rank IC values (+0.0004 to +0.0089) may seem small, but they represent the average
-across 3 CV folds on a small sample. The test Rank IC (+0.0846) is much higher because the
-final model trains on all data through 2023.
+Raw features (B, C) show modest or zero improvement.
+Interaction features (B v2, C v2) are the breakthrough.
+Combining both families (D) is strictly better than either alone.
+XGBoost captures the nonlinear thresholds; linear models work for raw features but miss interaction effects.
 -->
 
 ---
 
-# Option 1 (S&P 500 bench): FinBERT selected different features but did not beat baseline
+<div style="border-top: 4px solid #1a5c5c; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# Consumer Discretionary: null result under corrected methodology
+
+<div class="text-xs mt-1">
+
+4,246 calls, 123 firms (PIT GICS 25). Train 3,728, test 166 (52 firms). **Corrected protocol:** all choices by train-only CV — no holdout selection.
+
+</div>
+
+<div class="mt-3">
+
+| Model | Opt 1 Rank IC [95% CI] | Opt 2 Rank IC [95% CI] |
+|-------|:----------------------:|:----------------------:|
+| **A** (16 controls) | −0.088 [−0.26, +0.09] | −0.002 [−0.16, +0.16] |
+| B (best on CV) | −0.020 [−0.17, +0.13] | +0.057 [−0.10, +0.22] |
+| B* (all 9 LM) | −0.074 [−0.25, +0.10] | +0.090 [−0.06, +0.25] |
+| C (best on CV) | −0.051 [−0.21, +0.11] | −0.040 [−0.19, +0.11] |
+| C* (all 13 FB) | −0.022 [−0.18, +0.14] | −0.008 [−0.16, +0.14] |
+
+</div>
+
+<div class="mt-2 p-2 rounded text-xs" style="background: #e0efef; border-left: 3px solid #1a5c5c">
+
+**No model beats A with confidence.** All CIs include zero. Earlier FinBERT "gains" were artifacts of holdout-based strategy selection.
+
+</div>
+
+<div class="mt-1 text-xs" style="color: #666">
+
+Firm-clustered bootstrap CIs (5,000 draws). CD index: Amazon 41%, Tesla 13% in 2024.
+
+</div>
+
+<!--
+The earlier CD analysis showed FinBERT gains — but those came from picking the best strategy on the holdout.
+The corrected protocol freezes all choices using train-only CV. Under this discipline, nothing works.
+A placebo with random FinBERT labels gave Δ +0.029 on Option 2 under the old protocol.
+The 166-call test needs Rank IC ≈ ±0.15 to distinguish from zero.
+-->
+
+---
+
+<div style="border-top: 4px solid #5c1a44; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# Healthcare: FinBERT dominates, especially in recent years
+
+<div class="text-xs mt-1">
+
+3,551 calls, 2010–2026. Annual cohorts, expanding training, HC-adjusted CAR[+2,+20]. Ridge/ElasticNet.
+
+</div>
+
+<div class="mt-2">
+
+| Year | Calls | A | B | B* | C | C* |
+|------|------:|----:|----:|-----:|----:|-----:|
+| **2024** | 204 | 0.020 | 0.054 | 0.040 | 0.070 | **0.101** |
+| **2025** | 211 | 0.092 | 0.097 | 0.098 | 0.156 | <span class="positive">**0.227**</span> |
+| **2026** | 104 | 0.273 | 0.271 | 0.268 | **0.306** | 0.262 |
+
+</div>
+
+<div class="grid grid-cols-3 gap-2 mt-2">
+<div class="p-2 rounded text-center text-xs" style="background: #f0e4ec; border: 1px solid #5c1a44">
+<div class="font-bold">C > B in 20/24 settings</div>
+FinBERT beats LM consistently
+</div>
+<div class="p-2 rounded text-center text-xs" style="background: #f0e4ec; border: 1px solid #5c1a44">
+<div class="font-bold">C* = 0.227 (2025)</div>
++145% vs A — all 13 FinBERT forced
+</div>
+<div class="p-2 rounded text-center text-xs" style="background: #f0e4ec; border: 1px solid #5c1a44">
+<div class="font-bold">Most CIs include zero</div>
+Exploratory — small annual cohorts
+</div>
+</div>
+
+<div class="mt-1 text-xs" style="color: #666">
+
+2025 C* vs A: +0.134, 95% CI [+0.035, +0.231]. Interaction features not yet tested on HC.
+
+</div>
+
+<!--
+Healthcare is the strongest FinBERT result — C* at 0.227 in 2025 is remarkable.
+Unlike IT, forcing all 13 features in (C*) outperforms forward selection (C) in some years.
+This may reflect the richer language in healthcare: clinical trial outcomes, FDA decisions, pipeline updates.
+But the evidence is exploratory — confidence intervals are wide with annual cohorts of ~200 calls.
+-->
+
+---
+
+# Cross-sector pattern: linguistic signal is sector-specific
+
+<div class="mt-2">
+
+| | IT (GICS 45) | Consumer Discr. (GICS 25) | Healthcare (GICS 35) |
+|---|:---:|:---:|:---:|
+| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | ~3,200 / ~200 per year |
+| **Opt 1 Baseline A** | +0.0725 | −0.088 | 0.020 (2024) |
+| **Opt 2 Baseline A** | +0.0778 | −0.002 | — |
+| **LM helps?** | No (raw) / Yes (interactions) | No | No |
+| **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | Yes — C* +145% vs A (2025) |
+| **Interactions tested?** | Yes — **+37% (Model D)** | Not yet | Not yet |
+| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.051 (C) | 0.070 (C, 2024) |
+| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | — |
+
+</div>
+
+<div class="mt-1 p-1 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+
+**Pattern:** (1) Within sectors, **FinBERT > LM** consistently. (2) **Interactions** (NLP × financial state) produce the largest gains — only tested on IT so far. (3) **Option 2** (sector benchmark) isolates stronger signal than Option 1 (S&P benchmark). (4) **Methodology matters** — CD gains vanished under corrected protocol.
+
+</div>
+
+<!--
+Option 1 = stock return vs S&P 500 (broad market benchmark).
+Option 2 = stock return vs sector index (firm-specific signal).
+IT is the proof of concept; replication of interaction features across sectors is the next priority.
+-->
+
+---
+
+# Key findings
 
 <div class="mt-4">
 
-| Model | Algorithm | Rank IC | Δ vs A | OOS R² | Hit Rate |
-|-------|-----------|---------|--------|--------|----------|
-| **Model A** (16 controls) | RidgeCV | **+0.0725** | — | +0.0146 | 53.9% |
-| Model C (fwd sel, 2 feats) | RidgeCV | +0.0719 | −0.0005 | +0.0138 | 51.0% |
-| Model C* (all 13 forced) | RidgeCV | +0.0565 | −0.0160 | +0.0148 | 51.0% |
+<div class="grid grid-cols-2 gap-3">
+<div class="p-2 rounded" style="background: #f5f5f5; border-left: 3px solid #1a2744">
+
+### 1. Language fails broad, works narrow
+
+Pooling 11 sectors drowns signal. Within sectors — shared vocabulary and dynamics — signal emerges.
 
 </div>
+<div class="p-2 rounded" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-<div class="mt-4 text-sm">
+### 2. Interactions are the key mechanism
 
-**Option 1 selected features:** `fb_sent_prepared` and `fb_sent_answers` (mean sentiment levels)
-vs Option 2's `fb_neg_pct_answers` and `fb_n_sent_prepared` (negativity + structure).
+Raw NLP adds little. But `tone × surprise` and `sentiment_gap × car` capture contradictions the market underweights.
 
-**Why the difference?** The S&P 500 benchmark includes sector-level moves. When IT rises with the broad market, firm-specific language signal gets diluted. The sector benchmark strips this out, letting firm-level sentiment differences emerge.
+</div>
+<div class="p-2 rounded" style="background: #f5f5f5; border-left: 3px solid #1a5c5c">
 
+### 3. FinBERT > LM dictionary
+
+Context-aware classification outperforms bag-of-words. FinBERT captures hedging, negation, nuance.
+
+</div>
+<div class="p-2 rounded" style="background: #f5f5f5; border-left: 3px solid #5c1a44">
+
+### 4. Parsimony beats kitchen-sink
+
+Forcing all features hurts (B* worst in IT & S&P 500). Forward selection picks 2–7 and wins.
+
+</div>
+</div>
 </div>
 
 <!--
-Hit Rate baseline for Option 1 is 55.6% (the majority of IT CARs vs S&P 500 are positive
-in this period — IT outperformed the broad market).
-Model C's Hit Rate of 51.0% is below baseline, confirming that the S&P 500 benchmark
-obscures the language signal.
+These four findings are robust across analyses. The interaction finding is the most novel —
+it explains why prior academic work on tone and sentiment has mixed results.
+The linguistic content is not informative on its own; it's informative in the context of
+what the market already knows (earnings surprise, announcement return, volatility).
 -->
 
 ---
 
-# Model hierarchy: FinBERT reads context that word-counting misses
-
-```mermaid
-flowchart TD
-    A["<b>Model A</b>\n16 financial controls\nRidgeCV\n<b>Rank IC = +0.078</b>"]
-    B["<b>Model B</b>\nA + LM dictionary\n(tone, hedging)\nEnsemble\n<b>Rank IC = +0.071</b>\nworse than A"]
-    Bstar["<b>Model B*</b>\nA + all 9 LM forced\nRidgeCV\n<b>Rank IC = +0.031</b>\nmuch worse"]
-    C["<b>Model C (Best)</b>\nA + 2 FinBERT features\n(negativity + call length)\nRidgeCV\n<b>Rank IC = +0.085</b>\n+9% vs A"]
-
-    A -->|"+9 LM features\n(bag-of-words)"| B
-    A -->|"force all 9 LM"| Bstar
-    A -->|"+2 FinBERT features\n(contextual)"| C
-
-    style C fill:#d4edda,stroke:#28a745,stroke-width:2px
-    style B fill:#fff3cd,stroke:#ffc107
-    style Bstar fill:#f8d7da,stroke:#dc3545
-```
-
-<div class="mt-4 text-sm">
-
-All results shown for **Option 2** (CAR vs IT sector index). Rank ICs rounded to 3 decimal places from JSON source files.
-
-</div>
-
-<!--
-The progression is clear:
-- Bag-of-words hurts (Model B: -0.007, Model B*: -0.047)
-- FinBERT helps modestly (Model C: +0.007)
-- Forcing all features always hurts — parsimony matters
-- Linear models (Ridge) beat trees on this sample size
--->
-
----
-
-# Limitations: the improvement is real but modest, and the test set is small
+# Limitations
 
 <div class="mt-4">
 
-1. **Small test set (204 calls)** — results should be interpreted with caution; wider confidence intervals than the full S&P 500 test (5,459 calls)
+| Limitation | Mitigation |
+|-----------|------------|
+| **Small test sets** (IT: 204, CD: 166, HC: ~200/yr) | Report CIs; interpret cautiously |
+| **No live backtest** — Rank IC ≠ tradable profit | Measure statistical predictability only |
+| **Overlapping return windows** in same quarter | Standard in PEAD literature |
+| **Single methodology** — no causal claims | Transparent protocol; all choices train-only |
+| **Partial 2026** in HC and IT test periods | Report call counts; note data vintage |
+| **CD index concentration** (AMZN 41%, TSLA 13%) | Firm-clustered bootstrap CIs |
 
-2. **Modest effect size** — +0.0068 Rank IC improvement is consistent but small; could narrow or vanish with more data
+</div>
 
-3. **PIT correction reduced the effect** — the original (non-PIT) analysis showed +0.026 improvement; correcting to point-in-time sector membership strengthened Model A and halved the FinBERT lift
+<div class="mt-2 text-xs" style="color: #666">
 
-4. **Option 1 shows no improvement** — the effect is specific to the sector benchmark; it may reflect sector-relative rather than absolute alpha
-
-5. **Managers may adapt language** — if firms learn that FinBERT-measured negativity predicts drift, they may adjust how they communicate, eroding the signal over time
-
-6. **No live trading backtest** — we measure statistical predictability, not tradable profit after costs
-
-7. **Data licensing** — WRDS data requires institutional access; real-time transcript availability is unverified
+WRDS data requires institutional access. Real-time transcript availability is unverified. All models assume simultaneous access to the full transcript — partial or delayed availability would reduce the signal.
 
 </div>
 
 <!--
-The small test set is the most important caveat. 204 calls across ~50 firms means
-each firm contributes ~4 calls to the test period. A few outlier firms could drive the result.
-The PIT correction is a strength of the analysis — it shows the effect is smaller but still present
-when we do things correctly.
+The small test set is the most important caveat. 204 IT calls means ~50 firms × ~4 calls each.
+The CD correction is itself a finding: holdout-based strategy selection inflates results.
+No transaction costs are modeled — this is research, not a backtest.
 -->
 
 ---
 
-# Recommendation: FinBERT sentiment is the most promising route to sector-specific linguistic alpha
+# Next steps
 
-<div class="mt-4">
+<div class="grid grid-cols-2 gap-4 mt-3">
+<div>
 
-**What we established:**
-- Controls-only models (Model A) work: +0.0725 / +0.0778 Rank IC on IT
-- LM dictionary features (bag-of-words) add nothing — this is robust across both S&P 500 and IT
-- FinBERT contextual sentiment shows modest improvement within IT when benchmarked against the sector
+**Immediate priorities**
 
-**Recommended next steps:**
+<div class="p-2 rounded mt-1" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-1. **Test other sectors** — Healthcare and Communication Services are queued; if FinBERT helps in IT, does the pattern generalize to sectors with similar intangible-driven value?
+**1. Interactions on CD & HC** — Run B v2 / C v2 / D. Do interactions generalize beyond IT?
 
-2. **Rolling window CV** — test whether a 5-year rolling window (vs expanding) improves feature selection by dropping stale data [currently running]
+</div>
 
-3. **Advanced feature engineering** — interaction features (e.g., `tone × SUE`), residualized sentiment (quarter z-scored), meta-ensembles [results pending on main branch]
+<div class="p-2 rounded mt-1" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-4. **Cost-aware backtest** — if the signal persists, estimate capacity, turnover, and net returns
+**2. Additional sectors** — Comm Services, Financials, Industrials. Pipeline reusable, days not weeks.
+
+</div>
+
+<div class="p-2 rounded mt-1" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+
+**3. Cost-aware backtest** — Portfolio capacity, turnover, net returns if signal persists.
+
+</div>
+
+</div>
+<div>
+
+**Research extensions**
+
+- **New features**: readability, question aggressiveness, evasion detection
+- **Rolling window tuning**: optimal length by sector
+- **Temporal decay**: does signal weaken as NLP adoption grows?
+- **Cross-sector transfer**: IT interactions → Healthcare?
+
+</div>
+</div>
+
+<div class="mt-2 text-xs text-center" style="color: #666">
+
+The reusable pipeline is the key deliverable — any new feature, sector, or horizon can be tested in days.
 
 </div>
 
 <!--
-The sponsor's key deliverable is the reusable pipeline — any new feature, sector, or horizon
-can be tested in days rather than weeks.
-The FinBERT signal is sector-specific and modest, but it's the best lead we have.
-Next steps focus on replication across sectors and more sophisticated feature engineering.
+The interaction model is the most promising lead. The pipeline makes testing cheap.
+The sponsor's key deliverable is the reusable infrastructure, not just the IT result.
+Cross-sector transfer is an interesting question — if tone×sue works in IT, does it work in healthcare?
 -->
 
 ---
@@ -691,50 +876,80 @@ layout: section
 
 ---
 
-# Appendix A: Key metric definitions
+# Appendix A: metric definitions and 16 control features
 
-| Metric | Definition | Range | Good value |
-|--------|-----------|-------|------------|
-| **IC** | Pearson correlation: predicted vs actual CAR | [−1, +1] | > +0.05 |
-| **Rank IC** | Spearman rank correlation (primary metric) | [−1, +1] | > +0.03 |
-| **OOS R²** | Variance explained; Campbell-Thompson baseline (ŷ=0) | (−∞, 1] | > 0 |
-| **MAE** | Mean absolute error of Platt-calibrated predictions | ≥ 0 | lower = better |
-| **Hit Rate** | Share of predictions with correct sign | [0, 1] | > baseline |
-| **Q5-Q1 Spread** | Mean CAR of top quintile minus bottom quintile | any | > 0 |
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div>
 
-<div class="mt-4 text-sm">
+**Evaluation metrics**
 
-**Rank IC is the primary optimization metric** because it measures the model's ability to rank stocks correctly — the key property for a long-short strategy.
+| Metric | Definition | Good |
+|--------|-----------|:----:|
+| **Rank IC** | Spearman ρ(pred, actual) — **primary** | > +0.03 |
+| **OOS R²** | Campbell-Thompson (ŷ=0) | > 0 |
+| **MAE** | Mean abs error (Platt-cal.) | lower |
+| **Hit Rate** | Direction accuracy vs baseline | > base |
+| **Q5−Q1** | Top − bottom quintile CAR | > 0 |
 
-**OOS R²** uses the Campbell-Thompson (2008) baseline of predicting zero return. Platt calibration is applied to predictions before computing R² and MAE, so predicted magnitudes are properly scaled.
+</div>
+<div>
 
+**16 control features (Model A)**
+
+| Category | Features |
+|----------|----------|
+| Earnings | `sue`, `surprise_pct` |
+| Firm chars | `size`, `bm`, `mom`, `vol_pre` |
+| Announcement | `car_-1_1` |
+| Analysts | `dispersion`, `n_analysts` |
+| Call structure | `words_prep/ans/q`, `avg_ans_words`, `n_q`, `n_ans` |
+| Data quality | `prior_calls_with_target` |
+
+</div>
 </div>
 
 ---
 
-# Appendix B: Full IT results table (both options, all models)
+# Appendix B: full IT results (both options, all models A through D)
 
-<div class="text-xs">
+<div class="text-xs" style="color: #666">Option 1 = stock return vs S&P 500 (broad market benchmark). Option 2 = stock return vs IT sector index (firm-specific signal).</div>
 
-**Option 1 — CAR vs S&P 500:**
+<div class="grid grid-cols-2 gap-3 mt-1 text-xs">
+<div>
 
-| Model | Algo | Rank IC | Δ vs A | OOS R² | MAE | Hit Rate |
-|-------|------|---------|--------|--------|-----|----------|
-| Model A (16 ctrl) | RidgeCV | +0.0725 | — | +0.0146 | 0.0541 | 53.9% |
-| Model B (6 LM) | Ensemble | +0.0704 | −0.0021 | −0.756 | 0.0857 | 52.0% |
-| Model B* (9 LM forced) | RidgeCV | +0.0042 | −0.0683 | +0.0071 | 0.0544 | 48.0% |
-| Model C (2 FinBERT) | RidgeCV | +0.0719 | −0.0005 | +0.0138 | 0.0540 | 51.0% |
-| Model C* (13 FinBERT forced) | RidgeCV | +0.0565 | −0.0160 | +0.0148 | 0.0542 | 51.0% |
+**Option 1 — CAR vs S&P 500**
 
-**Option 2 — CAR vs IT Sector Index:**
+| Model | Rank IC | Δ vs A |
+|-------|--------:|-------:|
+| A (16 ctrl) | +0.0725 | — |
+| B (LM ens) | +0.0704 | −0.002 |
+| B* (9 LM) | +0.0042 | −0.068 |
+| **B v2 LM×Ctrl** | **+0.0959** | **+0.023** |
+| C (2 FB) | +0.0719 | −0.001 |
+| C v2 FB×Ctrl | +0.0808 | +0.008 |
+| **D Pred. Ens** | **+0.0997** | **+0.027** |
 
-| Model | Algo | Rank IC | Δ vs A | OOS R² | MAE | Hit Rate |
-|-------|------|---------|--------|--------|-----|----------|
-| Model A (16 ctrl) | RidgeCV | +0.0778 | — | +0.0311 | 0.0578 | 52.0% |
-| Model B (LM) | Ensemble | +0.0712 | −0.0066 | −0.713 | 0.0847 | 50.0% |
-| Model B* (9 LM forced) | RidgeCV | +0.0305 | −0.0473 | +0.0241 | 0.0580 | 51.0% |
-| **Model C (2 FinBERT)** | **RidgeCV** | **+0.0846** | **+0.0068** | **+0.0324** | **0.0578** | **54.9%** |
-| Model C* (13 forced) | Ridge | +0.0646 | −0.0131 | +0.0348 | 0.0577 | 52.9% |
+</div>
+<div>
+
+**Option 2 — CAR vs IT Sector Index**
+
+| Model | Rank IC | Δ vs A |
+|-------|--------:|-------:|
+| A (16 ctrl) | +0.0778 | — |
+| B (LM ens) | +0.0712 | −0.007 |
+| B* (9 LM) | +0.0305 | −0.047 |
+| B v2 LM×Ctrl | +0.0962 | +0.018 |
+| C (2 FB) | +0.0846 | +0.007 |
+| C v2 Meta-Ens | +0.0915 | +0.014 |
+| **D Combined / Ens** | **+0.1031** / +0.0986 | **+0.025** / +0.021 |
+
+</div>
+</div>
+
+<div class="mt-1 text-xs" style="color: #666">
+
+EW = expanding window, RW = rolling 5-yr. D Ens = avg B v2 + C v2 predictions. D Combined = joint fwd sel.
 
 </div>
 
@@ -742,60 +957,23 @@ layout: section
 
 # Appendix C: IT design choices vs full S&P 500
 
-| Design choice | Full S&P 500 (29,698 calls) | IT Sector (4,156 calls) |
-|--------------|---------------------------|------------------------|
-| Feature selection (Model A) | 3-method ensemble → 12 of 18 controls | All 16 controls, no selection |
-| Best algorithm | GradientBoosting | Ridge / ElasticNet |
-| Model B strategies | Rank filter + forward selection | 6 strategies (fwd sel, interactions, residualized, PCA, ensemble) |
-| Sector dummies | Yes (11 sectors) | No (single sector) |
-| Target training | Standard values | Ranked (`rankdata(y_train)`) |
-| Announcement window | CAR[0,+1] | CAR[−1,+1] with 4 PM ET cutoff |
-| Sector membership | Current GICS | Point-in-time GICS (`comp.co_hgic`) |
-| Sample / Test | 21k train / 5.5k test | 3,487 train / 204 test |
-| S&P 500 linguistic alpha | None (Model A wins) | FinBERT +9% (sector bench only) |
+<div class="mt-2">
 
----
-
-# Appendix D: 16 control features (Model A)
-
-| Feature | What it measures | Category |
-|---------|-----------------|----------|
-| `sue` | Standardized Unexpected Earnings: (actual − consensus) / σ | Earnings surprise |
-| `surprise_pct` | (actual − consensus) / consensus | Earnings surprise |
-| `vol_pre` | 20-day pre-call realized volatility | Risk |
-| `car_−1_1` | Announcement-day return (day −1 to +1) | Market reaction |
-| `mom` | 12-month minus 1-month momentum | Price trend |
-| `bm` | Book-to-market ratio | Value |
-| `size` | Log market capitalization | Size |
-| `dispersion` | Analyst forecast dispersion / |consensus| | Uncertainty |
-| `n_analysts` | Number of covering analysts | Coverage |
-| `words_prepared` | Word count in prepared remarks (log) | Call structure |
-| `words_answers` | Word count in Q&A answers (log) | Call structure |
-| `words_questions` | Word count in analyst questions (log) | Call structure |
-| `avg_answer_words` | Average words per answer (log) | Call structure |
-| `n_questions` | Number of analyst questions | Call structure |
-| `n_answers` | Number of Q&A answers | Call structure |
-| `prior_calls_with_target` | Count of prior calls with realized CAR | Data quality |
-
----
-
-# Appendix E: Full S&P 500 context — language adds nothing when pooling all sectors
-
-<div class="mt-4 text-sm">
-
-| Model | Features | CV Rank IC | Test Rank IC | Test Q5-Q1 |
-|-------|----------|-----------|-------------|-----------|
-| **Model A** (12 ctrl) | 12 controls | **+0.038** | **+0.047** | +0.67% |
-| Model B (rank filter) | 11 ctrl + 2 ling | +0.033 | +0.038 | +0.61% |
-| Model B** (fwd sel) | 12 ctrl + 0 ling | **+0.038** | **+0.047** | +0.67% |
-| Model B* (all forced) | 11 ctrl + 9 ling | +0.024 | +0.043 | +0.78% |
-| Model C (FinBERT fwd sel) | 12 ctrl + 0 FinBERT | **+0.038** | **+0.047** | +0.67% |
-| Model C* (all forced) | 12 ctrl + 13 FinBERT | +0.026 | +0.032 | +0.45% |
+| Choice | S&P 500 (29,698) | IT (3,561) |
+|--------|-----------------|-----------|
+| Feature sel. (A) | Ensemble → 12/18 ctrl | All 16, no selection |
+| Best algo | GradientBoosting | Ridge (raw) / XGBoost (interactions) |
+| Models B/C | Rank filter + fwd sel (0 ling) | 6 strategies + interactions (v2) |
+| Model D | — | Pred ensemble + combined fwd sel |
+| Target training | Standard | Ranked (`rankdata`) |
+| EA window | CAR[0,+1] | CAR[−1,+1], 4pm ET cutoff |
+| GICS | Current | Point-in-time |
+| **Linguistic alpha** | **None** | **+37% (Model D)** |
 
 </div>
 
-<div class="mt-4 text-sm">
+<div class="mt-1 text-xs" style="color: #666">
 
-**29,698 calls, 11 sectors, 2010–2024.** Two independent feature selection methods (rank filter, forward selection) confirm: neither LM dictionary nor FinBERT features improve prediction on the pooled S&P 500. This null finding motivates the sector-specific analysis — cross-sector noise dilutes the language signal.
+IT uses ranked targets + interaction features (NLP × financial state) = source of all gains. Linear models win on raw features; XGBoost wins on interactions.
 
 </div>
