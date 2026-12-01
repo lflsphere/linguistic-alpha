@@ -398,16 +398,22 @@ layout: center
 </div>
 
 <div class="grid grid-cols-2 gap-1 mt-1 text-xs">
-<div class="p-1 rounded" style="background: #e8ecf1">
+<div class="p-1 rounded" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-**Option 1** — Stock return measured against the **S&P 500 index**. Tests whether a stock drifts relative to the broad market after earnings.
-
-</div>
-<div class="p-1 rounded" style="background: #e8ecf1">
-
-**Option 2** — Stock return measured against the **IT sector index** (value-weighted). Strips sector-wide moves, isolating **firm-specific** drift.
+**Option 1** — CAR = stock return minus **S&P 500 index**. Measures drift relative to the broad market. Simple, but includes sector-wide moves unrelated to the firm's own earnings.
 
 </div>
+<div class="p-1 rounded" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+
+**Option 2** — CAR = stock return minus **IT sector index** (value-weighted). Strips out sector-wide momentum, isolating the **firm-specific** drift that language features should predict.
+
+</div>
+</div>
+
+<div class="text-xs mt-0 p-1 rounded" style="background: #f5f5f5; border: 1px dashed #999">
+
+**Why both?** If a tech sell-off drags all IT stocks down, Option 1 mixes that with earnings signal. Option 2 removes it — any remaining drift is specific to *this firm's* call. We expect language features to work better under Option 2.
+
 </div>
 
 <div class="grid grid-cols-2 gap-3 mt-1">
