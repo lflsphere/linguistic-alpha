@@ -79,6 +79,37 @@ Train 3,728, test 166 calls (52 firms). Firm-clustered bootstrap 95% CIs (5,000 
 - LM forward selection on Option 2: `tone_answers_chg`, `hedging_answers_chg`, `tone_gap`.
 - Fold-level CV Rank ICs swing sign (e.g. Opt 2 A-type models: +0.07 / −0.05 / +0.03 for 2021 / 2022 / 2023).
 
+## Best model, feature significance, and comparison with the baseline (`cd_feature_significance.json`)
+
+**Best model.** Two candidates, both on Option 2 (vs. CD index):
+
+- **B\*** (16 controls + all 9 LM features, RidgeCV): highest 2024 Rank IC, +0.090, and the only Δ vs. A whose
+  CI excludes zero (+0.092 [+0.003, +0.182]). It is pre-specified but "best" only after the fact.
+- **B** (validation winner, Ridge α=1): controls + `tone_answers_chg` → `hedging_answers_chg` → `tone_gap`
+  (validation Rank IC +0.017 → +0.024 → +0.026 → +0.027); 2024 Rank IC +0.057.
+
+**Significance.** OLS of the ranked target (rank/n) on the standardised controls plus one text group (the
+B\* or C\* spec), 3,728 training calls, errors clustered by firm (120 firms). No text feature is significant:
+
+| | LM: largest \|t\| | FinBERT: largest \|t\| | Significant controls (\|t\| > 1.96) |
+|---|---|---|---|
+| Opt 1 | `tone_prepared_chg` −1.39 | `fb_pos_pct_answers` +1.40 | `vol_pre` +3.8/+3.9, `prior_calls_with_target` −2.8/−3.1, `words_questions` +2.0 (LM spec) |
+| Opt 2 | `hedging_answers_chg` −1.11 | `fb_pos_pct_answers` +1.41 | `vol_pre` +3.6/+3.8, `mom` −2.3/−2.6, `words_questions` +2.0 |
+
+Data issue: `uncertainty_answers` equals `hedging_answers` in 99% of calls (correlation 1.00), so the LM group
+has 8 distinct features. It comes from the upstream linguistic table.
+
+**Best model vs. baseline, 2024 holdout** (Q5−Q1 = mean CAR[+2,+20] of the top predicted quintile minus the
+bottom; about 33 calls per quintile):
+
+| Q5−Q1 | A | B | B\* | C | C\* |
+|---|---|---|---|---|---|
+| Opt 1 | −1.06% | +0.08% | −1.95% | −1.40% | −1.60% |
+| Opt 2 | +0.75% | +1.74% | +0.66% | +0.65% | +1.25% |
+
+B\* ranks better overall (Rank IC +0.090 vs. −0.002) but does not separate the extremes better than A.
+Charts: `plots/feat_significance.png`, `plots/best_vs_baseline_quintiles.png`.
+
 ## For comparison: IT protocol (holdout-picked) on the same corrected data
 
 `cd_model_b_improved_*`, `cd_model_c_*` (run locally with XGBoost; `cd_run.log`, `cd_modelc_run.log`):
@@ -114,6 +145,7 @@ PYTHONPATH=src python sector_extract_local.py --raw <data/raw/sp500_pit_2008> --
 PYTHONPATH=src python cv_protocol.py --folder cd_results --prefix cd --sector-label CD     # main results
 python it_model_b.py --folder cd_results --prefix cd --sector-label CD                       # IT protocol, comparison
 python it_model_c_finbert.py --folder cd_results --prefix cd --sector-label CD
+PYTHONPATH=src python cd_feature_significance.py                                        # significance + quintiles
 python cd_plots.py . cd_results/plots                                                     # deck charts (plots/)
 ```
 `--sample column --gics current` reproduces the first (current-GICS) CD tables exactly.
