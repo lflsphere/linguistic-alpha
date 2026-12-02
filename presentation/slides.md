@@ -672,50 +672,151 @@ layout: center
 <div class="text-center p-8 rounded-lg" style="border: 3px solid #1a5c5c; background: linear-gradient(135deg, #f5fafa 0%, #e0efef 100%); min-width: 60%">
 <div class="text-2xl font-bold" style="color: #1a5c5c">Consumer Discretionary</div>
 <div class="mt-2 text-sm" style="color: #1a5c5c">GICS Sector 25</div>
-<div class="mt-3 text-xs" style="color: #666">~123 firms · 4,246 calls · Models A–C*</div>
+<div class="mt-3 text-xs" style="color: #666">123 firms · 4,246 calls (PIT GICS) · Models A–C* · train-only CV selection</div>
 </div>
 
 ---
 
 <div style="border-top: 4px solid #1a5c5c; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
 
-# Consumer Discretionary: null result under corrected methodology
+# Cons. Discretionary: null result under corrected methodology
 
 <div class="text-xs mt-1">
 
-4,246 calls, 123 firms (PIT GICS 25). Train 3,728, test 166 (52 firms). **Corrected protocol:** all choices by train-only CV — no holdout selection.
+4,246 calls, 123 firms (sector by GICS **on the call date**). Train 3,728 (2010–Nov 2023), test **166 calls, 52 firms, 2024**. Every choice (strategy, algorithm from one pool of 12, ensemble) made on 2021–23 validation folds with a 35-day purge; 2024 scored once.
 
 </div>
 
-<div class="mt-3">
+<div class="mt-2">
 
-| Model | Opt 1 Rank IC [95% CI] | Opt 2 Rank IC [95% CI] |
-|-------|:----------------------:|:----------------------:|
-| **A** (16 controls) | −0.088 [−0.26, +0.09] | −0.002 [−0.16, +0.16] |
-| B (best on CV) | −0.020 [−0.17, +0.13] | +0.057 [−0.10, +0.22] |
-| B* (all 9 LM) | −0.074 [−0.25, +0.10] | +0.090 [−0.06, +0.25] |
-| C (best on CV) | −0.051 [−0.21, +0.11] | −0.040 [−0.19, +0.11] |
-| C* (all 13 FB) | −0.022 [−0.18, +0.14] | −0.008 [−0.16, +0.14] |
+| Model | Opt 1 Rank IC [95% CI] | Δ vs A [95% CI] | Opt 2 Rank IC [95% CI] | Δ vs A [95% CI] |
+|-------|:----------------------:|:---------------:|:----------------------:|:---------------:|
+| **A** (16 controls) | −0.088 [−0.26, +0.09] | — | −0.002 [−0.16, +0.16] | — |
+| B (LM, fwd sel. on CV) | −0.020 [−0.17, +0.13] | +0.068 [−0.06, +0.19] | +0.057 [−0.10, +0.22] | +0.059 [−0.02, +0.14] |
+| **B*** (all 9 LM) | −0.074 [−0.25, +0.10] | +0.014 [−0.09, +0.11] | **+0.090** [−0.06, +0.25] | <span class="positive">+0.092 [+0.003, +0.18]</span> |
+| C (FinBERT, fwd sel. on CV) | −0.051 [−0.21, +0.11] | +0.037 [−0.08, +0.15] | −0.040 [−0.19, +0.11] | −0.038 [−0.13, +0.06] |
+| C* (all 13 FinBERT) | −0.022 [−0.18, +0.14] | +0.066 [−0.05, +0.19] | −0.008 [−0.16, +0.14] | −0.006 [−0.10, +0.09] |
 
 </div>
 
 <div class="mt-2 p-2 rounded text-xs" style="background: #e0efef; border-left: 3px solid #1a5c5c">
 
-**No model beats A with confidence.** All CIs include zero. Earlier FinBERT "gains" were artifacts of holdout-based strategy selection.
+**No model's Rank IC is distinguishable from zero.** Only B* on Option 2 beats A, and its interval clears zero by 0.003: one of eight comparisons, close to chance. Earlier FinBERT "gains" (+0.065 Opt 2) came from picking the strategy on the 2024 holdout; a placebo with random FinBERT labels still showed +0.029 under that protocol.
 
 </div>
 
 <div class="mt-1 text-xs" style="color: #666">
 
-Firm-clustered bootstrap CIs (5,000 draws). CD index: Amazon 41%, Tesla 13% in 2024.
+Firm-clustered bootstrap (5,000 draws). With 166 calls a Rank IC must exceed ≈ ±0.15 to be significant at 5%.
 
 </div>
 
 <!--
-The earlier CD analysis showed FinBERT gains — but those came from picking the best strategy on the holdout.
-The corrected protocol freezes all choices using train-only CV. Under this discipline, nothing works.
-A placebo with random FinBERT labels gave Δ +0.029 on Option 2 under the old protocol.
-The 166-call test needs Rank IC ≈ ±0.15 to distinguish from zero.
+The corrected protocol freezes all choices using train-only CV. Under this discipline nothing works reliably.
+Validation and holdout disagree: corr(validation, 2024) across candidates is +0.34 (Opt 1) and −0.48 (Opt 2).
+On Opt 2, FinBERT + LM would have scored +0.139 on 2024 but was third of four on validation.
+Point-in-time GICS adds 594 calls (media firms before 2018, discount retail before 2023) and drops 59 (eBay, Yahoo).
+-->
+
+---
+
+<div style="border-top: 4px solid #1a5c5c; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# CD best model: dictionary tone, but no significant text feature
+
+<div class="grid grid-cols-2 gap-3 mt-1">
+<div class="text-xs">
+
+**Best model, Option 2 (CAR vs CD index)**
+
+| | B* (best 2024) | B (chosen on CV) |
+|---|---|---|
+| Inputs | 16 controls + all 9 LM | 16 controls + 3 LM |
+| Algo | RidgeCV | Ridge α=1 |
+| Rank IC | **+0.090** | +0.057 |
+| Δ vs A | +0.092 [+0.003, +0.18] | +0.059 [−0.02, +0.14] |
+
+<div class="p-2 rounded mt-2" style="background: #e0efef; border: 1px solid #1a5c5c">
+
+**B's forward selection path** (validation Rank IC): controls +0.017 → `tone_answers_chg` +0.024 → `hedging_answers_chg` +0.026 → `tone_gap` +0.027. Both models point to changes in answer tone and hedging, measured against the sector.
+
+</div>
+
+</div>
+<div class="text-xs">
+
+<img src="./assets/consumer-discretionary/feat_significance.png" style="width:100%;height:250px;object-fit:contain" />
+
+<div class="p-2 rounded mt-1" style="background: #e0efef; border: 1px solid #1a5c5c">
+
+**All 22 text features: |t| < 1.5.** OLS of ranked CAR on controls + one text group, 3,728 training calls, firm-clustered SEs. Significant: `vol_pre` **+3.8**, `prior_calls` −2.8 (Opt 1), `mom` **−2.3** (Opt 2), `words_questions` +2.0.
+
+</div>
+
+</div>
+</div>
+
+<!--
+B* is pre-specified, so it is not selected on 2024, but it is "best" only after the fact; the validation winner is B.
+Both point the same way: changes in answer tone and hedging, relative to the sector, carry a little information.
+Data issue: uncertainty_answers equals hedging_answers in 99% of calls (corr 1.00), so the LM block has 8 distinct features. Same issue as Comm Services' hedge×vol = uncert×vol.
+Largest text t-stats: tone_prepared_chg −1.39 (Opt 1), fb_pos_pct_answers +1.41 (Opt 2).
+-->
+
+---
+
+<div style="border-top: 4px solid #1a5c5c; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# CD best model vs baseline, and sector-specific findings
+
+<div class="grid grid-cols-2 gap-3 mt-1">
+<div class="text-xs">
+
+<img src="./assets/consumer-discretionary/best_vs_baseline_quintiles.png" style="width:100%;height:170px;object-fit:contain" />
+
+| Opt 2, 2024 | Rank IC | IC | Q5−Q1 | p |
+|-------------|--------:|---:|------:|--:|
+| **A** (Ridge α10) | −0.002 | +0.026 | +0.75% | 0.98 |
+| **B*** (RidgeCV) | +0.090 | +0.098 | +0.66% | 0.25 |
+| B (Ridge α1) | +0.057 | +0.074 | **+1.74%** | 0.46 |
+
+B* ranks better overall but does **not** widen the extreme-quintile spread. ~33 calls per quintile: no spread is reliable.
+
+</div>
+<div class="text-xs">
+
+<div class="p-2 rounded" style="background: #e0efef; border: 1px solid #1a5c5c">
+
+**Language helps only vs peers.** B / B* beat A vs the CD index, not vs the S&P 500, where every model's Rank IC is negative.
+
+</div>
+
+<div class="p-2 rounded mt-2" style="background: #e0efef; border: 1px solid #1a5c5c">
+
+**Two-stock benchmark.** Amazon (41%) and Tesla (13%) are over half the 2024 CD index.
+
+</div>
+
+<div class="p-2 rounded mt-2" style="background: #e0efef; border: 1px solid #1a5c5c">
+
+**Market effects dominate.** Volatile stocks drift up; past winners reverse vs peers. **2022** (rates, inflation) turned validation Rank IC negative for A, B, C vs the CD index.
+
+</div>
+
+<div class="p-2 rounded mt-2" style="background: #e0efef; border: 1px solid #1a5c5c">
+
+**A moving sector.** 594 calls (14%) are from firms since reclassified (media 2018, discount retail 2023): PIT GICS is required. FinBERT's CV picks are mostly call length (sentence counts), not tone.
+
+</div>
+
+</div>
+</div>
+
+<!--
+Q5−Q1: mean CAR[+2,+20] of the top predicted quintile minus the bottom, 2024 holdout.
+Option 1 spreads: A −1.06%, B* −1.95% — neither monotonic.
+Interactions (two variants) were among the B candidates but were not chosen on validation; on 2024 they scored +0.071 (Opt 2).
+Next: re-run IT on this protocol and PIT GICS so sectors compare on equal terms; add 2025 calls as a second holdout.
 -->
 
 ---
@@ -938,10 +1039,10 @@ A controls-only RandomForest reaches Rank IC +0.152 on Option 2 — non-linear f
 | **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | Rolling or expanding / 519 matched OOS | 608 / 67 (2024 only) |
 | **Opt 1 Baseline A** | +0.0725 | −0.088 | <span style="color: #16835d">+0.0304</span> / <span style="color: #b94444">−0.0571</span> | −0.050 |
 | **Opt 2 Baseline A** | +0.0778 | −0.002 | <span style="color: #16835d">+0.1446</span> / <span style="color: #16835d">+0.1109</span> | +0.046 |
-| **LM helps?** | No (raw) / Yes (interactions) | No | B / B* lift under Healthcare Benchmark | Interactions: +0.060 (CI incl. 0) |
+| **LM helps?** | No (raw) / Yes (interactions) | Weak: B* Opt 2 +0.092 [+0.003, +0.18] | B / B* lift under Healthcare Benchmark | Interactions: +0.060 (CI incl. 0) |
 | **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | C* lift <span style="color: #16835d">+0.0403</span> / <span style="color: #16835d">+0.0498</span> (S&P 500); <span style="color: #16835d">+0.0545</span> / <span style="color: #16835d">+0.0876</span> (Healthcare) | +0.03 to +0.10 (CIs incl. 0) |
-| **Interactions tested?** | Yes — **+37% (Model D)** | Not yet | Yes · B v2 / C v2 / D | Yes · B (LM × control) |
-| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.051 (Model C) | C <span style="color: #16835d">+0.0785</span> / B v2 <span style="color: #b94444">−0.0061</span> | +0.053 (FinBERT ens.) |
+| **Interactions tested?** | Yes — **+37% (Model D)** | Yes · B candidates, not chosen on CV | Yes · B v2 / C v2 / D | Yes · B (LM × control) |
+| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.020 (B, CI includes 0) | C <span style="color: #16835d">+0.0785</span> / B v2 <span style="color: #b94444">−0.0061</span> | +0.053 (FinBERT ens.) |
 | **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | C* <span style="color: #16835d">+0.1991</span> / <span style="color: #16835d">+0.1985</span> | +0.106 (B, CI incl. 0) |
 
 </div>
