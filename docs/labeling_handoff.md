@@ -36,7 +36,7 @@ S&P 500, 2011 Q1 – 2023 Q4. The legacy 150-pair sample (`data/qa_label_sample.
 1. From `data/interim/qa_pairs.parquet` joined to `transcript_calls`, keep earnings calls only
    (`keydeveventtypename` = earnings call), with `mostimportantdateutc` from 2011-01-01 to
    2023-12-31.
-2. Keep biotech (team decision 2026-11-17). Keep only S&P 500 members on the call date, using date-valid links: `ciq_wrds_gvkey` (companyid → gvkey), then `crsp_ccmxpf_lnkhist` (gvkey → permno, `linktype` LU/LC, `linkprim` P/C, call date within `linkdt`–`linkenddt`), then `crsp_msp500list_v2` (permno a member on the call date). Agent C uses the
+2. Keep biotech (team decision 2026-11-17). Keep only S&P 500 members on the call date, using date-valid links: `ciq_wrds_gvkey` (companyid → gvkey), then `crsp_ccmxpf_lnkhist` (gvkey → permno, `linktype` LU/LC, call date within `linkdt`–`linkenddt`), then `crsp_msp500list_v2` (permno a member on the call date). The call date stands in for Day 0, the spec's membership date, until `la events` is built; index changes rarely fall in earnings season. Keep one permno per call (`sample.share_class_rule`): the CCM primary link (`linkprim` P), else the largest market cap on the session before the call (e.g. GOOGL vs. GOOG). Agent C uses the
    same rule, so the sample is a subset of its call table. Log how many calls each step drops.
 3. Drop pairs with an empty answer (`n_answer_turns` = 0).
 4. Stratify by year (13) × GICS sector (11). Draw about 3 pairs per cell (≈ 450 in total),

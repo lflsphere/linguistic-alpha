@@ -39,8 +39,13 @@ existing `label_classifiers()` merge works with no side file.
    - `version_final`
    - `prepared_text` and `qa_text` from `call_sections`
    
-   Keep only S&P 500 members on the call date, using date-valid links: `ciq_wrds_gvkey` (companyid → gvkey), then `crsp_ccmxpf_lnkhist` (gvkey → permno, `linktype` LU/LC, `linkprim` P/C, call date within `linkdt`–`linkenddt`), then `crsp_msp500list_v2` (permno a member on the call date): the same rule as labeller A's step 1. Keep biotech (team decision
-   2026-11-17). Log the calls dropped at each step to `outputs/validation/full_source_log.md`.
+   Keep only S&P 500 members on the call date, using date-valid links: `ciq_wrds_gvkey` (companyid → gvkey), then `crsp_ccmxpf_lnkhist` (gvkey → permno, `linktype` LU/LC, call date within `linkdt`–`linkenddt`), then `crsp_msp500list_v2` (permno a member on the call date). The call date stands in for Day 0, the spec's membership date, until `la events` is built; index changes rarely fall in earnings season. Keep one permno per call (`sample.share_class_rule`): the CCM primary link (`linkprim` P), else the largest market cap on the session before the call (e.g. GOOGL vs. GOOG): the same rule as labeller A's step 1. Keep biotech (team decision
+   2026-11-17). One call per release (`events.duplicate_calls: keep_first`): when a firm has
+   several earnings calls for the same fiscal period, keep the first by call time and log the
+   others. Log the calls dropped at each step to `outputs/validation/full_source_log.md`.
+   **Dates:** build the call table from 2008, so the earlier-call history (F4, `NOVEL`) is
+   complete in 2011. Write features only for calls from `sample.start` to `sample.end`
+   (2011-01-01 – 2026-08-31).
 3. **Pairs**: take them from `qa_pairs.parquet`; do not re-parse `qa_text` with `parse_qa`.
    - Use `pair_id = f"{transcriptid}_{pair_id:03d}"`, the same key labeller A used.
    - Compute the pair features (`HEDGE_A`, `NONANS_RULE`, lengths, `REL_JAC`, `REL`) with the
@@ -50,7 +55,8 @@ existing `label_classifiers()` merge works with no side file.
    Tickers change over time; gvkeys don't.
 5. **Look-ahead**:
    - Fit the embedder only on texts from calls up to 2023-12-31.
-   - `label_classifiers` sees only build-period labels; it scores every pair, holdout included.
+   - `label_classifiers` sees only build-period labels; it scores every pair up to
+     2026-08-31, holdout included.
    - Use `--embed st` (sentence-transformers, `C.ST_MODEL`). If it is unavailable, stop:
      the TF-IDF fallback depends on which texts it was fitted on.
 6. **Targets and controls**: `base_table` needs CAR windows and Model A controls, but the
@@ -91,3 +97,5 @@ Do not run `03`–`05` or `--freeze`, and do not touch the holdout beyond scorin
   run time.
 - What is still needed for the full source to feed `03`–`05`: the `la events`, `targets` and
   `controls` stages.
+- Next step for F3: evasiveness is a method 3–4 measure (`models.measures.later`), outside
+  A/B/C. It is tested one measure at a time, added to A and to B, in both reaction legs.
