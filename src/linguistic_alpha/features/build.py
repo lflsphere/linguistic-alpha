@@ -4,8 +4,11 @@ Inputs
   * the call-level text measures written by ``scripts/01_build_features.py --source full``
     (``features.build.text_source``, default ``data/features_text_full.csv``; legacy column names such
     as TONE_P are mapped to the config names by ``SOURCE_MAP``),
-  * optionally FinBERT section tone (``features.build.finbert_source``: a table keyed by
-    ``transcriptid`` with ``finbert_tone_prepared`` and ``finbert_tone_answers``),
+  * optionally FinBERT section tone, one table per checkpoint (``features.build.finbert_sources``:
+    ``la finbert`` output keyed by ``transcriptid`` with ``finbert_tone_prepared`` and
+    ``finbert_tone_answers``); each becomes its own ``features_finbert_<name>`` table (the
+    standardised FinBERT measures and FinBERT interactions under their canonical names), so the
+    model stage can run C and C_alone once per checkpoint,
   * ``processed/events`` (the event set, Day 0, the selected ``transcriptid``),
   * ``processed/controls`` (raw controls and release metrics).
 
@@ -221,18 +224,22 @@ class FeatureTables:
     interactions: pd.DataFrame
     controls: pd.DataFrame            # standardised controls + release metrics + reaction legs
     report: str
+    finbert: dict[str, pd.DataFrame] = None   # checkpoint -> FinBERT measures + interactions
 
 
 def build_features(events: pd.DataFrame, text: pd.DataFrame, controls: pd.DataFrame,
-                   cfg: dict, finbert: pd.DataFrame | None = None) -> FeatureTables:
+                   cfg: dict, finbert: dict[str, pd.DataFrame] | pd.DataFrame | None = None
+                   ) -> FeatureTables:
     fcfg = cfg.get("features", {}).get("build", {})
     winsor = tuple(fcfg.get("winsor", (0.01, 0.99)))
     tone_q = float(fcfg.get("tone_flag_quantile", 1 / 3))
 
     ev = events[["keydevid", "transcriptid", "day0"]].copy()
     ev["quarter"] = pd.PeriodIndex(pd.to_datetime(ev["day0"]), freq="Q").astype(str)
-    feats = add_finbert(align_text(ev, text), finbert)
-    has_fb = finbert is not None
+    if isinstance(finbert, pd.DataFrame):
+        finbert = {"finbert": finbert}
+    finbert = finbert or {}
+    feats = align_text(ev, text)
     feats["has_history"] = feats["d_tone"].notna().astype("int8")
     feats["has_qa"] = feats["qa_relevance"].notna().astype("int8")
 
@@ -260,18 +267,26 @@ def build_features(events: pd.DataFrame, text: pd.DataFrame, controls: pd.DataFr
         families[fam][flag] = raw[flag]
     families["communication_state"]["text_match"] = raw["text_match"]
 
-    inter = raw[["keydevid", "transcriptid", "quarter"]].join(
-        interactions(raw, q, tone_q, finbert=has_fb))
+    inter = raw[["keydevid", "transcriptid", "quarter"]].join(interactions(raw, q, tone_q))
     ctl = std(ctl_cols)
     for c in flag_cols:
         ctl[c] = raw[c]
 
-    report = _report(raw, families, inter, ctl, has_fb, winsor, tone_q)
+    fb_tables = {}
+    for name, fb in finbert.items():            # one FinBERT leg per checkpoint
+        rawf = add_finbert(raw, fb)
+        t = rawf[["keydevid", "transcriptid", "quarter"]].copy()
+        for c in FINBERT:
+            t[c] = standardise(rawf[c], rawf["quarter"], SCHEMES[c], winsor)
+        fi = interactions(rawf, rawf["quarter"], tone_q, finbert=True)
+        fb_tables[name] = t.join(fi[[c for c in fi.columns if "finbert" in c]])
+
+    report = _report(raw, families, inter, ctl, sorted(fb_tables), winsor, tone_q, fb_tables)
     return FeatureTables(raw=raw, families=families, interactions=inter, controls=ctl,
-                         report=report)
+                         report=report, finbert=fb_tables)
 
 
-def _report(raw, families, inter, ctl, has_fb, winsor, tone_q) -> str:
+def _report(raw, families, inter, ctl, has_fb, winsor, tone_q, fb_tables=None) -> str:
     n = len(raw)
     lines = ["# la features log", "",
              f"{n:,} events, {raw['quarter'].nunique()} quarters ({raw['quarter'].min()} to "
@@ -281,20 +296,26 @@ def _report(raw, families, inter, ctl, has_fb, winsor, tone_q) -> str:
              f"- Text version matches the event's transcript: {int(raw['text_match'].sum()):,} "
              f"({raw['text_match'].mean():.2%}); the other "
              f"{int((raw['text_match'] == 0).sum())} events have no text measures.",
-             f"- FinBERT: {'included' if has_fb else 'not available (features.build.finbert_source unset); C, C_alone and the FinBERT interactions cannot run'}.",
+             "- FinBERT legs: " + (", ".join(f"`{n}`" for n in has_fb) + " (one "
+                                    "`features_finbert_<name>` table each; C and C_alone run per leg)"
+                                    if has_fb else "none available (`la finbert` not run); C, "
+                                    "C_alone and the FinBERT interactions cannot run") + ".",
              "- `tone_resid` / `finbert_tone_resid`: model stage (fitted inside each training window).",
              "", "## Columns", "",
              "| table | column | scheme | missing % | mean | sd | min | max |",
              "|---|---|---|---|---|---|---|---|"]
     tables = {**{f"features_{k}": v for k, v in families.items()},
-              "features_interactions": inter, "controls_std": ctl}
+              "features_interactions": inter, "controls_std": ctl,
+              **{f"features_finbert_{k}": v for k, v in (fb_tables or {}).items()}}
     skip = {"keydevid", "transcriptid", "quarter"}
     for name, t in tables.items():
         for c in t.columns:
             if c in skip:
                 continue
             s = t[c].astype(float)
-            lines.append(f"| {name} | {c} | {SCHEMES.get(c, 'interaction' if name.endswith('interactions') else 'flag')} | "
+            kind = SCHEMES.get(c, "interaction" if (name.endswith("interactions") or "finbert_" in name)
+                               else "flag")
+            lines.append(f"| {name} | {c} | {kind} | "
                          f"{s.isna().mean():.1%} | {s.mean():.3f} | {s.std():.3f} | {s.min():.3f} | {s.max():.3f} |")
     yr = raw.assign(year=raw["quarter"].str[:4])
     miss = yr.groupby("year")[["tone_prepared", "qa_relevance", "d_tone", "novelty"]].agg(

@@ -2,8 +2,6 @@
 
 Build period only, 22 rolling windows (2011Q1 to 2023Q4); targets car_2_20; legs main, comparison; estimators ols, lasso, ridge, enet; language from `la select` on. Gross predictions only: evaluation is `la evaluate`.
 
-Skipped / notes: C: FinBERT columns not available; C_alone: FinBERT columns not available.
-
 | target | leg | model | estimator | windows | test rows | missing pred | language cols (mean) | non-zero (mean) | all-zero windows | largest penalty | smallest penalty |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | car_2_20 | main | A | ols | 22 | 20,957 | 0.00% | 0.0 | – | – | – | – |
@@ -14,6 +12,14 @@ Skipped / notes: C: FinBERT columns not available; C_alone: FinBERT columns not 
 | car_2_20 | main | B | lasso | 22 | 20,957 | 0.00% | 4.9 | 2.6 | 9 | 10 | 5 |
 | car_2_20 | main | B | ridge | 22 | 20,957 | 0.00% | 4.9 | 4.9 | – | 5 | 3 |
 | car_2_20 | main | B | enet | 22 | 20,957 | 0.00% | 4.9 | 2.6 | 9 | 10 | 5 |
+| car_2_20 | main | C@prosus | ols | 22 | 20,957 | 0.00% | 5.9 | – | – | – | – |
+| car_2_20 | main | C@prosus | lasso | 22 | 20,957 | 0.00% | 5.9 | 3.3 | 7 | 8 | 4 |
+| car_2_20 | main | C@prosus | ridge | 22 | 20,957 | 0.00% | 5.9 | 5.9 | – | 4 | 2 |
+| car_2_20 | main | C@prosus | enet | 22 | 20,957 | 0.00% | 5.9 | 3.3 | 7 | 8 | 4 |
+| car_2_20 | main | C_alone@prosus | ols | 22 | 20,957 | 0.00% | 3.0 | – | – | – | – |
+| car_2_20 | main | C_alone@prosus | lasso | 22 | 20,957 | 0.00% | 3.0 | 1.3 | 9 | 12 | 1 |
+| car_2_20 | main | C_alone@prosus | ridge | 22 | 20,957 | 0.00% | 3.0 | 3.0 | – | 8 | 2 |
+| car_2_20 | main | C_alone@prosus | enet | 22 | 20,957 | 0.00% | 3.0 | 1.3 | 9 | 12 | 1 |
 | car_2_20 | comparison | A | ols | 22 | 20,957 | 0.00% | 0.0 | – | – | – | – |
 | car_2_20 | comparison | A | lasso | 22 | 20,957 | 0.00% | 0.0 | – | – | – | – |
 | car_2_20 | comparison | A | ridge | 22 | 20,957 | 0.00% | 0.0 | – | – | – | – |
@@ -22,6 +28,14 @@ Skipped / notes: C: FinBERT columns not available; C_alone: FinBERT columns not 
 | car_2_20 | comparison | B | lasso | 22 | 20,957 | 0.00% | 4.9 | 2.7 | 6 | 10 | 5 |
 | car_2_20 | comparison | B | ridge | 22 | 20,957 | 0.00% | 4.9 | 4.9 | – | 5 | 3 |
 | car_2_20 | comparison | B | enet | 22 | 20,957 | 0.00% | 4.9 | 2.7 | 7 | 10 | 5 |
+| car_2_20 | comparison | C@prosus | ols | 22 | 20,957 | 0.00% | 5.9 | – | – | – | – |
+| car_2_20 | comparison | C@prosus | lasso | 22 | 20,957 | 0.00% | 5.9 | 3.4 | 4 | 8 | 4 |
+| car_2_20 | comparison | C@prosus | ridge | 22 | 20,957 | 0.00% | 5.9 | 5.9 | – | 4 | 2 |
+| car_2_20 | comparison | C@prosus | enet | 22 | 20,957 | 0.00% | 5.9 | 3.4 | 5 | 8 | 4 |
+| car_2_20 | comparison | C_alone@prosus | ols | 22 | 20,957 | 0.00% | 3.0 | – | – | – | – |
+| car_2_20 | comparison | C_alone@prosus | lasso | 22 | 20,957 | 0.00% | 3.0 | 1.2 | 11 | 12 | 1 |
+| car_2_20 | comparison | C_alone@prosus | ridge | 22 | 20,957 | 0.00% | 3.0 | 3.0 | – | 8 | 2 |
+| car_2_20 | comparison | C_alone@prosus | enet | 22 | 20,957 | 0.00% | 3.0 | 1.2 | 11 | 12 | 1 |
 
 Largest / smallest penalty: windows whose validated penalty sits at the top of the grid (lasso / enet: every language coefficient 0, i.e. Model A) or at its bottom (1e-4 of the top: close to OLS).
 

@@ -35,7 +35,7 @@ import pandas as pd
 from linguistic_alpha.evaluation.backtest import Backtest, long_short
 from linguistic_alpha.evaluation.evaluate import Evaluation, run_evaluation
 from linguistic_alpha.models.selection import (candidates, freeze_stability, kept_sets,
-                                               screen_window, settings)
+                                               screen_all, settings)
 from linguistic_alpha.models.specs import model_specs
 from linguistic_alpha.models.splits import walk_forward
 from linguistic_alpha.models.walkforward import fit_window, with_run_settings
@@ -108,7 +108,7 @@ def freeze(panel_masked: pd.DataFrame, panel_build: pd.DataFrame, cfg: dict,
         train = panel_masked.loc[tr]
         train = train[train[target].notna()]
         regressors = list(model_specs(cfg, target, leg)["A"].regressors)
-        tab = screen_window(train, cands, target, regressors, s).assign(window=0, target=target)
+        tab = screen_all(train, cands, target, regressors, s).assign(window=0, target=target)
         tables.append(tab)
         frozen[target] = (kept_sets(tab, 0, target) if r["use_selection"] else None)
         windows[target] = {"train_start": train["quarter"].min(),

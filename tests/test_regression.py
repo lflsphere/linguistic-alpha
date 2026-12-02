@@ -169,3 +169,27 @@ def test_both_prediction_levels():
     # regressors are still demeaned by industry; the offset is the target's own industry level
     assert off[1] - off[0] == pytest.approx(0.03, abs=0.01)  # true effect gap 0.04 - 0.01
     assert abs(p[1] - p[0]) < 0.01
+
+
+def test_two_finbert_legs_run_c_and_c_alone_each():
+    from linguistic_alpha.models.specs import comparisons
+
+    panel, cfg = _panel_cfg()
+    rng = np.random.default_rng(3)
+    n = len(panel)
+    for leg, scale in (("prosus", 1.0), ("tone", 0.2)):
+        panel[f"finbert_tone_prepared@{leg}"] = scale * panel["tone_prepared"] + rng.normal(size=n)
+        panel[f"finbert_tone_answers@{leg}"] = rng.normal(size=n)
+    sel = run_selection(panel, cfg).table
+    assert {"finbert@prosus", "finbert@tone"} <= set(sel["group"])
+    run = run_models(panel, cfg, sel)
+    have = set(run.predictions["model"])
+    assert have == {"A", "B", "C@prosus", "C_alone@prosus", "C@tone", "C_alone@tone"}
+    t = run.tuning
+    for _, x in t[t["model"].str.startswith("C@")].iterrows():   # C nests B in every window
+        b = t[(t["model"] == "B") & (t["window"] == x["window"]) & (t["leg"] == x["leg"])
+              & (t["estimator"] == x["estimator"])]["language"].iloc[0]
+        assert x["language"].startswith(b)
+    c = comparisons(have)
+    assert ("B", "C@tone", True) in c and ("B", "C_alone@prosus", False) in c
+    assert ("C@prosus", "C@tone", False) in c and ("C_alone@prosus", "C_alone@tone", False) in c

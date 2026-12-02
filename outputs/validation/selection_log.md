@@ -22,21 +22,23 @@ Target `car_2_20`, leg `main` (Model A residual), 22 rolling windows (2011Q1 to 
 | dictionary | sue_x_tone_gap | 4/22 | 0 | 0 | 18 | 0 | 0 | -0.0015 | -0.09 |  |
 | dictionary | guidance_change_x_tone_gap | 1/22 | 0 | 0 | 21 | 0 | 0 | 0.0052 | 0.12 |  |
 | dictionary | guidance_width_x_uncertainty | 5/22 | 0 | 0 | 16 | 1 | 0 | 0.0071 | 0.42 |  |
-| finbert | finbert_tone_prepared | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | finbert_tone_answers | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | finbert_tone_gap | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | finbert_tone_resid | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | model_stage |
-| finbert | beat_neg_finbert | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | miss_pos_finbert | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | sue_x_finbert_prepared | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | sue_x_finbert_answers | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | sue_x_finbert_gap | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
-| finbert | guidance_change_x_finbert_gap | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | not_available |
 | later | qa_relevance | 7/22 | 0 | 0 | 15 | 0 | 0 | -0.0028 | -0.33 |  |
 | later | evasiveness | 11/22 | 0 | 0 | 11 | 0 | 0 | -0.0112 | -0.67 |  |
 | later | d_evasiveness | 8/22 | 0 | 0 | 13 | 1 | 0 | -0.0024 | -0.14 |  |
 | later | novelty | 6/22 | 0 | 0 | 15 | 1 | 0 | -0.0030 | -0.10 |  |
 | later | div_qa_prepared | 6/22 | 0 | 0 | 16 | 0 | 0 | 0.0090 | 0.53 |  |
+| finbert@prosus | finbert_tone_prepared | 9/22 | 0 | 0 | 12 | 1 | 0 | 0.0004 | -0.09 |  |
+| finbert@prosus | finbert_tone_answers | 6/22 | 0 | 0 | 16 | 0 | 0 | 0.0080 | 0.40 |  |
+| finbert@prosus | finbert_tone_gap | 7/22 | 0 | 10 | 5 | 0 | 0 | 0.0068 | 0.34 |  |
+| finbert@prosus | finbert_tone_resid | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | model_stage |
+| finbert@prosus | beat_neg_finbert | 8/22 | 0 | 0 | 14 | 0 | 0 | 0.0091 | 0.39 |  |
+| finbert@prosus | miss_pos_finbert | 0/22 | 15 | 0 | 7 | 0 | 0 | -0.0027 | -0.20 |  |
+| finbert@prosus | sue_x_finbert_prepared | 4/22 | 0 | 0 | 17 | 1 | 0 | -0.0024 | -0.19 |  |
+| finbert@prosus | sue_x_finbert_answers | 3/22 | 0 | 0 | 19 | 0 | 0 | 0.0116 | 0.67 |  |
+| finbert@prosus | sue_x_finbert_gap | 4/22 | 0 | 0 | 18 | 0 | 0 | 0.0071 | 0.40 |  |
+| finbert@prosus | guidance_change_x_finbert_gap | 2/22 | 0 | 0 | 20 | 0 | 0 | 0.0062 | 0.16 |  |
+
+Redundant pairs: finbert_tone_gap ~ finbert_tone_prepared (10×).
 
 ## Kept dictionary set per window
 

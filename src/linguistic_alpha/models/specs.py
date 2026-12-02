@@ -35,6 +35,21 @@ COMPARISONS = (("A", "B", True), ("A", "C", True), ("A", "C_alone", True),
                ("B", "C", True), ("B", "C_alone", False))
 
 
+def comparisons(models) -> list[tuple[str, str, bool]]:
+    """``COMPARISONS`` for the models present, with C / C_alone once per FinBERT leg
+    (``C@<checkpoint>``), plus each pair of legs head to head (same model, other checkpoint:
+    not nested)."""
+    have = set(models)
+    legs = sorted({m.split("@", 1)[1] for m in have if "@" in m})
+    out = [("A", "B", True)]
+    for suf in ([""] if {"C", "C_alone"} & have else []) + [f"@{v}" for v in legs]:
+        out += [(b, a + suf, n) for b, a, n in COMPARISONS if a in ("C", "C_alone")]
+    for i, x in enumerate(legs):
+        for y in legs[i + 1:]:
+            out += [(f"C@{x}", f"C@{y}", False), (f"C_alone@{x}", f"C_alone@{y}", False)]
+    return [c for c in out if c[0] in have and c[1] in have]
+
+
 def model_specs(cfg: dict, target: str = "car_2_20",
                 reaction: str | None = None) -> dict[str, ModelSpec]:
     """Models A / B / C / C_alone for one leg; ``reaction`` defaults to the main leg."""
