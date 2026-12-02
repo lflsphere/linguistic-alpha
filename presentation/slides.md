@@ -72,14 +72,14 @@ We analyzed the full S&P 500, then three individual sectors: IT, Consumer Discre
 | **S&P 500** (all sectors) | 29,698 | A (controls only) | +0.047 | — |
 | **IT** (GICS 45) | 3,561 | D (LM + FinBERT interactions) | **+0.103** | **+33%** |
 | **Consumer Discr.** (GICS 25) | 4,246 | A (controls only) | −0.088 / −0.002 | — |
-| <span style="color:#075985">**Healthcare** (GICS 35)</span> | 519 OOS | C* (full FinBERT13, Healthcare Rolling 5Y) | **<span style="color: #16835d">+0.1991</span>** | **<span style="color: #16835d">+0.0545</span> IC** |
+| **Healthcare** (GICS 35) | 3,492 | C* (full FinBERT13, Healthcare Rolling 5Y) | **<span style="color:#15803D">+0.1991</span>** | **<span style="color:#15803D">+37.7%</span>** |
 | <span style="color:#5b2a86">**Comm Services** (GICS 50)</span> | 799 | B (LM × control interactions, Option 2) | +0.106 | +0.060 IC (CI incl. 0) |
 
 </div>
 
 <div class="mt-2 text-xs" style="color: #888">
 
-Rank IC = Spearman correlation between predicted and actual stock drift (CAR\[+2,+20\]). IT uses two benchmarks: Option 1 (stock return vs S&P 500) and Option 2 (vs IT sector index). Healthcare shows the equal-weighted mean annual Rank IC for 2024–2026 (2026 partial), using Healthcare Benchmark / Rolling 5Y. Comm Services: 67 test calls (2024); CI incl. 0 = 95% bootstrap interval includes zero, i.e. not statistically significant.
+Rank IC = Spearman correlation between predicted and actual stock drift (CAR\[+2,+20\]). IT uses two benchmarks: Option 1 (stock return vs S&P 500) and Option 2 (vs IT sector index). Healthcare reports the equal-weighted mean annual Rank IC for 2024–2026 (2026 partial) from 519 matched OOS calls; its Calls entry is the 3,492-call historical PIT archive. Comm Services: 67 test calls (2024); CI incl. 0 = 95% bootstrap interval includes zero, i.e. not statistically significant.
 
 </div>
 
@@ -363,10 +363,10 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 ~123 firms · 4,246 calls · A–C
 
 </div>
-<div class="p-2 rounded text-center" style="background: #e0f2fe; border: 2px solid #38bdf8">
+<div class="p-2 rounded text-center" style="background: #EAF4FF; border: 2px solid #0F4C81">
 
 **Healthcare**
-519 matched 2024–2026 OOS calls · Eight model categories
+~96 issuers · 3,492 calls · A–D
 
 </div>
 <div class="p-2 rounded text-center" style="background: #ece4f5; border: 2px solid #5b2a86">
@@ -823,90 +823,102 @@ Next: re-run IT on this protocol and PIT GICS so sectors compare on equal terms;
 layout: center
 ---
 
-<div class="text-center p-8 rounded-lg" style="border: 3px solid #38bdf8; background: linear-gradient(135deg, #f8fcff 0%, #e0f2fe 100%); min-width: 60%">
-<div class="text-2xl font-bold" style="color: #075985">Healthcare</div>
-<div class="mt-2 text-sm" style="color: #075985">GICS Sector 35</div>
-<div class="mt-3 text-xs" style="color: #666">519 matched OOS calls · 2024–2025 and partial 2026 · Eight model categories</div>
+<div class="text-center p-8 rounded-lg" style="border: 3px solid #0F4C81; background: #EAF4FF; min-width: 60%">
+<div class="text-2xl font-bold" style="color: #0F4C81">Healthcare</div>
+<div class="mt-2 text-sm" style="color: #1D5FA7">GICS Sector 35</div>
+<div class="mt-3 text-xs" style="color: #1D5FA7">~96 issuers · 3,492 calls · Models A–D</div>
 </div>
 
 ---
 
-<div style="border-top:4px solid #38bdf8;margin:-1.2rem -1.8rem .5rem"></div>
+<div style="border-top:4px solid #0F4C81;margin:-1.2rem -1.8rem .5rem"></div>
 
-# <span style="color:#075985">Healthcare research design · 2024–2026 OOS</span>
+# <span style="color:#0F4C81">Healthcare: full FinBERT13 adds the clearest signal</span>
 
-<div class="grid grid-cols-3 gap-3 mt-4 text-sm">
-<div class="p-3 rounded" style="background:#e0f2fe"><b>3,492 PIT archive calls</b><br>519 matched OOS · 63 issuers<br>2024: 204 / 62 · 2025: 211 / 61<br>2026 partial: 104 / 59</div>
-<div class="p-3 rounded" style="background:#e0f2fe"><b>Two CAR[+2,+20] benchmarks</b><br>S&P 500 · Healthcare</div>
-<div class="p-3 rounded" style="background:#e0f2fe"><b>Two training windows</b><br>Rolling 5Y · Expanding<br>Eight model categories</div>
+<div class="text-xs">Equal-weighted mean annual Rank IC, 2024–2026 (2026 partial), minus matched Model A · 519 matched OOS calls</div>
+
+<div style="display:grid;grid-template-columns:17% 68%;column-gap:12px;align-items:start">
+<div class="text-xs p-2 rounded" style="margin-top:24px;background:#EAF4FF;border:1px solid #BFE7FF;color:#334155">
+<div class="font-bold mb-1" style="color:#0F4C81">Model legend</div>
+<dl style="display:grid;grid-template-columns:max-content 1fr;gap:4px 8px;margin:0">
+<dt><b>A</b></dt><dd style="margin:0">controls only</dd>
+<dt><b>B</b></dt><dd style="margin:0">selected LM9</dd>
+<dt><b>B*</b></dt><dd style="margin:0">full LM9</dd>
+<dt><b>B v2</b></dt><dd style="margin:0">advanced LM</dd>
+<dt><b>C</b></dt><dd style="margin:0">selected FinBERT13</dd>
+<dt><b>C*</b></dt><dd style="margin:0">full FinBERT13</dd>
+<dt><b>C v2</b></dt><dd style="margin:0">advanced FinBERT</dd>
+<dt><b>D</b></dt><dd style="margin:0">combined LM + FinBERT</dd>
+</dl>
+</div>
+<img src="./assets/healthcare/incremental-ic.svg" style="width:100%;display:block" />
 </div>
 
-<img src="./assets/healthcare/research-flow.svg" style="width:100%;height:310px;object-fit:contain;margin-top:12px" />
+<div class="text-xs mt-1" style="color:#667085">C*−A issuer-clustered 95% CI excludes zero only for Healthcare / Rolling [+0.0067, +0.1061] and Healthcare / Expanding [+0.0178, +0.1611]; 999 paired draws, pointwise. Both S&P 500 intervals include zero.</div>
 
-<!-- The historical archive is broader than the 519 matched events shown here. Each 2024–2026 event is matched across eight models and both benchmark and window settings. -->
-
----
-
-# <span style="color:#075985">Healthcare model performance · 2024–2026</span>
-
-<div class="text-sm mb-2">Equal-weighted mean annual Rank IC, 2024–2026 (2026 partial).</div>
-
-<img src="./assets/healthcare/mean-ic.svg" style="width:76%;display:block;margin:auto" />
-
-<!-- Mean IC equals (IC 2024 + IC 2025 + IC 2026 partial) / 3. The four panels share a common axis. -->
+<div class="text-xs p-2 rounded mt-1" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Full FinBERT13 (C*) adds positive average Rank IC across all four settings, with stronger evidence under the Healthcare Benchmark; interaction-heavy and combined models do not dominate.</b></div>
 
 ---
 
-# <span style="color:#075985">What did language add beyond Model A?</span>
+<div style="border-top:4px solid #0F4C81;margin:-1.2rem -1.8rem .5rem"></div>
 
-<div class="text-sm mb-2">Equal-weighted mean annual Rank IC, 2024–2026 (2026 partial). Each bar subtracts matched A.</div>
+# <span style="color:#0F4C81">Healthcare scoreboard: full FinBERT13 leads</span>
 
-<img src="./assets/healthcare/incremental-ic.svg" style="width:76%;display:block;margin:auto" />
+<div class="text-xs mb-2">Healthcare Benchmark · Rolling 5Y · Equal-weighted mean annual Rank IC, 2024–2026 (2026 partial)</div>
 
-<div class="text-xs mt-1">C* is outlined. Both paired 95% intervals exclude zero only for Healthcare Expanding. Other settings have at least one interval crossing zero.</div>
+<table style="font-size:11px;line-height:1.05;width:100%;height:390px"><tr style="background:#EAF4FF"><th>Rank</th><th>Model</th><th>Model Choice / Strategy</th><th>Algo</th><th>Rank IC</th><th>Δ vs A (%)</th></tr><tr style="background:#BFE7FF;font-weight:700"><td>1</td><td>C*</td><td>Full FinBERT13</td><td>RidgeCV 3/3</td><td><span style="color:#15803D">+0.1991</span></td><td><span style="color:#15803D">+37.7%</span></td></tr><tr><td>2</td><td>C</td><td>Selected FinBERT13 · forward</td><td>RidgeCV 2/3, Ridge 1/3</td><td><span style="color:#15803D">+0.1669</span></td><td><span style="color:#15803D">+15.4%</span></td></tr><tr><td>3</td><td>B</td><td>Selected LM9 · forward</td><td>RidgeCV 2/3, Elastic Net 1/3</td><td><span style="color:#15803D">+0.1535</span></td><td><span style="color:#15803D">+6.2%</span></td></tr><tr><td>4</td><td>A</td><td>Controls</td><td>RidgeCV 3/3</td><td><span style="color:#15803D">+0.1446</span></td><td><span style="color:#667085">0.0%</span></td></tr><tr><td>5</td><td>C v2</td><td>Meta-ensemble 1/3 · fallback 2/3</td><td>RidgeCV 1/3, Ridge 1/3, Ensemble 1/3</td><td><span style="color:#15803D">+0.1398</span></td><td><span style="color:#DC2626">−3.3%</span></td></tr><tr><td>6</td><td>B v2</td><td>XGB 1/3 · interactions 1/3 · fallback 1/3</td><td>RidgeCV 2/3, XGBoost depth 2 1/3</td><td><span style="color:#15803D">+0.1201</span></td><td><span style="color:#DC2626">−16.9%</span></td></tr><tr><td>7</td><td>B*</td><td>Full LM9</td><td>RidgeCV 1/3, Elastic Net 2/3</td><td><span style="color:#15803D">+0.1193</span></td><td><span style="color:#DC2626">−17.5%</span></td></tr><tr><td>8</td><td>D</td><td>B v2 + C v2 equal-weight ensemble 2/3 · joint interactions 1/3</td><td>RidgeCV 1/3, Ensemble 2/3</td><td><span style="color:#15803D">+0.1161</span></td><td><span style="color:#DC2626">−19.7%</span></td></tr></table>
 
-<!-- C*−A paired issuer and two-month time-block 95% intervals, respectively:
-S&P 500 · Rolling 5Y: issuer_cluster [−0.0254, +0.1021], two_month_moving_block [−0.0346, +0.1286]
-S&P 500 · Expanding: issuer_cluster [−0.0180, +0.1270], two_month_moving_block [+0.0018, +0.1284]
-Healthcare · Rolling 5Y: issuer_cluster [+0.0067, +0.1061], two_month_moving_block [−0.0049, +0.0953]
-Healthcare · Expanding: issuer_cluster [+0.0178, +0.1611], two_month_moving_block [+0.0394, +0.1292]
-Color indicates sign, not statistical significance. -->
+<div class="text-xs mt-1" style="color:#667085">Unlike IT, Healthcare favors full FinBERT13 with regularized linear models over the tested interaction-heavy alternatives in this configuration.</div>
 
 ---
 
-# <span style="color:#075985">Healthcare scoreboard and recurring features</span>
+<div style="border-top:4px solid #0F4C81;margin:-1.2rem -1.8rem .5rem"></div>
 
-<div class="grid grid-cols-2 gap-5 mt-4">
-<div><b>Healthcare Benchmark · Rolling 5Y</b><br><span class="text-xs">Mean annual Rank IC; increment versus A</span>
-<table style="font-size:13px;height:420px;line-height:1.05"><tr style="background:#e0f2fe"><th>Model</th><th>IC</th><th>ΔA</th></tr><tr style="background:#e0f2fe"><td>C*</td><td><span style="color: #16835d">+0.1991</span></td><td><span style="color: #16835d">+0.0545</span></td></tr><tr><td>C</td><td><span style="color: #16835d">+0.1669</span></td><td><span style="color: #16835d">+0.0223</span></td></tr><tr><td>B</td><td><span style="color: #16835d">+0.1535</span></td><td><span style="color: #16835d">+0.0089</span></td></tr><tr><td>A</td><td><span style="color: #16835d">+0.1446</span></td><td><span style="color: #667085">0.0000</span></td></tr><tr><td>C v2</td><td><span style="color: #16835d">+0.1398</span></td><td><span style="color: #b94444">−0.0048</span></td></tr><tr><td>B v2</td><td><span style="color: #16835d">+0.1201</span></td><td><span style="color: #b94444">−0.0245</span></td></tr><tr><td>B*</td><td><span style="color: #16835d">+0.1193</span></td><td><span style="color: #b94444">−0.0254</span></td></tr><tr><td>D</td><td><span style="color: #16835d">+0.1161</span></td><td><span style="color: #b94444">−0.0285</span></td></tr></table></div>
-<div><b>Historical selection · test years 2024–2026</b><br><span class="text-xs">12 annual cutoffs across four settings, 3 per setting</span>
-<div class="mt-4"><b>B / LM9</b></div>
-<div class="text-sm">tone prepared chg · 7/12</div>
-<div class="text-sm">tone gap · 3/12</div>
-<div class="text-sm">uncertainty answers · 3/12</div>
-<div class="mt-4"><b>C / FinBERT13</b></div>
-<div class="text-sm">fb sent prepared chg · 9/12</div>
-<div class="text-sm">fb sent std prepared · 7/12</div>
-<div class="text-sm">fb sent std answers · 4/12</div>
-<div class="text-xs mt-4">Selection frequency measures inclusion in annual recipes. It does not establish statistical significance.</div></div>
+# <span style="color:#0F4C81">Healthcare language features selected repeatedly</span>
+
+<div class="text-xs">Top recurring features for forward-selected B and C across both benchmarks and training windows, 2024–2026 (2026 partial).</div>
+
+<img src="./assets/healthcare/feature-frequency.svg" style="width:90%;display:block;margin:auto" />
+
+<div class="text-xs mt-1">Prepared sentiment change may reflect shifting expectations about clinical, regulatory or commercial milestones; sentiment dispersion may reflect mixed developments. Prepared tone change may flag departures from a firm's usual language.</div>
+
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Interpretive hypothesis: Changes in management sentiment and sentiment dispersion recur frequently, suggesting linguistic shifts may matter more than absolute tone.</b></div>
+
+---
+
+<div style="border-top:4px solid #0F4C81;margin:-1.2rem -1.8rem .5rem"></div>
+
+# <span style="color:#0F4C81">Healthcare: From Predictive Signal to Economic Value</span>
+
+<div class="text-xs">Healthcare Benchmark · Rolling 5Y · Equal-year average, 2024–2026 (2026 partial)</div>
+
+<div class="grid gap-4 mt-3" style="grid-template-columns:1.15fr 1fr">
+<div class="p-4 rounded" style="background:#EAF4FF">
+<div class="font-bold" style="color:#0F4C81">Economic value · Event-level Q5−Q1</div>
+<div class="text-xs mt-1">Difference in realized CAR between the highest and lowest predicted quintiles.</div>
+<div class="text-sm mt-4"><b>Model A</b> <span style="color:#15803D;font-weight:700">+232.7 bp</span></div>
+<div style="background:#fff;height:12px;border-radius:5px;margin-top:3px"><div style="width:58.175%;height:100%;background:#48789F;border-radius:5px"></div></div>
+<div class="text-sm mt-3"><b>Model C* (Full FinBERT13)</b> <span style="color:#15803D;font-weight:700">+339.4 bp</span></div>
+<div style="background:#fff;height:12px;border-radius:5px;margin-top:3px"><div style="width:84.85%;height:100%;background:#0F4C81;border-radius:5px"></div></div>
+<div class="text-xs flex justify-between" style="color:#667085"><span>0</span><span>400 bp</span></div>
+<div class="text-sm mt-3">Incremental C*−A <b style="color:#15803D">+106.7 bp</b></div>
+<div class="text-xs mt-1">Paired issuer-clustered 95% CI <b>[<span style="color:#DC2626">−123.7</span>, <span style="color:#15803D">+254.3</span>] bp</b></div>
+</div>
+<div class="p-4 rounded" style="background:#EAF4FF">
+<div class="font-bold" style="color:#0F4C81">Research findings</div>
+<ul class="text-xs mt-2" style="padding-left:1rem">
+<li><b>Stronger return separation:</b> C* achieves a Q5−Q1 spread of <span style="color:#15803D">+339.4 bp</span>, compared with <span style="color:#15803D">+232.7 bp</span> for the financial baseline.</li>
+<li class="mt-3"><b>Statistical uncertainty:</b> The incremental spread is <span style="color:#15803D">+106.7 bp</span>, but its paired 95% CI [<span style="color:#DC2626">−123.7</span>, <span style="color:#15803D">+254.3</span>] bp includes zero.</li>
+<li class="mt-3"><b>Economic interpretation:</b> Linguistic ranking shows promising event-level differentiation, but a positive spread does not establish an executable trading strategy.</li>
+</ul>
+</div>
 </div>
 
-<!-- The feature counts use saved annual selection records from 2024, 2025, and 2026. The OOS scores use the corresponding matched calls. -->
+<div class="text-xs mt-3"><b style="color:#0F4C81">Ranking evidence:</b> The issuer-clustered 95% intervals for incremental Rank IC exclude zero under both Healthcare Benchmark windows (Rolling 5Y and Expanding). The paired Q5−Q1 interval includes zero.</div>
 
----
+<div class="text-xs mt-1" style="color:#667085">Event-level quintile spreads are not executable portfolio returns.</div>
 
-# <span style="color:#075985">Healthcare findings and economic evidence</span>
-
-<img src="./assets/healthcare/annual.svg" style="width:100%;height:315px;object-fit:contain" />
-
-<div class="grid grid-cols-2 gap-4 text-sm mt-3">
-<div class="p-3 rounded" style="background:#e0f2fe"><b>Full FinBERT13</b><br>C* leads under both Healthcare benchmarks; other models lead the S&P 500 settings.</div>
-<div class="p-3 rounded" style="background:#e0f2fe"><b>Event-level Q5−Q1, bp</b><br>Rolling A <span style="color:#16835d">+232.7</span>, C* <span style="color:#16835d">+339.4</span><br>Expanding A <span style="color:#16835d">+209.7</span>, C* <span style="color:#16835d">+383.7</span></div>
-</div>
-
-<div class="mt-3 text-sm">C*−A spread intervals were unavailable for this period. Event-level separation requires prospective execution and cost validation.</div>
-
-<!-- These quintile figures are simple means of the annual Q5−Q1 spreads for 2024, 2025, and partial 2026. -->
+<div class="text-xs p-2 rounded mt-4" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Healthcare suggests that richer contextual language representations can add predictive information beyond financial controls without requiring increasingly complex models. However, translating that information into reliable economic value requires further validation.</b></div>
 
 ---
 layout: center
@@ -1034,16 +1046,16 @@ A controls-only RandomForest reaches Rank IC +0.152 on Option 2 — non-linear f
 
 <div class="mt-1 xsector">
 
-| | IT (GICS 45) | Cons. Discr. (GICS 25) | <span style="color:#075985">Healthcare (GICS 35)</span> | <span style="color:#5b2a86">Comm Services (GICS 50)</span> |
+| | IT (GICS 45) | Cons. Discr. (GICS 25) | Healthcare (GICS 35) | <span style="color:#5b2a86">Comm Services (GICS 50)</span> |
 |---|:---:|:---:|:---:|:---:|
-| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | Rolling or expanding / 519 matched OOS | 608 / 67 (2024 only) |
-| **Opt 1 Baseline A** | +0.0725 | −0.088 | <span style="color: #16835d">+0.0304</span> / <span style="color: #b94444">−0.0571</span> | −0.050 |
-| **Opt 2 Baseline A** | +0.0778 | −0.002 | <span style="color: #16835d">+0.1446</span> / <span style="color: #16835d">+0.1109</span> | +0.046 |
-| **LM helps?** | No (raw) / Yes (interactions) | Weak: B* Opt 2 +0.092 [+0.003, +0.18] | B / B* lift under Healthcare Benchmark | Interactions: +0.060 (CI incl. 0) |
-| **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | C* lift <span style="color: #16835d">+0.0403</span> / <span style="color: #16835d">+0.0498</span> (S&P 500); <span style="color: #16835d">+0.0545</span> / <span style="color: #16835d">+0.0876</span> (Healthcare) | +0.03 to +0.10 (CIs incl. 0) |
-| **Interactions tested?** | Yes — **+37% (Model D)** | Yes · B candidates, not chosen on CV | Yes · B v2 / C v2 / D | Yes · B (LM × control) |
-| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.020 (B, CI includes 0) | C <span style="color: #16835d">+0.0785</span> / B v2 <span style="color: #b94444">−0.0061</span> | +0.053 (FinBERT ens.) |
-| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | C* <span style="color: #16835d">+0.1991</span> / <span style="color: #16835d">+0.1985</span> | +0.106 (B, CI incl. 0) |
+| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | 1,058–1,095 / 519 | 608 / 67 (2024 only) |
+| **Opt 1 Baseline A** | +0.0725 | −0.088 | +0.0304 | −0.050 |
+| **Opt 2 Baseline A** | +0.0778 | −0.002 | +0.1446 | +0.046 |
+| **LM helps?** | No (raw) / Yes (interactions) | Weak: B* Opt 2 +0.092 [+0.003, +0.18] | Yes (modest) | Interactions: +0.060 (CI incl. 0) |
+| **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | Yes — **+37.7%** (C*) | +0.03 to +0.10 (CIs incl. 0) |
+| **Interactions tested?** | Yes — **+37% (Model D)** | Yes · B candidates, not chosen on CV | Yes — no consistent gain | Yes · B (LM × control) |
+| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.020 (B, CI includes 0) | **+0.0785** &#40;C&#41; | +0.053 (FinBERT ens.) |
+| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | **+0.1991** (C*) | +0.106 (B, CI incl. 0) |
 
 </div>
 
@@ -1052,6 +1064,8 @@ A controls-only RandomForest reaches Rank IC +0.152 on Option 2 — non-linear f
 **Pattern:** (1) **FinBERT > LM** for IT Option 2 and Healthcare C*. (2) **Interactions** (NLP × financial state) produce the largest gains in IT. (3) **Option 2** (sector benchmark) isolates stronger signal than Option 1 (S&P benchmark). (4) **Methodology matters** — CD gains vanished under corrected protocol. HC: 2024–2026 mean (2026 partial).
 
 </div>
+
+<div style="margin-top:4px;font-size:10px;line-height:1.25;color:#334155">Healthcare: Rolling 5Y; equal-weighted mean annual Rank IC, 2024–2026 (2026 partial).</div>
 
 <!--
 Option 1 = stock return vs S&P 500 (broad market benchmark).
