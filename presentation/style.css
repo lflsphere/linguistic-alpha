@@ -57,6 +57,14 @@ th, td {
   text-align: left;
 }
 
+/* Inline code: explicit light colors so it never renders dark-on-dark */
+:not(pre) > code {
+  background: #f0f0f0 !important;
+  color: #1a1a1a !important;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
 td code, th code {
   font-size: 0.6rem;
   padding: 0 1px;
@@ -118,3 +126,7 @@ p {
   font-size: 0.7rem;
   color: #999;
 }
+
+/* Cross-sector comparison table: 5 columns, keep it on one slide */
+.xsector table { font-size: 0.68rem; }
+.xsector th, .xsector td { padding: 5px 4px; line-height: 1.2; }

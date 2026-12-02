@@ -1,5 +1,6 @@
 ---
 theme: default
+colorSchema: light
 title: 'Linguistic Alpha from Earnings Calls'
 info: |
   Post-Earnings Announcement Drift prediction using language features.
@@ -72,12 +73,13 @@ We analyzed the full S&P 500, then three individual sectors: IT, Consumer Discre
 | **IT** (GICS 45) | 3,561 | D (LM + FinBERT interactions) | **+0.103** | **+33%** |
 | **Consumer Discr.** (GICS 25) | 4,246 | A (controls only) | −0.088 / −0.002 | — |
 | <span style="color:#075985">**Healthcare** (GICS 35)</span> | 519 OOS | C* (full FinBERT13, Healthcare Rolling 5Y) | **<span style="color: #16835d">+0.1991</span>** | **<span style="color: #16835d">+0.0545</span> IC** |
+| <span style="color:#5b2a86">**Comm Services** (GICS 50)</span> | 799 | B (LM × control interactions, Option 2) | +0.106 | +0.060 IC (CI incl. 0) |
 
 </div>
 
 <div class="mt-2 text-xs" style="color: #888">
 
-Rank IC = Spearman correlation between predicted and actual stock drift (CAR[+2,+20]). IT uses two benchmarks: Option 1 (stock return vs S&P 500) and Option 2 (vs IT sector index). Healthcare shows the equal-weighted mean annual Rank IC for 2024–2026 (2026 partial), using Healthcare Benchmark / Rolling 5Y.
+Rank IC = Spearman correlation between predicted and actual stock drift (CAR\[+2,+20\]). IT uses two benchmarks: Option 1 (stock return vs S&P 500) and Option 2 (vs IT sector index). Healthcare shows the equal-weighted mean annual Rank IC for 2024–2026 (2026 partial), using Healthcare Benchmark / Rolling 5Y. Comm Services: 67 test calls (2024); CI incl. 0 = 95% bootstrap interval includes zero, i.e. not statistically significant.
 
 </div>
 
@@ -85,7 +87,7 @@ Rank IC = Spearman correlation between predicted and actual stock drift (CAR[+2,
 The core story: language features add nothing when you pool all 11 sectors together.
 But within individual sectors — especially IT and Healthcare — they carry real signal.
 IT is our deepest analysis: interaction features (NLP × financial state) produce +37% improvement.
-Healthcare results include 2024–2026, with 2026 partial. Consumer Discretionary is a null result under corrected methodology.
+Healthcare results include 2024–2026, with 2026 partial. Comm Services points the same way as IT (interactions, sector benchmark) but the 67-call test set is too small to confirm it. Consumer Discretionary is a null result under corrected methodology.
 -->
 
 ---
@@ -348,7 +350,7 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 </div>
 </div>
 
-<div class="grid grid-cols-3 gap-2 mt-3 text-xs">
+<div class="grid grid-cols-4 gap-2 mt-3 text-xs">
 <div class="p-2 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
 
 **Information Technology**
@@ -367,11 +369,17 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 519 matched 2024–2026 OOS calls · Eight model categories
 
 </div>
+<div class="p-2 rounded text-center" style="background: #ece4f5; border: 2px solid #5b2a86">
+
+**Communication Services**
+33 firms · 799 calls · A–C
+
+</div>
 </div>
 
 <!--
 IT is the deepest analysis — we tested all the way through interaction features and Model D.
-CD and Healthcare were tested with the base framework. CD also received a corrected protocol
+CD, Healthcare and Communication Services were tested with the base framework. CD also received a corrected protocol
 that eliminated look-ahead bias from algorithm and strategy selection.
 -->
 
@@ -800,21 +808,141 @@ Color indicates sign, not statistical significance. -->
 <!-- These quintile figures are simple means of the annual Q5−Q1 spreads for 2024, 2025, and partial 2026. -->
 
 ---
+layout: center
+---
+
+<div class="text-center p-8 rounded-lg" style="border: 3px solid #5b2a86; background: linear-gradient(135deg, #faf7fd 0%, #ece4f5 100%); min-width: 60%">
+<div class="text-2xl font-bold" style="color: #5b2a86">Communication Services</div>
+<div class="mt-2 text-sm" style="color: #5b2a86">GICS Sector 50</div>
+<div class="mt-3 text-xs" style="color: #666">33 firms · 799 calls · Models A–C</div>
+</div>
+
+---
+
+<div style="border-top: 4px solid #5b2a86; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# Comm Services: no model beats A significantly
+
+<div class="text-xs mt-1">
+
+799 calls from 33 firms (PIT GICS 50). Train: 608 calls (2010–2023). Test: **67 calls, 19 firms, 2024 only** (no realized CARs after 2024 yet).
+
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-1">
+<div>
+
+**Option 1 — CAR vs S&P 500**
+
+| Model | Algo | Rank IC | Δ vs A |
+|-------|------|--------:|-------:|
+| **A** (16 controls) | RidgeCV | −0.050 | — |
+| B (LM interactions) | RidgeCV | +0.038 | +0.088 |
+| B* (all 9 LM forced) | RidgeCV | −0.007 | +0.043 |
+| C (FinBERT fwd sel.) | RandomForest | −0.030 | +0.020 |
+| C* (all 13 FinBERT) | RidgeCV | −0.014 | +0.036 |
+| **FinBERT ensemble** | Ensemble | **+0.053** | +0.103 |
+
+</div>
+<div>
+
+**Option 2 — CAR vs Comm Services Index**
+
+| Model | Algo | Rank IC | Δ vs A |
+|-------|------|--------:|-------:|
+| **A** (16 controls) | RidgeCV | +0.046 | — |
+| **B** (LM interactions) | ElasticNet | **+0.106** | <span class="positive">+0.060</span> |
+| B* (all 9 LM forced) | RidgeCV | +0.054 | +0.008 |
+| C (FinBERT fwd sel.) | RidgeCV | +0.082 | +0.037 |
+| C* (all 13 FinBERT) | RidgeCV | +0.080 | +0.034 |
+| FinBERT ensemble | Ensemble | +0.100 | +0.054 |
+
+</div>
+</div>
+
+<div class="mt-1 p-1 rounded text-xs" style="background: #ece4f5; border-left: 3px solid #5b2a86">
+
+**Best model:** B with LM × financial interactions, Option 2 — Rank IC +0.106 (p = 0.39), gain vs A +0.060, **95% CI \[−0.025, +0.160\]**. Q5−Q1 +2.04% vs +1.17%. With 67 calls a Rank IC must exceed ≈ ±0.24 to be significant at 5%.
+
+</div>
+
+<!--
+Δ vs A uses a 5,000-draw paired bootstrap of the 67 test calls. No interval excludes zero.
+Option 1: controls alone fail (−0.050) — sector-wide moves swamp firm-specific drift against the S&P 500.
+Caveat: each strategy's algorithm and the winning strategy are chosen on holdout Rank IC, so the "best" numbers are optimistic.
+-->
+
+---
+
+<div style="border-top: 4px solid #5b2a86; margin: -1.2rem -1.8rem 0.5rem; padding: 0"></div>
+
+# Comm Services: no single interaction term is significant
+
+<div class="text-xs mt-1">
+
+Best model (B, Option 2, ElasticNet, 16 controls + 8 interactions) refit on 608 training calls. Coefficient bootstrap: 1,000 draws. ρ = Spearman with CAR\[+2,+20\].
+
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-2">
+<div>
+
+| Feature | Coef. (95% CI) | Train ρ | Test ρ |
+|---------|---------------:|--------:|-------:|
+| `mom` (control) | **−26.1** \[−41.6, −11.3\] | −0.12 | +0.04 |
+| `words_prepared` (control) | **+23.1** \[+3.2, +42.0\] | −0.01 | −0.18 |
+| `words_questions` (control) | +27.1 \[−0.4, +51.0\] | +0.11 | −0.12 |
+| `tone_prep_chg×mom` | +9.6 \[−5.9, +26.9\] | +0.03 | +0.03 |
+| `gap×sue` | +5.9 \[−17.2, +32.3\] | +0.01 | −0.01 |
+| `tone_chg×sue` | +2.7 \[−13.5, +18.5\] | −0.03 | +0.18 |
+| `tone_chg×car01` | −0.1 \[−16.5, +15.5\] | −0.03 | **+0.34** |
+
+</div>
+<div class="text-xs">
+
+<div class="p-2 rounded" style="background: #ece4f5; border: 1px solid #5b2a86">
+
+**No interaction term is significant.** Every interaction CI spans zero; the only reliable weights are controls (momentum reversal, call length).
+
+</div>
+
+<div class="p-2 rounded mt-2" style="background: #ece4f5; border: 1px solid #5b2a86">
+
+**Most promising:** `tone_chg×car01` (Q&A tone change × day −1 to +1 reaction): ρ = +0.34 in 2024 (p < 0.01) but −0.03 in training. Close cousin of IT's `tone_ans×car_-1_1`. With ~30 features tested, it does not survive a multiple-testing correction.
+
+</div>
+
+<div class="p-2 rounded mt-2" style="background: #ece4f5; border: 1px solid #5b2a86">
+
+**Consistent with IT in direction:** language helps only when tied to financial state, and more against the sector benchmark — but 33 firms is too small to confirm. **Next:** pre-register `tone_chg×car01` and test on 2025 calls.
+
+</div>
+
+</div>
+</div>
+
+<!--
+Bold coefficients have bootstrap CIs that exclude zero — both are controls.
+hedge×vol and uncert×vol are identical columns (LM Weak Modal ⊂ Uncertainty), so the interaction set is really 7 terms.
+A controls-only RandomForest reaches Rank IC +0.152 on Option 2 — non-linear financial effects should be ruled out before attributing gains to language.
+-->
+
+---
 
 # Cross-sector pattern: linguistic signal is sector-specific
 
-<div class="mt-2">
+<div class="mt-1 xsector">
 
-| | IT (GICS 45) | Consumer Discr. (GICS 25) | <span style="color:#075985">Healthcare (GICS 35)</span> |
-|---|:---:|:---:|:---:|
-| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | Rolling or expanding / 519 matched OOS |
-| **Opt 1 Baseline A** | +0.0725 | −0.088 | <span style="color: #16835d">+0.0304</span> / <span style="color: #b94444">−0.0571</span> |
-| **Opt 2 Baseline A** | +0.0778 | −0.002 | <span style="color: #16835d">+0.1446</span> / <span style="color: #16835d">+0.1109</span> |
-| **LM helps?** | No (raw) / Yes (interactions) | No | B / B* lift under Healthcare Benchmark |
-| **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | C* lift <span style="color: #16835d">+0.0403</span> / <span style="color: #16835d">+0.0498</span> (S&P 500); <span style="color: #16835d">+0.0545</span> / <span style="color: #16835d">+0.0876</span> (Healthcare) |
-| **Interactions tested?** | Yes — **+37% (Model D)** | Not yet | Yes · B v2 / C v2 / D |
-| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.051 (C) | C <span style="color: #16835d">+0.0785</span> / B v2 <span style="color: #b94444">−0.0061</span> |
-| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | C* <span style="color: #16835d">+0.1991</span> / <span style="color: #16835d">+0.1985</span> |
+| | IT (GICS 45) | Cons. Discr. (GICS 25) | <span style="color:#075985">Healthcare (GICS 35)</span> | <span style="color:#5b2a86">Comm Services (GICS 50)</span> |
+|---|:---:|:---:|:---:|:---:|
+| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | Rolling or expanding / 519 matched OOS | 608 / 67 (2024 only) |
+| **Opt 1 Baseline A** | +0.0725 | −0.088 | <span style="color: #16835d">+0.0304</span> / <span style="color: #b94444">−0.0571</span> | −0.050 |
+| **Opt 2 Baseline A** | +0.0778 | −0.002 | <span style="color: #16835d">+0.1446</span> / <span style="color: #16835d">+0.1109</span> | +0.046 |
+| **LM helps?** | No (raw) / Yes (interactions) | No | B / B* lift under Healthcare Benchmark | Interactions: +0.060 (CI incl. 0) |
+| **FinBERT helps?** | Opt 2 only (+9% raw, +18% interactions) | No (corrected protocol) | C* lift <span style="color: #16835d">+0.0403</span> / <span style="color: #16835d">+0.0498</span> (S&P 500); <span style="color: #16835d">+0.0545</span> / <span style="color: #16835d">+0.0876</span> (Healthcare) | +0.03 to +0.10 (CIs incl. 0) |
+| **Interactions tested?** | Yes — **+37% (Model D)** | Not yet | Yes · B v2 / C v2 / D | Yes · B (LM × control) |
+| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.051 (Model C) | C <span style="color: #16835d">+0.0785</span> / B v2 <span style="color: #b94444">−0.0061</span> | +0.053 (FinBERT ens.) |
+| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*, CI includes 0) | C* <span style="color: #16835d">+0.1991</span> / <span style="color: #16835d">+0.1985</span> | +0.106 (B, CI incl. 0) |
 
 </div>
 
@@ -904,7 +1032,7 @@ what the market already knows (earnings surprise, announcement return, volatilit
 </div>
 <div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-**2. Additional sectors** — Comm Services, Financials, Industrials. Pipeline reusable.
+**2. Additional sectors** — Financials, Industrials. Pipeline reusable.
 
 </div>
 <div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
