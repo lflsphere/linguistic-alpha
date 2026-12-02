@@ -365,8 +365,7 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 </div>
 <div class="p-2 rounded text-center" style="background: #EAF4FF; border: 2px solid #0F4C81">
 
-**Healthcare**
-~96 issuers · 3,492 calls · A–D
+**Healthcare** ~96 firms · 3,492 calls · A–D
 
 </div>
 <div class="p-2 rounded text-center" style="background: #ece4f5; border: 2px solid #5b2a86">
@@ -826,7 +825,7 @@ layout: center
 <div class="text-center p-8 rounded-lg" style="border: 3px solid #0F4C81; background: #EAF4FF; min-width: 60%">
 <div class="text-2xl font-bold" style="color: #0F4C81">Healthcare</div>
 <div class="mt-2 text-sm" style="color: #1D5FA7">GICS Sector 35</div>
-<div class="mt-3 text-xs" style="color: #1D5FA7">~96 issuers · 3,492 calls · Models A–D</div>
+<div class="mt-3 text-xs" style="color: #1D5FA7">~96 firms · 3,492 calls · Models A–D</div>
 </div>
 
 ---
@@ -1048,7 +1047,7 @@ A controls-only RandomForest reaches Rank IC +0.152 on Option 2 — non-linear f
 
 | | IT (GICS 45) | Cons. Discr. (GICS 25) | Healthcare (GICS 35) | <span style="color:#5b2a86">Comm Services (GICS 50)</span> |
 |---|:---:|:---:|:---:|:---:|
-| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | 1,058–1,095 / 519 | 608 / 67 (2024 only) |
+| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | 1,075 / 519 | 608 / 67 (2024 only) |
 | **Opt 1 Baseline A** | +0.0725 | −0.088 | +0.0304 | −0.050 |
 | **Opt 2 Baseline A** | +0.0778 | −0.002 | +0.1446 | +0.046 |
 | **LM helps?** | No (raw) / Yes (interactions) | Weak: B* Opt 2 +0.092 [+0.003, +0.18] | Yes (modest) | Interactions: +0.060 (CI incl. 0) |
