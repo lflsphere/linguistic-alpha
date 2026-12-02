@@ -232,7 +232,15 @@ data/qa_label_sample.csv
 data/qa_labels.csv
 data/qa_label_sample_full.csv
 outputs/validation/manual_read/   # full transcript excerpts
-!data/
+# Data files stay local (large and / or derived from licensed data): every csv / parquet / zip
+# under data/ except the helpers the code reads (the Loughran-McDonald dictionary) and
+# small notes / metadata (data/docs/, *_meta.json)
+data/**/*.csv
+data/**/*.parquet
+data/**/*.zip
+data/**/*.pkl
+data/**/*.npz
+!data/external/MasterDictionary.csv
 *.xlsx
 .DS_Store
 !tests/fixtures/*.csv
