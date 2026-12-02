@@ -44,13 +44,13 @@
 <polygon points="782.8905606950908,121 787.8905606950908,126 782.8905606950908,131 777.8905606950908,126" fill="#16835d" stroke="white" stroke-width="1"/>
 <text x="875.000" y="131.000" fill="#16835d" font-size="19" font-weight="700" text-anchor="end">+95.4</text>
 <polygon points="130,145.741078016521 134.5,150.241078016521 130,154.741078016521 125.5,150.241078016521" fill="#b94444" stroke="white" stroke-width="1"/>
-<line x1="130.000" y1="150.241" x2="216.000" y2="142.611" stroke="#5c1a44" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="130.000" y1="150.241" x2="216.000" y2="142.611" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4"/>
 <polygon points="216,138.11056258767928 220.5,142.61056258767928 216,147.11056258767928 211.5,142.61056258767928" fill="#b94444" stroke="white" stroke-width="1"/>
-<line x1="216.000" y1="142.611" x2="302.000" y2="83.860" stroke="#5c1a44" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="216.000" y1="142.611" x2="302.000" y2="83.860" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4"/>
 <polygon points="302,79.36042221766755 306.5,83.86042221766755 302,88.36042221766755 297.5,83.86042221766755" fill="#16835d" stroke="white" stroke-width="1"/>
-<line x1="302.000" y1="83.860" x2="388.000" y2="65.400" stroke="#5c1a44" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="302.000" y1="83.860" x2="388.000" y2="65.400" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4"/>
 <polygon points="388,60.89998211571134 392.5,65.39998211571134 388,69.89998211571134 383.5,65.39998211571134" fill="#16835d" stroke="white" stroke-width="1"/>
-<text x="17.000" y="262.000" fill="#5c1a44" font-size="13" font-weight="700" text-anchor="start">Expanding</text>
+<text x="17.000" y="262.000" fill="#0284c7" font-size="13" font-weight="700" text-anchor="start">Expanding</text>
 <text x="152.000" y="262.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.0870</text>
 <text x="238.000" y="262.000" fill="#b94444" font-size="14" font-weight="700" text-anchor="end">−0.0607</text>
 <text x="324.000" y="262.000" fill="#16835d" font-size="14" font-weight="700" text-anchor="end">+0.1419</text>

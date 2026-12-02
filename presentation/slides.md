@@ -27,7 +27,7 @@ css: style.css
 </div>
 <div class="mt-3 text-xs" style="color: #666">
 
-Ariel · Pierre · Louis · Bhuvi
+Xinyan (Ariel) · Pierre · Louis · Bhuvi
 
 **Mentor:** Andrea
 
@@ -71,7 +71,7 @@ We analyzed the full S&P 500, then three individual sectors: IT, Consumer Discre
 | **S&P 500** (all sectors) | 29,698 | A (controls only) | +0.047 | — |
 | **IT** (GICS 45) | 3,561 | D (LM + FinBERT interactions) | **+0.103** | **+33%** |
 | **Consumer Discr.** (GICS 25) | 4,246 | A (controls only) | −0.088 / −0.002 | — |
-| **Healthcare** (GICS 35) | 519 OOS | C* (full FinBERT13, Healthcare Rolling 5Y) | **<span style="color: #16835d">+0.1991</span>** | **<span style="color: #16835d">+0.0545</span> IC** |
+| <span style="color:#075985">**Healthcare** (GICS 35)</span> | 519 OOS | C* (full FinBERT13, Healthcare Rolling 5Y) | **<span style="color: #16835d">+0.1991</span>** | **<span style="color: #16835d">+0.0545</span> IC** |
 
 </div>
 
@@ -361,7 +361,7 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 ~123 firms · 4,246 calls · A–C
 
 </div>
-<div class="p-2 rounded text-center" style="background: #f0e4ec; border: 2px solid #5c1a44">
+<div class="p-2 rounded text-center" style="background: #e0f2fe; border: 2px solid #38bdf8">
 
 **Healthcare**
 519 matched 2024–2026 OOS calls · Eight model categories
@@ -714,22 +714,22 @@ The 166-call test needs Rank IC ≈ ±0.15 to distinguish from zero.
 layout: center
 ---
 
-<div class="text-center p-8 rounded-lg" style="border: 3px solid #5c1a44; background: linear-gradient(135deg, #faf6f9 0%, #f0e4ec 100%); min-width: 60%">
-<div class="text-2xl font-bold" style="color: #5c1a44">Healthcare</div>
-<div class="mt-2 text-sm" style="color: #5c1a44">GICS Sector 35</div>
+<div class="text-center p-8 rounded-lg" style="border: 3px solid #38bdf8; background: linear-gradient(135deg, #f8fcff 0%, #e0f2fe 100%); min-width: 60%">
+<div class="text-2xl font-bold" style="color: #075985">Healthcare</div>
+<div class="mt-2 text-sm" style="color: #075985">GICS Sector 35</div>
 <div class="mt-3 text-xs" style="color: #666">519 matched OOS calls · 2024–2025 and partial 2026 · Eight model categories</div>
 </div>
 
 ---
 
-<div style="border-top:4px solid #5c1a44;margin:-1.2rem -1.8rem .5rem"></div>
+<div style="border-top:4px solid #38bdf8;margin:-1.2rem -1.8rem .5rem"></div>
 
-# Healthcare research design · 2024–2026 OOS
+# <span style="color:#075985">Healthcare research design · 2024–2026 OOS</span>
 
 <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
-<div class="p-3 rounded" style="background:#f0e4ec"><b>3,492 PIT archive calls</b><br>519 matched OOS · 63 issuers<br>2024: 204 / 62 · 2025: 211 / 61<br>2026 partial: 104 / 59</div>
-<div class="p-3 rounded" style="background:#f0e4ec"><b>Two CAR[+2,+20] benchmarks</b><br>S&P 500 · Healthcare</div>
-<div class="p-3 rounded" style="background:#f0e4ec"><b>Two training windows</b><br>Rolling 5Y · Expanding<br>Eight model categories</div>
+<div class="p-3 rounded" style="background:#e0f2fe"><b>3,492 PIT archive calls</b><br>519 matched OOS · 63 issuers<br>2024: 204 / 62 · 2025: 211 / 61<br>2026 partial: 104 / 59</div>
+<div class="p-3 rounded" style="background:#e0f2fe"><b>Two CAR[+2,+20] benchmarks</b><br>S&P 500 · Healthcare</div>
+<div class="p-3 rounded" style="background:#e0f2fe"><b>Two training windows</b><br>Rolling 5Y · Expanding<br>Eight model categories</div>
 </div>
 
 <img src="./assets/healthcare/research-flow.svg" style="width:100%;height:310px;object-fit:contain;margin-top:12px" />
@@ -738,7 +738,7 @@ layout: center
 
 ---
 
-# Healthcare model performance · 2024–2026
+# <span style="color:#075985">Healthcare model performance · 2024–2026</span>
 
 <div class="text-sm mb-2">Equal-weighted mean annual Rank IC, 2024–2026 (2026 partial).</div>
 
@@ -748,7 +748,7 @@ layout: center
 
 ---
 
-# What did language add beyond Model A?
+# <span style="color:#075985">What did language add beyond Model A?</span>
 
 <div class="text-sm mb-2">Equal-weighted mean annual Rank IC, 2024–2026 (2026 partial). Each bar subtracts matched A.</div>
 
@@ -765,11 +765,11 @@ Color indicates sign, not statistical significance. -->
 
 ---
 
-# Healthcare scoreboard and recurring features
+# <span style="color:#075985">Healthcare scoreboard and recurring features</span>
 
 <div class="grid grid-cols-2 gap-5 mt-4">
 <div><b>Healthcare Benchmark · Rolling 5Y</b><br><span class="text-xs">Mean annual Rank IC; increment versus A</span>
-<table style="font-size:13px;height:420px;line-height:1.05"><tr><th>Model</th><th>IC</th><th>ΔA</th></tr><tr><td>C*</td><td><span style="color: #16835d">+0.1991</span></td><td><span style="color: #16835d">+0.0545</span></td></tr><tr><td>C</td><td><span style="color: #16835d">+0.1669</span></td><td><span style="color: #16835d">+0.0223</span></td></tr><tr><td>B</td><td><span style="color: #16835d">+0.1535</span></td><td><span style="color: #16835d">+0.0089</span></td></tr><tr><td>A</td><td><span style="color: #16835d">+0.1446</span></td><td><span style="color: #667085">0.0000</span></td></tr><tr><td>C v2</td><td><span style="color: #16835d">+0.1398</span></td><td><span style="color: #b94444">−0.0048</span></td></tr><tr><td>B v2</td><td><span style="color: #16835d">+0.1201</span></td><td><span style="color: #b94444">−0.0245</span></td></tr><tr><td>B*</td><td><span style="color: #16835d">+0.1193</span></td><td><span style="color: #b94444">−0.0254</span></td></tr><tr><td>D</td><td><span style="color: #16835d">+0.1161</span></td><td><span style="color: #b94444">−0.0285</span></td></tr></table></div>
+<table style="font-size:13px;height:420px;line-height:1.05"><tr style="background:#e0f2fe"><th>Model</th><th>IC</th><th>ΔA</th></tr><tr style="background:#e0f2fe"><td>C*</td><td><span style="color: #16835d">+0.1991</span></td><td><span style="color: #16835d">+0.0545</span></td></tr><tr><td>C</td><td><span style="color: #16835d">+0.1669</span></td><td><span style="color: #16835d">+0.0223</span></td></tr><tr><td>B</td><td><span style="color: #16835d">+0.1535</span></td><td><span style="color: #16835d">+0.0089</span></td></tr><tr><td>A</td><td><span style="color: #16835d">+0.1446</span></td><td><span style="color: #667085">0.0000</span></td></tr><tr><td>C v2</td><td><span style="color: #16835d">+0.1398</span></td><td><span style="color: #b94444">−0.0048</span></td></tr><tr><td>B v2</td><td><span style="color: #16835d">+0.1201</span></td><td><span style="color: #b94444">−0.0245</span></td></tr><tr><td>B*</td><td><span style="color: #16835d">+0.1193</span></td><td><span style="color: #b94444">−0.0254</span></td></tr><tr><td>D</td><td><span style="color: #16835d">+0.1161</span></td><td><span style="color: #b94444">−0.0285</span></td></tr></table></div>
 <div><b>Historical selection · test years 2024–2026</b><br><span class="text-xs">12 annual cutoffs across four settings, 3 per setting</span>
 <div class="mt-4"><b>B / LM9</b></div>
 <div class="text-sm">tone prepared chg · 7/12</div>
@@ -786,13 +786,13 @@ Color indicates sign, not statistical significance. -->
 
 ---
 
-# Healthcare findings and economic evidence
+# <span style="color:#075985">Healthcare findings and economic evidence</span>
 
 <img src="./assets/healthcare/annual.svg" style="width:100%;height:315px;object-fit:contain" />
 
 <div class="grid grid-cols-2 gap-4 text-sm mt-3">
-<div class="p-3 rounded" style="background:#f0e4ec"><b>Full FinBERT13</b><br>C* leads under both Healthcare benchmarks; other models lead the S&P 500 settings.</div>
-<div class="p-3 rounded" style="background:#f0e4ec"><b>Event-level Q5−Q1, bp</b><br>Rolling A +232.7, C* +339.4<br>Expanding A +209.7, C* +383.7</div>
+<div class="p-3 rounded" style="background:#e0f2fe"><b>Full FinBERT13</b><br>C* leads under both Healthcare benchmarks; other models lead the S&P 500 settings.</div>
+<div class="p-3 rounded" style="background:#e0f2fe"><b>Event-level Q5−Q1, bp</b><br>Rolling A <span style="color:#16835d">+232.7</span>, C* <span style="color:#16835d">+339.4</span><br>Expanding A <span style="color:#16835d">+209.7</span>, C* <span style="color:#16835d">+383.7</span></div>
 </div>
 
 <div class="mt-3 text-sm">C*−A spread intervals were unavailable for this period. Event-level separation requires prospective execution and cost validation.</div>
@@ -805,7 +805,7 @@ Color indicates sign, not statistical significance. -->
 
 <div class="mt-2">
 
-| | IT (GICS 45) | Consumer Discr. (GICS 25) | Healthcare (GICS 35) |
+| | IT (GICS 45) | Consumer Discr. (GICS 25) | <span style="color:#075985">Healthcare (GICS 35)</span> |
 |---|:---:|:---:|:---:|
 | **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | Rolling or expanding / 519 matched OOS |
 | **Opt 1 Baseline A** | +0.0725 | −0.088 | <span style="color: #16835d">+0.0304</span> / <span style="color: #b94444">−0.0571</span> |

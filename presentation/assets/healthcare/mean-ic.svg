@@ -425,7 +425,7 @@ L 312.111853 207.365979
 L 312.111853 222.766645
 L 255.391406 222.766645
 z
-" clip-path="url(#p7125442373)" style="fill: #16835d; stroke: #142e45; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p7125442373)" style="fill: #16835d; stroke: #0284c7; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 255.391406 231.42952
@@ -810,7 +810,7 @@ z
    </g>
    <g id="text_17">
     <!-- S&amp;P 500 · Rolling 5Y -->
-    <g style="fill: #142e45" transform="translate(38.886406 71.856) scale(0.13 -0.13)">
+    <g style="fill: #0284c7" transform="translate(38.886406 71.856) scale(0.13 -0.13)">
      <defs>
       <path id="DejaVuSans-Bold-53" d="M 3834 4519
 L 3834 3531
@@ -1329,7 +1329,7 @@ L 726.009701 207.365979
 L 726.009701 222.766645
 L 731.851406 222.766645
 z
-" clip-path="url(#p43d4bfd61c)" style="fill: #b94444; stroke: #142e45; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p43d4bfd61c)" style="fill: #b94444; stroke: #0284c7; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_20">
     <path d="M 731.851406 231.42952
@@ -1565,7 +1565,7 @@ z
    </g>
    <g id="text_34">
     <!-- S&amp;P 500 · Expanding -->
-    <g style="fill: #142e45" transform="translate(515.346406 71.856) scale(0.13 -0.13)">
+    <g style="fill: #0284c7" transform="translate(515.346406 71.856) scale(0.13 -0.13)">
      <defs>
       <path id="DejaVuSans-Bold-45" d="M 588 4666
 L 3834 4666
@@ -1978,7 +1978,7 @@ L 415.048849 441.055979
 L 415.048849 456.456645
 L 255.391406 456.456645
 z
-" clip-path="url(#p6c75dd241f)" style="fill: #16835d; stroke: #142e45; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p6c75dd241f)" style="fill: #16835d; stroke: #0284c7; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_31">
     <path d="M 255.391406 465.11952
@@ -2155,7 +2155,7 @@ z
    </g>
    <g id="text_56">
     <!-- Healthcare · Rolling 5Y -->
-    <g style="fill: #142e45" transform="translate(38.886406 305.546) scale(0.13 -0.13)">
+    <g style="fill: #0284c7" transform="translate(38.886406 305.546) scale(0.13 -0.13)">
      <defs>
       <path id="DejaVuSans-Bold-48" d="M 588 4666
 L 1791 4666
@@ -2578,7 +2578,7 @@ L 891.015594 441.055979
 L 891.015594 456.456645
 L 731.851406 456.456645
 z
-" clip-path="url(#p6c66a4648b)" style="fill: #16835d; stroke: #142e45; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p6c66a4648b)" style="fill: #16835d; stroke: #0284c7; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_42">
     <path d="M 731.851406 465.11952
@@ -2750,7 +2750,7 @@ z
    </g>
    <g id="text_78">
     <!-- Healthcare · Expanding -->
-    <g style="fill: #142e45" transform="translate(515.346406 305.546) scale(0.13 -0.13)">
+    <g style="fill: #0284c7" transform="translate(515.346406 305.546) scale(0.13 -0.13)">
      <use xlink:href="#DejaVuSans-Bold-48"/>
      <use xlink:href="#DejaVuSans-Bold-65" x="83.691406"/>
      <use xlink:href="#DejaVuSans-Bold-61" x="151.513672"/>
@@ -2778,7 +2778,7 @@ z
   </g>
   <g id="text_79">
    <!-- Mean annual Rank IC · 2024–2026 (2026 partial) -->
-   <g style="fill: #142e45" transform="translate(260.890156 19.3575) scale(0.16 -0.16)">
+   <g style="fill: #0284c7" transform="translate(260.890156 19.3575) scale(0.16 -0.16)">
     <defs>
      <path id="DejaVuSans-Bold-4d" d="M 588 4666
 L 2119 4666

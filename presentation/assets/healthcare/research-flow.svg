@@ -1,45 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 332" width="900" height="332" role="img" font-family="Arial, sans-serif"><title>From earnings-call timestamp to matched forecasts</title><desc>Healthcare event eligibility, feature construction and label maturity</desc>
 <rect x="0.000" y="0.000" width="900.000" height="332.000" rx="12" fill="#ffffff" stroke="none"/>
 <rect x="1.000" y="1.000" width="898.000" height="330.000" rx="12" fill="none" stroke="#d4e3e9"/>
-<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#08786f" stroke="none"/>
-<text x="35.000" y="37.000" fill="#142e45" font-size="26" font-weight="750" text-anchor="start">From earnings-call timestamp to matched forecasts</text>
+<rect x="18.000" y="19.000" width="5.000" height="46.000" rx="2" fill="#0284c7" stroke="none"/>
+<text x="35.000" y="37.000" fill="#075985" font-size="26" font-weight="750" text-anchor="start">From earnings-call timestamp to matched forecasts</text>
 <text x="35.000" y="62.000" fill="#486477" font-size="15" font-weight="400" text-anchor="start">Healthcare event eligibility, feature construction and label maturity</text>
 <rect x="30.000" y="97.000" width="256.000" height="88.000" rx="7" fill="#f1f6f8" stroke="#d4e3e9"/>
-<text x="43.000" y="121.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Earnings-call timestamp</text>
+<text x="43.000" y="121.000" fill="#075985" font-size="16" font-weight="750" text-anchor="start">Earnings-call timestamp</text>
 <text x="43.000" y="143.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Convert to New York time.</text>
-<line x1="291.000" y1="141.000" x2="316.000" y2="141.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="316.000" y1="141.000" x2="310.032" y2="144.659" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="316.000" y1="141.000" x2="310.032" y2="137.341" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="291.000" y1="141.000" x2="316.000" y2="141.000" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="316.000" y1="141.000" x2="310.032" y2="144.659" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="316.000" y1="141.000" x2="310.032" y2="137.341" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
 <rect x="322.000" y="97.000" width="256.000" height="88.000" rx="7" fill="#f1f6f8" stroke="#d4e3e9"/>
-<text x="335.000" y="121.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">CRSP trading sessions</text>
+<text x="335.000" y="121.000" fill="#075985" font-size="16" font-weight="750" text-anchor="start">CRSP trading sessions</text>
 <text x="335.000" y="143.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Day 0: before 16:00 ET on a session.</text>
 <text x="335.000" y="160.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Otherwise use the next session.</text>
-<line x1="583.000" y1="141.000" x2="608.000" y2="141.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="608.000" y1="141.000" x2="602.032" y2="144.659" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="608.000" y1="141.000" x2="602.032" y2="137.341" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="583.000" y1="141.000" x2="608.000" y2="141.000" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="608.000" y1="141.000" x2="602.032" y2="144.659" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="608.000" y1="141.000" x2="602.032" y2="137.341" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
 <rect x="614.000" y="97.000" width="256.000" height="88.000" rx="7" fill="#f1f6f8" stroke="#d4e3e9"/>
-<text x="627.000" y="121.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Historical Healthcare eligibility</text>
+<text x="627.000" y="121.000" fill="#075985" font-size="16" font-weight="750" text-anchor="start">Historical Healthcare eligibility</text>
 <text x="627.000" y="143.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Date-effective GICS on the call date;</text>
 <text x="627.000" y="160.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">historical S&amp;P 500 membership.</text>
-<line x1="742.000" y1="188.000" x2="742.000" y2="211.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="742.000" y1="211.000" x2="738.341" y2="205.032" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="742.000" y1="211.000" x2="745.659" y2="205.032" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="742.000" y1="188.000" x2="742.000" y2="211.000" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="742.000" y1="211.000" x2="738.341" y2="205.032" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="742.000" y1="211.000" x2="745.659" y2="205.032" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
 <rect x="614.000" y="216.000" width="256.000" height="88.000" rx="7" fill="#f1f6f8" stroke="#d4e3e9"/>
-<text x="627.000" y="240.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Financial and text features</text>
+<text x="627.000" y="240.000" fill="#075985" font-size="16" font-weight="750" text-anchor="start">Financial and text features</text>
 <text x="627.000" y="262.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Use dated financial inputs;</text>
 <text x="627.000" y="279.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">score each call section for language.</text>
-<line x1="609.000" y1="260.000" x2="584.000" y2="260.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="584.000" y1="260.000" x2="589.968" y2="256.341" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="584.000" y1="260.000" x2="589.968" y2="263.659" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
+<line x1="609.000" y1="260.000" x2="584.000" y2="260.000" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="584.000" y1="260.000" x2="589.968" y2="256.341" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="584.000" y1="260.000" x2="589.968" y2="263.659" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
 <rect x="322.000" y="216.000" width="256.000" height="88.000" rx="7" fill="#f1f6f8" stroke="#d4e3e9"/>
-<text x="335.000" y="240.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Mature CAR[+2,+20]</text>
+<text x="335.000" y="240.000" fill="#075985" font-size="16" font-weight="750" text-anchor="start">Mature CAR[+2,+20]</text>
 <text x="335.000" y="262.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Align stock and benchmark returns;</text>
 <text x="335.000" y="279.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">use the Day +20 close bound.</text>
-<line x1="317.000" y1="260.000" x2="292.000" y2="260.000" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="292.000" y1="260.000" x2="297.968" y2="256.341" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<line x1="292.000" y1="260.000" x2="297.968" y2="263.659" stroke="#08786f" stroke-width="2" stroke-dasharray=""/>
-<rect x="30.000" y="216.000" width="256.000" height="88.000" rx="7" fill="#e3f2ee" stroke="#d4e3e9"/>
-<text x="43.000" y="240.000" fill="#142e45" font-size="16" font-weight="750" text-anchor="start">Matched OOS evaluation</text>
+<line x1="317.000" y1="260.000" x2="292.000" y2="260.000" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="292.000" y1="260.000" x2="297.968" y2="256.341" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<line x1="292.000" y1="260.000" x2="297.968" y2="263.659" stroke="#0284c7" stroke-width="2" stroke-dasharray=""/>
+<rect x="30.000" y="216.000" width="256.000" height="88.000" rx="7" fill="#e0f2fe" stroke="#d4e3e9"/>
+<text x="43.000" y="240.000" fill="#075985" font-size="16" font-weight="750" text-anchor="start">Matched OOS evaluation</text>
 <text x="43.000" y="262.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Freeze annual recipes; refit quarterly.</text>
 <text x="43.000" y="279.000" fill="#486477" font-size="14" font-weight="400" text-anchor="start">Compare models on the same calls.</text>
 </svg>
