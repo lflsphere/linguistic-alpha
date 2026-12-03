@@ -329,23 +329,39 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 
 ---
 
-# Hypothesis: cross-sector noise dilutes the signal — test within sectors
+# The sector-level hypothesis
+
+<div class="p-3 rounded mt-2" style="background: linear-gradient(135deg, #f8f9fb 0%, #e8ecf1 100%); border: 2px solid #1a2744">
+
+<div class="text-sm font-semibold" style="color: #1a2744">If earnings-call language carries sector-specific meaning, then pooling 11 sectors adds noise — and testing within a single sector should reveal signal that the broad model misses.</div>
+
+</div>
 
 <div class="grid grid-cols-2 gap-4 mt-3">
 <div>
 
-**Why the full S&P 500 fails**
+<div class="text-xs font-bold" style="color: #1a2744">Why pooling fails</div>
 
-- 11 sectors with **different languages** — pooling washes out patterns
-- Call structure features proxy for the same NLP information
+<div class="text-xs mt-1">
+
+- **"Strong pipeline"** means biotech trial progress in Healthcare, cloud bookings in IT — same words, different economics
+- Pooling forces one coefficient per word across unrelated contexts → signal cancels
+- Call-structure features (length, Q&A count) absorb what little survives
+
+</div>
 
 </div>
 <div>
 
-**Within-sector hypothesis**
+<div class="text-xs font-bold" style="color: #1a2744">Why sectors should work</div>
 
-- Homogeneous language → tone differences more **informative**
-- Sector benchmark strips sector-level moves → **firm-specific** drift
+<div class="text-xs mt-1">
+
+- **Shared vocabulary** → tone deviations from peers become informative
+- **Sector benchmark** strips market & sector moves → isolates **firm-specific** drift
+- Smaller, homogeneous samples let forward selection find true features instead of noise
+
+</div>
 
 </div>
 </div>
@@ -377,9 +393,10 @@ Forward selection is parsimonious: it adds features one at a time and stops when
 </div>
 
 <!--
-IT is the deepest analysis — we tested all the way through interaction features and Model D.
-CD, Healthcare and Communication Services were tested with the base framework. CD also received a corrected protocol
-that eliminated look-ahead bias from algorithm and strategy selection.
+The core insight: language is domain-specific. "Guidance" in pharma vs tech means different things.
+Pooling 11 sectors forces a single model to learn contradictory mappings.
+IT is the deepest analysis — tested through interaction features and Model D.
+CD, Healthcare and Comm Services tested with the base framework.
 -->
 
 ---
