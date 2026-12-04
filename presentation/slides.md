@@ -25,7 +25,7 @@ css: style.css
 
 <div style="margin-top:0.6rem;width:60px;height:3px;background:#1a2744;border-radius:2px"></div>
 
-<div style="margin-top:0.8rem;font-size:0.8rem;color:#555;text-align:center;line-height:1.5">Can tone, hedging, and sentiment in 29,698 earnings calls<br/>predict post-announcement stock drift?</div>
+<div style="margin-top:0.8rem;font-size:0.8rem;color:#555;text-align:center;line-height:1.5">Can linguistic features from earnings calls<br/>predict post-earnings announcement drift?</div>
 
 <div style="margin-top:1.8rem;display:flex;gap:2rem;font-size:0.7rem;color:#1a2744">
 <div style="text-align:center"><div style="font-weight:600">Xinyan Wang</div></div>
