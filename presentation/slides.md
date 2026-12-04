@@ -504,13 +504,9 @@ B* results: Opt 1 +0.0042 (−0.068 vs A), Opt 2 +0.0305 (−0.047 vs A).
 
 # IT feature selection: interaction features unlock the signal
 
-<div class="text-xs mt-0">
+<div class="text-xs mt-0">Language features that add nothing alone become powerful when **multiplied by financial variables** — capturing *contradictions* like optimistic tone after a negative earnings surprise.</div>
 
-Language features that add nothing alone become powerful when **multiplied by financial variables**. These interactions capture *contradictions* — e.g. optimistic tone after a negative earnings surprise.
-
-</div>
-
-<div class="text-xs font-bold mt-2" style="color: #1a2744">Top features selected by forward selection (Model D, Option 2 — 16 controls + 7 interactions)</div>
+<div class="compact-table mt-1">
 
 | # | Feature | Type | Captures |
 |:-:|---------|:----:|----------|
@@ -520,28 +516,31 @@ Language features that add nothing alone become powerful when **multiplied by fi
 | 4 | `fb_sent_std_answers × sue` | FB | Sentiment volatility × surprise |
 | 5–7 | `fb_{pos,neg,std}_ans × surprise_pct` | FB | Sentiment features × surprise magnitude |
 
+</div>
+
+<div class="text-xs" style="color:#666;margin-top:2px">Model D, Option 2 — 16 controls + 7 interactions selected by forward selection (XGBoost)</div>
+
 <div class="grid grid-cols-2 gap-2 mt-2 text-xs">
 <div class="p-1 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
 
-**B v2** (LM × Control): best +0.096 (+32% vs A). Key features: `tone_ans×car_-1_1`, `tone_prep×sue`.
+**B v2** (LM × Control): best **+0.096** (+32% vs A). `tone_ans×car_-1_1`, `tone_prep×sue`.
 
 </div>
 <div class="p-1 rounded" style="background: #e8ecf1; border: 1px solid #1a2744">
 
-**C v2** (FinBERT × Control): best +0.092 (+18% vs A). Key features: `fb_std_prep×vol`, `fb_gap×sue`.
+**C v2** (FinBERT × Control): best **+0.092** (+18% vs A). `fb_std_prep×vol`, `fb_gap×sue`.
 
 </div>
 </div>
 
 <div class="mt-1 p-1 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-**1 LM + 6 FinBERT selected.** FinBERT dominates but LM is selected **first** — captures signal FinBERT misses. All interactions involve earnings surprise or announcement return.
+**1 LM + 6 FinBERT selected.** FinBERT dominates but LM selected **first** — complementary signal. All interactions involve earnings surprise or announcement return.
 
 </div>
 
 <!--
 LASSO pre-screening removes noise, then forward selection picks the best 2-3 per model.
-The interaction candidates cross every linguistic feature with sue, surprise_pct, car_-1_1, and vol_pre.
 XGBoost captures nonlinear thresholds linear models miss on interaction features.
 -->
 
@@ -553,7 +552,7 @@ XGBoost captures nonlinear thresholds linear models miss on interaction features
 
 <div class="text-xs mt-0">**Option 2 — CAR vs IT Sector Index** (all models, test 204 calls)</div>
 
-<div class="text-xs">
+<div class="compact-table">
 
 | Rank | Model | Algo | Rank IC | Δ vs A |
 |:----:|-------|------|--------:|-------:|
@@ -568,22 +567,22 @@ XGBoost captures nonlinear thresholds linear models miss on interaction features
 
 </div>
 
-<div class="grid grid-cols-3 gap-3 mt-2">
-<div class="p-2 rounded text-center" style="background: #f5f5f5">
-<div class="text-xl font-bold" style="color: #1a2744">+0.0725</div>
-<div class="text-xs">Model A (Opt 1)</div>
+<div class="grid grid-cols-3 gap-2 mt-1">
+<div class="p-1 rounded text-center" style="background: #f5f5f5">
+<div class="text-sm font-bold" style="color: #1a2744">+0.0725 → +0.0997</div>
+<div class="text-xs">Option 1: D Ensemble</div>
 </div>
-<div class="p-2 rounded text-center" style="background: #f5f5f5">
-<div class="text-xl font-bold" style="color: #1a2744">+0.0997</div>
-<div class="text-xs">D Ensemble (Opt 1)</div>
+<div class="p-1 rounded text-center" style="background: #f5f5f5">
+<div class="text-sm font-bold" style="color: #1a2744">+0.0778 → +0.1031</div>
+<div class="text-xs">Option 2: D Combined</div>
 </div>
-<div class="p-2 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
-<div class="text-xl font-bold" style="color: #1a2744">+37.5%</div>
-<div class="text-xs">Best improvement</div>
+<div class="p-1 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
+<div class="text-sm font-bold" style="color: #1a2744">+37.5% / +33%</div>
+<div class="text-xs">Best improvements</div>
 </div>
 </div>
 
-<div class="mt-1 text-xs" style="color: #666">EW = expanding-window CV, RW = rolling 5-year. Below baseline: B ensemble +0.0712 (−8%), B* forced +0.0305 (−61%).</div>
+<div class="text-xs" style="color: #666;margin-top:2px">EW = expanding-window CV, RW = rolling 5-year. Below baseline: B ensemble +0.0712 (−8%), B* forced +0.0305 (−61%).</div>
 
 <!--
 Clear pattern: interactions beat raw features, ensembles beat individual models, Model D beats all.
