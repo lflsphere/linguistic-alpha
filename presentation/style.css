@@ -127,6 +127,10 @@ p {
   color: #999;
 }
 
+/* Compact tables for feature listing slides */
+.compact-table table { font-size: 0.6rem; line-height: 1.15; }
+.compact-table th, .compact-table td { padding: 1px 4px; }
+
 /* Cross-sector comparison table: 5 columns, keep it on one slide */
 .xsector table { font-size: 0.68rem; }
 .xsector th, .xsector td { padding: 5px 4px; line-height: 1.2; }
