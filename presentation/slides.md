@@ -228,7 +228,7 @@ Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before o
 <div style="font-size:10px;font-weight:bold;color:#1a2744">Approach 1: Loughran-McDonald Dictionary — 9 features ⚠ No context</div>
 <div style="font-size:9px;color:#666">Finance-specific word lists on prepared remarks (scripted) and Q&A (live).</div>
 
-<div style="font-size:0.65rem;line-height:1.3">
+<div style="font-size:0.62rem;line-height:1.25">
 
 | # | Feature | Measures |
 |:-:|---------|----------|
@@ -249,7 +249,7 @@ Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before o
 <div style="font-size:10px;font-weight:bold;color:#1a2744">Approach 2: FinBERT Transformer — 13 features ✓ Context-aware</div>
 <div style="font-size:9px;color:#666">Sentence-level pos/neg/neutral. ~2.7M sentences on GPU.</div>
 
-<div style="font-size:0.65rem;line-height:1.3">
+<div style="font-size:0.62rem;line-height:1.25">
 
 | # | Feature | Measures |
 |:-:|---------|----------|
