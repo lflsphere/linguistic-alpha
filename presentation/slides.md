@@ -34,7 +34,7 @@ css: style.css
 <div style="text-align:center"><div style="font-weight:600">Bhuvi Ghosh</div></div>
 </div>
 
-<div style="margin-top:0.5rem;font-size:0.6rem;color:#888">Mentor: Andrea</div>
+<div style="margin-top:0.5rem;font-size:0.6rem;color:#888">Mentor: Andrea Fabbricatore · Orchid AI</div>
 
 </div>
 
