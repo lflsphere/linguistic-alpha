@@ -19,9 +19,7 @@ css: style.css
 
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(160deg, #ffffff 0%, #f0f2f7 40%, #e2e7f0 100%);margin:-1.2rem -1.8rem;padding:2rem">
 
-<div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.3em;color:#1a2744;font-weight:600;opacity:0.7">Orchid AI · Capstone Presentation · Fall 2026</div>
-
-<div style="margin-top:1.5rem;font-size:2.4rem;font-weight:700;color:#1a2744;line-height:1.1;text-align:center;letter-spacing:-0.02em">Linguistic Alpha<br/>from Earnings Calls</div>
+<div style="margin-top:0;font-size:2.4rem;font-weight:700;color:#1a2744;line-height:1.1;text-align:center;letter-spacing:-0.02em">Linguistic Alpha<br/>from Earnings Calls</div>
 
 <div style="margin-top:0.8rem;width:80px;height:3px;background:linear-gradient(90deg, #1a2744, #3a5784);border-radius:2px"></div>
 
