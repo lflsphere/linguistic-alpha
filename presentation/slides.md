@@ -134,9 +134,12 @@ Results come in the sector-specific slides that follow.
 flowchart LR
     A["Data Pull"] --> B["Panel Build"]
     B --> C["Return Targets"]
-    B --> D["NLP Scoring"]
+    B --> T["Transcript Text"]
+    T --> LM["LM Dictionary\n9 features"]
+    T --> FB["FinBERT GPU\n13 features"]
     C --> E["Merged Dataset"]
-    D --> E
+    LM --> E
+    FB --> E
     E --> F["Sector Filter"]
 ```
 
