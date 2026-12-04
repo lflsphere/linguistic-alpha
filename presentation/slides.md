@@ -17,29 +17,32 @@ mdc: true
 css: style.css
 ---
 
-# Linguistic Alpha from Earnings Calls
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;margin-top:-1rem">
 
-<div class="mt-4 text-center p-6 rounded-lg" style="border: 3px solid #1a2744; background: linear-gradient(135deg, #f8f9fb 0%, #e8ecf1 100%)">
-<div class="text-lg font-semibold" style="color: #1a2744">Predicting Post-Earnings Drift with Linguistic Features</div>
-<div class="mt-4 text-sm" style="color: #555">
+<div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.25em;color:#1a2744;font-weight:600">Orchid AI · Capstone Presentation · Fall 2026</div>
 
-**Orchid AI — Capstone Presentation** · Fall 2026
+<div style="margin-top:1.2rem;font-size:1.8rem;font-weight:700;color:#1a2744;line-height:1.15;text-align:center">Linguistic Alpha<br/>from Earnings Calls</div>
 
+<div style="margin-top:0.6rem;width:60px;height:3px;background:#1a2744;border-radius:2px"></div>
+
+<div style="margin-top:0.8rem;font-size:0.8rem;color:#555;text-align:center;line-height:1.5">Can tone, hedging, and sentiment in 29,698 earnings calls<br/>predict post-announcement stock drift?</div>
+
+<div style="margin-top:1.8rem;display:flex;gap:2rem;font-size:0.7rem;color:#1a2744">
+<div style="text-align:center"><div style="font-weight:600">Xinyan Wang</div></div>
+<div style="text-align:center"><div style="font-weight:600">Pierre Pujol</div></div>
+<div style="text-align:center"><div style="font-weight:600">Louis Lafond</div></div>
+<div style="text-align:center"><div style="font-weight:600">Bhuvi Ghosh</div></div>
 </div>
-<div class="mt-3 text-xs" style="color: #666">
 
-Xinyan (Ariel) · Pierre · Louis · Bhuvi
+<div style="margin-top:0.5rem;font-size:0.6rem;color:#888">Mentor: Andrea</div>
 
-**Mentor:** Andrea
-
-</div>
 </div>
 
 <!--
 Welcome to our capstone presentation on linguistic alpha from earnings calls.
 We tested whether the language used in earnings calls — tone, hedging, sentiment —
 predicts post-call stock drift beyond what financial controls already capture.
-We analyzed the full S&P 500, then three individual sectors: IT, Consumer Discretionary, and Healthcare.
+We analyzed the full S&P 500, then four individual sectors: IT, Consumer Discretionary, Healthcare, and Communication Services.
 -->
 
 ---
