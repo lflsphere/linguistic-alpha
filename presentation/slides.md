@@ -17,19 +17,19 @@ mdc: true
 css: style.css
 ---
 
-<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(145deg, #f8f9fa 0%, #e9ecef 35%, #dee2e6 65%, #ced4da 100%);margin:-1.2rem -1.8rem;padding:2rem">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:#e9ecef;margin:-1.2rem -1.8rem;padding:2rem">
 
-<div style="background:rgba(255,255,255,0.7);border:1px solid rgba(0,0,0,0.1);border-radius:14px;padding:2.2rem 3.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
+<div style="background:rgba(255,255,255,0.75);border:1px solid rgba(0,0,0,0.1);border-radius:14px;padding:2.2rem 3.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
 
-<div style="font-size:2.5rem;font-weight:700;color:#1a2744;line-height:1.1;letter-spacing:-0.02em">Linguistic Alpha<br/>from Earnings Calls</div>
+<div style="font-size:2.5rem;font-weight:700;color:#222;line-height:1.1;letter-spacing:-0.02em">Linguistic Alpha<br/>from Earnings Calls</div>
 
-<div style="margin-top:1rem;width:80px;height:3px;background:linear-gradient(90deg, #1a2744, #4a6fa5);border-radius:2px;margin-left:auto;margin-right:auto"></div>
+<div style="margin-top:1rem;width:80px;height:3px;background:#555;border-radius:2px;margin-left:auto;margin-right:auto"></div>
 
 <div style="margin-top:1rem;font-size:0.95rem;color:#555;line-height:1.6;font-style:italic">Can linguistic features from earnings calls<br/>predict post-earnings announcement drift?</div>
 
 </div>
 
-<div style="margin-top:2rem;display:flex;gap:1.2rem;font-size:0.75rem;color:#1a2744">
+<div style="margin-top:2rem;display:flex;gap:1.2rem;font-size:0.75rem;color:#333">
 <div style="text-align:center;padding:0.4rem 0.9rem;background:rgba(255,255,255,0.8);border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)"><div style="font-weight:600">Xinyan Wang</div></div>
 <div style="text-align:center;padding:0.4rem 0.9rem;background:rgba(255,255,255,0.8);border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)"><div style="font-weight:600">Pierre Pujol</div></div>
 <div style="text-align:center;padding:0.4rem 0.9rem;background:rgba(255,255,255,0.8);border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)"><div style="font-weight:600">Louis Lafond</div></div>
@@ -142,15 +142,15 @@ Results come in the sector-specific slides that follow.
 
 ```mermaid
 flowchart TD
-    A["🗄️ WRDS Data Pull\n14 tables, 4 databases"] --> B["Panel Build\nidentity joins + PIT GICS"]
-    B --> C["Return Targets\nCAR vs S&P 500 / sector"]
-    B --> T["Transcript Text\n~2.7M sentences"]
-    T --> LM["LM Dictionary\n9 tone & uncertainty features"]
-    T --> FB["FinBERT (GPU)\n13 sentiment features"]
-    C --> E["Merged Dataset\n29,698 calls × 54 cols"]
+    A["WRDS Pull · 14 tables"] --> B["Panel Build"]
+    B --> C["Return Targets"]
+    B --> T["Transcript Text"]
+    T --> LM["LM Dictionary · 9 feat"]
+    T --> FB["FinBERT GPU · 13 feat"]
+    C --> E["Merged · 29,698 × 54"]
     LM --> E
     FB --> E
-    E --> F["Sector Filter\nPIT GICS subsample"]
+    E --> F["Sector Filter"]
 ```
 
 </div>
