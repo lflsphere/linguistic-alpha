@@ -103,52 +103,82 @@ Results come in the sector-specific slides that follow.
 
 ---
 
-# Data sources & dataset creation
+<h1 style="font-size:1.5rem;margin-bottom:0">Data sources & dataset creation</h1>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;height:90%">
-<div style="display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;margin-top:6px;height:88%">
+<div style="display:flex;flex-direction:column;gap:6px">
 
-<div class="text-xs font-bold" style="color: #1a2744">Source: Four WRDS databases, 14 tables</div>
+<div style="font-size:0.65rem;font-weight:700;color:#1a2744;border-bottom:2px solid #1a2744;padding-bottom:2px">Source: Four WRDS Databases, 14 Tables</div>
 
-<div class="compact-table" style="margin-top:4px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
 
-| Database | Tables | Provides |
-|----------|--------|----------|
-| **CIQ (S&P Capital IQ)** | `wrds_transcript_detail`, `wrds_transcript_person` | Transcripts (text, speakers, dates) |
-| **CRSP** | `dsf`, `dsi`, `stkdelists`, `msp500list`, `ccmxpf_lnkhist` | Returns, S&P 500 membership, permno→gvkey |
-| **Compustat** | `fundq`, `co_hgic` | Quarterly fundamentals, GICS codes |
-| **I/B/E/S** | `actu_epsus`, `statsumu_epsus`, `surpsum` | Analyst estimates, EPS, earnings surprise |
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
+<div style="font-size:0.6rem;font-weight:700;color:#1a2744">CIQ (S&P Capital IQ)</div>
+<div style="font-size:0.5rem;color:#555;margin-top:2px">Transcripts — text, speakers, dates</div>
+<div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">wrds_transcript_detail, _person</div>
+</div>
+
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
+<div style="font-size:0.6rem;font-weight:700;color:#1a2744">CRSP</div>
+<div style="font-size:0.5rem;color:#555;margin-top:2px">Returns, S&P 500 membership, permno→gvkey</div>
+<div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">dsf, dsi, stkdelists, msp500list</div>
+</div>
+
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
+<div style="font-size:0.6rem;font-weight:700;color:#1a2744">Compustat</div>
+<div style="font-size:0.5rem;color:#555;margin-top:2px">Quarterly fundamentals, GICS codes</div>
+<div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">fundq, co_hgic</div>
+</div>
+
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
+<div style="font-size:0.6rem;font-weight:700;color:#1a2744">I/B/E/S</div>
+<div style="font-size:0.5rem;color:#555;margin-top:2px">Analyst estimates, EPS, earnings surprise</div>
+<div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">actu_epsus, statsumu_epsus, surpsum</div>
+</div>
 
 </div>
 
-<div style="font-size:0.55rem;color:#666;margin-top:4px">+ ICLINK (permno→IBES ticker), `wrdsapps.ibcrsphist`, Fama-French daily factors</div>
+<div style="font-size:0.45rem;color:#777;margin-top:2px">+ ICLINK (permno→IBES ticker) · wrdsapps.ibcrsphist · Fama-French daily factors</div>
 
-<div class="rounded" style="background: #e8ecf1; border-left: 3px solid #1a2744;margin-top:auto;padding:4px 8px;font-size:0.6rem">
-
-<b>Safeguards:</b> unadjusted I/B/E/S, delisting returns, point-in-time GICS (13% reclassified), date-validated identity joins.
-
+<div style="background:#e8ecf1;border-radius:4px;padding:5px 8px;font-size:0.52rem;margin-top:auto">
+<b>Safeguards:</b> unadjusted I/B/E/S · delisting returns · point-in-time GICS (13% reclassified) · date-validated identity joins
 </div>
 
 </div>
-<div style="display:flex;flex-direction:column">
+<div style="display:flex;flex-direction:column;gap:4px">
 
-<div class="text-xs font-bold" style="color: #1a2744">Pipeline: WRDS → one row per earnings call</div>
+<div style="font-size:0.65rem;font-weight:700;color:#1a2744;border-bottom:2px solid #1a2744;padding-bottom:2px">Pipeline: WRDS → One Row per Earnings Call</div>
 
-<div style="flex:1">
+<div style="flex:1;display:flex;align-items:center;justify-content:center">
 
 ```mermaid
 flowchart TD
     A["WRDS Pull · 14 tables"] --> B["Panel Build"]
     B --> C["Return Targets"]
     B --> T["Transcript Text"]
-    T --> LM["LM Dictionary · 9 feat"]
-    T --> FB["FinBERT GPU · 13 feat"]
+    T --> LM["LM Dictionary · 9"]
+    T --> FB["FinBERT GPU · 13"]
     C --> E["Merged · 29,698 × 54"]
     LM --> E
     FB --> E
     E --> F["Sector Filter"]
 ```
 
+</div>
+
+<div style="display:flex;gap:6px;margin-top:auto">
+<div style="flex:1;background:#1a2744;color:white;border-radius:4px;padding:5px 8px;text-align:center">
+<div style="font-size:0.85rem;font-weight:700">29,698</div>
+<div style="font-size:0.42rem;opacity:0.85">earnings calls · 2010–2026</div>
+</div>
+<div style="flex:1;background:#1a2744;color:white;border-radius:4px;padding:5px 8px;text-align:center">
+<div style="font-size:0.85rem;font-weight:700">54</div>
+<div style="font-size:0.42rem;opacity:0.85">columns per call</div>
+</div>
+<div style="flex:1;background:#1a2744;color:white;border-radius:4px;padding:5px 8px;text-align:center">
+<div style="font-size:0.85rem;font-weight:700">2.7M</div>
+<div style="font-size:0.42rem;opacity:0.85">sentences scored (GPU)</div>
+</div>
 </div>
 
 </div>
@@ -220,13 +250,13 @@ Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before o
 
 ---
 
-# Two NLP approaches: dictionary vs transformer
+<h1 style="font-size:1.4rem;margin-bottom:2px">Two NLP approaches: dictionary vs transformer</h1>
 
-<div class="grid grid-cols-2 gap-2 mt-1">
-<div class="p-1 rounded" style="border: 1px solid #e0e0e0">
+<div class="grid grid-cols-2 gap-2" style="margin-top:2px">
+<div class="rounded" style="border: 1px solid #e0e0e0;padding:4px">
 
-<div style="font-size:10px;font-weight:bold;color:#1a2744">Approach 1: Loughran-McDonald Dictionary — 9 features ⚠ No context</div>
-<div style="font-size:9px;color:#666">Finance-specific word lists on prepared remarks (scripted) and Q&A (live).</div>
+<div style="font-size:9px;font-weight:bold;color:#1a2744">Approach 1: Loughran-McDonald Dictionary — 9 features ⚠ No context</div>
+<div style="font-size:8px;color:#666;margin-bottom:2px">Finance-specific word lists on prepared remarks (scripted) and Q&A (live).</div>
 
 <div style="font-size:0.58rem;line-height:1.2">
 
@@ -244,10 +274,10 @@ Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before o
 
 </div>
 </div>
-<div class="p-1 rounded" style="border: 1px solid #e0e0e0">
+<div class="rounded" style="border: 1px solid #e0e0e0;padding:4px">
 
-<div style="font-size:10px;font-weight:bold;color:#1a2744">Approach 2: FinBERT Transformer — 13 features ✓ Context-aware</div>
-<div style="font-size:9px;color:#666">Sentence-level pos/neg/neutral. ~2.7M sentences on GPU.</div>
+<div style="font-size:9px;font-weight:bold;color:#1a2744">Approach 2: FinBERT Transformer — 13 features ✓ Context-aware</div>
+<div style="font-size:8px;color:#666;margin-bottom:2px">Sentence-level pos/neg/neutral. ~2.7M sentences on GPU.</div>
 
 <div style="font-size:0.58rem;line-height:1.2">
 
