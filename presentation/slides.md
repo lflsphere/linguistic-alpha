@@ -513,7 +513,7 @@ B* results: Opt 1 +0.0042 (−0.068 vs A), Opt 2 +0.0305 (−0.047 vs A).
 
 # IT feature selection: interaction features unlock the signal
 
-<div class="text-xs mt-0">Language features that add nothing alone become powerful when **multiplied by financial variables** — capturing *contradictions* like optimistic tone after a negative earnings surprise.</div>
+<div class="text-xs mt-0">Language features that add nothing alone become powerful when <b>multiplied by financial variables</b> — capturing <i>contradictions</i> like optimistic tone after a negative earnings surprise.</div>
 
 <div class="compact-table mt-1">
 
@@ -559,7 +559,7 @@ XGBoost captures nonlinear thresholds linear models miss on interaction features
 
 # IT model comparison: from baseline to +37%
 
-<div class="text-xs mt-0">**Option 2 — CAR vs IT Sector Index** (all models, test 204 calls)</div>
+<div class="text-xs mt-0"><b>Option 2 — CAR vs IT Sector Index</b> (all models, test 204 calls)</div>
 
 <div class="compact-table">
 
@@ -682,7 +682,7 @@ layout: center
 
 # Cons. Discretionary: null result under corrected methodology
 
-<div class="text-xs mt-0">4,246 calls, 123 firms (sector by GICS **on the call date**). Train 3,728 (2010–Nov 2023), test **166 calls, 52 firms, 2024**. All choices made on 2021–23 validation folds with a 35-day purge; 2024 scored once.</div>
+<div class="text-xs mt-0">4,246 calls, 123 firms (sector by GICS <b>on the call date</b>). Train 3,728 (2010–Nov 2023), test <b>166 calls, 52 firms, 2024</b>. All choices made on 2021–23 validation folds with a 35-day purge; 2024 scored once.</div>
 
 <div class="compact-table mt-1">
 
