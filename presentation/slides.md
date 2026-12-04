@@ -17,26 +17,26 @@ mdc: true
 css: style.css
 ---
 
-<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:#1a2744;margin:-1.2rem -1.8rem;padding:2rem">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(145deg, #f8f9fa 0%, #e9ecef 35%, #dee2e6 65%, #ced4da 100%);margin:-1.2rem -1.8rem;padding:2rem">
 
-<div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:2rem 3rem;text-align:center">
+<div style="background:rgba(255,255,255,0.7);border:1px solid rgba(0,0,0,0.1);border-radius:14px;padding:2.2rem 3.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.06)">
 
-<div style="font-size:2.4rem;font-weight:700;color:#ffffff;line-height:1.1;letter-spacing:-0.02em">Linguistic Alpha<br/>from Earnings Calls</div>
+<div style="font-size:2.5rem;font-weight:700;color:#1a2744;line-height:1.1;letter-spacing:-0.02em">Linguistic Alpha<br/>from Earnings Calls</div>
 
-<div style="margin-top:0.8rem;width:80px;height:3px;background:rgba(255,255,255,0.4);border-radius:2px;margin-left:auto;margin-right:auto"></div>
+<div style="margin-top:1rem;width:80px;height:3px;background:linear-gradient(90deg, #1a2744, #4a6fa5);border-radius:2px;margin-left:auto;margin-right:auto"></div>
 
-<div style="margin-top:1rem;font-size:0.9rem;color:rgba(255,255,255,0.7);line-height:1.6;font-style:italic">Can linguistic features from earnings calls<br/>predict post-earnings announcement drift?</div>
+<div style="margin-top:1rem;font-size:0.95rem;color:#555;line-height:1.6;font-style:italic">Can linguistic features from earnings calls<br/>predict post-earnings announcement drift?</div>
 
 </div>
 
-<div style="margin-top:2rem;display:flex;gap:1.5rem;font-size:0.75rem;color:#ffffff">
-<div style="text-align:center;padding:0.35rem 0.8rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px"><div style="font-weight:600">Xinyan Wang</div></div>
-<div style="text-align:center;padding:0.35rem 0.8rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px"><div style="font-weight:600">Pierre Pujol</div></div>
-<div style="text-align:center;padding:0.35rem 0.8rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px"><div style="font-weight:600">Louis Lafond</div></div>
-<div style="text-align:center;padding:0.35rem 0.8rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px"><div style="font-weight:600">Bhuvi Ghosh</div></div>
+<div style="margin-top:2rem;display:flex;gap:1.2rem;font-size:0.75rem;color:#1a2744">
+<div style="text-align:center;padding:0.4rem 0.9rem;background:rgba(255,255,255,0.8);border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)"><div style="font-weight:600">Xinyan Wang</div></div>
+<div style="text-align:center;padding:0.4rem 0.9rem;background:rgba(255,255,255,0.8);border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)"><div style="font-weight:600">Pierre Pujol</div></div>
+<div style="text-align:center;padding:0.4rem 0.9rem;background:rgba(255,255,255,0.8);border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)"><div style="font-weight:600">Louis Lafond</div></div>
+<div style="text-align:center;padding:0.4rem 0.9rem;background:rgba(255,255,255,0.8);border:1px solid rgba(0,0,0,0.12);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)"><div style="font-weight:600">Bhuvi Ghosh</div></div>
 </div>
 
-<div style="margin-top:0.8rem;font-size:0.65rem;color:rgba(255,255,255,0.5)">Mentor: Andrea Fabbricatore · Orchid AI</div>
+<div style="margin-top:0.8rem;font-size:0.65rem;color:#888">Mentor: Andrea Fabbricatore · Orchid AI</div>
 
 </div>
 
@@ -51,14 +51,18 @@ We analyzed the full S&P 500, then four individual sectors: IT, Consumer Discret
 
 # Executive summary & sponsor objectives
 
-<div class="grid grid-cols-2 gap-4 mt-3">
-<div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px;height:85%">
+<div style="display:flex;flex-direction:column">
 
 **Sponsor objective**
 
+<div style="margin-top:8px;flex:1">
+
 Orchid AI asked whether **natural language processing on earnings calls** can generate tradeable alpha for systematic equity strategies — beyond what standard financial controls already predict.
 
-<div class="p-2 rounded mt-3" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+</div>
+
+<div class="p-3 rounded" style="background: #e8ecf1; border-left: 3px solid #1a2744;margin-top:auto">
 
 **Deliverables**
 
@@ -69,11 +73,11 @@ Orchid AI asked whether **natural language processing on earnings calls** can ge
 </div>
 
 </div>
-<div>
+<div style="display:flex;flex-direction:column">
 
 **What we built this semester**
 
-<div class="p-2 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+<div class="p-3 rounded mt-2 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744;flex:1">
 
 - **End-to-end pipeline** — 14 WRDS tables across 4 databases → 29,698 S&P 500 earnings calls (2010–2026), 54 columns per call
 - **Two NLP approaches** — Loughran-McDonald dictionary (9 features) and FinBERT transformer (13 features, 2.7M sentences on GPU)
@@ -82,7 +86,7 @@ Orchid AI asked whether **natural language processing on earnings calls** can ge
 
 </div>
 
-<div class="p-2 rounded mt-2 text-xs" style="background: #f5f5f5; border-left: 3px solid #999">
+<div class="p-3 rounded mt-3 text-xs" style="background: #f5f5f5; border-left: 3px solid #999">
 
 **Four sectors analyzed** — IT (3,561 calls), Consumer Discretionary (4,246), Healthcare (3,492), Communication Services (799)
 
@@ -134,37 +138,37 @@ Results come in the sector-specific slides that follow.
 
 <div class="text-xs font-bold" style="color: #1a2744">Pipeline: WRDS → one row per earnings call</div>
 
-<div style="flex:3">
+<div style="flex:1">
 
 ```mermaid
-flowchart LR
-    A["Data Pull"] --> B["Panel Build"]
-    B --> C["Return Targets"]
-    B --> T["Transcript Text"]
-    T --> LM["LM Dictionary\n9 features"]
-    T --> FB["FinBERT GPU\n13 features"]
-    C --> E["Merged Dataset"]
+flowchart TD
+    A["🗄️ WRDS Data Pull\n14 tables, 4 databases"] --> B["Panel Build\nidentity joins + PIT GICS"]
+    B --> C["Return Targets\nCAR vs S&P 500 / sector"]
+    B --> T["Transcript Text\n~2.7M sentences"]
+    T --> LM["LM Dictionary\n9 tone & uncertainty features"]
+    T --> FB["FinBERT (GPU)\n13 sentiment features"]
+    C --> E["Merged Dataset\n29,698 calls × 54 cols"]
     LM --> E
     FB --> E
-    E --> F["Sector Filter"]
+    E --> F["Sector Filter\nPIT GICS subsample"]
 ```
 
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:4px">
-<div class="rounded text-center" style="background: #e8ecf1;padding:3px 4px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px">
+<div class="rounded text-center" style="background: #e8ecf1;padding:4px 6px">
 
 <div class="text-xs font-bold" style="color: #1a2744">29,698 calls</div>
 <div style="font-size:0.6rem;color:#666">770 firms · 2010–2026</div>
 
 </div>
-<div class="rounded text-center" style="background: #e8ecf1;padding:3px 4px">
+<div class="rounded text-center" style="background: #e8ecf1;padding:4px 6px">
 
 <div class="text-xs font-bold" style="color: #1a2744">54 columns</div>
 <div style="font-size:0.6rem;color:#666">16 controls + 22 NLP</div>
 
 </div>
-<div class="rounded text-center" style="background: #e8ecf1;padding:3px 4px">
+<div class="rounded text-center" style="background: #e8ecf1;padding:4px 6px">
 
 <div class="text-xs font-bold" style="color: #1a2744">PIT GICS</div>
 <div style="font-size:0.6rem;color:#666">13% reclassified</div>
@@ -463,34 +467,34 @@ layout: center
 
 # IT baseline: raw language features add little
 
-<div class="text-xs mt-0">3,561 IT calls, ~106 firms (PIT GICS 45). Train: 2,892 (2010–2023). Test: 204 (2024–2026, evaluated once).</div>
+<div class="text-xs mt-1">3,561 IT calls, ~106 firms (PIT GICS 45). Train: 2,892 (2010–2023). Test: 204 (2024–2026, evaluated once).</div>
 
-<div class="grid grid-cols-2 gap-3 mt-1">
+<div class="grid grid-cols-2 gap-4 mt-3">
 <div>
 
 **Option 1 — CAR vs S&P 500**
 
-| Model | Algo | Rank IC | Δ vs A |
-|-------|------|--------:|-------:|
-| **A** (16 controls) | RidgeCV | +0.0725 | — |
-| B (LM selected) | Ensemble | +0.0704 | −0.002 |
-| C (2 FinBERT sel.) | RidgeCV | +0.0719 | −0.001 |
+| Model | Selection | Algo | Rank IC | Δ vs A |
+|-------|-----------|------|--------:|-------:|
+| **A** (16 controls) | — | RidgeCV | +0.0725 | — |
+| B (LM) | Fwd selection | Ensemble | +0.0704 | −0.002 |
+| C (FinBERT) | Fwd selection | RidgeCV | +0.0719 | −0.001 |
 
 </div>
 <div>
 
 **Option 2 — CAR vs IT Sector Index**
 
-| Model | Algo | Rank IC | Δ vs A |
-|-------|------|--------:|-------:|
-| **A** (16 controls) | RidgeCV | +0.0778 | — |
-| B (LM selected) | Ensemble | +0.0712 | −0.007 |
-| **C** (2 FinBERT sel.) | RidgeCV | **+0.0846** | <span class="positive">+0.007</span> |
+| Model | Selection | Algo | Rank IC | Δ vs A |
+|-------|-----------|------|--------:|-------:|
+| **A** (16 controls) | — | RidgeCV | +0.0778 | — |
+| B (LM) | Fwd selection | Ensemble | +0.0712 | −0.007 |
+| **C** (FinBERT) | Fwd selection | RidgeCV | **+0.0846** | <span class="positive">+0.007</span> |
 
 </div>
 </div>
 
-<div class="mt-1 p-1 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
+<div class="mt-4 p-3 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
 **LM word counts add nothing.** FinBERT shows +9% only under Option 2 (sector benchmark strips sector-wide noise). Forcing all 9 LM features (B*) is worst: Opt 1 +0.004, Opt 2 +0.031. Can interactions do better?
 
@@ -559,16 +563,16 @@ XGBoost captures nonlinear thresholds linear models miss on interaction features
 
 <div class="compact-table">
 
-| Rank | Model | Algo | Rank IC | Δ vs A |
-|:----:|-------|------|--------:|-------:|
-| 🥇 | **D Combined EW** (1 LM + 6 FB interactions) | XGBoost | **+0.1031** | **+33%** |
-| 🥈 | **D Pred. Ensemble** (B v2 RW + C v2 RW) | Ensemble | +0.0986 | +27% |
-| 3 | B v2 LM×Ctrl (RW) | XGBoost | +0.0962 | +24% |
-| 4 | C v2 Meta-Ensemble (EW) | Ensemble | +0.0915 | +18% |
-| 5 | C v2 Meta-Ensemble (RW) | Ensemble | +0.0848 | +9% |
-| 6 | C FinBERT fwd sel | RidgeCV | +0.0846 | +9% |
-| 7 | C v2 FB×Ctrl (RW) | RidgeCV | +0.0805 | +3% |
-| — | **A (baseline)** | RidgeCV | **+0.0778** | — |
+| Rank | Model | Selection | Algo | Rank IC | Δ vs A |
+|:----:|-------|-----------|------|--------:|-------:|
+| 🥇 | **D Combined EW** (1 LM + 6 FB) | LASSO → Fwd sel | XGBoost | **+0.1031** | **+33%** |
+| 🥈 | **D Pred. Ensemble** (B v2 + C v2) | Pred. stacking | Ensemble | +0.0986 | +27% |
+| 3 | B v2 LM×Ctrl (RW) | LASSO → Fwd sel | XGBoost | +0.0962 | +24% |
+| 4 | C v2 Meta-Ensemble (EW) | LASSO → Fwd sel | Ensemble | +0.0915 | +18% |
+| 5 | C v2 Meta-Ensemble (RW) | LASSO → Fwd sel | Ensemble | +0.0848 | +9% |
+| 6 | C FinBERT | Fwd selection | RidgeCV | +0.0846 | +9% |
+| 7 | C v2 FB×Ctrl (RW) | LASSO → Fwd sel | RidgeCV | +0.0805 | +3% |
+| — | **A (baseline)** | — | RidgeCV | **+0.0778** | — |
 
 </div>
 
@@ -601,39 +605,57 @@ Option 2 best: D Combined +0.1031 (+33% vs A's +0.0778).
 
 # IT findings: the signal is in the interaction
 
-<div class="grid grid-cols-2 gap-4 mt-2">
-<div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;height:88%">
+<div style="display:flex;flex-direction:column">
 
 <div class="text-xs">
 
-- **Raw NLP features add little** — LM dictionary (B) never beats controls; FinBERT (C) adds +9% only under the sector benchmark
-- **Interactions are the breakthrough** — NLP × financial state (tone × surprise, sentiment × return) captures contradictions the market underweights
-- **FinBERT > LM** — 6 of 7 selected interactions are FinBERT, but the single LM interaction is selected first (complementary signal)
-
-</div>
-
-</div>
-<div>
-
-<div class="text-xs">
-
-- **Option 2 isolates stronger signal** — sector benchmark strips sector-wide moves, revealing firm-specific drift
-- **Parsimony wins** — forward selection picks 2–7 features; forcing all features (B*) is worst (−61%)
+- **Raw NLP features add little** — LM (B) never beats controls; FinBERT (C) adds +9% only under sector benchmark
+- **Interactions are the breakthrough** — NLP × financial state captures contradictions the market underweights
+- **FinBERT > LM** — 6 of 7 selected interactions are FinBERT, but LM selected first (complementary)
+- **Parsimony wins** — fwd selection picks 2–7 features; forcing all (<b>B*</b>) is worst (−61%)
 - **XGBoost for interactions, Ridge for raw** — nonlinear thresholds matter when features are multiplicative
+- **Option 2 isolates stronger signal** — sector benchmark strips sector-wide moves
 
 </div>
 
-</div>
-</div>
-
-<div class="grid grid-cols-2 gap-3 mt-3">
+<div class="grid grid-cols-2 gap-2" style="margin-top:auto">
 <div class="p-2 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
-<div class="text-lg font-bold" style="color: #1a2744">+0.1031 (+33%)</div>
-<div class="text-xs">D Combined · Option 2</div>
+<div class="text-sm font-bold" style="color: #1a2744">+0.1031 (+33%)</div>
+<div class="text-xs">D Combined · Opt 2</div>
+<div style="font-size:0.6rem;color:#666">Q5−Q1 spread: +2.89%</div>
 </div>
 <div class="p-2 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
-<div class="text-lg font-bold" style="color: #1a2744">+0.0997 (+37.5%)</div>
-<div class="text-xs">D Ensemble · Option 1</div>
+<div class="text-sm font-bold" style="color: #1a2744">+0.0997 (+37.5%)</div>
+<div class="text-xs">D Ensemble · Opt 1</div>
+<div style="font-size:0.6rem;color:#666">Q5−Q1 spread: +3.76%</div>
+</div>
+</div>
+
+</div>
+<div>
+
+```mermaid
+flowchart TD
+    A["<b>Model A</b>\n16 controls\nRank IC +0.078"]
+    B["<b>B</b> raw LM\n+0.071 (worse)"]
+    C["<b>C</b> raw FinBERT\n+0.085 (+9%)"]
+    Bv2["<b>B v2 ★</b>\nLM × Control\n+0.096 (+24%)"]
+    Cv2["<b>C v2</b>\nFB × Control\n+0.092 (+18%)"]
+    D["<b>Model D ★</b>\nCombined\n+0.103 (+33%)"]
+
+    A -->|"raw LM"| B
+    A -->|"raw FB"| C
+    A -->|"LM×Control"| Bv2
+    A -->|"FB×Control"| Cv2
+    Bv2 --> D
+    Cv2 --> D
+
+    style D fill:#d4edda,stroke:#28a745,stroke-width:3px
+    style Bv2 fill:#d4edda,stroke:#28a745,stroke-width:2px
+    style B fill:#fff3cd,stroke:#ffc107
+```
+
 </div>
 </div>
 
@@ -668,7 +690,7 @@ layout: center
 |-------|:----------------------:|:---------------:|:----------------------:|:---------------:|
 | **A** (16 controls) | −0.088 [−0.26, +0.09] | — | −0.002 [−0.16, +0.16] | — |
 | B (LM, fwd sel. on CV) | −0.020 [−0.17, +0.13] | +0.068 [−0.06, +0.19] | +0.057 [−0.10, +0.22] | +0.059 [−0.02, +0.14] |
-| **B*** (all 9 LM) | −0.074 [−0.25, +0.10] | +0.014 [−0.09, +0.11] | **+0.090** [−0.06, +0.25] | <span class="positive">+0.092 [+0.003, +0.18]</span> |
+| <b>B*</b> (all 9 LM) | −0.074 [−0.25, +0.10] | +0.014 [−0.09, +0.11] | **+0.090** [−0.06, +0.25] | <span class="positive">+0.092 [+0.003, +0.18]</span> |
 | C (FinBERT, fwd sel. on CV) | −0.051 [−0.21, +0.11] | +0.037 [−0.08, +0.15] | −0.040 [−0.19, +0.11] | −0.038 [−0.13, +0.06] |
 | C* (all 13 FinBERT) | −0.022 [−0.18, +0.14] | +0.066 [−0.05, +0.19] | −0.008 [−0.16, +0.14] | −0.006 [−0.10, +0.09] |
 
@@ -748,7 +770,7 @@ Largest text t-stats: tone_prepared_chg −1.39 (Opt 1), fb_pos_pct_answers +1.4
 | Opt 2, 2024 | Rank IC | IC | Q5−Q1 | p |
 |-------------|--------:|---:|------:|--:|
 | **A** (Ridge α10) | −0.002 | +0.026 | +0.75% | 0.98 |
-| **B*** (RidgeCV) | +0.090 | +0.098 | +0.66% | 0.25 |
+| <b>B*</b> (RidgeCV) | +0.090 | +0.098 | +0.66% | 0.25 |
 | B (Ridge α1) | +0.057 | +0.074 | **+1.74%** | 0.46 |
 
 B* ranks better overall but does **not** widen the extreme-quintile spread. ~33 calls per quintile: no spread is reliable.
