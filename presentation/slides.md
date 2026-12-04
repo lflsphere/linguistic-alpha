@@ -130,6 +130,8 @@ Results come in the sector-specific slides that follow.
 
 <div class="text-xs font-bold" style="color: #1a2744">Pipeline: WRDS → one row per earnings call</div>
 
+<div style="flex:3">
+
 ```mermaid
 flowchart LR
     A["Data Pull"] --> B["Panel Build"]
@@ -143,26 +145,25 @@ flowchart LR
     E --> F["Sector Filter"]
 ```
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;flex:1">
-<div class="p-2 rounded text-center" style="background: #e8ecf1;display:flex;flex-direction:column;justify-content:center">
+</div>
 
-<div class="text-lg font-bold" style="color: #1a2744">29,698</div>
-<div class="text-xs">calls · 770 firms</div>
-<div class="text-xs" style="color:#666">2010–2026</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:4px">
+<div class="rounded text-center" style="background: #e8ecf1;padding:3px 4px">
+
+<div class="text-xs font-bold" style="color: #1a2744">29,698 calls</div>
+<div style="font-size:0.6rem;color:#666">770 firms · 2010–2026</div>
 
 </div>
-<div class="p-2 rounded text-center" style="background: #e8ecf1;display:flex;flex-direction:column;justify-content:center">
+<div class="rounded text-center" style="background: #e8ecf1;padding:3px 4px">
 
-<div class="text-lg font-bold" style="color: #1a2744">54</div>
-<div class="text-xs">columns per call</div>
-<div class="text-xs" style="color:#666">16 controls + 22 NLP</div>
+<div class="text-xs font-bold" style="color: #1a2744">54 columns</div>
+<div style="font-size:0.6rem;color:#666">16 controls + 22 NLP</div>
 
 </div>
-<div class="p-2 rounded text-center" style="background: #e8ecf1;display:flex;flex-direction:column;justify-content:center">
+<div class="rounded text-center" style="background: #e8ecf1;padding:3px 4px">
 
-<div class="text-lg font-bold" style="color: #1a2744">PIT GICS</div>
-<div class="text-xs">sector subsample</div>
-<div class="text-xs" style="color:#666">13% reclassified</div>
+<div class="text-xs font-bold" style="color: #1a2744">PIT GICS</div>
+<div style="font-size:0.6rem;color:#666">13% reclassified</div>
 
 </div>
 </div>
