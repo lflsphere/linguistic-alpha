@@ -17,24 +17,24 @@ mdc: true
 css: style.css
 ---
 
-<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;margin-top:-1rem">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(160deg, #ffffff 0%, #f0f2f7 40%, #e2e7f0 100%);margin:-1.2rem -1.8rem;padding:2rem">
 
-<div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.25em;color:#1a2744;font-weight:600">Orchid AI · Capstone Presentation · Fall 2026</div>
+<div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.3em;color:#1a2744;font-weight:600;opacity:0.7">Orchid AI · Capstone Presentation · Fall 2026</div>
 
-<div style="margin-top:1.2rem;font-size:1.8rem;font-weight:700;color:#1a2744;line-height:1.15;text-align:center">Linguistic Alpha<br/>from Earnings Calls</div>
+<div style="margin-top:1.5rem;font-size:2.4rem;font-weight:700;color:#1a2744;line-height:1.1;text-align:center;letter-spacing:-0.02em">Linguistic Alpha<br/>from Earnings Calls</div>
 
-<div style="margin-top:0.6rem;width:60px;height:3px;background:#1a2744;border-radius:2px"></div>
+<div style="margin-top:0.8rem;width:80px;height:3px;background:linear-gradient(90deg, #1a2744, #3a5784);border-radius:2px"></div>
 
-<div style="margin-top:0.8rem;font-size:0.8rem;color:#555;text-align:center;line-height:1.5">Can linguistic features from earnings calls<br/>predict post-earnings announcement drift?</div>
+<div style="margin-top:1rem;font-size:0.9rem;color:#555;text-align:center;line-height:1.6;font-style:italic">Can linguistic features from earnings calls<br/>predict post-earnings announcement drift?</div>
 
-<div style="margin-top:1.8rem;display:flex;gap:2rem;font-size:0.7rem;color:#1a2744">
-<div style="text-align:center"><div style="font-weight:600">Xinyan Wang</div></div>
-<div style="text-align:center"><div style="font-weight:600">Pierre Pujol</div></div>
-<div style="text-align:center"><div style="font-weight:600">Louis Lafond</div></div>
-<div style="text-align:center"><div style="font-weight:600">Bhuvi Ghosh</div></div>
+<div style="margin-top:2.2rem;display:flex;gap:2.5rem;font-size:0.75rem;color:#1a2744">
+<div style="text-align:center;padding:0.3rem 0.6rem;background:rgba(26,39,68,0.06);border-radius:4px"><div style="font-weight:600">Xinyan Wang</div></div>
+<div style="text-align:center;padding:0.3rem 0.6rem;background:rgba(26,39,68,0.06);border-radius:4px"><div style="font-weight:600">Pierre Pujol</div></div>
+<div style="text-align:center;padding:0.3rem 0.6rem;background:rgba(26,39,68,0.06);border-radius:4px"><div style="font-weight:600">Louis Lafond</div></div>
+<div style="text-align:center;padding:0.3rem 0.6rem;background:rgba(26,39,68,0.06);border-radius:4px"><div style="font-weight:600">Bhuvi Ghosh</div></div>
 </div>
 
-<div style="margin-top:0.5rem;font-size:0.6rem;color:#888">Mentor: Andrea Fabbricatore · Orchid AI</div>
+<div style="margin-top:0.6rem;font-size:0.65rem;color:#888">Mentor: Andrea Fabbricatore · Orchid AI</div>
 
 </div>
 
@@ -93,63 +93,6 @@ Orchid AI asked whether **natural language processing on earnings calls** can ge
 Two-minute overview for the sponsor. This is an introductory framing slide.
 The reusable pipeline is the main deliverable — any new feature, sector, or horizon can be tested in days.
 Results come in the sector-specific slides that follow.
--->
-
----
-
-# Can earnings-call language predict post-call stock drift?
-
-<div class="grid grid-cols-2 gap-4 mt-3">
-<div>
-
-**The question**
-
-Can earnings-call *language* predict post-call stock drift beyond financial controls?
-
-**Post-Earnings Announcement Drift (PEAD)**
-
-$$\text{CAR}[+2,+20] = \sum_{t=2}^{20} (r_{i,t} - r_{\text{bench},t})$$
-
-Cumulative abnormal return from day +2 to +20, skipping announcement window.
-
-</div>
-<div>
-
-**Model hierarchy — each adds a layer of language**
-
-<div class="p-1 rounded mt-1 text-xs" style="background: #f5f5f5">
-
-**Model A** — 16 financial controls only (earnings surprise, volatility, momentum, firm size, book-to-market, analyst coverage, call length)
-
-</div>
-<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
-
-**Model B** — A + LM dictionary features (word-count tone, hedging, uncertainty)
-
-</div>
-<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
-
-**Model C** — A + FinBERT transformer features (sentence-level sentiment scores)
-
-</div>
-<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
-
-**B v2 / C v2** — A + **interaction features**: NLP × financial state (e.g. tone × earnings surprise). Tests whether language is informative only in the context of the financial event.
-
-</div>
-<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border: 1px solid #1a2744">
-
-**Model D** — Combines B v2 + C v2 (both LM and FinBERT interactions together)
-
-</div>
-</div>
-</div>
-
-<!--
-PEAD is one of the most robust anomalies in finance — stocks continue to drift in the direction
-of the earnings surprise for weeks after the announcement. We test whether language adds
-information beyond the standard PEAD predictors.
-Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before our window opens.
 -->
 
 ---
@@ -225,6 +168,63 @@ The pipeline runs on a GCP VM. FinBERT scoring of ~2.7M sentences needs a T4 GPU
 Point-in-time GICS is critical — 13% of S&P 500 firms changed GICS sector after 2010.
 Using today's classification would introduce look-ahead bias.
 All queries listed in data/wrds_pull.py::QUERIES.
+-->
+
+---
+
+# Can earnings-call language predict post-call stock drift?
+
+<div class="grid grid-cols-2 gap-4 mt-3">
+<div>
+
+**The question**
+
+Can earnings-call *language* predict post-call stock drift beyond financial controls?
+
+**Post-Earnings Announcement Drift (PEAD)**
+
+$$\text{CAR}[+2,+20] = \sum_{t=2}^{20} (r_{i,t} - r_{\text{bench},t})$$
+
+Cumulative abnormal return from day +2 to +20, skipping announcement window.
+
+</div>
+<div>
+
+**Model hierarchy — each adds a layer of language**
+
+<div class="p-1 rounded mt-1 text-xs" style="background: #f5f5f5">
+
+**Model A** — 16 financial controls only (earnings surprise, volatility, momentum, firm size, book-to-market, analyst coverage, call length)
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
+
+**Model B** — A + LM dictionary features (word-count tone, hedging, uncertainty)
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
+
+**Model C** — A + FinBERT transformer features (sentence-level sentiment scores)
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1">
+
+**B v2 / C v2** — A + **interaction features**: NLP × financial state (e.g. tone × earnings surprise). Tests whether language is informative only in the context of the financial event.
+
+</div>
+<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border: 1px solid #1a2744">
+
+**Model D** — Combines B v2 + C v2 (both LM and FinBERT interactions together)
+
+</div>
+</div>
+</div>
+
+<!--
+PEAD is one of the most robust anomalies in finance — stocks continue to drift in the direction
+of the earnings surprise for weeks after the announcement. We test whether language adds
+information beyond the standard PEAD predictors.
+Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before our window opens.
 -->
 
 ---
