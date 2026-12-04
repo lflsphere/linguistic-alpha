@@ -99,12 +99,12 @@ Results come in the sector-specific slides that follow.
 
 # Data sources & dataset creation
 
-<div class="grid grid-cols-2 gap-3 mt-1">
-<div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;height:85%">
+<div style="display:flex;flex-direction:column">
 
 <div class="text-xs font-bold" style="color: #1a2744">Four WRDS databases → 14 tables</div>
 
-<div class="compact-table mt-1">
+<div style="flex:1;margin-top:6px">
 
 | Database | Tables | Provides |
 |----------|--------|----------|
@@ -115,14 +115,20 @@ Results come in the sector-specific slides that follow.
 
 </div>
 
-<div class="text-xs mt-1" style="color: #666">
+<div class="text-xs" style="color: #666;margin-top:8px">
 
 + ICLINK (permno→IBES ticker), `wrdsapps.ibcrsphist`, Fama-French daily factors
 
 </div>
 
+<div class="p-2 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744;margin-top:auto">
+
+**Safeguards:** unadjusted I/B/E/S (no split-rounding), delisting returns (survivorship-free), point-in-time GICS (13% of firms changed sector — no look-ahead), date-validated identity joins.
+
 </div>
-<div>
+
+</div>
+<div style="display:flex;flex-direction:column">
 
 <div class="text-xs font-bold" style="color: #1a2744">Pipeline: WRDS → one row per earnings call</div>
 
@@ -136,31 +142,31 @@ flowchart LR
     E --> F["Sector Filter"]
 ```
 
-<div class="grid grid-cols-3 gap-1 mt-1 text-xs">
-<div class="p-1 rounded text-center" style="background: #e8ecf1">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;flex:1">
+<div class="p-2 rounded text-center" style="background: #e8ecf1;display:flex;flex-direction:column;justify-content:center">
 
-**29,698 calls** 770 firms, 2010–2026
-
-</div>
-<div class="p-1 rounded text-center" style="background: #e8ecf1">
-
-**54 columns** per call (16 controls + 22 NLP + targets)
+<div class="text-lg font-bold" style="color: #1a2744">29,698</div>
+<div class="text-xs">calls · 770 firms</div>
+<div class="text-xs" style="color:#666">2010–2026</div>
 
 </div>
-<div class="p-1 rounded text-center" style="background: #e8ecf1">
+<div class="p-2 rounded text-center" style="background: #e8ecf1;display:flex;flex-direction:column;justify-content:center">
 
-**PIT GICS** sector subsample
+<div class="text-lg font-bold" style="color: #1a2744">54</div>
+<div class="text-xs">columns per call</div>
+<div class="text-xs" style="color:#666">16 controls + 22 NLP</div>
+
+</div>
+<div class="p-2 rounded text-center" style="background: #e8ecf1;display:flex;flex-direction:column;justify-content:center">
+
+<div class="text-lg font-bold" style="color: #1a2744">PIT GICS</div>
+<div class="text-xs">sector subsample</div>
+<div class="text-xs" style="color:#666">13% reclassified</div>
 
 </div>
 </div>
 
 </div>
-</div>
-
-<div class="mt-1 p-1 rounded text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
-
-**Safeguards:** unadjusted I/B/E/S (no split-rounding), delisting returns (survivorship-free), point-in-time GICS (13% of firms changed sector — no look-ahead), date-validated identity joins (companyid → gvkey → permno).
-
 </div>
 
 <!--
