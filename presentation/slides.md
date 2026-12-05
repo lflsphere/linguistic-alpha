@@ -1264,16 +1264,14 @@ layout: section
 
 ---
 
-# Appendix B: full IT results
+# Appendix B: full IT results (both options, all models A through D)
 
-<div style="font-size:0.55rem;color:#666">Option 1 = stock return vs S&P 500 (broad benchmark). Option 2 = stock return vs IT sector index (firm-specific signal).</div>
+<div class="text-xs" style="color: #666">Option 1 = stock return vs S&P 500 (broad market benchmark). Option 2 = stock return vs IT sector index (firm-specific signal).</div>
 
-<div class="grid grid-cols-2 gap-3 mt-1">
+<div class="grid grid-cols-2 gap-3 mt-1" style="font-size:0.65rem;line-height:1.3">
 <div>
 
-<div class="text-xs font-bold" style="color:#1a2744">Option 1: CAR vs S&P 500</div>
-
-<div class="compact-table">
+**Option 1 — CAR vs S&P 500**
 
 | Model | Rank IC | Δ vs A |
 |-------|--------:|-------:|
@@ -1286,12 +1284,9 @@ layout: section
 | **D Pred. Ens** | **+0.0997** | **+0.027** |
 
 </div>
-</div>
 <div>
 
-<div class="text-xs font-bold" style="color:#1a2744">Option 2: CAR vs IT Sector Index</div>
-
-<div class="compact-table">
+**Option 2 — CAR vs IT Sector Index**
 
 | Model | Rank IC | Δ vs A |
 |-------|--------:|-------:|
@@ -1301,13 +1296,12 @@ layout: section
 | B v2 LM×Ctrl | +0.0962 | +0.018 |
 | C (2 FB) | +0.0846 | +0.007 |
 | C v2 Meta-Ens | +0.0915 | +0.014 |
-| **D Comb / Ens** | **+0.1031** / +0.0986 | **+0.025** / +0.021 |
+| **D Combined / Ens** | **+0.1031** / +0.0986 | **+0.025** / +0.021 |
 
 </div>
 </div>
-</div>
 
-<div style="font-size:0.5rem;color:#666;margin-top:4px">
+<div class="mt-1 text-xs" style="color: #666">
 
 EW = expanding window, RW = rolling 5-yr. D Ens = avg B v2 + C v2 predictions. D Combined = joint fwd sel.
 
