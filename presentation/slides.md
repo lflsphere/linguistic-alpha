@@ -102,10 +102,12 @@ Results come in the sector-specific slides that follow.
 -->
 
 ---
+background: '#f5f5f5'
+---
 
-<h1 style="font-size:1.5rem;margin-bottom:0">Data sources & dataset creation</h1>
+# Data sources & dataset creation
 
-<div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;margin-top:6px;height:88%">
+<div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;margin-top:4px;height:85%">
 <div style="display:flex;flex-direction:column;gap:6px">
 
 <div style="font-size:0.65rem;font-weight:700;color:#1a2744;border-bottom:2px solid #1a2744;padding-bottom:2px">Source: Four WRDS Databases, 14 Tables</div>
@@ -250,7 +252,7 @@ Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before o
 
 ---
 
-<h1 style="font-size:1.4rem;margin-bottom:2px">Two NLP approaches: dictionary vs transformer</h1>
+# Two NLP approaches: dictionary vs transformer
 
 <div class="grid grid-cols-2 gap-2" style="margin-top:2px">
 <div class="rounded" style="border: 1px solid #e0e0e0;padding:4px">
@@ -258,7 +260,7 @@ Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before o
 <div style="font-size:9px;font-weight:bold;color:#1a2744">Approach 1: Loughran-McDonald Dictionary — 9 features ⚠ No context</div>
 <div style="font-size:8px;color:#666;margin-bottom:2px">Finance-specific word lists on prepared remarks (scripted) and Q&A (live).</div>
 
-<div style="font-size:0.58rem;line-height:1.2">
+<div class="compact-table">
 
 | # | Feature | Measures |
 |:-:|---------|----------|
@@ -279,7 +281,7 @@ Day 0 is set via a 4pm ET cutoff to ensure the market has the full call before o
 <div style="font-size:9px;font-weight:bold;color:#1a2744">Approach 2: FinBERT Transformer — 13 features ✓ Context-aware</div>
 <div style="font-size:8px;color:#666;margin-bottom:2px">Sentence-level pos/neg/neutral. ~2.7M sentences on GPU.</div>
 
-<div style="font-size:0.58rem;line-height:1.2">
+<div class="compact-table">
 
 | # | Feature | Measures |
 |:-:|---------|----------|
