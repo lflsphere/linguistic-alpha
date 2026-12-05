@@ -197,30 +197,35 @@ All queries listed in data/wrds_pull.py::QUERIES.
 
 # Baseline model: 16 control features (Model A)
 
-<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="grid grid-cols-2 gap-4 mt-1">
 <div>
 
-<div class="text-xs font-bold" style="color: #1a2744">How each feature was constructed:</div>
+<div class="compact-table">
 
-<div class="text-xs mt-1">
-
-- <b>Earnings surprise (SUE):</b> actual EPS minus consensus estimate, scaled by stock price — from I/B/E/S actuals vs estimates
-- <b>Surprise %:</b> raw percentage beat/miss of consensus — direct from I/B/E/S
-- <b>Firm size:</b> log of market cap on call date — from CRSP daily prices × shares outstanding
-- <b>Book-to-market:</b> Compustat book equity ÷ CRSP market cap, lagged one quarter to avoid look-ahead
-- <b>Momentum:</b> cumulative return over prior 12 months (skipping last month) — from CRSP daily returns
-- <b>Pre-call volatility:</b> standard deviation of daily returns over 60 days before the call — from CRSP
-- <b>Announcement return:</b> CAR[−1,+1] around the earnings date — isolates the market's initial reaction
-- <b>Analyst dispersion:</b> std dev of EPS estimates ÷ abs(mean estimate) — from I/B/E/S summary
+| Feature | What it captures | Why it matters for PEAD |
+|---------|-----------------|----------------------|
+| <b>SUE</b> | EPS beat/miss scaled by price | Primary PEAD driver — larger surprises → stronger drift |
+| <b>Surprise %</b> | Raw % beat/miss of consensus | Complements SUE when price levels vary across firms |
+| <b>Firm size</b> | Log market cap on call date | Small caps drift more — less coverage, slower price discovery |
+| <b>Book-to-market</b> | Book equity ÷ market cap (lagged 1Q) | Value stocks show stronger post-earnings drift |
+| <b>Momentum</b> | Prior 12-month return (skip last month) | Trending stocks continue drifting in the same direction |
+| <b>Pre-call volatility</b> | Std dev of returns, 60 days pre-call | High-vol stocks have noisier signals — controls for uncertainty |
+| <b>CAR[−1,+1]</b> | Announcement-window return | Initial reaction — drift often continues the first move |
+| <b>Analyst dispersion</b> | Disagreement among EPS estimates | More disagreement → more drift as uncertainty resolves |
+| <b>Analyst count</b> | Number of covering analysts | Fewer analysts → slower info incorporation → more drift |
+| <b>Call structure</b> | Word counts, Q&A counts (6 features) | Controls for transcript length so NLP isn't a proxy for call size |
+| <b>Prior calls</b> | Historical calls with valid target | Data quality — longer history gives more stable estimates |
 
 </div>
 
 </div>
 <div>
 
-<div class="text-xs font-bold" style="color: #1a2744">Feature categories:</div>
+<div class="rounded" style="background:#e8ecf1;padding:6px 8px;font-size:0.55rem;border-left:3px solid #1a2744">
+<b>Purpose of Model A:</b> These 16 features form the <b>baseline</b> that all language models must beat. If NLP features (Models B–D) don't improve over these controls, language adds no predictive value beyond what standard financial variables already capture.
+</div>
 
-<div class="compact-table" style="margin-top:4px">
+<div class="compact-table" style="margin-top:6px">
 
 | Category | Features | Source |
 |----------|----------|--------|
@@ -228,13 +233,17 @@ All queries listed in data/wrds_pull.py::QUERIES.
 | Firm characteristics | `size`, `bm`, `mom`, `vol_pre` | CRSP, Compustat |
 | Announcement | `car_-1_1` | CRSP |
 | Analyst coverage | `dispersion`, `n_analysts` | I/B/E/S |
-| Call structure | `words_prep`, `words_ans`, `words_q`, `avg_ans_words`, `n_q`, `n_ans` | CIQ transcripts |
+| Call structure | 6 transcript length features | CIQ transcripts |
 | Data quality | `prior_calls_with_target` | Panel join |
 
 </div>
 
 <div class="rounded mt-2" style="background:#f0f0f0;padding:6px 8px;font-size:0.55rem">
-<b>Why these 16?</b> Standard PEAD predictors from the finance literature, plus call-structure controls that absorb variation in transcript length and Q&A depth. All features are point-in-time — no future information leaks into training.
+<b>Why these 16?</b> Standard PEAD predictors from the finance literature (earnings surprise, size, value, momentum, volatility, analyst coverage) plus call-structure controls that absorb variation in transcript length and Q&A depth — ensuring language features capture <b>content</b>, not just <b>volume of words</b>. All features are point-in-time.
+</div>
+
+<div class="rounded mt-1" style="background:#f0f0f0;padding:6px 8px;font-size:0.55rem">
+<b>Construction:</b> SUE and analyst data from I/B/E/S estimates vs actuals. Size, momentum, volatility from CRSP daily returns. Book-to-market from Compustat equity ÷ CRSP market cap, lagged one quarter. Call structure parsed from Capital IQ transcripts.
 </div>
 
 </div>
