@@ -200,7 +200,7 @@ All queries listed in data/wrds_pull.py::QUERIES.
 <div class="grid grid-cols-2 gap-4 mt-1">
 <div>
 
-<div style="font-size:0.63rem;line-height:1.2">
+<div class="compact-table">
 
 | Feature | What it captures | Why it matters for PEAD |
 |---------|-----------------|----------------------|
