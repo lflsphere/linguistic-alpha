@@ -160,7 +160,7 @@ flowchart TD
     B --> T["Text"]
     T --> LM["LM·9"]
     T --> FB["FB·13"]
-    C --> E["29,698"]
+    C --> E["Merge"]
     LM --> E
     FB --> E
     E --> F["Filter"]
