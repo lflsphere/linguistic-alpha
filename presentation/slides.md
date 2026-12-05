@@ -195,6 +195,53 @@ All queries listed in data/wrds_pull.py::QUERIES.
 
 ---
 
+# Baseline model: 16 control features (Model A)
+
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div>
+
+<div class="text-xs font-bold" style="color: #1a2744">How each feature was constructed:</div>
+
+<div class="text-xs mt-1">
+
+- <b>Earnings surprise (SUE):</b> actual EPS minus consensus estimate, scaled by stock price — from I/B/E/S actuals vs estimates
+- <b>Surprise %:</b> raw percentage beat/miss of consensus — direct from I/B/E/S
+- <b>Firm size:</b> log of market cap on call date — from CRSP daily prices × shares outstanding
+- <b>Book-to-market:</b> Compustat book equity ÷ CRSP market cap, lagged one quarter to avoid look-ahead
+- <b>Momentum:</b> cumulative return over prior 12 months (skipping last month) — from CRSP daily returns
+- <b>Pre-call volatility:</b> standard deviation of daily returns over 60 days before the call — from CRSP
+- <b>Announcement return:</b> CAR[−1,+1] around the earnings date — isolates the market's initial reaction
+- <b>Analyst dispersion:</b> std dev of EPS estimates ÷ abs(mean estimate) — from I/B/E/S summary
+
+</div>
+
+</div>
+<div>
+
+<div class="text-xs font-bold" style="color: #1a2744">Feature categories:</div>
+
+<div class="compact-table" style="margin-top:4px">
+
+| Category | Features | Source |
+|----------|----------|--------|
+| Earnings | `sue`, `surprise_pct` | I/B/E/S |
+| Firm characteristics | `size`, `bm`, `mom`, `vol_pre` | CRSP, Compustat |
+| Announcement | `car_-1_1` | CRSP |
+| Analyst coverage | `dispersion`, `n_analysts` | I/B/E/S |
+| Call structure | `words_prep`, `words_ans`, `words_q`, `avg_ans_words`, `n_q`, `n_ans` | CIQ transcripts |
+| Data quality | `prior_calls_with_target` | Panel join |
+
+</div>
+
+<div class="rounded mt-2" style="background:#f0f0f0;padding:6px 8px;font-size:0.55rem">
+<b>Why these 16?</b> Standard PEAD predictors from the finance literature, plus call-structure controls that absorb variation in transcript length and Q&A depth. All features are point-in-time — no future information leaks into training.
+</div>
+
+</div>
+</div>
+
+---
+
 # Can earnings-call language predict post-call stock drift?
 
 <div class="grid grid-cols-2 gap-4 mt-3">
