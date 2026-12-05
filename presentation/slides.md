@@ -222,7 +222,7 @@ All queries listed in data/wrds_pull.py::QUERIES.
 <div>
 
 <div class="rounded" style="background:#e8ecf1;padding:6px 8px;font-size:0.6rem;border-left:3px solid #1a2744">
-<b>Purpose of Model A:</b> These 16 features form the <b>baseline</b> that all language models must beat. If NLP features (Models B–D) don't improve over these controls, language adds no predictive value beyond what standard financial variables already capture.
+<b>Purpose of Model A:</b> The <b>baseline</b> that Models B–D must beat — if NLP doesn't improve over these 16 controls, language adds no predictive value.
 </div>
 
 <div style="font-size:0.68rem;line-height:1.3;margin-top:6px">
