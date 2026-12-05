@@ -110,30 +110,30 @@ background: '#f5f5f5'
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;height:85%">
 <div style="display:flex;flex-direction:column;gap:6px">
 
-<div style="font-size:0.65rem;font-weight:700;color:#1a2744;border-bottom:2px solid #1a2744;padding-bottom:2px">Source: Four WRDS Databases, 14 Tables</div>
+<div style="font-size:0.65rem;font-weight:700;color:#333;border-bottom:2px solid #555;padding-bottom:2px">Source: Four WRDS Databases, 14 Tables</div>
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
 
-<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
-<div style="font-size:0.6rem;font-weight:700;color:#1a2744">CIQ (S&P Capital IQ)</div>
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #666">
+<div style="font-size:0.6rem;font-weight:700;color:#333">CIQ (S&P Capital IQ)</div>
 <div style="font-size:0.5rem;color:#555;margin-top:2px">Transcripts — text, speakers, dates</div>
 <div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">wrds_transcript_detail, _person</div>
 </div>
 
-<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
-<div style="font-size:0.6rem;font-weight:700;color:#1a2744">CRSP</div>
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #666">
+<div style="font-size:0.6rem;font-weight:700;color:#333">CRSP</div>
 <div style="font-size:0.5rem;color:#555;margin-top:2px">Returns, S&P 500 membership, permno→gvkey</div>
 <div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">dsf, dsi, stkdelists, msp500list</div>
 </div>
 
-<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
-<div style="font-size:0.6rem;font-weight:700;color:#1a2744">Compustat</div>
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #666">
+<div style="font-size:0.6rem;font-weight:700;color:#333">Compustat</div>
 <div style="font-size:0.5rem;color:#555;margin-top:2px">Quarterly fundamentals, GICS codes</div>
 <div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">fundq, co_hgic</div>
 </div>
 
-<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #3b6cb4">
-<div style="font-size:0.6rem;font-weight:700;color:#1a2744">I/B/E/S</div>
+<div style="background:#f8f9fb;border-radius:6px;padding:6px 8px;border-left:3px solid #666">
+<div style="font-size:0.6rem;font-weight:700;color:#333">I/B/E/S</div>
 <div style="font-size:0.5rem;color:#555;margin-top:2px">Analyst estimates, EPS, earnings surprise</div>
 <div style="font-size:0.45rem;color:#888;margin-top:1px;font-family:monospace">actu_epsus, statsumu_epsus, surpsum</div>
 </div>
@@ -142,14 +142,14 @@ background: '#f5f5f5'
 
 <div style="font-size:0.45rem;color:#777;margin-top:2px">+ ICLINK (permno→IBES ticker) · wrdsapps.ibcrsphist · Fama-French daily factors</div>
 
-<div style="background:#e8ecf1;border-radius:4px;padding:5px 8px;font-size:0.52rem;margin-top:auto">
+<div style="background:#e9e9e9;border-radius:4px;padding:5px 8px;font-size:0.52rem;margin-top:auto">
 <b>Safeguards:</b> unadjusted I/B/E/S · delisting returns · point-in-time GICS (13% reclassified) · date-validated identity joins
 </div>
 
 </div>
 <div style="display:flex;flex-direction:column;gap:4px">
 
-<div style="font-size:0.65rem;font-weight:700;color:#1a2744;border-bottom:2px solid #1a2744;padding-bottom:2px">Pipeline: WRDS → One Row per Earnings Call</div>
+<div style="font-size:0.65rem;font-weight:700;color:#333;border-bottom:2px solid #555;padding-bottom:2px">Pipeline: WRDS → One Row per Earnings Call</div>
 
 <div style="flex:1;display:flex;align-items:center;justify-content:center">
 
@@ -169,15 +169,15 @@ flowchart TD
 </div>
 
 <div style="display:flex;gap:6px;margin-top:auto">
-<div style="flex:1;background:#1a2744;color:white;border-radius:4px;padding:5px 8px;text-align:center">
+<div style="flex:1;background:#444;color:white;border-radius:4px;padding:5px 8px;text-align:center">
 <div style="font-size:0.85rem;font-weight:700">29,698</div>
 <div style="font-size:0.42rem;opacity:0.85">earnings calls · 2010–2026</div>
 </div>
-<div style="flex:1;background:#1a2744;color:white;border-radius:4px;padding:5px 8px;text-align:center">
+<div style="flex:1;background:#444;color:white;border-radius:4px;padding:5px 8px;text-align:center">
 <div style="font-size:0.85rem;font-weight:700">54</div>
 <div style="font-size:0.42rem;opacity:0.85">columns per call</div>
 </div>
-<div style="flex:1;background:#1a2744;color:white;border-radius:4px;padding:5px 8px;text-align:center">
+<div style="flex:1;background:#444;color:white;border-radius:4px;padding:5px 8px;text-align:center">
 <div style="font-size:0.85rem;font-weight:700">2.7M</div>
 <div style="font-size:0.42rem;opacity:0.85">sentences scored (GPU)</div>
 </div>
