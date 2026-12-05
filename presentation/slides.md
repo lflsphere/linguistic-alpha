@@ -200,7 +200,7 @@ All queries listed in data/wrds_pull.py::QUERIES.
 <div class="grid grid-cols-2 gap-4 mt-1">
 <div>
 
-<div class="compact-table">
+<div style="font-size:0.68rem;line-height:1.3">
 
 | Feature | What it captures | Why it matters for PEAD |
 |---------|-----------------|----------------------|
@@ -221,11 +221,11 @@ All queries listed in data/wrds_pull.py::QUERIES.
 </div>
 <div>
 
-<div class="rounded" style="background:#e8ecf1;padding:6px 8px;font-size:0.55rem;border-left:3px solid #1a2744">
+<div class="rounded" style="background:#e8ecf1;padding:6px 8px;font-size:0.6rem;border-left:3px solid #1a2744">
 <b>Purpose of Model A:</b> These 16 features form the <b>baseline</b> that all language models must beat. If NLP features (Models B–D) don't improve over these controls, language adds no predictive value beyond what standard financial variables already capture.
 </div>
 
-<div class="compact-table" style="margin-top:6px">
+<div style="font-size:0.68rem;line-height:1.3;margin-top:6px">
 
 | Category | Features | Source |
 |----------|----------|--------|
@@ -238,11 +238,11 @@ All queries listed in data/wrds_pull.py::QUERIES.
 
 </div>
 
-<div class="rounded mt-2" style="background:#f0f0f0;padding:6px 8px;font-size:0.55rem">
+<div class="rounded mt-2" style="background:#f0f0f0;padding:6px 8px;font-size:0.6rem">
 <b>Why these 16?</b> Standard PEAD predictors from the finance literature (earnings surprise, size, value, momentum, volatility, analyst coverage) plus call-structure controls that absorb variation in transcript length and Q&A depth — ensuring language features capture <b>content</b>, not just <b>volume of words</b>. All features are point-in-time.
 </div>
 
-<div class="rounded mt-1" style="background:#f0f0f0;padding:6px 8px;font-size:0.55rem">
+<div class="rounded mt-1" style="background:#f0f0f0;padding:6px 8px;font-size:0.6rem">
 <b>Construction:</b> SUE and analyst data from I/B/E/S estimates vs actuals. Size, momentum, volatility from CRSP daily returns. Book-to-market from Compustat equity ÷ CRSP market cap, lagged one quarter. Call structure parsed from Capital IQ transcripts.
 </div>
 
