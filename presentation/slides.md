@@ -155,12 +155,12 @@ background: '#f5f5f5'
 
 ```mermaid
 flowchart TD
-    A["WRDS Pull · 14 tables"] --> B["Panel Build"]
-    B --> C["Return Targets"]
-    B --> T["Transcript Text"]
-    T --> LM["LM Dictionary · 9"]
-    T --> FB["FinBERT GPU · 13"]
-    C --> E["Merged · 29,698 × 54"]
+    A["WRDS Pull · 14 tz"] --> B["Panel Build"]
+    B --> C["Returns"]
+    B --> T["Transcripts"]
+    T --> LM["LM Dict · 9"]
+    T --> FB["FinBERT · 13"]
+    C --> E["Merged · 29,698"]
     LM --> E
     FB --> E
     E --> F["Sector Filter"]
