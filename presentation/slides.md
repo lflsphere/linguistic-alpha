@@ -155,15 +155,15 @@ background: '#f5f5f5'
 
 ```mermaid
 flowchart TD
-    A["WRDS Pull · 14 tz"] --> B["Panel Build"]
+    A["WRDS 14tz"] --> B["Panel"]
     B --> C["Returns"]
-    B --> T["Transcripts"]
-    T --> LM["LM Dict · 9"]
-    T --> FB["FinBERT · 13"]
-    C --> E["Merged · 29,698"]
+    B --> T["Text"]
+    T --> LM["LM·9"]
+    T --> FB["FB·13"]
+    C --> E["29,698"]
     LM --> E
     FB --> E
-    E --> F["Sector Filter"]
+    E --> F["Filter"]
 ```
 
 </div>
