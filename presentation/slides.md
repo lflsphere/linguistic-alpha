@@ -107,7 +107,7 @@ background: '#f5f5f5'
 
 # Data sources & dataset creation
 
-<div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;margin-top:4px;height:85%">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;height:85%">
 <div style="display:flex;flex-direction:column;gap:6px">
 
 <div style="font-size:0.65rem;font-weight:700;color:#1a2744;border-bottom:2px solid #1a2744;padding-bottom:2px">Source: Four WRDS Databases, 14 Tables</div>
@@ -155,15 +155,15 @@ background: '#f5f5f5'
 
 ```mermaid
 flowchart TD
-    A["WRDS 14tz"] --> B["Panel"]
+    A["WRDS Pull"] --> B["Panel Build"]
     B --> C["Returns"]
-    B --> T["Text"]
-    T --> LM["LM·9"]
-    T --> FB["FB·13"]
+    B --> T["Transcripts"]
+    T --> LM["LM Dictionary"]
+    T --> FB["FinBERT"]
     C --> E["Merge"]
     LM --> E
     FB --> E
-    E --> F["Filter"]
+    E --> F["Sector Filter"]
 ```
 
 </div>
