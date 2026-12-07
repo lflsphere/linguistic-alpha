@@ -1408,107 +1408,464 @@ IT uses ranked targets + interaction features (NLP × financial state) = source 
 </table>
 </div>
 
-<div class="text-xs mt-2"><b>Cross-sector training count.</b> 1,075 is the rounded mean across 10 quarterly Rolling 5Y refits (1,074.8 before rounding). The archive and CV fold counts measure different samples.</div>
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Annual selection and quarterly refits use only matured historical labels. The cross-sector training count of 1,075 averages ten Rolling 5Y refits.</b></div>
 
 ---
 
-# <span style="color:#0F4C81">Appendix E — Long-Horizon Robustness &amp; Training Window Sensitivity</span>
+# <span style="color:#0F4C81">Appendix E — Training Window Sensitivity &amp; Model Selection</span>
 
-<div class="text-xs">Equal-weighted annual Rank IC. Four complete years in 2022–2025 versus the 2024–2026 presentation period (2026 partial). The periods share 2024 and 2025.</div>
+<div class="text-xs">Equal-weighted annual Rank IC, 2024–2026 (2026 partial). R5Y = Rolling 5Y. Exp. = Expanding.</div>
 
-<div class="grid gap-3 mt-2" style="grid-template-columns:1.18fr 1fr;align-items:start">
+<div class="grid gap-3 mt-2" style="grid-template-columns:1fr 1.23fr;align-items:start">
 <div>
-<div class="text-xs font-bold mb-1" style="color:#0F4C81">C* Rank IC and increment over A</div>
-<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
-<tr><th style="padding:4px 5px;text-align:left">Benchmark / window</th><th style="padding:4px 5px;text-align:center">2022–25 IC</th><th style="padding:4px 5px;text-align:center">Δ vs A</th><th style="padding:4px 5px;text-align:center">2024–26 IC</th><th style="padding:4px 5px;text-align:center">Δ vs A</th></tr>
-<tr><td style="padding:4px 5px;text-align:left">S&amp;P 500 · Rolling 5Y</td><td style="padding:4px 5px;text-align:center">−0.0122</td><td style="padding:4px 5px;text-align:center">+0.0308</td><td style="padding:4px 5px;text-align:center">+0.0707</td><td style="padding:4px 5px;text-align:center">+0.0403</td></tr>
-<tr><td style="padding:4px 5px;text-align:left">S&amp;P 500 · Expanding</td><td style="padding:4px 5px;text-align:center">−0.0387</td><td style="padding:4px 5px;text-align:center">+0.0294</td><td style="padding:4px 5px;text-align:center">−0.0073</td><td style="padding:4px 5px;text-align:center">+0.0498</td></tr>
-<tr><td style="padding:4px 5px;text-align:left">Healthcare · Rolling 5Y</td><td style="padding:4px 5px;text-align:center">+0.0572</td><td style="padding:4px 5px;text-align:center">+0.0393</td><td style="padding:4px 5px;text-align:center">+0.1991</td><td style="padding:4px 5px;text-align:center">+0.0545</td></tr>
-<tr style="background:#BFE7FF;font-weight:700"><td style="padding:4px 5px;text-align:left">Healthcare · Expanding</td><td style="padding:4px 5px;text-align:center">+0.0499</td><td style="padding:4px 5px;text-align:center">+0.0786</td><td style="padding:4px 5px;text-align:center">+0.1985</td><td style="padding:4px 5px;text-align:center">+0.0876</td></tr>
+<div class="text-xs font-bold" style="color:#0F4C81">Mean Rank IC by model and training window</div>
+<table style="width:100%;font-size:10px;line-height:1.15;margin:0">
+<tr><th style="padding:3px 4px;text-align:left">Model</th><th style="padding:3px 4px;text-align:center">S&amp;P R5Y</th><th style="padding:3px 4px;text-align:center">S&amp;P Exp.</th><th style="padding:3px 4px;text-align:center">HC R5Y</th><th style="padding:3px 4px;text-align:center">HC Exp.</th></tr>
+<tr><td style="padding:3px 4px;text-align:left">A</td><td style="padding:3px 4px;text-align:center">+0.0304</td><td style="padding:3px 4px;text-align:center">−0.0571</td><td style="padding:3px 4px;text-align:center">+0.1446</td><td style="padding:3px 4px;text-align:center">+0.1109</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">B</td><td style="padding:3px 4px;text-align:center">+0.0247</td><td style="padding:3px 4px;text-align:center">−0.0590</td><td style="padding:3px 4px;text-align:center">+0.1535</td><td style="padding:3px 4px;text-align:center">+0.1344</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">B*</td><td style="padding:3px 4px;text-align:center">−0.0082</td><td style="padding:3px 4px;text-align:center">−0.0597</td><td style="padding:3px 4px;text-align:center">+0.1193</td><td style="padding:3px 4px;text-align:center">+0.1357</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">B v2</td><td style="padding:3px 4px;text-align:center">−0.0310</td><td style="padding:3px 4px;text-align:center">−0.0061</td><td style="padding:3px 4px;text-align:center">+0.1201</td><td style="padding:3px 4px;text-align:center">+0.1796</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">C</td><td style="padding:3px 4px;text-align:center">+0.0785</td><td style="padding:3px 4px;text-align:center">−0.0598</td><td style="padding:3px 4px;text-align:center">+0.1669</td><td style="padding:3px 4px;text-align:center">+0.1421</td></tr>
+<tr style="background:#BFE7FF;font-weight:700"><td style="padding:3px 4px;text-align:left">C*</td><td style="padding:3px 4px;text-align:center">+0.0707</td><td style="padding:3px 4px;text-align:center">−0.0073</td><td style="padding:3px 4px;text-align:center">+0.1991</td><td style="padding:3px 4px;text-align:center">+0.1985</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">C v2</td><td style="padding:3px 4px;text-align:center">+0.0111</td><td style="padding:3px 4px;text-align:center">−0.0852</td><td style="padding:3px 4px;text-align:center">+0.1398</td><td style="padding:3px 4px;text-align:center">+0.1076</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">D</td><td style="padding:3px 4px;text-align:center">−0.0074</td><td style="padding:3px 4px;text-align:center">−0.0594</td><td style="padding:3px 4px;text-align:center">+0.1161</td><td style="padding:3px 4px;text-align:center">+0.0993</td></tr>
 </table>
-<div class="text-xs font-bold mt-2 mb-1" style="color:#0F4C81">Healthcare Benchmark · annual C*−A</div>
-<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
-<tr><th style="padding:4px 5px;text-align:left">Window</th><th style="padding:4px 5px;text-align:center">2024</th><th style="padding:4px 5px;text-align:center">2025</th><th style="padding:4px 5px;text-align:center">2026 partial</th></tr>
-<tr><td style="padding:4px 5px;text-align:left">Rolling 5Y</td><td style="padding:4px 5px;text-align:center">+0.0761</td><td style="padding:4px 5px;text-align:center">+0.1002</td><td style="padding:4px 5px;text-align:center">−0.0128</td></tr>
-<tr><td style="padding:4px 5px;text-align:left">Expanding</td><td style="padding:4px 5px;text-align:center">+0.0949</td><td style="padding:4px 5px;text-align:center">+0.1926</td><td style="padding:4px 5px;text-align:center">−0.0247</td></tr>
-</table>
+<div class="text-xs mt-1">R5Y / Exp. winners by model: <b>S&amp;P 500 7 / 1</b> · <b>Healthcare 6 / 2</b>.</div>
 </div>
-<div class="grid gap-2 text-xs">
-<div class="p-2 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Healthcare Expanding · 2022–2025</b><br>C* Rank IC <b>+0.0499</b>. Increment <b>+0.0786</b>.<br>Issuer-clustered 95% CI <b>[+0.0398, +0.1162]</b><br>Time-block 95% CI <b>[+0.0210, +0.1270]</b></div>
-<div class="p-2 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Window sensitivity · 2022–2025</b><br>Rolling 5Y led Expanding in <b>7 of 8</b> model categories under each benchmark.</div>
-<div class="p-2 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Model D · 2022–2025</b><br>D beat A in <b>2 of 4</b> settings. C* beat D in <b>all 4</b>. Every paired D−A interval included zero under both bootstrap methods.</div>
+<div>
+<div class="text-xs font-bold" style="color:#0F4C81">Annual B v2 / C v2 / D strategy choices</div>
+<table style="width:100%;font-size:10px;line-height:1.15;margin:0">
+<tr><th style="padding:3px 4px;text-align:left">Setting</th><th style="padding:3px 4px;text-align:center">2024</th><th style="padding:3px 4px;text-align:center">2025</th><th style="padding:3px 4px;text-align:center">2026 partial</th></tr>
+<tr><td style="padding:3px 4px;text-align:left">S&amp;P 500 · R5Y</td><td style="padding:3px 4px;text-align:center">XGB / XGB / ENS</td><td style="padding:3px 4px;text-align:center">INT / FALL / ENS</td><td style="padding:3px 4px;text-align:center">XGB / FALL / ENS</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">S&amp;P 500 · Exp.</td><td style="padding:3px 4px;text-align:center">FALL / META / JOINT</td><td style="padding:3px 4px;text-align:center">XGB / META / JOINT</td><td style="padding:3px 4px;text-align:center">XGB / FALL / JOINT</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">Healthcare · R5Y</td><td style="padding:3px 4px;text-align:center">XGB / META / ENS</td><td style="padding:3px 4px;text-align:center">INT / FALL / ENS</td><td style="padding:3px 4px;text-align:center">FALL / FALL / JOINT</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">Healthcare · Exp.</td><td style="padding:3px 4px;text-align:center">XGB / XGB / ENS</td><td style="padding:3px 4px;text-align:center">XGB / INT / JOINT</td><td style="padding:3px 4px;text-align:center">XGB / XGB / ENS</td></tr>
+</table>
+<div style="font-size:10px;line-height:1.25" class="mt-1">XGB = XGBoost · INT = interactions · FALL = standard fallback · META = meta-ensemble · ENS = D ensemble · JOINT = D joint.</div>
+<div class="text-xs font-bold mt-2" style="color:#0F4C81">Healthcare annual Rank IC · A / C* / Δ</div>
+<table style="width:100%;font-size:10px;line-height:1.15;margin:0">
+<tr><th style="padding:3px 4px;text-align:left">Year</th><th style="padding:3px 4px;text-align:center">Rolling 5Y</th><th style="padding:3px 4px;text-align:center">Expanding</th></tr>
+<tr><td style="padding:3px 4px;text-align:left">2024</td><td style="padding:3px 4px;text-align:center">+0.0915 / +0.1675 / +0.0761</td><td style="padding:3px 4px;text-align:center">+0.0469 / +0.1419 / +0.0949</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">2025</td><td style="padding:3px 4px;text-align:center">+0.1111 / +0.2112 / +0.1002</td><td style="padding:3px 4px;text-align:center">+0.0129 / +0.2055 / +0.1926</td></tr>
+<tr><td style="padding:3px 4px;text-align:left">2026 partial</td><td style="padding:3px 4px;text-align:center">+0.2313 / +0.2186 / −0.0128</td><td style="padding:3px 4px;text-align:center">+0.2728 / +0.2481 / −0.0247</td></tr>
+</table>
+<div class="text-xs mt-1"><b>C* used RidgeCV each year.</b> α = 100 for R5Y and 0.1 for Expanding at all three annual cutoffs.</div>
 </div>
 </div>
 
-<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>C* adds predictive information in both reported periods. The level of Rank IC depends on the evaluation period and training window.</b></div>
+<div class="text-xs mt-2"><b>C*−A paired 95% CIs</b> (999 issuer-clustered draws, pointwise). Healthcare R5Y [+0.0067, +0.1061], Expanding [+0.0178, +0.1611]. Both S&amp;P 500 intervals cross zero. Partial 2026 has 3 of 5 required occupied blocks for time-block inference.</div>
+
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Rolling 5Y led more often, while C* kept the same regularization within each window. Advanced strategies changed across years and settings.</b></div>
 
 ---
 
 # <span style="color:#0F4C81">Appendix F — Healthcare Feature-level Evidence</span>
 
-<div class="text-xs"><b>Historical explanatory fits at 2022–2026 cutoffs.</b> Five overlapping Rolling 5Y training samples per benchmark. Separate OLS fits of realized CAR (bp) use the same 16 controls plus LM9 or FinBERT13. Predictors are standardized on training data. Standard errors are issuer-clustered by GVKEY with a small-sample correction.</div>
+<div class="text-xs">Historical explanatory OLS · Rolling 5Y only · standardized predictors plus 16 controls · issuer-clustered errors. Columns are fit cutoffs, with 2026* the partial presentation year.</div>
 
-<div class="mt-2">
-<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
-<tr><th style="padding:3px 5px;text-align:left">Benchmark</th><th style="padding:3px 5px;text-align:center">Block</th><th style="padding:3px 5px;text-align:center">Features</th><th style="padding:3px 5px;text-align:center">Same sign in 5/5</th><th style="padding:3px 5px;text-align:center">Nominal p &lt; .05 in 5/5</th><th style="padding:3px 5px;text-align:center">BH-adjusted p &lt; .05 in 5/5</th></tr>
-<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">LM9</td><td style="padding:3px 5px;text-align:center">9</td><td style="padding:3px 5px;text-align:center">5</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">FinBERT13</td><td style="padding:3px 5px;text-align:center">13</td><td style="padding:3px 5px;text-align:center">7</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">LM9</td><td style="padding:3px 5px;text-align:center">9</td><td style="padding:3px 5px;text-align:center">4</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">FinBERT13</td><td style="padding:3px 5px;text-align:center">13</td><td style="padding:3px 5px;text-align:center">8</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
-</table>
+<svg viewBox="0 0 920 302" role="img" aria-label="Signed t-statistic heatmaps for all LM9 and FinBERT13 features" style="width:100%;height:auto;display:block" font-family="sans-serif">
+<text x="4" y="15" text-anchor="start" fill="#0F4C81" style="font-size:14px;font-weight:700">LM9</text>
+<text x="213" y="15" text-anchor="middle" fill="#24364B" style="font-size:12px;font-weight:700">S&amp;P 500</text>
+<text x="360" y="15" text-anchor="middle" fill="#24364B" style="font-size:12px;font-weight:700">Healthcare</text>
+<text x="164" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2024</text>
+<text x="213" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2025</text>
+<text x="262" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2026*</text>
+<text x="311" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2024</text>
+<text x="360" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2025</text>
+<text x="409" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2026*</text>
+<text x="4" y="54" text-anchor="start" fill="#24364B" style="font-size:11px">Answer hedging</text>
+<rect x="140" y="41" width="48" height="18" fill="#c9e5d8"/>
+<text x="164" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.90</text>
+<rect x="189" y="41" width="48" height="18" fill="#d4eadf"/>
+<text x="213" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.49</text>
+<rect x="238" y="41" width="48" height="18" fill="#b9dfcd"/>
+<text x="262" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.54†</text>
+<rect x="287" y="41" width="48" height="18" fill="#c4e3d4"/>
+<text x="311" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.12†</text>
+<rect x="336" y="41" width="48" height="18" fill="#c1e2d2"/>
+<text x="360" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.23†</text>
+<rect x="385" y="41" width="48" height="18" fill="#b9dfcd"/>
+<text x="409" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.54†</text>
+<text x="4" y="73" text-anchor="start" fill="#24364B" style="font-size:11px">Δ answer hedging</text>
+<rect x="140" y="60" width="48" height="18" fill="#f7e9e9"/>
+<text x="164" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.80</text>
+<rect x="189" y="60" width="48" height="18" fill="#f9f2f2"/>
+<text x="213" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.40</text>
+<rect x="238" y="60" width="48" height="18" fill="#f8f0f0"/>
+<text x="262" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.50</text>
+<rect x="287" y="60" width="48" height="18" fill="#f8f0f0"/>
+<text x="311" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.47</text>
+<rect x="336" y="60" width="48" height="18" fill="#faf8f8"/>
+<text x="360" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.12</text>
+<rect x="385" y="60" width="48" height="18" fill="#f9faf9"/>
+<text x="409" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.03</text>
+<text x="4" y="92" text-anchor="start" fill="#24364B" style="font-size:11px">Prepared hedging</text>
+<rect x="140" y="79" width="48" height="18" fill="#f0f6f3"/>
+<text x="164" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.38</text>
+<rect x="189" y="79" width="48" height="18" fill="#e8f2ee"/>
+<text x="213" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.69</text>
+<rect x="238" y="79" width="48" height="18" fill="#d9ece3"/>
+<text x="262" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.28</text>
+<rect x="287" y="79" width="48" height="18" fill="#f8eff0"/>
+<text x="311" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.51</text>
+<rect x="336" y="79" width="48" height="18" fill="#f8f1f1"/>
+<text x="360" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.43</text>
+<rect x="385" y="79" width="48" height="18" fill="#fafafa"/>
+<text x="409" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.01</text>
+<text x="4" y="111" text-anchor="start" fill="#24364B" style="font-size:11px">Answer tone</text>
+<rect x="140" y="98" width="48" height="18" fill="#edafb0"/>
+<text x="164" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−3.61‡</text>
+<rect x="189" y="98" width="48" height="18" fill="#f5ddde"/>
+<text x="213" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.38</text>
+<rect x="238" y="98" width="48" height="18" fill="#f8f9f8"/>
+<text x="262" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.10</text>
+<rect x="287" y="98" width="48" height="18" fill="#efbbbc"/>
+<text x="311" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−3.02‡</text>
+<rect x="336" y="98" width="48" height="18" fill="#f8efef"/>
+<text x="360" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.51</text>
+<rect x="385" y="98" width="48" height="18" fill="#f0f6f3"/>
+<text x="409" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.38</text>
+<text x="4" y="130" text-anchor="start" fill="#24364B" style="font-size:11px">Δ answer tone</text>
+<rect x="140" y="117" width="48" height="18" fill="#e4f1eb"/>
+<text x="164" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.87</text>
+<rect x="189" y="117" width="48" height="18" fill="#e4f1eb"/>
+<text x="213" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.84</text>
+<rect x="238" y="117" width="48" height="18" fill="#dfeee7"/>
+<text x="262" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.07</text>
+<rect x="287" y="117" width="48" height="18" fill="#dbede5"/>
+<text x="311" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.20</text>
+<rect x="336" y="117" width="48" height="18" fill="#dfeee7"/>
+<text x="360" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.07</text>
+<rect x="385" y="117" width="48" height="18" fill="#fafafa"/>
+<text x="409" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.01</text>
+<text x="4" y="149" text-anchor="start" fill="#24364B" style="font-size:11px">Tone gap</text>
+<rect x="140" y="136" width="48" height="18" fill="#97d0b5"/>
+<text x="164" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+3.87‡</text>
+<rect x="189" y="136" width="48" height="18" fill="#daede4"/>
+<text x="213" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.24</text>
+<rect x="238" y="136" width="48" height="18" fill="#f9f4f4"/>
+<text x="262" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.30</text>
+<rect x="287" y="136" width="48" height="18" fill="#aedac5"/>
+<text x="311" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.96‡</text>
+<rect x="336" y="136" width="48" height="18" fill="#f6f8f7"/>
+<text x="360" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.17</text>
+<rect x="385" y="136" width="48" height="18" fill="#f8efef"/>
+<text x="409" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.51</text>
+<text x="4" y="168" text-anchor="start" fill="#24364B" style="font-size:11px">Prepared tone</text>
+<rect x="140" y="155" width="48" height="18" fill="#93ceb2"/>
+<text x="164" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+4.04‡</text>
+<rect x="189" y="155" width="48" height="18" fill="#d6ebe1"/>
+<text x="213" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.42</text>
+<rect x="238" y="155" width="48" height="18" fill="#faf8f8"/>
+<text x="262" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.10</text>
+<rect x="287" y="155" width="48" height="18" fill="#afdac6"/>
+<text x="311" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.94‡</text>
+<rect x="336" y="155" width="48" height="18" fill="#f5f8f6"/>
+<text x="360" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.20</text>
+<rect x="385" y="155" width="48" height="18" fill="#f8eded"/>
+<text x="409" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.62</text>
+<text x="4" y="187" text-anchor="start" fill="#24364B" style="font-size:11px">Δ prepared tone</text>
+<rect x="140" y="174" width="48" height="18" fill="#efbbbc"/>
+<text x="164" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−3.03‡</text>
+<rect x="189" y="174" width="48" height="18" fill="#f3cfd0"/>
+<text x="213" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.05†</text>
+<rect x="238" y="174" width="48" height="18" fill="#f0bdbe"/>
+<text x="262" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.91†</text>
+<rect x="287" y="174" width="48" height="18" fill="#f0c0c1"/>
+<text x="311" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.78‡</text>
+<rect x="336" y="174" width="48" height="18" fill="#f2cfcf"/>
+<text x="360" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.08†</text>
+<rect x="385" y="174" width="48" height="18" fill="#f4dada"/>
+<text x="409" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.55</text>
+<text x="4" y="206" text-anchor="start" fill="#24364B" style="font-size:11px">Answer uncertainty</text>
+<rect x="140" y="193" width="48" height="18" fill="#f6e5e5"/>
+<text x="164" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.02</text>
+<rect x="189" y="193" width="48" height="18" fill="#f7e9e9"/>
+<text x="213" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.83</text>
+<rect x="238" y="193" width="48" height="18" fill="#f5dfdf"/>
+<text x="262" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.32</text>
+<rect x="287" y="193" width="48" height="18" fill="#f5dfdf"/>
+<text x="311" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.29</text>
+<rect x="336" y="193" width="48" height="18" fill="#f4dada"/>
+<text x="360" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.54</text>
+<rect x="385" y="193" width="48" height="18" fill="#f5dcdc"/>
+<text x="409" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.46</text>
+<text x="470" y="15" text-anchor="start" fill="#0F4C81" style="font-size:14px;font-weight:700">FinBERT13</text>
+<text x="679" y="15" text-anchor="middle" fill="#24364B" style="font-size:12px;font-weight:700">S&amp;P 500</text>
+<text x="826" y="15" text-anchor="middle" fill="#24364B" style="font-size:12px;font-weight:700">Healthcare</text>
+<text x="630" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2024</text>
+<text x="679" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2025</text>
+<text x="728" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2026*</text>
+<text x="777" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2024</text>
+<text x="826" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2025</text>
+<text x="875" y="33" text-anchor="middle" fill="#24364B" style="font-size:11px">2026*</text>
+<text x="470" y="54" text-anchor="start" fill="#24364B" style="font-size:11px">Prepared sentiment</text>
+<rect x="606" y="41" width="48" height="18" fill="#c7e4d6"/>
+<text x="630" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.00†</text>
+<rect x="655" y="41" width="48" height="18" fill="#cfe8dc"/>
+<text x="679" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.69</text>
+<rect x="704" y="41" width="48" height="18" fill="#bbdfce"/>
+<text x="728" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.47†</text>
+<rect x="753" y="41" width="48" height="18" fill="#d9ece3"/>
+<text x="777" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.28</text>
+<rect x="802" y="41" width="48" height="18" fill="#dbede4"/>
+<text x="826" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.22</text>
+<rect x="851" y="41" width="48" height="18" fill="#b5ddca"/>
+<text x="875" y="54" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.68†</text>
+<text x="470" y="73" text-anchor="start" fill="#24364B" style="font-size:11px">Δ prepared sentiment</text>
+<rect x="606" y="60" width="48" height="18" fill="#f4d5d5"/>
+<text x="630" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.77</text>
+<rect x="655" y="60" width="48" height="18" fill="#f5dfdf"/>
+<text x="679" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.31</text>
+<rect x="704" y="60" width="48" height="18" fill="#f0c2c3"/>
+<text x="728" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.69†</text>
+<rect x="753" y="60" width="48" height="18" fill="#f4d8d8"/>
+<text x="777" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.65</text>
+<rect x="802" y="60" width="48" height="18" fill="#f5dedf"/>
+<text x="826" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.33</text>
+<rect x="851" y="60" width="48" height="18" fill="#f4d6d6"/>
+<text x="875" y="73" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.73</text>
+<text x="470" y="92" text-anchor="start" fill="#24364B" style="font-size:11px">Prepared sentiment SD</text>
+<rect x="606" y="79" width="48" height="18" fill="#f3d0d0"/>
+<text x="630" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.03†</text>
+<rect x="655" y="79" width="48" height="18" fill="#f1c7c7"/>
+<text x="679" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.46†</text>
+<rect x="704" y="79" width="48" height="18" fill="#f1c8c9"/>
+<text x="728" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.38†</text>
+<rect x="753" y="79" width="48" height="18" fill="#f1c8c8"/>
+<text x="777" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.43†</text>
+<rect x="802" y="79" width="48" height="18" fill="#f1c6c6"/>
+<text x="826" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.52†</text>
+<rect x="851" y="79" width="48" height="18" fill="#f4d5d5"/>
+<text x="875" y="92" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.79</text>
+<text x="470" y="111" text-anchor="start" fill="#24364B" style="font-size:11px">Answer sentiment</text>
+<rect x="606" y="98" width="48" height="18" fill="#f9faf9"/>
+<text x="630" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.03</text>
+<rect x="655" y="98" width="48" height="18" fill="#f8ecec"/>
+<text x="679" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.68</text>
+<rect x="704" y="98" width="48" height="18" fill="#f6e4e4"/>
+<text x="728" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.06</text>
+<rect x="753" y="98" width="48" height="18" fill="#f2f7f5"/>
+<text x="777" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.30</text>
+<rect x="802" y="98" width="48" height="18" fill="#f9f3f3"/>
+<text x="826" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.36</text>
+<rect x="851" y="98" width="48" height="18" fill="#f5dedf"/>
+<text x="875" y="111" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.33</text>
+<text x="470" y="130" text-anchor="start" fill="#24364B" style="font-size:11px">Δ answer sentiment</text>
+<rect x="606" y="117" width="48" height="18" fill="#f9fafa"/>
+<text x="630" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.02</text>
+<rect x="655" y="117" width="48" height="18" fill="#f9f3f3"/>
+<text x="679" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.34</text>
+<rect x="704" y="117" width="48" height="18" fill="#f6f8f7"/>
+<text x="728" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.15</text>
+<rect x="753" y="117" width="48" height="18" fill="#f7f9f8"/>
+<text x="777" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.12</text>
+<rect x="802" y="117" width="48" height="18" fill="#f7ebeb"/>
+<text x="826" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.74</text>
+<rect x="851" y="117" width="48" height="18" fill="#f4d7d7"/>
+<text x="875" y="130" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.69</text>
+<text x="470" y="149" text-anchor="start" fill="#24364B" style="font-size:11px">Answer sentiment SD</text>
+<rect x="606" y="136" width="48" height="18" fill="#f8ecec"/>
+<text x="630" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.66</text>
+<rect x="655" y="136" width="48" height="18" fill="#f9faf9"/>
+<text x="679" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.04</text>
+<rect x="704" y="136" width="48" height="18" fill="#f8f9f9"/>
+<text x="728" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.08</text>
+<rect x="753" y="136" width="48" height="18" fill="#f8eeef"/>
+<text x="777" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.56</text>
+<rect x="802" y="136" width="48" height="18" fill="#faf8f8"/>
+<text x="826" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.11</text>
+<rect x="851" y="136" width="48" height="18" fill="#e8f3ee"/>
+<text x="875" y="149" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.69</text>
+<text x="470" y="168" text-anchor="start" fill="#24364B" style="font-size:11px">Sentiment gap</text>
+<rect x="606" y="155" width="48" height="18" fill="#f5e0e0"/>
+<text x="630" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.27</text>
+<rect x="655" y="155" width="48" height="18" fill="#f7e8e9"/>
+<text x="679" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.84</text>
+<rect x="704" y="155" width="48" height="18" fill="#f5dede"/>
+<text x="728" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.35</text>
+<rect x="753" y="155" width="48" height="18" fill="#f5dddd"/>
+<text x="777" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.38</text>
+<rect x="802" y="155" width="48" height="18" fill="#f6e4e4"/>
+<text x="826" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.07</text>
+<rect x="851" y="155" width="48" height="18" fill="#f1c5c6"/>
+<text x="875" y="168" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">−2.54†</text>
+<text x="470" y="187" text-anchor="start" fill="#24364B" style="font-size:11px">Prepared negative share</text>
+<rect x="606" y="174" width="48" height="18" fill="#bfe1d1"/>
+<text x="630" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.31†</text>
+<rect x="655" y="174" width="48" height="18" fill="#c4e3d5"/>
+<text x="679" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px;font-weight:700">+2.09†</text>
+<rect x="704" y="174" width="48" height="18" fill="#c7e5d7"/>
+<text x="728" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.97</text>
+<rect x="753" y="174" width="48" height="18" fill="#c9e5d8"/>
+<text x="777" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.91</text>
+<rect x="802" y="174" width="48" height="18" fill="#d2e9de"/>
+<text x="826" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.56</text>
+<rect x="851" y="174" width="48" height="18" fill="#d8ece3"/>
+<text x="875" y="187" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.32</text>
+<text x="470" y="206" text-anchor="start" fill="#24364B" style="font-size:11px">Prepared positive share</text>
+<rect x="606" y="193" width="48" height="18" fill="#f5dddd"/>
+<text x="630" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.41</text>
+<rect x="655" y="193" width="48" height="18" fill="#f3d2d3"/>
+<text x="679" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.90</text>
+<rect x="704" y="193" width="48" height="18" fill="#f4d6d6"/>
+<text x="728" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.73</text>
+<rect x="753" y="193" width="48" height="18" fill="#f9f7f7"/>
+<text x="777" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.14</text>
+<rect x="802" y="193" width="48" height="18" fill="#f8eeee"/>
+<text x="826" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.58</text>
+<rect x="851" y="193" width="48" height="18" fill="#f6e2e2"/>
+<text x="875" y="206" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.14</text>
+<text x="470" y="225" text-anchor="start" fill="#24364B" style="font-size:11px">Answer negative share</text>
+<rect x="606" y="212" width="48" height="18" fill="#f2f7f4"/>
+<text x="630" y="225" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.32</text>
+<rect x="655" y="212" width="48" height="18" fill="#f8f0f0"/>
+<text x="679" y="225" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.49</text>
+<rect x="704" y="212" width="48" height="18" fill="#f9f2f3"/>
+<text x="728" y="225" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.36</text>
+<rect x="753" y="212" width="48" height="18" fill="#e4f1ea"/>
+<text x="777" y="225" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.87</text>
+<rect x="802" y="212" width="48" height="18" fill="#f4f8f6"/>
+<text x="826" y="225" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.22</text>
+<rect x="851" y="212" width="48" height="18" fill="#f9f3f3"/>
+<text x="875" y="225" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.35</text>
+<text x="470" y="244" text-anchor="start" fill="#24364B" style="font-size:11px">Answer positive share</text>
+<rect x="606" y="231" width="48" height="18" fill="#f8f1f1"/>
+<text x="630" y="244" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.45</text>
+<rect x="655" y="231" width="48" height="18" fill="#f8f9f9"/>
+<text x="679" y="244" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.06</text>
+<rect x="704" y="231" width="48" height="18" fill="#fafafa"/>
+<text x="728" y="244" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.02</text>
+<rect x="753" y="231" width="48" height="18" fill="#f6e4e4"/>
+<text x="777" y="244" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−1.06</text>
+<rect x="802" y="231" width="48" height="18" fill="#f8eeee"/>
+<text x="826" y="244" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.58</text>
+<rect x="851" y="231" width="48" height="18" fill="#f7ebeb"/>
+<text x="875" y="244" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.73</text>
+<text x="470" y="263" text-anchor="start" fill="#24364B" style="font-size:11px">Prepared sentence count</text>
+<rect x="606" y="250" width="48" height="18" fill="#dbede4"/>
+<text x="630" y="263" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.22</text>
+<rect x="655" y="250" width="48" height="18" fill="#d1e9de"/>
+<text x="679" y="263" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.59</text>
+<rect x="704" y="250" width="48" height="18" fill="#c7e5d7"/>
+<text x="728" y="263" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.99</text>
+<rect x="753" y="250" width="48" height="18" fill="#e7f2ec"/>
+<text x="777" y="263" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.76</text>
+<rect x="802" y="250" width="48" height="18" fill="#dbede5"/>
+<text x="826" y="263" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+1.20</text>
+<rect x="851" y="250" width="48" height="18" fill="#e2f0e9"/>
+<text x="875" y="263" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.93</text>
+<text x="470" y="282" text-anchor="start" fill="#24364B" style="font-size:11px">Answer sentence count</text>
+<rect x="606" y="269" width="48" height="18" fill="#f9f4f4"/>
+<text x="630" y="282" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.31</text>
+<rect x="655" y="269" width="48" height="18" fill="#f7f9f8"/>
+<text x="679" y="282" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.13</text>
+<rect x="704" y="269" width="48" height="18" fill="#f7e8e9"/>
+<text x="728" y="282" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.85</text>
+<rect x="753" y="269" width="48" height="18" fill="#ebf4ef"/>
+<text x="777" y="282" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.59</text>
+<rect x="802" y="269" width="48" height="18" fill="#eff5f2"/>
+<text x="826" y="282" text-anchor="middle" fill="#24364B" style="font-size:10.5px">+0.44</text>
+<rect x="851" y="269" width="48" height="18" fill="#f8f0f0"/>
+<text x="875" y="282" text-anchor="middle" fill="#24364B" style="font-size:10.5px">−0.49</text>
+</svg>
+
+<div style="font-size:10px;line-height:1.2"><b>Signed t scale −5 to +5</b> · red negative · near-white zero · green positive. <b>†</b> nominal p &lt; .05 only · <b>‡</b> BH-adjusted p &lt; .05 within fit.</div>
+
+<div class="grid grid-cols-2 gap-2 mt-2 text-xs">
+<div class="p-2 rounded" style="background:#EAF4FF">Prepared tone change (LM) stays negative and prepared sentiment (FinBERT) stays positive across the displayed fits. No single feature was significant at all five historical cutoffs.</div>
+<div class="p-2 rounded" style="background:#EAF4FF">Prepared-text changes may reflect shifts in management messaging. Sentiment dispersion can capture variation within the same remarks.</div>
 </div>
 
-<div class="mt-2">
-<div class="text-xs font-bold mb-1" style="color:#0F4C81">Examples · coefficient per one standard deviation</div>
-<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
-<tr><th style="padding:3px 5px;text-align:left">Benchmark</th><th style="padding:3px 5px;text-align:center">Feature</th><th style="padding:3px 5px;text-align:center">Direction in all 5</th><th style="padding:3px 5px;text-align:center">Median bp</th><th style="padding:3px 5px;text-align:center">Nominal hits</th><th style="padding:3px 5px;text-align:center">BH hits</th></tr>
-<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">LM prepared tone change</td><td style="padding:3px 5px;text-align:center">Negative</td><td style="padding:3px 5px;text-align:center">-62.5</td><td style="padding:3px 5px;text-align:center">4/5</td><td style="padding:3px 5px;text-align:center">1/5</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">FinBERT prepared sentiment</td><td style="padding:3px 5px;text-align:center">Positive</td><td style="padding:3px 5px;text-align:center">+529.8</td><td style="padding:3px 5px;text-align:center">4/5</td><td style="padding:3px 5px;text-align:center">0/5</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">LM prepared tone change</td><td style="padding:3px 5px;text-align:center">Negative</td><td style="padding:3px 5px;text-align:center">-46.1</td><td style="padding:3px 5px;text-align:center">2/5</td><td style="padding:3px 5px;text-align:center">1/5</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">FinBERT prepared sentiment</td><td style="padding:3px 5px;text-align:center">Positive</td><td style="padding:3px 5px;text-align:center">+417.3</td><td style="padding:3px 5px;text-align:center">3/5</td><td style="padding:3px 5px;text-align:center">0/5</td></tr>
-</table>
-</div>
-
-<div class="text-xs mt-2"><b>No individual language feature was significant in all five fits.</b> Sign stability describes direction. Nominal and within-fit BH hits count statistical significance. Selection frequency counts recipe inclusion. Predictive performance is measured separately on matched 2024–2026 OOS calls (2026 partial).</div>
-
-<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>One plausible interpretation is that the full language block retains complementary predictive information even when no single feature shows persistent significance.</b></div>
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>The heatmap measures historical direction and significance. Feature-selection frequency and out-of-sample Rank IC measure different evidence.</b></div>
 
 ---
 
-# <span style="color:#0F4C81">Appendix G — Healthcare Economic Value Across Years</span>
+# <span style="color:#0F4C81">Appendix G — Economic Value &amp; Temporal Stability</span>
 
-<div class="text-xs">Healthcare Benchmark · Rolling 5Y · annual realized Q5−Q1, bp</div>
+<div class="text-xs">Healthcare Benchmark · Rolling 5Y · 2024–2026 (2026 partial) · <b style="color:#527C9F">Model A</b> / <b style="color:#0F4C81">Model C*</b></div>
 
-<svg viewBox="0 0 850 275" role="img" aria-label="Annual Q5 minus Q1 for Models A and C star" style="width:100%;height:280px;display:block;margin:auto" font-family="sans-serif" font-size="12">
-<line x1="56" x2="830" y1="221.0" y2="221.0" stroke="#D4DFEA"/><text style="font-size:12px" x="49" y="225.0" fill="#344054" text-anchor="end">-200</text>
-<line x1="56" x2="830" y1="170.0" y2="170.0" stroke="#667085"/><text style="font-size:12px" x="49" y="174.0" fill="#344054" text-anchor="end">0</text>
-<line x1="56" x2="830" y1="119.0" y2="119.0" stroke="#D4DFEA"/><text style="font-size:12px" x="49" y="123.0" fill="#344054" text-anchor="end">200</text>
-<line x1="56" x2="830" y1="68.0" y2="68.0" stroke="#D4DFEA"/><text style="font-size:12px" x="49" y="72.0" fill="#344054" text-anchor="end">400</text>
-<rect x="93" y="170" width="36" height="50.12211148525387" fill="#7297B4"/><text style="font-size:12px" x="111" y="234.12211148525387" fill="#B42318" text-anchor="middle" font-weight="700">−196.6</text>
-<rect x="137" y="170" width="36" height="44.92920083696504" fill="#0F4C81"/><text style="font-size:12px" x="155" y="228.92920083696504" fill="#B42318" text-anchor="middle" font-weight="700">−176.2</text>
-<text style="font-size:12px" x="133" y="253" text-anchor="middle" fill="#253645">2022</text>
-<rect x="247" y="170" width="36" height="38.3244169185503" fill="#7297B4"/><text style="font-size:12px" x="265" y="222.3244169185503" fill="#B42318" text-anchor="middle" font-weight="700">−150.3</text>
-<rect x="291" y="170" width="36" height="14.500893481772096" fill="#0F4C81"/><text style="font-size:12px" x="309" y="198.5008934817721" fill="#B42318" text-anchor="middle" font-weight="700">−56.9</text>
-<text style="font-size:12px" x="287" y="253" text-anchor="middle" fill="#253645">2023</text>
-<rect x="401" y="131.18816334837825" width="36" height="38.811836651621746" fill="#7297B4"/><text style="font-size:12px" x="419" y="126.18816334837825" fill="#15803D" text-anchor="middle" font-weight="700">+152.2</text>
-<rect x="445" y="89.35419538928339" width="36" height="80.64580461071661" fill="#0F4C81"/><text style="font-size:12px" x="463" y="84.35419538928339" fill="#15803D" text-anchor="middle" font-weight="700">+316.3</text>
-<text style="font-size:12px" x="441" y="253" text-anchor="middle" fill="#253645">2024</text>
-<rect x="555" y="159.76237111424757" width="36" height="10.237628885752429" fill="#7297B4"/><text style="font-size:12px" x="573" y="154.76237111424757" fill="#15803D" text-anchor="middle" font-weight="700">+40.1</text>
-<rect x="599" y="93.87307483754321" width="36" height="76.12692516245679" fill="#0F4C81"/><text style="font-size:12px" x="617" y="88.87307483754321" fill="#15803D" text-anchor="middle" font-weight="700">+298.5</text>
-<text style="font-size:12px" x="595" y="253" text-anchor="middle" fill="#253645">2025</text>
-<rect x="709" y="41.01513744932066" width="36" height="128.98486255067934" fill="#7297B4"/><text style="font-size:12px" x="727" y="36.01513744932066" fill="#15803D" text-anchor="middle" font-weight="700">+505.8</text>
-<rect x="753" y="67.11576287771658" width="36" height="102.88423712228342" fill="#0F4C81"/><text style="font-size:12px" x="771" y="62.11576287771658" fill="#15803D" text-anchor="middle" font-weight="700">+403.5</text>
-<text style="font-size:12px" x="749" y="253" text-anchor="middle" fill="#253645">2026 partial</text>
-<rect x="65" y="8" width="12" height="12" fill="#7297B4"/><text style="font-size:12px" x="83" y="18" fill="#253645">Model A</text>
-<rect x="157" y="8" width="12" height="12" fill="#0F4C81"/><text style="font-size:12px" x="175" y="18" fill="#253645">Model C*</text>
+<div class="grid grid-cols-2 gap-3 mt-2">
+<div><div class="text-xs font-bold" style="color:#0F4C81">Annual realized Q5−Q1 (bp)</div>
+<svg viewBox="0 0 440 187" role="img" aria-label="Annual Q5 minus Q1 spreads in basis points" style="width:100%;display:block" font-family="sans-serif">
+<line x1="32" x2="430" y1="155.0" y2="155.0" stroke="#D4DFEA"/>
+<text x="27" y="159.0" text-anchor="end" fill="#24364B" style="font-size:10px">0</text>
+<line x1="32" x2="430" y1="108.0" y2="108.0" stroke="#D4DFEA"/>
+<text x="27" y="112.0" text-anchor="end" fill="#24364B" style="font-size:10px">200</text>
+<line x1="32" x2="430" y1="61.0" y2="61.0" stroke="#D4DFEA"/>
+<text x="27" y="65.0" text-anchor="end" fill="#24364B" style="font-size:10px">400</text>
+<line x1="32" x2="430" y1="14.0" y2="14.0" stroke="#D4DFEA"/>
+<text x="27" y="18.0" text-anchor="end" fill="#24364B" style="font-size:10px">600</text>
+<rect x="55" y="119.2322289681133" width="34" height="35.767771031886696" fill="#7297B4"/>
+<text x="72" y="114.2322289681133" text-anchor="middle" fill="#24364B" style="font-size:10px;font-weight:700">+152.2</text>
+<rect x="96" y="80.67935653522196" width="34" height="74.32064346477804" fill="#0F4C81"/>
+<text x="113" y="75.67935653522196" text-anchor="middle" fill="#24364B" style="font-size:10px;font-weight:700">+316.3</text>
+<text x="93" y="174" text-anchor="middle" fill="#24364B" style="font-size:11px">2024</text>
+<rect x="189" y="145.5653223994046" width="34" height="9.434677600595382" fill="#7297B4"/>
+<text x="206" y="140.5653223994046" text-anchor="middle" fill="#24364B" style="font-size:10px;font-weight:700">+40.1</text>
+<rect x="230" y="84.8438140659712" width="34" height="70.1561859340288" fill="#0F4C81"/>
+<text x="247" y="79.8438140659712" text-anchor="middle" fill="#24364B" style="font-size:10px;font-weight:700">+298.5</text>
+<text x="227" y="174" text-anchor="middle" fill="#24364B" style="font-size:11px">2025</text>
+<rect x="323" y="36.13159725721708" width="34" height="118.86840274278292" fill="#7297B4"/>
+<text x="340" y="31.13159725721708" text-anchor="middle" fill="#24364B" style="font-size:10px;font-weight:700">+505.8</text>
+<rect x="364" y="60.185114808876065" width="34" height="94.81488519112393" fill="#0F4C81"/>
+<text x="381" y="55.185114808876065" text-anchor="middle" fill="#24364B" style="font-size:10px;font-weight:700">+403.5</text>
+<text x="361" y="174" text-anchor="middle" fill="#24364B" style="font-size:11px">2026 partial</text>
 </svg>
-
-<div class="grid grid-cols-3 gap-2 text-xs">
-<div class="p-2 rounded" style="background:#EAF4FF"><b>4 of 5 periods</b><br>C* improved return separation versus A.</div>
-<div class="p-2 rounded" style="background:#EAF4FF"><b>2022 and 2023</b><br>Both models had negative spreads.</div>
-<div class="p-2 rounded" style="background:#EAF4FF"><b>Partial 2026</b><br>C* trailed the financial baseline.</div>
+</div>
+<div><div class="text-xs font-bold" style="color:#0F4C81">Quarterly Spearman Rank IC</div>
+<svg viewBox="0 0 440 187" role="img" aria-label="Quarterly Rank IC" style="width:100%;display:block" font-family="sans-serif">
+<line x1="34" x2="431" y1="154.0" y2="154.0" stroke="#D4DFEA"/>
+<text x="29" y="158.0" text-anchor="end" fill="#24364B" style="font-size:10px">-0.2</text>
+<line x1="34" x2="431" y1="106.33333333333334" y2="106.33333333333334" stroke="#667085"/>
+<text x="29" y="110.33333333333334" text-anchor="end" fill="#24364B" style="font-size:10px">0.0</text>
+<line x1="34" x2="431" y1="58.66666666666667" y2="58.66666666666667" stroke="#D4DFEA"/>
+<text x="29" y="62.66666666666667" text-anchor="end" fill="#24364B" style="font-size:10px">0.2</text>
+<line x1="34" x2="431" y1="11.0" y2="11.0" stroke="#D4DFEA"/>
+<text x="29" y="15.0" text-anchor="end" fill="#24364B" style="font-size:10px">0.4</text>
+<polyline points="46,127.69848316685164 87,63.98964113947467 128,87.95124113475178 169,34.729559748427675 210,93.71772105068443 251,143.53921568627453 292,25.06324248777082 333,111.61243386243387 374,20.80158730158729 415,75.66615646258504" fill="none" stroke="#7297B4" stroke-width="2"/>
+<circle cx="46" cy="127.69848316685164" r="2.8" fill="#7297B4"/>
+<circle cx="87" cy="63.98964113947467" r="2.8" fill="#7297B4"/>
+<circle cx="128" cy="87.95124113475178" r="2.8" fill="#7297B4"/>
+<circle cx="169" cy="34.729559748427675" r="2.8" fill="#7297B4"/>
+<circle cx="210" cy="93.71772105068443" r="2.8" fill="#7297B4"/>
+<circle cx="251" cy="143.53921568627453" r="2.8" fill="#7297B4"/>
+<circle cx="292" cy="25.06324248777082" r="2.8" fill="#7297B4"/>
+<circle cx="333" cy="111.61243386243387" r="2.8" fill="#7297B4"/>
+<circle cx="374" cy="20.80158730158729" r="2.8" fill="#7297B4"/>
+<circle cx="415" cy="75.66615646258504" r="2.8" fill="#7297B4"/>
+<polyline points="46,141.33148353681094 87,44.13022567517575 128,35.61601911810054 169,24.429070580013985 210,38.35146133925272 251,127.75098039215686 292,50.064989517819726 333,88.46693121693123 374,30.654761904761926 415,72.45595238095238" fill="none" stroke="#0F4C81" stroke-width="2"/>
+<circle cx="46" cy="141.33148353681094" r="2.8" fill="#0F4C81"/>
+<circle cx="87" cy="44.13022567517575" r="2.8" fill="#0F4C81"/>
+<circle cx="128" cy="35.61601911810054" r="2.8" fill="#0F4C81"/>
+<circle cx="169" cy="24.429070580013985" r="2.8" fill="#0F4C81"/>
+<circle cx="210" cy="38.35146133925272" r="2.8" fill="#0F4C81"/>
+<circle cx="251" cy="127.75098039215686" r="2.8" fill="#0F4C81"/>
+<circle cx="292" cy="50.064989517819726" r="2.8" fill="#0F4C81"/>
+<circle cx="333" cy="88.46693121693123" r="2.8" fill="#0F4C81"/>
+<circle cx="374" cy="30.654761904761926" r="2.8" fill="#0F4C81"/>
+<circle cx="415" cy="72.45595238095238" r="2.8" fill="#0F4C81"/>
+<text x="46" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">24 Q1</text>
+<text x="87" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">24 Q2</text>
+<text x="128" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">24 Q3</text>
+<text x="169" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">24 Q4</text>
+<text x="210" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">25 Q1</text>
+<text x="251" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">25 Q2</text>
+<text x="292" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">25 Q3</text>
+<text x="333" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">25 Q4</text>
+<text x="374" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">26 Q1</text>
+<text x="415" y="173" text-anchor="middle" fill="#24364B" style="font-size:9px">26 Q2</text>
+</svg>
+</div>
 </div>
 
-<div class="text-xs mt-1">These event-level spreads do not establish executable portfolio performance.</div>
+<div class="text-xs font-bold" style="color:#0F4C81">Realized CAR by prediction quintile (bp) · equal-weighted annual means</div>
+<table style="width:100%;font-size:11px;line-height:1.15;margin:0">
+<tr><th style="padding:3px 4px;text-align:left">Model</th><th style="padding:3px 4px;text-align:center">Q1</th><th style="padding:3px 4px;text-align:center">Q2</th><th style="padding:3px 4px;text-align:center">Q3</th><th style="padding:3px 4px;text-align:center">Q4</th><th style="padding:3px 4px;text-align:center">Q5</th></tr>
+<tr><td style="padding:3px 4px;text-align:left">A</td><td style="padding:3px 4px;text-align:center">−202.5</td><td style="padding:3px 4px;text-align:center">−49.2</td><td style="padding:3px 4px;text-align:center">+67.8</td><td style="padding:3px 4px;text-align:center">+28.5</td><td style="padding:3px 4px;text-align:center">+30.3</td></tr>
+<tr style="background:#BFE7FF;font-weight:700"><td style="padding:3px 4px;text-align:left">C*</td><td style="padding:3px 4px;text-align:center">−239.9</td><td style="padding:3px 4px;text-align:center">−122.0</td><td style="padding:3px 4px;text-align:center">+129.7</td><td style="padding:3px 4px;text-align:center">+9.8</td><td style="padding:3px 4px;text-align:center">+99.5</td></tr>
+</table>
 
-<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Economic value varied across years. Prospective validation should account for how trades can actually be executed.</b></div>
+<div class="text-xs mt-2">C* improved annual separation in 2024 and 2025, then trailed A in partial 2026. Both mean quintile profiles dip between adjacent buckets.</div>
+
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Better average ranking can coexist with uneven economic results across quarters and years. Event-level spreads alone cannot show executable trading profits.</b></div>
