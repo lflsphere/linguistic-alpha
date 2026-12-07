@@ -1412,46 +1412,35 @@ IT uses ranked targets + interaction features (NLP × financial state) = source 
 
 ---
 
-# <span style="color:#0F4C81">Appendix E — Healthcare Full Model Results & Robustness</span>
+# <span style="color:#0F4C81">Appendix E — Long-Horizon Robustness &amp; Training Window Sensitivity</span>
 
-<div class="text-xs">The left table shows Rank IC levels, averaging annual Spearman ICs equally across 2024, 2025 and partial 2026.</div>
+<div class="text-xs">Equal-weighted annual Rank IC. Four complete years in 2022–2025 versus the 2024–2026 presentation period (2026 partial). The periods share 2024 and 2025.</div>
 
-<div class="grid gap-3 mt-2" style="grid-template-columns:1.12fr 1fr;align-items:start">
+<div class="grid gap-3 mt-2" style="grid-template-columns:1.18fr 1fr;align-items:start">
 <div>
-<div class="text-xs font-bold mb-1" style="color:#0F4C81">All models · mean annual Rank IC</div>
+<div class="text-xs font-bold mb-1" style="color:#0F4C81">C* Rank IC and increment over A</div>
 <table style="width:100%;font-size:11px;line-height:1.25;margin:0">
-<tr><th style="padding:3px 5px;text-align:left">Model</th><th style="padding:3px 5px;text-align:center">S&amp;P 500 · R5Y</th><th style="padding:3px 5px;text-align:center">S&amp;P 500 · Exp.</th><th style="padding:3px 5px;text-align:center">Healthcare · R5Y</th><th style="padding:3px 5px;text-align:center">Healthcare · Exp.</th></tr>
-<tr><td style="padding:3px 5px;text-align:left">A</td><td style="padding:3px 5px;text-align:center">+0.0304</td><td style="padding:3px 5px;text-align:center">−0.0571</td><td style="padding:3px 5px;text-align:center">+0.1446</td><td style="padding:3px 5px;text-align:center">+0.1109</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">B</td><td style="padding:3px 5px;text-align:center">+0.0247</td><td style="padding:3px 5px;text-align:center">−0.0590</td><td style="padding:3px 5px;text-align:center">+0.1535</td><td style="padding:3px 5px;text-align:center">+0.1344</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">B*</td><td style="padding:3px 5px;text-align:center">−0.0082</td><td style="padding:3px 5px;text-align:center">−0.0597</td><td style="padding:3px 5px;text-align:center">+0.1193</td><td style="padding:3px 5px;text-align:center">+0.1357</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">B v2</td><td style="padding:3px 5px;text-align:center">−0.0310</td><td style="padding:3px 5px;text-align:center">−0.0061</td><td style="padding:3px 5px;text-align:center">+0.1201</td><td style="padding:3px 5px;text-align:center">+0.1796</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">C</td><td style="padding:3px 5px;text-align:center">+0.0785</td><td style="padding:3px 5px;text-align:center">−0.0598</td><td style="padding:3px 5px;text-align:center">+0.1669</td><td style="padding:3px 5px;text-align:center">+0.1421</td></tr>
-<tr style="background:#BFE7FF;font-weight:700"><td style="padding:3px 5px;text-align:left">C*</td><td style="padding:3px 5px;text-align:center">+0.0707</td><td style="padding:3px 5px;text-align:center">−0.0073</td><td style="padding:3px 5px;text-align:center">+0.1991</td><td style="padding:3px 5px;text-align:center">+0.1985</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">C v2</td><td style="padding:3px 5px;text-align:center">+0.0111</td><td style="padding:3px 5px;text-align:center">−0.0852</td><td style="padding:3px 5px;text-align:center">+0.1398</td><td style="padding:3px 5px;text-align:center">+0.1076</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">D</td><td style="padding:3px 5px;text-align:center">−0.0074</td><td style="padding:3px 5px;text-align:center">−0.0594</td><td style="padding:3px 5px;text-align:center">+0.1161</td><td style="padding:3px 5px;text-align:center">+0.0993</td></tr>
+<tr><th style="padding:4px 5px;text-align:left">Benchmark / window</th><th style="padding:4px 5px;text-align:center">2022–25 IC</th><th style="padding:4px 5px;text-align:center">Δ vs A</th><th style="padding:4px 5px;text-align:center">2024–26 IC</th><th style="padding:4px 5px;text-align:center">Δ vs A</th></tr>
+<tr><td style="padding:4px 5px;text-align:left">S&amp;P 500 · Rolling 5Y</td><td style="padding:4px 5px;text-align:center">−0.0122</td><td style="padding:4px 5px;text-align:center">+0.0308</td><td style="padding:4px 5px;text-align:center">+0.0707</td><td style="padding:4px 5px;text-align:center">+0.0403</td></tr>
+<tr><td style="padding:4px 5px;text-align:left">S&amp;P 500 · Expanding</td><td style="padding:4px 5px;text-align:center">−0.0387</td><td style="padding:4px 5px;text-align:center">+0.0294</td><td style="padding:4px 5px;text-align:center">−0.0073</td><td style="padding:4px 5px;text-align:center">+0.0498</td></tr>
+<tr><td style="padding:4px 5px;text-align:left">Healthcare · Rolling 5Y</td><td style="padding:4px 5px;text-align:center">+0.0572</td><td style="padding:4px 5px;text-align:center">+0.0393</td><td style="padding:4px 5px;text-align:center">+0.1991</td><td style="padding:4px 5px;text-align:center">+0.0545</td></tr>
+<tr style="background:#BFE7FF;font-weight:700"><td style="padding:4px 5px;text-align:left">Healthcare · Expanding</td><td style="padding:4px 5px;text-align:center">+0.0499</td><td style="padding:4px 5px;text-align:center">+0.0786</td><td style="padding:4px 5px;text-align:center">+0.1985</td><td style="padding:4px 5px;text-align:center">+0.0876</td></tr>
+</table>
+<div class="text-xs font-bold mt-2 mb-1" style="color:#0F4C81">Healthcare Benchmark · annual C*−A</div>
+<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
+<tr><th style="padding:4px 5px;text-align:left">Window</th><th style="padding:4px 5px;text-align:center">2024</th><th style="padding:4px 5px;text-align:center">2025</th><th style="padding:4px 5px;text-align:center">2026 partial</th></tr>
+<tr><td style="padding:4px 5px;text-align:left">Rolling 5Y</td><td style="padding:4px 5px;text-align:center">+0.0761</td><td style="padding:4px 5px;text-align:center">+0.1002</td><td style="padding:4px 5px;text-align:center">−0.0128</td></tr>
+<tr><td style="padding:4px 5px;text-align:left">Expanding</td><td style="padding:4px 5px;text-align:center">+0.0949</td><td style="padding:4px 5px;text-align:center">+0.1926</td><td style="padding:4px 5px;text-align:center">−0.0247</td></tr>
 </table>
 </div>
-<div>
-<div class="text-xs font-bold mb-1" style="color:#0F4C81">Annual stability · Healthcare Benchmark</div>
-<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
-<tr><th style="padding:3px 5px;text-align:left">Window</th><th style="padding:3px 5px;text-align:center">Year</th><th style="padding:3px 5px;text-align:center">A</th><th style="padding:3px 5px;text-align:center">C*</th><th style="padding:3px 5px;text-align:center">C*−A</th></tr>
-<tr><td style="padding:3px 5px;text-align:left">Rolling 5Y</td><td style="padding:3px 5px;text-align:center">2024</td><td style="padding:3px 5px;text-align:center">+0.0915</td><td style="padding:3px 5px;text-align:center">+0.1675</td><td style="padding:3px 5px;text-align:center">+0.0761</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Rolling 5Y</td><td style="padding:3px 5px;text-align:center">2025</td><td style="padding:3px 5px;text-align:center">+0.1111</td><td style="padding:3px 5px;text-align:center">+0.2112</td><td style="padding:3px 5px;text-align:center">+0.1002</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Rolling 5Y</td><td style="padding:3px 5px;text-align:center">2026 partial</td><td style="padding:3px 5px;text-align:center">+0.2313</td><td style="padding:3px 5px;text-align:center">+0.2186</td><td style="padding:3px 5px;text-align:center">−0.0128</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Expanding</td><td style="padding:3px 5px;text-align:center">2024</td><td style="padding:3px 5px;text-align:center">+0.0469</td><td style="padding:3px 5px;text-align:center">+0.1419</td><td style="padding:3px 5px;text-align:center">+0.0949</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Expanding</td><td style="padding:3px 5px;text-align:center">2025</td><td style="padding:3px 5px;text-align:center">+0.0129</td><td style="padding:3px 5px;text-align:center">+0.2055</td><td style="padding:3px 5px;text-align:center">+0.1926</td></tr>
-<tr><td style="padding:3px 5px;text-align:left">Expanding</td><td style="padding:3px 5px;text-align:center">2026 partial</td><td style="padding:3px 5px;text-align:center">+0.2728</td><td style="padding:3px 5px;text-align:center">+0.2481</td><td style="padding:3px 5px;text-align:center">−0.0247</td></tr>
-</table>
-<div class="text-xs mt-1">R5Y = Rolling 5Y. Exp. = Expanding.</div>
-<div class="text-xs mt-1">Healthcare C*−A paired 95% CI: Rolling [+0.0067, +0.1061], Expanding [+0.0178, +0.1611].</div>
+<div class="grid gap-2 text-xs">
+<div class="p-2 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Healthcare Expanding · 2022–2025</b><br>C* Rank IC <b>+0.0499</b>. Increment <b>+0.0786</b>.<br>Issuer-clustered 95% CI <b>[+0.0398, +0.1162]</b><br>Time-block 95% CI <b>[+0.0210, +0.1270]</b></div>
+<div class="p-2 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Window sensitivity · 2022–2025</b><br>Rolling 5Y led Expanding in <b>7 of 8</b> model categories under each benchmark.</div>
+<div class="p-2 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Model D · 2022–2025</b><br>D beat A in <b>2 of 4</b> settings. C* beat D in <b>all 4</b>. Every paired D−A interval included zero under both bootstrap methods.</div>
 </div>
 </div>
 
-<div class="p-2 rounded mt-2 text-xs" style="background:#EAF4FF">
-<b style="color:#0F4C81">Paired issuer-clustered bootstrap.</b> In 999 resamples, draw firms (GVKEYs) with replacement from the union across years. Share each draw across years and use identical events for A and C*. Recompute each year's Rank IC from saved predictions, average the annual C*−A increments, and take the 2.5th and 97.5th percentiles for pointwise 95% intervals.
-</div>
-
-<div class="text-xs mt-1"><b>Time-block bootstrap unavailable.</b> Partial 2026 has three occupied two-month blocks. Each included year needs at least five.</div>
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>C* adds predictive information in both reported periods. The level of Rank IC depends on the evaluation period and training window.</b></div>
 
 ---
 
@@ -1483,3 +1472,43 @@ IT uses ranked targets + interaction features (NLP × financial state) = source 
 <div class="text-xs mt-2"><b>No individual language feature was significant in all five fits.</b> Sign stability describes direction. Nominal and within-fit BH hits count statistical significance. Selection frequency counts recipe inclusion. Predictive performance is measured separately on matched 2024–2026 OOS calls (2026 partial).</div>
 
 <div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>One plausible interpretation is that the full language block retains complementary predictive information even when no single feature shows persistent significance.</b></div>
+
+---
+
+# <span style="color:#0F4C81">Appendix G — Healthcare Economic Value Across Years</span>
+
+<div class="text-xs">Healthcare Benchmark · Rolling 5Y · annual realized Q5−Q1, bp</div>
+
+<svg viewBox="0 0 850 275" role="img" aria-label="Annual Q5 minus Q1 for Models A and C star" style="width:100%;height:280px;display:block;margin:auto" font-family="sans-serif" font-size="12">
+<line x1="56" x2="830" y1="221.0" y2="221.0" stroke="#D4DFEA"/><text style="font-size:12px" x="49" y="225.0" fill="#344054" text-anchor="end">-200</text>
+<line x1="56" x2="830" y1="170.0" y2="170.0" stroke="#667085"/><text style="font-size:12px" x="49" y="174.0" fill="#344054" text-anchor="end">0</text>
+<line x1="56" x2="830" y1="119.0" y2="119.0" stroke="#D4DFEA"/><text style="font-size:12px" x="49" y="123.0" fill="#344054" text-anchor="end">200</text>
+<line x1="56" x2="830" y1="68.0" y2="68.0" stroke="#D4DFEA"/><text style="font-size:12px" x="49" y="72.0" fill="#344054" text-anchor="end">400</text>
+<rect x="93" y="170" width="36" height="50.12211148525387" fill="#7297B4"/><text style="font-size:12px" x="111" y="234.12211148525387" fill="#B42318" text-anchor="middle" font-weight="700">−196.6</text>
+<rect x="137" y="170" width="36" height="44.92920083696504" fill="#0F4C81"/><text style="font-size:12px" x="155" y="228.92920083696504" fill="#B42318" text-anchor="middle" font-weight="700">−176.2</text>
+<text style="font-size:12px" x="133" y="253" text-anchor="middle" fill="#253645">2022</text>
+<rect x="247" y="170" width="36" height="38.3244169185503" fill="#7297B4"/><text style="font-size:12px" x="265" y="222.3244169185503" fill="#B42318" text-anchor="middle" font-weight="700">−150.3</text>
+<rect x="291" y="170" width="36" height="14.500893481772096" fill="#0F4C81"/><text style="font-size:12px" x="309" y="198.5008934817721" fill="#B42318" text-anchor="middle" font-weight="700">−56.9</text>
+<text style="font-size:12px" x="287" y="253" text-anchor="middle" fill="#253645">2023</text>
+<rect x="401" y="131.18816334837825" width="36" height="38.811836651621746" fill="#7297B4"/><text style="font-size:12px" x="419" y="126.18816334837825" fill="#15803D" text-anchor="middle" font-weight="700">+152.2</text>
+<rect x="445" y="89.35419538928339" width="36" height="80.64580461071661" fill="#0F4C81"/><text style="font-size:12px" x="463" y="84.35419538928339" fill="#15803D" text-anchor="middle" font-weight="700">+316.3</text>
+<text style="font-size:12px" x="441" y="253" text-anchor="middle" fill="#253645">2024</text>
+<rect x="555" y="159.76237111424757" width="36" height="10.237628885752429" fill="#7297B4"/><text style="font-size:12px" x="573" y="154.76237111424757" fill="#15803D" text-anchor="middle" font-weight="700">+40.1</text>
+<rect x="599" y="93.87307483754321" width="36" height="76.12692516245679" fill="#0F4C81"/><text style="font-size:12px" x="617" y="88.87307483754321" fill="#15803D" text-anchor="middle" font-weight="700">+298.5</text>
+<text style="font-size:12px" x="595" y="253" text-anchor="middle" fill="#253645">2025</text>
+<rect x="709" y="41.01513744932066" width="36" height="128.98486255067934" fill="#7297B4"/><text style="font-size:12px" x="727" y="36.01513744932066" fill="#15803D" text-anchor="middle" font-weight="700">+505.8</text>
+<rect x="753" y="67.11576287771658" width="36" height="102.88423712228342" fill="#0F4C81"/><text style="font-size:12px" x="771" y="62.11576287771658" fill="#15803D" text-anchor="middle" font-weight="700">+403.5</text>
+<text style="font-size:12px" x="749" y="253" text-anchor="middle" fill="#253645">2026 partial</text>
+<rect x="65" y="8" width="12" height="12" fill="#7297B4"/><text style="font-size:12px" x="83" y="18" fill="#253645">Model A</text>
+<rect x="157" y="8" width="12" height="12" fill="#0F4C81"/><text style="font-size:12px" x="175" y="18" fill="#253645">Model C*</text>
+</svg>
+
+<div class="grid grid-cols-3 gap-2 text-xs">
+<div class="p-2 rounded" style="background:#EAF4FF"><b>4 of 5 periods</b><br>C* improved return separation versus A.</div>
+<div class="p-2 rounded" style="background:#EAF4FF"><b>2022 and 2023</b><br>Both models had negative spreads.</div>
+<div class="p-2 rounded" style="background:#EAF4FF"><b>Partial 2026</b><br>C* trailed the financial baseline.</div>
+</div>
+
+<div class="text-xs mt-1">These event-level spreads do not establish executable portfolio performance.</div>
+
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>Economic value varied across years. Prospective validation should account for how trades can actually be executed.</b></div>
