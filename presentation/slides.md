@@ -1067,7 +1067,7 @@ layout: center
 | Model | Algo | Rank IC | Δ vs A |
 |-------|------|--------:|-------:|
 | **A** (16 controls) | RidgeCV | +0.046 | — |
-| **B** (LM interactions) | ElasticNet | **+0.106** | <span class="positive">+0.060</span> |
+| **B (LM interactions)** | ElasticNet | **+0.106** | <span class="positive">+0.060</span> |
 | B* (all 9 LM forced) | RidgeCV | +0.054 | +0.008 |
 | C (FinBERT fwd sel.) | RidgeCV | +0.082 | +0.037 |
 | C* (all 13 FinBERT) | RidgeCV | +0.080 | +0.034 |
