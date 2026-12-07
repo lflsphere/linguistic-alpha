@@ -1381,3 +1381,105 @@ EW = expanding window, RW = rolling 5-yr. D Ens = avg B v2 + C v2 predictions. D
 IT uses ranked targets + interaction features (NLP × financial state) = source of all gains. Linear models win on raw features; XGBoost wins on interactions.
 
 </div>
+
+---
+
+# <span style="color:#0F4C81">Appendix D — Healthcare Evaluation Protocol</span>
+
+<div class="text-sm">Earnings calls qualified through historical S&amp;P 500 eligibility and date-effective Healthcare GICS classification. Both benchmarks use the same CAR[+2,+20] event clock.</div>
+
+<div class="grid gap-2 mt-3 text-xs" style="grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch">
+<div class="p-3 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Annual selection</b><br>Three chronological historical CV folds. For a 2026 test, validate on 2023 → 2024 → 2025, fitting each fold on earlier data.</div>
+<span style="align-self:center;color:#0F4C81">→</span>
+<div class="p-3 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Quarterly refit</b><br>Keep the annual model recipe fixed. Refit preprocessing and coefficients using the eligible training window.</div>
+<span style="align-self:center;color:#0F4C81">→</span>
+<div class="p-3 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Out-of-sample prediction</b><br>Score each held-out quarter. Combine its predictions with other quarters in the same year to calculate annual Rank IC.</div>
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-3 text-xs">
+<div class="p-3 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Cutoff rules</b><br>Training labels must mature strictly before each cutoff. Historical validation labels must mature before annual selection. Fit imputation, scaling and other transformations on training data only.</div>
+<div class="p-3 rounded" style="background:#EAF4FF"><b style="color:#0F4C81">Training windows</b><br>Rolling 5Y uses the previous five calendar years of eligible events. Expanding uses all eligible history from 2010.</div>
+</div>
+
+<div class="mt-3 text-xs">
+<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
+<tr><th style="padding:3px 5px;text-align:left">Archive calls</th><th style="padding:3px 5px;text-align:center">Prepared modeling calls</th><th style="padding:3px 5px;text-align:center">Matched OOS calls</th><th style="padding:3px 5px;text-align:center">2024</th><th style="padding:3px 5px;text-align:center">2025</th><th style="padding:3px 5px;text-align:center">2026 partial</th></tr>
+<tr><td style="padding:3px 5px;text-align:left">3,492</td><td style="padding:3px 5px;text-align:center">3,402</td><td style="padding:3px 5px;text-align:center">519</td><td style="padding:3px 5px;text-align:center">204</td><td style="padding:3px 5px;text-align:center">211</td><td style="padding:3px 5px;text-align:center">104</td></tr>
+</table>
+</div>
+
+<div class="text-xs mt-2"><b>Cross-sector training count.</b> 1,075 is the rounded mean across 10 quarterly Rolling 5Y refits (1,074.8 before rounding). The archive and CV fold counts measure different samples.</div>
+
+---
+
+# <span style="color:#0F4C81">Appendix E — Healthcare Full Model Results & Robustness</span>
+
+<div class="text-xs">The left table shows Rank IC levels, averaging annual Spearman ICs equally across 2024, 2025 and partial 2026.</div>
+
+<div class="grid gap-3 mt-2" style="grid-template-columns:1.12fr 1fr;align-items:start">
+<div>
+<div class="text-xs font-bold mb-1" style="color:#0F4C81">All models · mean annual Rank IC</div>
+<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
+<tr><th style="padding:3px 5px;text-align:left">Model</th><th style="padding:3px 5px;text-align:center">S&amp;P 500 · R5Y</th><th style="padding:3px 5px;text-align:center">S&amp;P 500 · Exp.</th><th style="padding:3px 5px;text-align:center">Healthcare · R5Y</th><th style="padding:3px 5px;text-align:center">Healthcare · Exp.</th></tr>
+<tr><td style="padding:3px 5px;text-align:left">A</td><td style="padding:3px 5px;text-align:center">+0.0304</td><td style="padding:3px 5px;text-align:center">−0.0571</td><td style="padding:3px 5px;text-align:center">+0.1446</td><td style="padding:3px 5px;text-align:center">+0.1109</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">B</td><td style="padding:3px 5px;text-align:center">+0.0247</td><td style="padding:3px 5px;text-align:center">−0.0590</td><td style="padding:3px 5px;text-align:center">+0.1535</td><td style="padding:3px 5px;text-align:center">+0.1344</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">B*</td><td style="padding:3px 5px;text-align:center">−0.0082</td><td style="padding:3px 5px;text-align:center">−0.0597</td><td style="padding:3px 5px;text-align:center">+0.1193</td><td style="padding:3px 5px;text-align:center">+0.1357</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">B v2</td><td style="padding:3px 5px;text-align:center">−0.0310</td><td style="padding:3px 5px;text-align:center">−0.0061</td><td style="padding:3px 5px;text-align:center">+0.1201</td><td style="padding:3px 5px;text-align:center">+0.1796</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">C</td><td style="padding:3px 5px;text-align:center">+0.0785</td><td style="padding:3px 5px;text-align:center">−0.0598</td><td style="padding:3px 5px;text-align:center">+0.1669</td><td style="padding:3px 5px;text-align:center">+0.1421</td></tr>
+<tr style="background:#BFE7FF;font-weight:700"><td style="padding:3px 5px;text-align:left">C*</td><td style="padding:3px 5px;text-align:center">+0.0707</td><td style="padding:3px 5px;text-align:center">−0.0073</td><td style="padding:3px 5px;text-align:center">+0.1991</td><td style="padding:3px 5px;text-align:center">+0.1985</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">C v2</td><td style="padding:3px 5px;text-align:center">+0.0111</td><td style="padding:3px 5px;text-align:center">−0.0852</td><td style="padding:3px 5px;text-align:center">+0.1398</td><td style="padding:3px 5px;text-align:center">+0.1076</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">D</td><td style="padding:3px 5px;text-align:center">−0.0074</td><td style="padding:3px 5px;text-align:center">−0.0594</td><td style="padding:3px 5px;text-align:center">+0.1161</td><td style="padding:3px 5px;text-align:center">+0.0993</td></tr>
+</table>
+</div>
+<div>
+<div class="text-xs font-bold mb-1" style="color:#0F4C81">Annual stability · Healthcare Benchmark</div>
+<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
+<tr><th style="padding:3px 5px;text-align:left">Window</th><th style="padding:3px 5px;text-align:center">Year</th><th style="padding:3px 5px;text-align:center">A</th><th style="padding:3px 5px;text-align:center">C*</th><th style="padding:3px 5px;text-align:center">C*−A</th></tr>
+<tr><td style="padding:3px 5px;text-align:left">Rolling 5Y</td><td style="padding:3px 5px;text-align:center">2024</td><td style="padding:3px 5px;text-align:center">+0.0915</td><td style="padding:3px 5px;text-align:center">+0.1675</td><td style="padding:3px 5px;text-align:center">+0.0761</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Rolling 5Y</td><td style="padding:3px 5px;text-align:center">2025</td><td style="padding:3px 5px;text-align:center">+0.1111</td><td style="padding:3px 5px;text-align:center">+0.2112</td><td style="padding:3px 5px;text-align:center">+0.1002</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Rolling 5Y</td><td style="padding:3px 5px;text-align:center">2026 partial</td><td style="padding:3px 5px;text-align:center">+0.2313</td><td style="padding:3px 5px;text-align:center">+0.2186</td><td style="padding:3px 5px;text-align:center">−0.0128</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Expanding</td><td style="padding:3px 5px;text-align:center">2024</td><td style="padding:3px 5px;text-align:center">+0.0469</td><td style="padding:3px 5px;text-align:center">+0.1419</td><td style="padding:3px 5px;text-align:center">+0.0949</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Expanding</td><td style="padding:3px 5px;text-align:center">2025</td><td style="padding:3px 5px;text-align:center">+0.0129</td><td style="padding:3px 5px;text-align:center">+0.2055</td><td style="padding:3px 5px;text-align:center">+0.1926</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Expanding</td><td style="padding:3px 5px;text-align:center">2026 partial</td><td style="padding:3px 5px;text-align:center">+0.2728</td><td style="padding:3px 5px;text-align:center">+0.2481</td><td style="padding:3px 5px;text-align:center">−0.0247</td></tr>
+</table>
+<div class="text-xs mt-1">R5Y = Rolling 5Y. Exp. = Expanding.</div>
+<div class="text-xs mt-1">Healthcare C*−A paired 95% CI: Rolling [+0.0067, +0.1061], Expanding [+0.0178, +0.1611].</div>
+</div>
+</div>
+
+<div class="p-2 rounded mt-2 text-xs" style="background:#EAF4FF">
+<b style="color:#0F4C81">Paired issuer-clustered bootstrap.</b> In 999 resamples, draw firms (GVKEYs) with replacement from the union across years. Share each draw across years and use identical events for A and C*. Recompute each year's Rank IC from saved predictions, average the annual C*−A increments, and take the 2.5th and 97.5th percentiles for pointwise 95% intervals.
+</div>
+
+<div class="text-xs mt-1"><b>Time-block bootstrap unavailable.</b> Partial 2026 has three occupied two-month blocks. Each included year needs at least five.</div>
+
+---
+
+# <span style="color:#0F4C81">Appendix F — Healthcare Feature-level Evidence</span>
+
+<div class="text-xs"><b>Historical explanatory fits at 2022–2026 cutoffs.</b> Five overlapping Rolling 5Y training samples per benchmark. Separate OLS fits of realized CAR (bp) use the same 16 controls plus LM9 or FinBERT13. Predictors are standardized on training data. Standard errors are issuer-clustered by GVKEY with a small-sample correction.</div>
+
+<div class="mt-2">
+<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
+<tr><th style="padding:3px 5px;text-align:left">Benchmark</th><th style="padding:3px 5px;text-align:center">Block</th><th style="padding:3px 5px;text-align:center">Features</th><th style="padding:3px 5px;text-align:center">Same sign in 5/5</th><th style="padding:3px 5px;text-align:center">Nominal p &lt; .05 in 5/5</th><th style="padding:3px 5px;text-align:center">BH-adjusted p &lt; .05 in 5/5</th></tr>
+<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">LM9</td><td style="padding:3px 5px;text-align:center">9</td><td style="padding:3px 5px;text-align:center">5</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">FinBERT13</td><td style="padding:3px 5px;text-align:center">13</td><td style="padding:3px 5px;text-align:center">7</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">LM9</td><td style="padding:3px 5px;text-align:center">9</td><td style="padding:3px 5px;text-align:center">4</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">FinBERT13</td><td style="padding:3px 5px;text-align:center">13</td><td style="padding:3px 5px;text-align:center">8</td><td style="padding:3px 5px;text-align:center">0</td><td style="padding:3px 5px;text-align:center">0</td></tr>
+</table>
+</div>
+
+<div class="mt-2">
+<div class="text-xs font-bold mb-1" style="color:#0F4C81">Examples · coefficient per one standard deviation</div>
+<table style="width:100%;font-size:11px;line-height:1.25;margin:0">
+<tr><th style="padding:3px 5px;text-align:left">Benchmark</th><th style="padding:3px 5px;text-align:center">Feature</th><th style="padding:3px 5px;text-align:center">Direction in all 5</th><th style="padding:3px 5px;text-align:center">Median bp</th><th style="padding:3px 5px;text-align:center">Nominal hits</th><th style="padding:3px 5px;text-align:center">BH hits</th></tr>
+<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">LM prepared tone change</td><td style="padding:3px 5px;text-align:center">Negative</td><td style="padding:3px 5px;text-align:center">-62.5</td><td style="padding:3px 5px;text-align:center">4/5</td><td style="padding:3px 5px;text-align:center">1/5</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">S&amp;P 500</td><td style="padding:3px 5px;text-align:center">FinBERT prepared sentiment</td><td style="padding:3px 5px;text-align:center">Positive</td><td style="padding:3px 5px;text-align:center">+529.8</td><td style="padding:3px 5px;text-align:center">4/5</td><td style="padding:3px 5px;text-align:center">0/5</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">LM prepared tone change</td><td style="padding:3px 5px;text-align:center">Negative</td><td style="padding:3px 5px;text-align:center">-46.1</td><td style="padding:3px 5px;text-align:center">2/5</td><td style="padding:3px 5px;text-align:center">1/5</td></tr>
+<tr><td style="padding:3px 5px;text-align:left">Healthcare</td><td style="padding:3px 5px;text-align:center">FinBERT prepared sentiment</td><td style="padding:3px 5px;text-align:center">Positive</td><td style="padding:3px 5px;text-align:center">+417.3</td><td style="padding:3px 5px;text-align:center">3/5</td><td style="padding:3px 5px;text-align:center">0/5</td></tr>
+</table>
+</div>
+
+<div class="text-xs mt-2"><b>No individual language feature was significant in all five fits.</b> Sign stability describes direction. Nominal and within-fit BH hits count statistical significance. Selection frequency counts recipe inclusion. Predictive performance is measured separately on matched 2024–2026 OOS calls (2026 partial).</div>
+
+<div class="text-xs p-2 rounded mt-2" style="background:#EAF4FF;border-left:3px solid #0F4C81"><b>One plausible interpretation is that the full language block retains complementary predictive information even when no single feature shows persistent significance.</b></div>
