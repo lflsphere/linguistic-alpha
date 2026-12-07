@@ -1030,7 +1030,7 @@ layout: center
 <div class="text-center p-8 rounded-lg" style="border: 3px solid #5b2a86; background: linear-gradient(135deg, #faf7fd 0%, #ece4f5 100%); min-width: 60%">
 <div class="text-2xl font-bold" style="color: #5b2a86">Communication Services</div>
 <div class="mt-2 text-sm" style="color: #5b2a86">GICS Sector 50</div>
-<div class="mt-3 text-xs" style="color: #666">33 firms · 799 calls · Models A–C</div>
+<div class="mt-3 text-xs" style="color: #666">33 firms · 799 calls · Models A–D</div>
 </div>
 
 ---
@@ -1041,7 +1041,7 @@ layout: center
 
 <div class="text-xs mt-1">
 
-799 calls from 33 firms (PIT GICS 50). Train: 608 calls (2010–2023). Test: **67 calls, 19 firms, 2024 only** (no realized CARs after 2024 yet).
+799 calls from 33 firms (PIT GICS 50). Train: 608 calls (2010–2023). Test: **67 calls, 19 firms, 2024**.
 
 </div>
 
@@ -1057,7 +1057,7 @@ layout: center
 | B* (all 9 LM forced) | RidgeCV | −0.007 | +0.043 |
 | C (FinBERT fwd sel.) | RandomForest | −0.030 | +0.020 |
 | C* (all 13 FinBERT) | RidgeCV | −0.014 | +0.036 |
-| **FinBERT ensemble** | Ensemble | **+0.053** | +0.103 |
+| **D (FinBERT ensemble)** | Ensemble | **+0.053** | +0.103 |
 
 </div>
 <div>
@@ -1071,7 +1071,7 @@ layout: center
 | B* (all 9 LM forced) | RidgeCV | +0.054 | +0.008 |
 | C (FinBERT fwd sel.) | RidgeCV | +0.082 | +0.037 |
 | C* (all 13 FinBERT) | RidgeCV | +0.080 | +0.034 |
-| FinBERT ensemble | Ensemble | +0.100 | +0.054 |
+| D (FinBERT ensemble) | Ensemble | +0.100 | +0.054 |
 
 </div>
 </div>
@@ -1232,11 +1232,10 @@ what the market already knows (earnings surprise, announcement return, volatilit
 
 | Limitation | Mitigation |
 |-----------|------------|
-| **Small test sets** (IT: 204, CD: 166) | Report CIs; interpret cautiously |
+| **Small test sets** (IT: 204, CD: 166, CS:67) | Report CIs; interpret cautiously |
 | **No live backtest** — Rank IC ≠ profit | Statistical predictability only |
 | **Overlapping return windows** | Standard in PEAD literature |
 | **Single methodology** — no causal claims | All choices train-only |
-| **Partial 2026** test periods | Report call counts + data vintage |
 
 </div>
 <div>
@@ -1245,22 +1244,17 @@ what the market already knows (earnings surprise, announcement return, volatilit
 
 <div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-**1. Interactions on CD** — Run B v2 / C v2 / D. Do interactions generalize beyond IT?
+**1. Additional sectors** — Financials, Industrials. Pipeline reusable.
 
 </div>
 <div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
 
-**2. Additional sectors** — Financials, Industrials. Pipeline reusable.
-
-</div>
-<div class="p-1 rounded mt-1 text-xs" style="background: #e8ecf1; border-left: 3px solid #1a2744">
-
-**3. Cost-aware backtest** — Portfolio capacity, turnover, net returns.
+**2. Research:** interactions, new features (readability, evasion detection), rolling window tuning, temporal decay, cross-sector transfer.
 
 </div>
 <div class="p-1 rounded mt-1 text-xs" style="background: #f5f5f5; border-left: 3px solid #999">
 
-**Research:** new features (readability, evasion detection), rolling window tuning, temporal decay, cross-sector transfer.
+**3. Cost-aware backtest** — Portfolio capacity, turnover, net returns.
 
 </div>
 
