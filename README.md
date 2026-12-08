@@ -4,11 +4,24 @@ Research pipeline: do earnings-call language features predict S&P 500 post-call 
 CAR[+2,+20] and other horizons, beyond the earnings surprise and standard controls?
 Data comes from WRDS: Capital IQ transcripts, CRSP, Compustat and I/B/E/S.
 
+- **Presentation:** [Slidev slides](../../tree/presentation-it/presentation/slides.md) · [PDF export](../../tree/presentation-it/presentation/exports/linguistic-alpha.pdf)
 - Architecture and stage contracts: [docs/pipeline.md](docs/pipeline.md)
 - Legacy notebook audit and rebuild plan: [docs/data_audit.md](docs/data_audit.md)
 - Run settings: [configs/default.yaml](configs/default.yaml)
 - Pipeline data reference (WRDS tables): [docs/tables-reference.html](docs/tables-reference.html)
 - Pipeline flow diagram: [docs/pipeline-diagram.html](docs/pipeline-diagram.html)
+
+### Cross-sector results at a glance
+
+| | IT (GICS 45) | Cons. Discr. (GICS 25) | Healthcare (GICS 35) | Comm Services (GICS 50) |
+|---|:---:|:---:|:---:|:---:|
+| **Calls (train / test)** | 2,892 / 204 | 3,728 / 166 | 1,075 / 519 | 608 / 67 |
+| **Opt 1 Baseline A** | +0.0725 | −0.088 | +0.030 | −0.050 |
+| **Opt 2 Baseline A** | +0.0778 | −0.002 | +0.145 | +0.046 |
+| **Best Opt 1 Rank IC** | **+0.0997** (D Ensemble) | −0.020 (B) | +0.079 (C) | +0.053 (D) |
+| **Best Opt 2 Rank IC** | **+0.1031** (D Combined) | +0.090 (B*) | **+0.199** (C*) | +0.106 (B) |
+| **Linguistic alpha?** | **Yes — +37%** | No (corrected) | **Yes — +37.7%** | No (underpowered) |
+| **Branch** | [`it-sector-analysis`](../../tree/it-sector-analysis) | [`consumer-discretionary`](../../tree/claude/consumer-discretionary-analysis-986c27) | [`healthcare`](../../tree/research/healthcare-pit-gics) | Results in [presentation](../../tree/presentation-it/presentation/slides.md) |
 
 ## S&P 500 Pipeline (GCP)
 
@@ -825,6 +838,83 @@ Hit Rate baseline = 53.6%. Model C v2 Meta-Ensemble beats baseline on Rank IC (+
 Full details, feature descriptions, and strategy comparisons:
 [`it-sector-analysis` branch README](../../tree/it-sector-analysis).
 
+## Consumer Discretionary (GICS 25)
+
+**4,246 calls** from 169 firms (PIT GICS 25). Train: 3,728 calls (2010–2023). Test: **166 calls, 2024**.
+
+Two benchmarks: Option 1 (CAR vs S&P 500), Option 2 (CAR vs CD sector index).
+
+### Results
+
+| Model | Option 1 Rank IC | Option 2 Rank IC |
+|-------|:----------------:|:----------------:|
+| **A** (16 controls) | −0.181 | −0.005 |
+| **B** (LM fwd sel.) | −0.137 | +0.085 |
+| **B*** (all 9 LM) | −0.141 | +0.078 |
+| **C** (FinBERT + LM Combined) | −0.010 | +0.097 |
+
+**CV Protocol (corrected methodology):**
+
+| Model | Algo | CV Rank IC | Holdout Rank IC | p-value |
+|-------|------|:----------:|:---------------:|:-------:|
+| A (controls) | RandomForest | +0.011 | −0.088 | 0.26 |
+| B (LM fwd sel.) | GradientBoosting | +0.043 | −0.020 | 0.80 |
+| C (FinBERT fwd sel.) | GradientBoosting | +0.032 | −0.051 | 0.51 |
+
+**Finding:** Under the corrected CV protocol, no model beats A significantly. The initial B* result (+0.085 on Option 2) did not survive the proper holdout evaluation. LM dictionary features (tone, hedging) were selected but their holdout Rank IC confidence intervals include zero. This is a **null result** — language does not reliably predict post-earnings drift in Consumer Discretionary.
+
+**Result files:** [`cd_results/`](../../tree/claude/consumer-discretionary-analysis-986c27/cd_results) on the [`consumer-discretionary` branch](../../tree/claude/consumer-discretionary-analysis-986c27).
+
+## Healthcare (GICS 35)
+
+**933 matched calls** · 2022–2025 primary evaluation · 104 calls in partial 2026 · 8 model categories.
+
+Two benchmarks: Option 1 (CAR vs S&P 500), Option 2 (CAR vs Healthcare sector index).
+Two training windows: Expanding (from 2010) and Rolling 5-year.
+
+### Key Finding
+
+Full FinBERT13 (**Model C\***) has positive mean incremental Rank IC over Model A in **all four settings** (2 benchmarks × 2 windows). Its largest absolute Rank IC is **+0.199** under Healthcare Benchmark Expanding — a **+37.7% improvement** over A's +0.145.
+
+### Scoreboard (mean annual Rank IC, 2024–2026)
+
+| Model | HC Bench Expanding | HC Bench Rolling | S&P Bench Expanding | S&P Bench Rolling |
+|-------|:------------------:|:----------------:|:-------------------:|:-----------------:|
+| **A** | +0.145 | +0.145 | +0.030 | +0.030 |
+| **C\*** (Full FinBERT13) | **+0.199** | +0.167 | +0.079 | +0.054 |
+| C (selected FinBERT) | +0.167 | +0.154 | +0.054 | +0.044 |
+| B (selected LM) | +0.154 | +0.120 | +0.044 | +0.031 |
+
+- **FinBERT > LM**: C\* outperforms B in every setting
+- **C\* > C**: forcing all 13 FinBERT features beats forward selection
+- **Model D (combined)** does not beat C\* in any setting — the FinBERT signal alone is sufficient
+- **Interaction features** (B v2, C v2) do not consistently improve over direct features, unlike IT
+
+**Reports:** [Executive summary (PDF)](../../blob/research/healthcare-pit-gics/outputs/healthcare_pit_gics/final_alignment_v1/Healthcare_Linguistic_Alpha_Executive_Summary.pdf) · [Full report (PDF)](../../blob/research/healthcare-pit-gics/outputs/healthcare_pit_gics/final_alignment_v1/Healthcare_Linguistic_Alpha_Final_Report.pdf)
+
+Full details: [`healthcare` branch README](../../tree/research/healthcare-pit-gics).
+
+## Communication Services (GICS 50)
+
+**799 calls** from 33 firms (PIT GICS 50). Train: 608 calls (2010–2023). Test: **67 calls, 19 firms, 2024 only**.
+
+Two benchmarks: Option 1 (CAR vs S&P 500), Option 2 (CAR vs Comm Services sector index).
+
+### Results
+
+| Model | Option 1 Rank IC | Option 2 Rank IC |
+|-------|:----------------:|:----------------:|
+| **A** (16 controls) | −0.050 | +0.046 |
+| B (LM interactions) | +0.038 | **+0.106** |
+| C (FinBERT fwd sel.) | −0.030 | +0.082 |
+| D (FinBERT ensemble) | +0.053 | +0.100 |
+
+**Best model:** B with LM × financial interactions, Option 2 — Rank IC +0.106, but **p = 0.39** and 95% CI [−0.025, +0.160] includes zero. With only 67 test calls, a Rank IC must exceed ≈ ±0.24 for 5% significance.
+
+**Finding:** This is a **null result** — the sample is too small (33 firms, 67 test calls) to confirm any language effect. The most promising interaction term (`tone_chg × car_-1_1`, test ρ = +0.34) does not survive multiple-testing correction. Directionally consistent with IT (interactions > raw, sector benchmark > S&P benchmark), but underpowered.
+
+**Results:** Available in the [presentation slides](../../tree/presentation-it/presentation/slides.md) (slides 24–26).
+
 ## Roadmap
 
 | # | Task | Status |
@@ -839,10 +929,14 @@ Full details, feature descriptions, and strategy comparisons:
 | 8 | Evaluation: OOS R², MAE, Hit Rate, Relative IC (M1/M2/M4/M7) | **done** (IT sector) |
 | 9 | Model C v2 — interaction/residualization strategies to improve FinBERT | **done** (beats A on both options) |
 | 10 | Model B v2 — LM dictionary with v2 interaction engineering | **done** (beats A on Opt 1 +32.3%, not Opt 2) |
-| 11 | Long-short backtest net of costs | pending |
+| 11 | Model D — combined LM + FinBERT interactions (IT) | **done** (+37% Opt 1, +33% Opt 2) |
+| 12 | Consumer Discretionary sector analysis | **done** (null result under corrected protocol) |
+| 13 | Healthcare sector analysis | **done** (C* +37.7% under HC Benchmark Expanding) |
+| 14 | Communication Services sector analysis | **done** (null — underpowered, 67 test calls) |
+| 15 | Cross-sector presentation | **done** ([slides](../../tree/presentation-it/presentation/slides.md)) |
+| 16 | Long-short backtest net of costs | pending |
 
-Done: full pipeline, GCP VM, data validation, Model A baseline, LM linguistic features (Model B), FinBERT sentiment (Model C/C v2), IT sector subsample analysis, proper evaluation metrics with Platt calibration, point-in-time GICS correction, leakage audit.
-Finding: Model A (controls only) achieves +0.047 test Rank IC on the full S&P 500. Neither LM bag-of-words (Model B) nor FinBERT contextual sentiment (Model C) improve over controls alone. Within IT (PIT GICS, 4,156 calls / 129 firms), interaction features beat controls on both benchmarks: Option 1 — LM interactions (Model B v2, `tone_answers×car_-1_1` + `tone_prepared×sue`) achieve +0.0959 via XGBoost (+32.3% vs Model A +0.0725); Option 2 — FinBERT Meta-Ensemble (Model C v2, avg of Residualized + Interactions + Specific Candidates) achieves +0.0915 (+17.6% vs Model A +0.0778). Raw linguistic features add noise; interacting them with financial controls captures conditional effects that predict drift. All v2 strategies passed a 10-point leakage audit confirming no test-set contamination.
+**Summary:** Language signal is sector-specific. IT shows +37% improvement via interaction features (Model D). Healthcare shows +37.7% via full FinBERT13 (C*). Consumer Discretionary and Communication Services show no significant language effect — CD gains vanished under corrected methodology, Comm Services is too small to confirm. The signal requires conditioning on financial state (interactions) or the right NLP method (FinBERT in Healthcare). Raw sentiment features add noise on the full S&P 500.
 
 ## Obstacles and proposed solutions
 
