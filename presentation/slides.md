@@ -698,7 +698,7 @@ XGBoost captures nonlinear thresholds linear models miss on interaction features
 </div>
 </div>
 
-<div style="font-size:0.55rem;color:#666;margin-top:2px">EW = expanding-window CV, RW = rolling 5-year. Below baseline: B* forced +0.004 (Opt 1), +0.031 (Opt 2).</div>
+<div style="font-size:0.55rem;color:#666;margin-top:2px"><b>D Ensemble</b> = average predictions of B v2 (LM×Ctrl) and C v2 (FB×Ctrl) — two separate interaction models vote. <b>D Combined</b> = forward selection on all LM + FinBERT interaction features in one model (1 LM + 6 FB selected). EW = expanding-window CV, RW = rolling 5-year.</div>
 
 <!--
 Clear pattern: interactions beat raw features, ensembles beat individual models, Model D beats all.
@@ -755,12 +755,12 @@ Option 2 best: D Combined +0.1031 (+33% vs A's +0.0778).
 <div class="p-1 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
 <div class="text-sm font-bold" style="color: #1a2744">+0.1031 (+33%)</div>
 <div class="text-xs">D Combined · Opt 2</div>
-<div style="font-size:0.6rem;color:#666">Q5−Q1 spread: +2.89%</div>
+<div style="font-size:0.5rem;color:#666">1 LM + 6 FB interactions in one model</div>
 </div>
 <div class="p-1 rounded text-center" style="background: #e8ecf1; border: 2px solid #1a2744">
 <div class="text-sm font-bold" style="color: #1a2744">+0.0997 (+37.5%)</div>
 <div class="text-xs">D Ensemble · Opt 1</div>
-<div style="font-size:0.6rem;color:#666">Q5−Q1 spread: +3.76%</div>
+<div style="font-size:0.5rem;color:#666">Avg predictions of B v2 + C v2</div>
 </div>
 <div class="p-1 rounded text-center" style="background: #d4edda; border: 2px solid #28a745">
 <div class="text-sm font-bold" style="color: #28a745">+33% Rank IC</div>
