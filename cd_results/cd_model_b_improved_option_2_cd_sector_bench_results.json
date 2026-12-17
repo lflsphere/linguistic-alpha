@@ -1,0 +1,173 @@
+{
+  "option": "Option 2 (CD sector bench)",
+  "train_end": "2023-12-31",
+  "method": "time-series CV, ranked target",
+  "model_a": {
+    "features": [
+      "sue",
+      "surprise_pct",
+      "vol_pre",
+      "car_-1_1",
+      "mom",
+      "bm",
+      "size",
+      "dispersion",
+      "avg_answer_words",
+      "words_prepared",
+      "words_questions",
+      "words_answers",
+      "n_questions",
+      "n_answers",
+      "n_analysts",
+      "prior_calls_with_target"
+    ],
+    "algo": "RidgeCV",
+    "metrics": {
+      "ic": 0.024486,
+      "rank_ic": -0.005413,
+      "r2": -754452205.755658,
+      "rmse": 1870.753233,
+      "direction_accuracy": 0.421687,
+      "quintile_spread": 0.009681
+    },
+    "selection_log": []
+  },
+  "model_b": {
+    "strategy": "All Ling + RidgeCV",
+    "algo": "RidgeCV",
+    "features": [
+      "sue",
+      "surprise_pct",
+      "vol_pre",
+      "car_-1_1",
+      "mom",
+      "bm",
+      "size",
+      "dispersion",
+      "avg_answer_words",
+      "words_prepared",
+      "words_questions",
+      "words_answers",
+      "n_questions",
+      "n_answers",
+      "n_analysts",
+      "prior_calls_with_target",
+      "tone_prepared",
+      "tone_answers",
+      "hedging_prepared",
+      "hedging_answers",
+      "uncertainty_answers",
+      "tone_gap",
+      "tone_prepared_chg",
+      "tone_answers_chg",
+      "hedging_answers_chg"
+    ],
+    "added_ling": [
+      "tone_prepared",
+      "tone_answers",
+      "hedging_prepared",
+      "hedging_answers",
+      "uncertainty_answers",
+      "tone_gap",
+      "tone_prepared_chg",
+      "tone_answers_chg",
+      "hedging_answers_chg"
+    ],
+    "metrics": {
+      "ic": 0.102656,
+      "rank_ic": 0.085345,
+      "r2": -759879150.646497,
+      "rmse": 1877.469552,
+      "direction_accuracy": 0.421687,
+      "quintile_spread": 0.011401
+    }
+  },
+  "model_b_star": {
+    "name": "Model B* (all LM)",
+    "algo": "EN_strong",
+    "features": [
+      "sue",
+      "surprise_pct",
+      "vol_pre",
+      "car_-1_1",
+      "mom",
+      "bm",
+      "size",
+      "dispersion",
+      "avg_answer_words",
+      "words_prepared",
+      "words_questions",
+      "words_answers",
+      "n_questions",
+      "n_answers",
+      "n_analysts",
+      "prior_calls_with_target",
+      "tone_prepared",
+      "tone_answers",
+      "hedging_prepared",
+      "hedging_answers",
+      "uncertainty_answers",
+      "tone_gap",
+      "tone_prepared_chg",
+      "tone_answers_chg",
+      "hedging_answers_chg"
+    ],
+    "added_ling": [
+      "tone_prepared",
+      "tone_answers",
+      "hedging_prepared",
+      "hedging_answers",
+      "uncertainty_answers",
+      "tone_gap",
+      "tone_prepared_chg",
+      "tone_answers_chg",
+      "hedging_answers_chg"
+    ],
+    "metrics": {
+      "ic": 0.086662,
+      "rank_ic": 0.078054,
+      "r2": -759677363.532947,
+      "rmse": 1877.220253,
+      "direction_accuracy": 0.421687,
+      "quintile_spread": 0.006716
+    }
+  },
+  "all_strategies": [
+    {
+      "name": "Forward Selection",
+      "algo": "RidgeCV",
+      "rank_ic": 0.048774,
+      "quintile_spread": 0.014709
+    },
+    {
+      "name": "Interactions + raw ling",
+      "algo": "RidgeCV",
+      "rank_ic": 0.058273,
+      "quintile_spread": 0.012237
+    },
+    {
+      "name": "Residualized Tone",
+      "algo": "RidgeCV",
+      "rank_ic": 0.030116,
+      "quintile_spread": 0.024179
+    },
+    {
+      "name": "All Ling + RidgeCV",
+      "algo": "RidgeCV",
+      "rank_ic": 0.085345,
+      "quintile_spread": 0.011401
+    },
+    {
+      "name": "PCA(4) Linguistic",
+      "algo": "RidgeCV",
+      "rank_ic": 0.070357,
+      "quintile_spread": 0.015677
+    },
+    {
+      "name": "Combined Good Features",
+      "algo": "EN_strong",
+      "rank_ic": 0.078841,
+      "quintile_spread": 0.006716
+    }
+  ]
+}

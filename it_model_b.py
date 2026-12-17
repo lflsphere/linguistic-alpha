@@ -30,6 +30,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 PRIMARY_TARGET = "car_2_20"
 TRAIN_END = "2023-12-31"
 RANDOM_STATE = 42
+PREFIX, SECTOR_LABEL = "it", "IT"   # overridden by --prefix / --sector-label
 WINSOR_LOW, WINSOR_HIGH = 0.01, 0.99
 MIN_IMPROVEMENT = 0.0  # add any feature that improves CV Rank IC
 
@@ -614,7 +615,7 @@ def run_option(opt_name, opt_file, out_dir):
     tag = opt_name.lower().replace(" ", "_").replace("(", "").replace(")", "")
     report_lines = [
         "=" * 70,
-        f"IT Sector — Model A + B — {opt_name}",
+        f"{SECTOR_LABEL} Sector — Model A + B — {opt_name}",
         f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}",
         f"Train: {len(train):,} (≤{TRAIN_END}) | Test: {len(test):,} (>{TRAIN_END})",
         f"Method: Time-series CV, ranked target, min Δ={MIN_IMPROVEMENT}",
@@ -663,7 +664,7 @@ def run_option(opt_name, opt_file, out_dir):
     for name, m in sorted(model_b_star["all_results"].items(), key=lambda x: x[1]["rank_ic"], reverse=True):
         report_lines.append(f"  {name:20s}: Rank IC={m['rank_ic']:+.4f}  Q5-Q1={m['quintile_spread']:+.4f}")
 
-    Path(out_dir, f"it_model_b_improved_{tag}_report.txt").write_text("\n".join(report_lines))
+    Path(out_dir, f"{PREFIX}_model_b_improved_{tag}_report.txt").write_text("\n".join(report_lines))
 
     ols_ic = a_results.get("OLS", {}).get("rank_ic", np.nan)
 
@@ -704,7 +705,7 @@ def run_option(opt_name, opt_file, out_dir):
             for s in strategies
         ],
     }
-    Path(out_dir, f"it_model_b_improved_{tag}_results.json").write_text(json.dumps(result_json, indent=2))
+    Path(out_dir, f"{PREFIX}_model_b_improved_{tag}_results.json").write_text(json.dumps(result_json, indent=2))
 
     # Save predictions CSV
     pred_rows = []
@@ -729,13 +730,17 @@ def run_option(opt_name, opt_file, out_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--folder", default=os.path.expanduser("~/earnings_it"))
+    ap.add_argument("--prefix", default="it", help="output filename prefix, e.g. cd")
+    ap.add_argument("--sector-label", default="IT", help="label used in option names and reports")
     args = ap.parse_args()
+    global PREFIX, SECTOR_LABEL
+    PREFIX, SECTOR_LABEL = args.prefix, args.sector_label
     OUT = args.folder
 
     results = {}
     for opt_name, opt_file in [
         ("Option 1 (S&P 500 bench)", "model_table_opt1.parquet"),
-        ("Option 2 (IT sector bench)", "model_table_opt2.parquet"),
+        (f"Option 2 ({SECTOR_LABEL} sector bench)", "model_table_opt2.parquet"),
     ]:
         fpath = f"{OUT}/{opt_file}"
         if not os.path.exists(fpath):

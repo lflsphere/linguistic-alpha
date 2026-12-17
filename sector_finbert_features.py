@@ -79,6 +79,7 @@ def main():
     add_sector_arg(ap)
     ap.add_argument("--sector-folder", default=None, help="default: ~/earnings_{sector}")
     ap.add_argument("--batch-size", type=int, default=128)
+    ap.add_argument("--checkpoint-dir", help="save/reuse per-year scores here (survives disconnects)")
     args = ap.parse_args()
     sec = get_sector(args)
     sector_folder = args.sector_folder or sec.folder
@@ -115,6 +116,11 @@ def main():
 
     for tf in text_files:
         year = re.search(r"text_(\d{4})", tf).group(1)
+        ckpt = os.path.join(args.checkpoint_dir, f"fb_{year}.parquet") if args.checkpoint_dir else None
+        if ckpt and os.path.exists(ckpt):
+            all_features.append(pd.read_parquet(ckpt))
+            log(f"finbert {year}: reused {ckpt}")
+            continue
         df = pd.read_parquet(tf)
         df_sec = df[df["transcriptid"].isin(sector_tids)].copy()
         if len(df_sec) == 0:
@@ -171,6 +177,9 @@ def main():
         year_df = pd.DataFrame(rows)
         year_df["fb_sent_gap"] = year_df["fb_sent_prepared"] - year_df["fb_sent_answers"]
         all_features.append(year_df)
+        if ckpt:
+            os.makedirs(args.checkpoint_dir, exist_ok=True)
+            year_df.to_parquet(ckpt, index=False)
         elapsed = time.time() - t0
         n_sents = len(prep_sentences) + len(ans_sentences)
         total_scored += n_sents

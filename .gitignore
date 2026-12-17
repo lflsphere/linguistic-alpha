@@ -250,3 +250,7 @@ wrds_access_report.csv
 
 # --- IT sector results: allow committed outputs ---
 !it_results/**
+
+# --- Consumer Discretionary results: same policy as it_results ---
+!cd_results/**
+cd_results/sector_daily.parquet

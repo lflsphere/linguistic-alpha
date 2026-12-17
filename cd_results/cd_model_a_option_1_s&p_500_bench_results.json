@@ -1,0 +1,72 @@
+{
+  "option": "Option 1 (S&P 500 bench)",
+  "features": [
+    "sue",
+    "surprise_pct",
+    "vol_pre",
+    "car_-1_1",
+    "mom",
+    "bm",
+    "size",
+    "dispersion",
+    "avg_answer_words",
+    "words_prepared",
+    "words_questions",
+    "words_answers",
+    "n_questions",
+    "n_answers",
+    "n_analysts",
+    "prior_calls_with_target"
+  ],
+  "best_algo": "RidgeCV",
+  "results": {
+    "Ridge": {
+      "ic": -0.123636,
+      "rank_ic": -0.185665,
+      "r2": -957821145.236116,
+      "rmse": 1801.755034,
+      "direction_accuracy": 0.518072,
+      "quintile_spread": -0.021753
+    },
+    "Ridge_a5": {
+      "ic": -0.123409,
+      "rank_ic": -0.186007,
+      "r2": -957917983.576916,
+      "rmse": 1801.846113,
+      "direction_accuracy": 0.518072,
+      "quintile_spread": -0.021753
+    },
+    "Ridge_a10": {
+      "ic": -0.123132,
+      "rank_ic": -0.185652,
+      "r2": -958038442.93459,
+      "rmse": 1801.959401,
+      "direction_accuracy": 0.518072,
+      "quintile_spread": -0.021753
+    },
+    "RidgeCV": {
+      "ic": -0.119016,
+      "rank_ic": -0.181011,
+      "r2": -960105547.056846,
+      "rmse": 1803.902346,
+      "direction_accuracy": 0.518072,
+      "quintile_spread": -0.01927
+    },
+    "ElasticNet": {
+      "ic": -0.122642,
+      "rank_ic": -0.18529,
+      "r2": -958254395.825217,
+      "rmse": 1802.162481,
+      "direction_accuracy": 0.518072,
+      "quintile_spread": -0.021753
+    },
+    "EN_strong": {
+      "ic": -0.120691,
+      "rank_ic": -0.183753,
+      "r2": -959175963.723159,
+      "rmse": 1803.028857,
+      "direction_accuracy": 0.518072,
+      "quintile_spread": -0.01927
+    }
+  }
+}

@@ -1,0 +1,58 @@
+======================================================================
+CD Sector — Model A + B — Option 2 (CD sector bench)
+Generated: 2026-11-26 01:54
+Train: 3,736 (≤2023-12-31) | Test: 166 (>2023-12-31)
+Method: Time-series CV, ranked target, min Δ=0.0
+======================================================================
+
+--- MODEL A: All Controls (no selection) ---
+Features (16): sue, surprise_pct, vol_pre, car_-1_1, mom, bm, size, dispersion, avg_answer_words, words_prepared, words_questions, words_answers, n_questions, n_answers, n_analysts, prior_calls_with_target
+Holdout Rank IC=-0.0054 (RidgeCV)
+
+--- MODEL B STRATEGIES ---
+Forward Selection                   RidgeCV              Rank IC=+0.0488 Q5-Q1=+0.0147 Δ=+0.0542
+  features: tone_answers_chg, hedging_answers_chg, tone_prepared
+
+Interactions + raw ling             RidgeCV              Rank IC=+0.0583 Q5-Q1=+0.0122 Δ=+0.0637
+  features: tone_prepared, tone_answers, hedging_prepared, hedging_answers, uncertainty_answers, tone_gap, tone_prepared_chg, tone_answers_chg, hedging_answers_chg, tone×sue, tone_chg×car01, tone_chg×sue, hedge×vol, gap×sue, tone_prep_chg×mom, uncert×vol, tone×size
+
+Residualized Tone                   RidgeCV              Rank IC=+0.0301 Q5-Q1=+0.0242 Δ=+0.0355
+  features: tone_answers_resid, tone_prepared_resid, tone_answers_chg_resid, tone_prepared_chg_resid
+
+All Ling + RidgeCV                  RidgeCV              Rank IC=+0.0853 Q5-Q1=+0.0114 Δ=+0.0908
+  features: tone_prepared, tone_answers, hedging_prepared, hedging_answers, uncertainty_answers, tone_gap, tone_prepared_chg, tone_answers_chg, hedging_answers_chg
+
+PCA(4) Linguistic                   RidgeCV              Rank IC=+0.0704 Q5-Q1=+0.0157 Δ=+0.0758
+  features: ling_pc1, ling_pc2, ling_pc3, ling_pc4
+
+Combined Good Features              EN_strong            Rank IC=+0.0788 Q5-Q1=+0.0067 Δ=+0.0843
+  features: hedging_answers_chg, tone_answers, tone_answers_chg, hedging_answers, uncertainty_answers, tone_gap, tone_prepared_chg, hedging_prepared
+
+--- FORWARD SELECTION LOG ---
+ Step Added                           TS-CV Rank IC      Delta
+    0 (baseline)                            +0.0070    +0.0000
+    1 tone_answers_chg                      +0.0168    +0.0098
+    2 hedging_answers_chg                   +0.0172    +0.0004
+    3 tone_prepared                         +0.0182    +0.0009
+
+Model B (best strategy): All Ling + RidgeCV
+  Algo: RidgeCV
+  Features (25): sue, surprise_pct, vol_pre, car_-1_1, mom, bm, size, dispersion, avg_answer_words, words_prepared, words_questions, words_answers, n_questions, n_answers, n_analysts, prior_calls_with_target, tone_prepared, tone_answers, hedging_prepared, hedging_answers, uncertainty_answers, tone_gap, tone_prepared_chg, tone_answers_chg, hedging_answers_chg
+  Rank IC: +0.0853
+  Q5-Q1: +0.0114
+  IC: +0.1027
+  Dir Acc: 0.422
+
+--- MODEL B*: All LM Features (Ridge regularised) ---
+LM features (9): tone_prepared, tone_answers, hedging_prepared, hedging_answers, uncertainty_answers, tone_gap, tone_prepared_chg, tone_answers_chg, hedging_answers_chg
+Algo: EN_strong
+Holdout Rank IC=+0.0781  Q5-Q1=+0.0067  Δ=+0.0835
+All algorithms:
+  EN_strong           : Rank IC=+0.0781  Q5-Q1=+0.0067
+  RidgeCV             : Rank IC=+0.0780  Q5-Q1=+0.0064
+  Ridge_a100          : Rank IC=+0.0780  Q5-Q1=+0.0064
+  Ridge_a50           : Rank IC=+0.0776  Q5-Q1=+0.0067
+  Ridge               : Rank IC=+0.0765  Q5-Q1=+0.0067
+  Ridge_a10           : Rank IC=+0.0761  Q5-Q1=+0.0067
+  Ridge_a5            : Rank IC=+0.0760  Q5-Q1=+0.0067
+  ElasticNet          : Rank IC=+0.0756  Q5-Q1=+0.0067
