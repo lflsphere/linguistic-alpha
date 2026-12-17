@@ -1,0 +1,27 @@
+target,rows,rater,n,n_pos_human,agree,false_pos,false_neg,kappa,auc
+evasive,all,A,27,7,23.0,0.0,4.0,0.5263157894736843,
+evasive,all,B,27,7,24.0,2.0,1.0,0.7235494880546075,
+evasive,all,judge,27,7,22.0,1.0,4.0,0.43983402489626555,
+evasive,all,judge p (AUC),27,7,,,,,0.8428571428571429
+evasive,disagreement,A,7,4,4.0,0.0,3.0,0.2222222222222221,
+evasive,disagreement,B,7,4,5.0,2.0,0.0,0.36363636363636376,
+evasive,disagreement,judge,7,4,3.0,0.0,4.0,0.0,
+evasive,disagreement,judge p (AUC),7,4,,,,,0.5833333333333334
+evasive,random,A,20,3,19.0,0.0,1.0,0.7727272727272727,
+evasive,random,B,20,3,19.0,0.0,1.0,0.7727272727272727,
+evasive,random,judge,20,3,19.0,1.0,0.0,0.8275862068965517,
+evasive,random,judge p (AUC),20,3,,,,,0.9803921568627451
+non_answer,all,A,27,2,23.0,3.0,1.0,0.26027397260273977,
+non_answer,all,B,27,2,26.0,1.0,0.0,0.7804878048780488,
+non_answer,all,judge,27,2,20.0,6.0,1.0,0.12093023255813962,
+non_answer,all,judge p (AUC),27,2,,,,,0.8599999999999999
+non_answer,disagreement,A,7,2,4.0,2.0,1.0,0.08695652173913038,
+non_answer,disagreement,B,7,2,7.0,0.0,0.0,1.0,
+non_answer,disagreement,judge,7,2,3.0,3.0,1.0,-0.07692307692307687,
+non_answer,disagreement,judge p (AUC),7,2,,,,,0.7
+non_answer,random,A,20,0,19.0,1.0,0.0,0.0,
+non_answer,random,B,20,0,19.0,1.0,0.0,0.0,
+non_answer,random,judge,20,0,17.0,3.0,0.0,0.0,
+non_answer,random,judge p (AUC),20,0,,,,,
+evasive,overlap pairs,human vs human,12,8,12.0,,,1.0,
+non_answer,overlap pairs,human vs human,12,4,12.0,,,1.0,

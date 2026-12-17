@@ -2,7 +2,8 @@
 # Every path is relative to the repo root unless absolute.
 
 paths:
-  raw: data/raw              # WRDS exports (parquet/CSV), one file per source table
+  raw: data/raw/sp500_pit_2008   # WRDS exports: the point-in-time S&P 500 pull from 2008
+                                 # (scripts/pull_sp500_pit.py); one parquet per table, big ones sharded
   interim: data/interim      # cleaned / linked tables
   processed: data/processed  # event panel, features, model table
   external: data/external    # Loughran-McDonald dictionary, labeled Q&A samples
@@ -10,54 +11,255 @@ paths:
 
 wrds:
   username_env: WRDS_USERNAME   # never hard-code credentials
-  start_year: 2010              # pull 2 extra years before sample.start for F4 + MOM history
+  start_year: 2008              # team decision 2026-11-17: pull from 2008 (scripts/pull_sp500_pit.py)
   end_year: 2026
 
 sample:
-  start: "2010-01-01"           # includes history for four-call features and momentum
-  end: "2026-12-31"             # later calls are scoring-only while CRSP ends in 2024
-  universe: sp500_historical    # crsp.msp500list membership on the call date
-  exclude_gics_industries: []
+  start: "2011-01-01"           # first quarter with >= 90% of calls having a transcript by the Day 0
+                                #   close (2010: 41-67%); 2008-10 data feed lookbacks only. docs/pipeline.md
+  end: "2026-08-31"             # last event date. CRSP (crspq, released 2026-11-12) ends 2026-09-30;
+                                # team decision 2026-11-17: drop Sep 2026 events entirely, since
+                                # their CAR[+2,+20] is incomplete (CAR[+2,+60] is missing from ~June)
+  universe: sp500_historical    # crsp.msp500list membership on Day 0 (index changes fall mostly
+                                # in late December, outside earnings season, so call date ~ Day 0)
+  exclude_gics_industries: []   # team decision 2026-11-17: keep biotech (was 352010, meeting 10/23)
   min_prior_return_days: 60
+  share_class_rule: ccm_primary_then_mktcap   # one permno per event: CCM linkprim P, else the
+                                              # largest market cap on Day -1 (e.g. GOOGL vs GOOG)
 
 split:
-  # CRSP ends 2024-12-31; holdout is 2023-2024. 2025-2026 calls have no CAR labels.
-  build_end: "2022-12-31"
-  holdout_start: "2023-01-01"
-  walk_forward:
+  # Sample 2011 Q1 - 2026 Aug: build 2011 Q1 - 2023 Q4 (52 quarters) /
+  # holdout 2024 Q1 - 2026 Aug (10 quarters + 2 months), scored once after freezing.
+  build_end: "2023-12-31"
+  holdout_start: "2024-01-01"
+  walk_forward:                 # rolling for now; the train / validation / test design is under discussion
+    scheme: rolling
     train_quarters: 8
     test_quarters: 2
-    embargo_trading_days: 20    # target window length, avoids overlap leakage
+    embargo: target_window      # per target: drop training events whose window ends on or after the
+                                # first test Day 0 (20 sessions for car_2_20, 60 for car_2_60)
+  inner_cv:                     # validation set: time-ordered folds inside each training window
+    scheme: forward_chaining    # fold k validates on one of the window's last quarters, trains on
+    folds: 3                    # the quarters before it, same embargo; penalties are chosen here
 
 events:
-  market_close_et: "16:00"      # calls at/after this (America/New_York) -> Day 0 = next session
-  missing_call_time: next_session   # conservative: assume after close when time unknown
+  # The earnings release and the call count as one event; there is no call-timing control.
+  # Day 0 = the first session whose close comes after the release (I/B/E/S anndats + anntims).
+  anchor: release               # release (main) | call (CIQ scheduled time, robustness only)
+  release_time_tz: America/New_York   # checked: anntims is New York time with daylight saving
+                                      # (80% within 15 min of CIQ Key Dev type 28; docs/pipeline.md)
+  market_close_et: "16:00"      # release at/after this (New York time) -> Day 0 = next session
+  missing_call_time: next_session   # time unknown -> assume after close (no same-day reaction)
+  duplicate_calls: keep_first  # several calls for one release: keep the first by call time
+  max_call_lag_sessions: 1      # the call must fall in Day 0 or Day +1; otherwise flag the event
+                                # and leave it out of the main sample
+  # keep_first changes from agent C, PENDING TEAM APPROVAL (docs/pipeline.md, Universe):
+  placeholder_time_last: true   # CIQ's 00:00:00 UTC call time is a placeholder: sorts last within its
+                                # date for keep_first, and counts as an unknown time (call date,
+                                # missing_call_time) for the call's session; false = a real 00:00 UTC
+  duplicate_window_days: 3      # same gvkey + fiscal label = one release only within 3 calendar days
+                                # (Day 0 / Day +1 across a weekend); null = at any distance
+  release_match_days: [-3, 1]   # call -> I/B/E/S EPS release: anndats minus the call's New York date,
+                                # calendar days; latest release on or before the call date wins
+                                # (kept events: 84% same day, 16% the day before, 13 at -3/-2/+1;
+                                # 116 S&P 500 calls have no release in the window)
+  ibes_max_score: 2             # wrdsapps_ibcrsphist score <= 2
+  iclink_open_end: auto         # ibcrsphist edate on its last date (refresh date, 2025-12-31) = open link
 
 targets:
-  benchmark: sp500              # sp500 (crsp.dsi) | ff4 (robustness)
+  # AR = R(stock) - R(S&P 500). The S&P 500 index is point-in-time by construction (its
+  # constituents on each day); use its total return (crsp_dsp500_v2.vwretd, dividends included,
+  # like CRSP dlyret), not the price-only sprtrn: with sprtrn the index dividend yield stays in every AR
+  # (+0.18 pp over [+2,+20], +0.46 pp over [+2,+60] on the legacy events). docs/pipeline.md has the detail.
+  benchmark: sp500              # sp500 (main, market-adjusted: beta = 1) | market_model (robustness)
+                                # | vwmkt (crsp_vwmkt_daily, index check). FF4: future risk-management leg.
+  benchmark_column: vwretd
+  market_model:                 # robustness: same S&P 500 total return, beta estimated per event
+    estimation_window: [-250, -30]   # sessions relative to Day 0; ends before any run-up
+    min_coverage: 0.8                # valid days needed, else AR missing
   car_windows:
     car_2_20: [2, 20]           # primary
     car_2_5: [2, 5]
     car_2_60: [2, 60]
+  reaction_window:              # announcement reaction around Day 0: a control, never a target
+    car_m1_1: [-1, 1]           # main leg: Day -1 = last close before the news
+    car_0_1: [0, 1]             # comparison leg
   min_window_coverage: 0.8
   vol_post_window: [2, 20]
   vol_pre_window: [-60, -5]
 
 controls:
-  sue_scaler: price             # price (scope doc) | stdev (legacy notebook) -- keep both columns
+  sue_scaler: ts                # SUE_TS (primary): surprise / SD of the firm's prior surprises
+                                # (rolling, shifted: window 8, at least 4) | stdev (analyst SD, NaN when 0)
+                                # | price (robustness)
   ibes_unadjusted: true         # statsumu_epsus / actu_epsus, avoids split-rounding
   mom_window_months: [-12, -2]
-  include: [sue, size, bm, mom, car_-1_1, vol_pre, n_analysts, dispersion]
+  include: [sue_ts, size, bm, mom, vol_pre, n_analysts, dispersion, version_final]
+  # Release metrics (I/B/E/S, all dated before Day 0's close): Model A controls, so language must
+  # add value beyond the numbers the release already gave (docs/pipeline.md, Release metrics).
+  release_metrics: [rev_sue, guidance_given, guidance_vs_consensus, guidance_width, guidance_change,
+                    net_revisions, forecast_range]
+  # Missing guidance (team decision 2026-11-17): every guidance metric that is missing is set to 0,
+  # with guidance_given = 0 when the firm gave no guidance within 1 day of the release, so no event
+  # is dropped for missing guidance (dropping would lose ~55%). Point guidance (no range) has
+  # guidance_width = 0. Events are dropped only when the EPS consensus is missing (0.3%).
+  # rev_sue: SAL from the adjusted act_xepsus / statsum_xepsus (amounts are not split-affected;
+  # the unadjusted *u_xepsus tables hold per-share measures only). 99.5% of events have it.
+  release_missing: flag_and_zero   # flag_and_zero (decided) | drop
+  # version_final: single text-quality control (1 = transcript at the Final stage, Edited or later)
+  # Every model (A, B, C, C_alone) runs in two legs that differ only in the reaction control
+  # added to these controls: main = car_m1_1, comparison = car_0_1.
+  reaction_legs: {main: car_m1_1, comparison: car_0_1}
+
+transcripts:
+  # One version per call: the latest created by the close of the CALL's own session
+  # (release Day 0 close for calls on Day 0, Day +1 close = entry for calls on Day +1),
+  # capped at the trade entry (docs/pipeline.md).
+  version_rule: latest_before_day0_close   # latest_before_day0_close (main) | earliest (robustness)
+  no_version_before_cutoff: drop           # drop (main) | earliest (keep, flagged)
 
 features:
   # Level-1 families from the research framework; each lists its Level-2 measures.
   communication_state: [tone_prepared, tone_answers, tone_gap, uncertainty, hedging]
   interaction_quality: [qa_relevance, evasiveness, non_answer_rate]
-  consistency: [d_tone, d_uncertainty, d_evasiveness, novelty, div_qa_prepared, div_press_release]
+  consistency: [d_tone, d_uncertainty, d_evasiveness, novelty, div_qa_prepared]
+  future: [div_press_release]   # F5 vs. 8-K Ex.99.1: needs 8-K text, not in the pull (further feature work)
   history_calls: 4              # F4 baseline: mean of previous N calls
   history_min_calls: 4
+  finbert:                      # la finbert (features/finbert.py): method 2, sentence tone per section.
+                                # Two FinBERT legs, each run through C and C_alone (C@<name>):
+    checkpoints:
+      prosus:                   # Financial PhraseBank fine-tune (Araci 2019)
+        model: ProsusAI/finbert
+        revision: 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031
+      tone:                     # analyst-report sentences (Huang, Wang & Yang 2023); further work:
+                                # not scored yet, so not in features.build.finbert_sources
+        model: yiyanghkust/finbert-tone
+        revision: 4921590d3c0c3832c0efea24c8381ce0bda7844b
+    max_length: 128             # tokens per sentence (longer sentences truncated)
+    min_words: 4                # shorter fragments are not scored
+    batch_size: 64              # fastest on an M4 GPU (MPS): ~400 sentences/s
+    device: auto                # mps / cuda / cpu
+    dtype: float16              # (ProsusAI check) vs float32 on 23k sentences: |Δ tone| mean 0.0002, max 0.008
+    calls_per_shard: 250        # cache shard size in interim/finbert_cache (resumable)
+  build:                        # la features (features/build.py): standardise and build
+                                # interactions from the text measures of
+                                # scripts/01_build_features.py --source full, used only where their
+                                # transcriptid is the version la events selected
+    text_source: data/features_text_full.csv
+    finbert_sources:            # one FinBERT leg per entry (la finbert output); a missing file is
+                                # skipped, and C / C_alone do not run for it
+      prosus: data/processed/finbert_scores_prosus.parquet   # scored on Colab (Tesla T4), 2026-11-30
+      # tone: data/processed/finbert_scores_tone.parquet     # further work: not scored yet
+    winsor: [0.01, 0.99]        # within the calendar quarter of Day 0
+    tone_flag_quantile: 0.333   # beat_neg_tone / miss_pos_tone: whole-call tone in the bottom /
+                                # top third of its quarter (PROPOSED, needs team sign-off)
+
+selection:
+  # la select (models/selection.py): five filters inside every training window, build period only.
+  # Thresholds PROPOSED (2026-11-29), need team sign-off.
+  targets: [car_2_20]
+  leg: main                     # Model A residual on the main leg; the kept sets serve both legs
+  industry: gsector             # point-in-time GICS sector dummies for the partial IC and VIF
+  fill_zero: [d_tone, d_uncertainty, d_evasiveness]   # no earlier call -> no change (has_history)
+  max_missing: 0.10             # 2. coverage, after fill_zero
+  max_top_share: 0.95           # 2. the most common value covers at most 95% of the window
+  max_abs_spearman: 0.8         # 3. redundancy: the later measure in models.measures is dropped
+  ic_t_min: 1.0                 # 4. partial rank IC vs Model A: |t| >= 1 over the window's quarters
+  ic_q_max: 0.2                 #    ... or BH q <= 0.2 within the group
+  sign_min_share: 0.625         # 5. quarter ICs with the mean's sign: 5 of 8 quarters
+  max_vif: 5.0                  # 5. VIF on Model A's regressors + dummies
+  target_winsor: [0.01, 0.99]   # target cutoffs from the training window itself
+  freeze_min_years: 9           # freeze-time report: same sign in 9 of 13 build years
 
 models:
-  model_a: controls
-  model_b: controls + features
+  model_a: controls + release_metrics
+  model_b: A + measures.dictionary + measures.interactions   # method 1 + release x call interactions
+  model_c: B + measures.finbert                 # C - B isolates FinBERT (interactions are in both)
+  model_c_alone: A + measures.finbert + measures.finbert_interactions   # FinBERT, with its own
+                                                # interactions: head-to-head with B
+  estimators:
+    primary: [ols, lasso, ridge, enet]
+    exploratory: [xgb, fama_macbeth, shap]      # tree-based models, Fama-MacBeth slopes, SHAP interactions
+  measures:                     # which feature measures each method produces
+    dictionary: [tone_prepared, tone_answers, tone_gap, uncertainty, hedging, non_answer_rate,
+                 d_tone, d_uncertainty]
+    finbert: [finbert_tone_prepared, finbert_tone_answers, finbert_tone_gap]
+    # Release x call interactions, fixed before testing (quarter-ranked inputs). *_resid terms are
+    # fitted inside each training window, so they are built in the model stage, not in features.
+    interactions: [tone_resid, beat_neg_tone, miss_pos_tone, sue_x_tone_prepared,
+                   sue_x_tone_answers, sue_x_tone_gap, guidance_change_x_tone_gap,
+                   guidance_width_x_uncertainty]
+    # The same interactions on FinBERT tone, for C_alone only (guidance width x uncertainty has no
+    # FinBERT version). C keeps the dictionary interactions only, so C - B is FinBERT alone.
+    finbert_interactions: [finbert_tone_resid, beat_neg_finbert, miss_pos_finbert,
+                           sue_x_finbert_prepared, sue_x_finbert_answers, sue_x_finbert_gap,
+                           guidance_change_x_finbert_gap]
+    # Methods 3-4 (embeddings, LLM rating): outside A/B/C. Each measure is tested one at a time,
+    # added to A and to B, in both reaction legs.
+    later: [qa_relevance, evasiveness, d_evasiveness, novelty, div_qa_prepared]
   fixed_effects: [industry, quarter]
+  run:                          # la model (models/walkforward.py, models/regression.py)
+    targets: [car_2_20]
+    legs: [main, comparison]
+    use_selection: true         # language = the spec's list cut to la select's kept set per window
+    industry: gsector           # point-in-time GICS sector (PROPOSED; ggroup / gind are options)
+                                # predictions: pred = one common level (fixed effects as nuisance
+                                # terms), pred_ind = pred + the target's training industry effect;
+                                # la evaluate scores both (decision 2026-11-29)
+    fill_zero: [d_tone, d_uncertainty, d_evasiveness]   # other missing regressors: training median
+    target_winsor: [0.01, 0.99] # training-window cutoffs; test targets untouched
+    n_alphas: 30                # penalty grid per estimator, chosen on split.inner_cv
+    enet_l1_ratios: [0.1, 0.5, 0.9]
+  unpenalized: [controls, release_metrics, reaction]   # Model A's regressors are never shrunk, in
+                                # any model: A is plain OLS under every estimator, and in B, C and
+                                # C_alone the penalty applies only to language measures and interactions
+  fe_method: demean             # within transformation: demean target and regressors by industry
+                                # and by quarter inside each training window, then fit with no dummies,
+                                # so the lasso / ridge / enet penalty never touches the fixed effects
+                                # (same as unpenalised dummies). Industry means from the training
+                                # window are subtracted in the test window; the test quarter's own
+                                # effect is unknown and drops out of the prediction.
+
+evaluation:
+  # la evaluate (evaluation/metrics.py): gross, build-period test blocks only
+  bootstrap_reps: 2000          # quarter-block bootstrap draws for Delta IC / Delta R2 p-values
+  seed: 0
+  min_quarter_n: 10             # events needed for a quarter's IC
+  sector: gsector               # point-in-time GICS sector for the sliced results (no refits)
+  sector_min_quarter_n: 10
+
+holdout:
+  # la freeze / la holdout (models/holdout.py). The holdout (split.holdout_start on) is scored once,
+  # on the frozen spec; a second run, or a changed config or input table, is refused without --force
+  # (and --force is logged).
+  frozen_spec: outputs/frozen_spec.json
+  log: outputs/holdout/holdout_log.json
+  primary:                      # pre-registered headline (PROPOSED, fix before freezing)
+    target: car_2_20
+    leg: main
+    base: A
+    alt: B
+    estimator: enet
+    variant: common_level
+
+future_targets:
+  # Volatility (vol_post_2_20, vol_ratio_2_20) becomes a target only if the CAR / PEAD
+  # results are inconclusive. It is built in the targets stage but not modelled yet.
+  volatility: [vol_post_2_20, vol_ratio_2_20]
+
+backtest:
+  # la backtest (evaluation/backtest.py). Trading costs enter only here, in the last stage; IC and
+  # OOS R2 are gross by construction. Rule and cost grid PROPOSED (2026-11-29), need sign-off.
+  entry: day_plus_1_close
+  exit_day: 20
+  quantile: 0.2                 # long the top 20%, short the bottom 20% of each Day 0 week
+  min_week_events: 10           # weeks with fewer predicted events are not traded
+  nw_lags: 4                    # a 19-session hold overlaps ~4 later weekly cohorts
+  hold_sessions: 19             # Day +2 .. Day +20, for the borrow fee
+  bps_per_side: [0, 5, 10, 20]  # cost grid while the sources below are open (4 sides per cohort)
+  borrow_bps_annual: [0, 50]    # on the short leg
+  costs:
+    spread_source: null          # open: half-spread data source (TAQ / CRSP bid-ask) not chosen yet
+    borrow_source: null          # open: borrow fee data for the short leg
+    fallback_bps_per_side: null  # open: flat assumption if no source is available

@@ -23,13 +23,13 @@ SECTION_BY_TYPE = {1: "operator", 2: "prepared", 3: "question", 4: "answer"}
 ROLE_PATTERNS = [("operator", "operator"), ("analyst", "analyst"), ("executive", "executive")]
 
 
-def select_latest_version(detail: pd.DataFrame) -> pd.DataFrame:
-    """Keep one transcript per call (keydevid): the most recently created version.
+def select_earliest_version(detail: pd.DataFrame) -> pd.DataFrame:
+    """Keep one transcript per call (keydevid): the earliest created version.
 
-    The legacy notebook took the max ``transcriptid``, which is not a version order
-    (re-collected transcripts get new, larger ids). Ties fall back to ``transcriptid``.
-    TODO: rank by transcriptpresentationtypeid (final > edited > preliminary) once the
-    type table is pulled, and decide whether to mix redacted/unredacted collections.
+    Robustness only (``transcripts.version_rule: earliest``); the main rule is
+    ``select_latest_before``. Creation time only orders versions. Never order by max
+    ``transcriptid`` (re-collected transcripts get new, larger ids). Ties fall back to the
+    lowest ``transcriptid``; versions without a creation time come last.
     """
     d = detail.copy()
     created = pd.to_datetime(d.get("transcriptcreationdate_utc"), errors="coerce")
@@ -37,8 +37,145 @@ def select_latest_version(detail: pd.DataFrame) -> pd.DataFrame:
         created = created + pd.to_timedelta(d["transcriptcreationtime_utc"].astype(str),
                                             errors="coerce").fillna(pd.Timedelta(0))
     d["_created"] = created
-    d = d.sort_values(["keydevid", "_created", "transcriptid"], na_position="first")
-    return d.groupby("keydevid").tail(1).drop(columns="_created").reset_index(drop=True)
+    d = d.sort_values(["keydevid", "_created", "transcriptid"], na_position="last")
+    return d.groupby("keydevid").head(1).drop(columns="_created").reset_index(drop=True)
+
+
+def _created_utc(d: pd.DataFrame) -> pd.Series:
+    date = pd.to_datetime(d.get("transcriptcreationdate_utc"), errors="coerce")
+    if "transcriptcreationtime_utc" in d:
+        date = date + pd.to_timedelta(d["transcriptcreationtime_utc"].astype(str),
+                                      errors="coerce").fillna(pd.Timedelta(0))
+    return date.dt.tz_localize("UTC")
+
+
+def day0_close_utc(detail: pd.DataFrame, trading_days: pd.DatetimeIndex,
+                   market_close_et: str = "16:00",
+                   placeholder_unknown: bool = False) -> pd.Series:
+    """Close of the call's own session (UTC) per call, i.e. Day 0 taken from the CALL time.
+
+    This is not the release's Day 0. With the release as anchor it equals:
+      - the release's Day 0 close when the call falls on Day 0 (call lag 0);
+      - the release's Day +1 close, the trade entry, when the call falls on Day +1
+        (call lag 1, e.g. release before the open, call after the close or next morning).
+    So calls on Day +1 keep a transcript. The bound "never after entry" holds only after the
+    call-lag filter (``events.max_call_lag_sessions`` = 1); ``select_latest_before`` enforces
+    it when given ``entry_close_utc``. Indexed by ``keydevid``.
+
+    ``placeholder_unknown`` (``events.placeholder_time_last``): CIQ's 00:00:00 UTC placeholder
+    is an unknown time (the call date, ``next_session``), as in ``la events``.
+    """
+    from linguistic_alpha.events.timing import NY, assign_day0, call_timestamp_utc
+    calls = detail.drop_duplicates("keydevid").set_index("keydevid")
+    time = calls["mostimportanttimeutc"].astype("string")
+    if placeholder_unknown:
+        time = time.mask(time.str.strip().eq("00:00:00"))
+    ts = call_timestamp_utc(calls["mostimportantdateutc"], time)
+    d0 = assign_day0(ts, trading_days, call_date_fallback=calls["mostimportantdateutc"],
+                     market_close_et=market_close_et)["day0"]
+    return (d0 + pd.Timedelta(market_close_et + ":00")).dt.tz_localize(NY).dt.tz_convert("UTC")
+
+
+def entry_close_utc(day0: pd.Series, trading_days: pd.DatetimeIndex,
+                    market_close_et: str = "16:00") -> pd.Series:
+    """Trade entry (UTC) per event: the close of the session after the release's Day 0."""
+    from linguistic_alpha.events.timing import NY
+    days = pd.DatetimeIndex(trading_days).normalize().sort_values().unique()
+    pos = days.searchsorted(pd.to_datetime(day0).dt.normalize(), side="left") + 1
+    nxt = pd.to_datetime(pd.Series([days[p] if p < len(days) else pd.NaT for p in pos],
+                                   index=day0.index))
+    return (nxt + pd.Timedelta(market_close_et + ":00")).dt.tz_localize(NY).dt.tz_convert("UTC")
+
+
+def select_latest_before(detail: pd.DataFrame, cutoff_utc: pd.Series,
+                         no_version: str = "drop",
+                         entry_close_utc: pd.Series | None = None) -> pd.DataFrame:
+    """Keep one transcript per call: the LATEST version created at or before the cutoff.
+
+    Spec (docs/pipeline.md, "Transcript version and timing"): the cutoff is the close of the
+    call's own session (``day0_close_utc``): the release's Day 0 close for calls on Day 0,
+    the Day +1 close (entry) for calls on Day +1. ``entry_close_utc`` (release Day +1 close,
+    per ``keydevid``, from :func:`entry_close_utc`) caps the cutoff, so no text created after
+    the position opens is ever used, even if a call time or the lag filter is wrong; capped
+    calls are counted in a warning. Versions are ordered by creation time, never by
+    ``transcriptid``; ties take the highest ``transcriptid`` among equal times.
+    ``no_version``: "drop" leaves out calls with no version by the cutoff (main sample);
+    "earliest" keeps their earliest version, flagged ``version_before_cutoff`` = False.
+    Adds ``version_created_utc``, ``version_type`` (presentation / collection),
+    ``version_before_cutoff`` and ``version_final``.
+
+    ``version_final`` is the single text-quality control: 1 when the chosen version has
+    reached the Final stage (Edited or later: Edited, Proofed, Audited and their SA / EV
+    variants), 0 when it is still Preliminary (Spellchecked). Capital IQ ties the two fields
+    together: Preliminary versions are always Spellchecked and Final versions never are.
+    """
+    if entry_close_utc is not None:
+        entry = entry_close_utc.reindex(cutoff_utc.index)
+        late = cutoff_utc.gt(entry)
+        if late.any():
+            warnings.warn(f"{int(late.sum())} calls had a transcript cutoff after the trade "
+                          "entry (call after Day +1?); capped at the Day +1 close", stacklevel=2)
+        cutoff_utc = cutoff_utc.where(~late, entry)
+    d = detail.copy()
+    d["version_created_utc"] = _created_utc(d)
+    d["_cut"] = d["keydevid"].map(cutoff_utc)
+    d["version_before_cutoff"] = d["version_created_utc"].le(d["_cut"])
+    if {"transcriptpresentationtypename", "transcriptcollectiontypename"} <= set(d.columns):
+        d["version_type"] = (d["transcriptpresentationtypename"].astype(str) + " / "
+                             + d["transcriptcollectiontypename"].astype(str))
+        d["version_final"] = d["transcriptpresentationtypename"].eq("Final").astype(int)
+    ok = d[d["version_before_cutoff"]].sort_values(["keydevid", "version_created_utc", "transcriptid"])
+    out = ok.groupby("keydevid").tail(1)
+    if no_version == "earliest":
+        rest = d[~d["keydevid"].isin(out["keydevid"])]
+        rest = rest.sort_values(["keydevid", "version_created_utc", "transcriptid"],
+                                na_position="last").groupby("keydevid").head(1)
+        out = pd.concat([out, rest])
+    elif no_version != "drop":
+        raise ValueError(no_version)
+    return out.drop(columns="_cut").sort_values("keydevid").reset_index(drop=True)
+
+
+def annotate_versions(detail: pd.DataFrame) -> pd.DataFrame:
+    """All versions + ``version_created_utc``, ``version_type`` and ``version_final`` (parse pass:
+    ``interim/transcript_versions``)."""
+    d = detail.copy()
+    d["version_created_utc"] = _created_utc(d)
+    if {"transcriptpresentationtypename", "transcriptcollectiontypename"} <= set(d.columns):
+        d["version_type"] = (d["transcriptpresentationtypename"].astype(str) + " / "
+                             + d["transcriptcollectiontypename"].astype(str))
+        d["version_final"] = d["transcriptpresentationtypename"].eq("Final").astype(int)
+    return d
+
+
+def select_versions(versions: pd.DataFrame, trading_days: pd.DatetimeIndex, cfg: dict,
+                    release_day0: pd.Series | None = None) -> pd.DataFrame:
+    """One version per keydevid under ``transcripts.version_rule`` (shared by ``la events`` and
+    the select pass, so both pick the same transcript).
+
+    ``release_day0``: the release's Day 0 per keydevid where ``la events`` found one; its Day +1
+    close (``entry_close_utc``) caps the cutoff. Calls without one are not capped (the cap binds
+    only when the call falls 2+ sessions after the release, and such events are excluded).
+    """
+    tcfg, ecfg = cfg["transcripts"], cfg["events"]
+    close = ecfg["market_close_et"]
+    if tcfg["version_rule"] == "earliest":
+        return select_earliest_version(versions)
+    if tcfg["version_rule"] != "latest_before_day0_close":
+        raise ValueError(tcfg["version_rule"])
+    cutoff = day0_close_utc(versions, trading_days, close,
+                            placeholder_unknown=bool(ecfg.get("placeholder_time_last", False)))
+    entry = None
+    if release_day0 is not None:
+        r = pd.to_datetime(release_day0).dropna()
+        entry = entry_close_utc(r, trading_days, close)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        out = select_latest_before(versions, cutoff, tcfg["no_version_before_cutoff"],
+                                   entry_close_utc=entry)
+    for w in caught:
+        print(f"select_versions: {w.message}")
+    return out
 
 
 def speaker_role(speakertypename: pd.Series) -> pd.Series:
@@ -50,7 +187,13 @@ def speaker_role(speakertypename: pd.Series) -> pd.Series:
 
 
 def build_components(raw: pd.DataFrame, persons: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Raw CIQ components (+ optional speaker table) -> canonical ``COMPONENTS`` table."""
+    """Raw CIQ components (+ optional speaker table) -> canonical ``COMPONENTS`` table.
+
+    One output row per raw component. The WRDS speaker table (``ciq_transcript_person``) has
+    one row per component, not per speaker, so it is reduced to one row per
+    ``(transcriptid, transcriptpersonid)`` before the merge; otherwise every component is
+    repeated once per turn its speaker has.
+    """
     out = pd.DataFrame({
         "transcriptid": raw["transcriptid"].astype("int64"),
         "componentorder": raw["componentorder"].astype("int64"),
@@ -61,11 +204,17 @@ def build_components(raw: pd.DataFrame, persons: pd.DataFrame | None = None) -> 
     })
     if persons is not None:
         p = persons[["transcriptid", "transcriptpersonid", "speakertypename"]].copy()
-        p["speaker_id"] = p.pop("transcriptpersonid").astype("Int64")
-        # WRDS person data is component-level; collapse repeated speaker rows before
-        # joining or a speaker with many turns would multiply component text rows.
+        p["transcriptid"] = p["transcriptid"].astype("int64")
+        p["speaker_id"] = pd.to_numeric(p.pop("transcriptpersonid"),
+                                        errors="coerce").astype("Int64")
+        p = p.dropna(subset=["speaker_id"])
+        n_types = p.groupby(["transcriptid", "speaker_id"])["speakertypename"].nunique()
+        if (n_types > 1).any():
+            warnings.warn(f"{int((n_types > 1).sum())} speakers have more than one "
+                          "speakertypename; keeping the first", stacklevel=2)
         p = p.drop_duplicates(["transcriptid", "speaker_id"])
-        out = out.merge(p, on=["transcriptid", "speaker_id"], how="left")
+        out = out.merge(p, on=["transcriptid", "speaker_id"], how="left",
+                        validate="many_to_one")
         out["speaker_role"] = speaker_role(out.pop("speakertypename"))
     else:
         out["speaker_role"] = pd.Series("unknown", index=out.index, dtype="string")

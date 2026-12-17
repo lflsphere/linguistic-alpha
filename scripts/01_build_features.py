@@ -8,6 +8,10 @@ Outputs
   data/features_meta.json  audit metadata: lexicon source, embedding backend, fit corpus, truncation stats
 
 Options
+  --source {panel,full}    panel (default) = the legacy data/panel.csv; full = the full-history S&P 500 pairs from
+                           `la transcripts` (data/interim), text features only, written to data/features_text_full.csv,
+                           data/qa_pairs_full.csv and data/features_text_full_meta.json (scripts/full_source.py;
+                           needs --embed st)
   --embed {auto,st,tfidf}  st = sentence-transformers (needs a local cache or Hugging Face access);
                            tfidf = TF-IDF / LSA fitted on development-period text only (offline fallback)
   --finbert                add FinBERT tone (TONE_P_FB, TONE_Q_FB) as an alternative tone measurement
@@ -101,7 +105,7 @@ EXCEL_CELL_LIMIT = 32767
 
 
 def load_lexicons() -> tuple[dict, str]:
-    files = sorted(C.DATA_DIR.glob("*MasterDictionary*.csv"))
+    files = sorted(C.EXTERNAL_DIR.glob("*MasterDictionary*.csv"))
     if files:
         lm = pd.read_csv(files[-1])
         cols = {c.lower(): c for c in lm.columns}
@@ -258,31 +262,22 @@ def finbert_tone(texts: dict, tag: str) -> pd.Series:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         tok = AutoTokenizer.from_pretrained(C.FINBERT_MODEL)
-        device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
-        mdl = AutoModelForSequenceClassification.from_pretrained(C.FINBERT_MODEL).eval().to(device)
+        mdl = AutoModelForSequenceClassification.from_pretrained(C.FINBERT_MODEL).eval()
         lab = {v.lower(): k for k, v in mdl.config.id2label.items()}
         new = {}
-        items = list(todo.items())
-        for i, (k, t) in enumerate(items):
+        for i, (k, t) in enumerate(todo.items()):
             sents = [s for s in SENT_RE.split(t) if len(s.split()) >= 4] or [t]
             probs = []
             for j in range(0, len(sents), 32):
-                enc = tok(sents[j:j + 32], padding=True, truncation=True,
-                          max_length=128, return_tensors="pt")
-                enc = {name: value.to(device) for name, value in enc.items()}
+                enc = tok(sents[j:j + 32], padding=True, truncation=True, max_length=128, return_tensors="pt")
                 with torch.no_grad():
-                    probs.append(torch.softmax(mdl(**enc).logits, -1).cpu().numpy())
+                    probs.append(torch.softmax(mdl(**enc).logits, -1).numpy())
             P = np.vstack(probs)
             new[k] = float((P[:, lab["positive"]] - P[:, lab["negative"]]).mean())
             if (i + 1) % 20 == 0:
                 log.info("FinBERT %s: %d/%d", tag, i + 1, len(todo))
-                done = pd.concat([done, pd.Series(new)])
-                done = done[~done.index.duplicated(keep="last")]
-                done.to_csv(cache)
-        if new:
-            done = pd.concat([done, pd.Series(new)])
-            done = done[~done.index.duplicated(keep="last")]
-            done.to_csv(cache)
+        done = pd.concat([done, pd.Series(new)])
+        done.to_csv(cache)
     return done
 
 
@@ -328,17 +323,13 @@ def base_table(df: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame(index=df.index)
     out["transcriptid"] = df["transcriptid"]
     out["ticker"] = df["ticker"]
-    out["firm"] = df["firm"] if "firm" in df else df["ticker"]
+    out["firm"] = df["ticker"]
     out["call_date"] = df["call_date"]
     out["day0"] = df["day0"]
     out["year"] = df["call_date"].dt.year
     out["event_q"] = df["day0"].dt.to_period("Q").astype(str)
-    if "call_ts_utc" in df:
-        ts_et = pd.to_datetime(df["call_ts_utc"], errors="coerce", utc=True).dt.tz_convert(et)
-    else:
-        ts = pd.to_datetime(df["call_date"].dt.strftime("%Y-%m-%d") + " " +
-                            df["call_time_utc"].astype(str))
-        ts_et = ts.dt.tz_localize("UTC").dt.tz_convert(et)
+    ts = pd.to_datetime(df["call_date"].dt.strftime("%Y-%m-%d") + " " + df["call_time_utc"].astype(str))
+    ts_et = ts.dt.tz_localize("UTC").dt.tz_convert(et)
     hour = ts_et.dt.hour + ts_et.dt.minute / 60
     out["call_time_et"] = ts_et.dt.strftime("%Y-%m-%d %H:%M")
     out["session"] = np.select([hour >= 16, hour < 9.5], ["post", "pre"], "intraday")
@@ -351,8 +342,7 @@ def base_table(df: pd.DataFrame) -> pd.DataFrame:
     out["LOGVOL_2_20"] = np.log(df["vol_post_2_20"])
 
     # Model A
-    firm_key = df["firm"] if "firm" in df else df["ticker"]
-    sd_hist = df.groupby(firm_key)["eps_surprise"].transform(
+    sd_hist = df.groupby("ticker")["eps_surprise"].transform(
         lambda s: s.shift(1).rolling(C.SUE_HIST[0], min_periods=C.SUE_HIST[1]).std())
     out["SUE_TS"] = df["eps_surprise"] / sd_hist.replace(0.0, np.nan)
     out["SUE_PCT"] = df["surprise_pct"].clip(-1, 1)
@@ -364,28 +354,24 @@ def base_table(df: pd.DataFrame) -> pd.DataFrame:
     out["BM"] = np.log(df["bm"])
     out["MOM"] = df["mom"]
     out["VOL"] = df["vol_pre"]
-    out["AR01"] = df["car_-1_1"]
+    out["AR01"] = df["car_0_1"]
     return out
 
 
 def text_features(df: pd.DataFrame, lex: dict, embed: str, use_finbert: bool):
-    rows, pair_rows, prep_clean, ans_all, release_clean = [], [], {}, {}, {}
+    rows, pair_rows, prep_clean, ans_all = [], [], {}, {}
     for r in df.itertuples(index=False):
         qa_trunc = len(str(r.qa_text)) >= EXCEL_CELL_LIMIT
         pr_trunc = len(str(r.prepared_text)) >= EXCEL_CELL_LIMIT
         prep, boiler = clean_prepared(r.prepared_text)
-        release = clean_prepared(getattr(r, "press_release_text", ""))[0]
         pairs, answers = parse_qa(r.qa_text, qa_trunc)
         ans = " ".join(answers)
         prep_clean[r.transcriptid], ans_all[r.transcriptid] = prep, ans
-        release_clean[r.transcriptid] = release
         cp, ca = lex_counts(prep, lex), lex_counts(ans, lex)
-        cr = lex_counts(release, lex)
         cm = {k: cp[k] + ca[k] for k in cp}
         rows.append(dict(
             transcriptid=r.transcriptid,
             TONE_P=net_tone(cp), TONE_Q=net_tone(ca), TONE_M=net_tone(cm),
-            TONE_R=net_tone(cr),
             TONE_P_PW=per_k(cp["pos"] - cp["neg"], cp["n"]), TONE_Q_PW=per_k(ca["pos"] - ca["neg"], ca["n"]),
             UNC=per_k(cm["unc"], cm["n"]), UNC_P=per_k(cp["unc"], cp["n"]), UNC_Q=per_k(ca["unc"], ca["n"]),
             HEDGE=per_k(cm["weak"] + cm["phr"], cm["n"]), HEDGE_P=per_k(cp["weak"] + cp["phr"], cp["n"]),
@@ -445,17 +431,12 @@ def text_features(df: pd.DataFrame, lex: dict, embed: str, use_finbert: bool):
     ids = df["transcriptid"].tolist()
     P = emb.doc([prep_fn(prep_clean[t]) for t in ids])
     Aa = emb.doc([prep_fn(ans_all[t]) for t in ids])
-    R = emb.doc([prep_fn(release_clean[t]) for t in ids])
     feats = feats.set_index("transcriptid").loc[ids].reset_index()
     feats["DIV_QP"] = 1 - rowcos(P, Aa)
-    feats["DIV_PR"] = 1 - rowcos(P, R)
-    feats.loc[[not release_clean[t].strip() for t in ids], "DIV_PR"] = np.nan
-    feats["DIV_PR_TONE"] = feats["TONE_P"] - feats["TONE_R"]
     # NOVEL: prepared remarks vs the same firm's previous call
     novel = np.full(len(ids), np.nan)
-    firm_key = "firm" if "firm" in df else "ticker"
-    order = df.reset_index(drop=True).sort_values([firm_key, "call_date"])
-    for _, g in order.groupby(firm_key):
+    order = df.reset_index(drop=True).sort_values(["ticker", "call_date"])
+    for _, g in order.groupby("ticker"):
         idx = g.index.to_numpy()
         for i_prev, i_cur in zip(idx[:-1], idx[1:]):
             novel[i_cur] = 1 - float(rowcos(P[[i_cur]], P[[i_prev]])[0])
@@ -471,14 +452,9 @@ def text_features(df: pd.DataFrame, lex: dict, embed: str, use_finbert: bool):
 
 def history_features(ev: pd.DataFrame) -> pd.DataFrame:
     """Current value minus the mean of the firm's previous HIST_WINDOW calls (strictly prior)."""
-    firm_key = "firm" if "firm" in ev else "ticker"
-    ev = ev.sort_values([firm_key, "call_date"]).copy()
-    for new, base in (("dTONE", "TONE_M"), ("dUNC", "UNC"), ("dEVADE", "EVADE"),
-                      ("dTONE_Q", "TONE_Q"), ("dTONE_P", "TONE_P"), ("dTONE_R", "TONE_R"),
-                      ("dTONE_GAP", "TONE_GAP")):
-        if base not in ev:      # e.g. TONE_R when the panel has no press-release text
-            continue
-        prior = ev.groupby(firm_key)[base].transform(
+    ev = ev.sort_values(["ticker", "call_date"]).copy()
+    for new, base in (("dTONE", "TONE_M"), ("dUNC", "UNC"), ("dEVADE", "EVADE")):
+        prior = ev.groupby("ticker")[base].transform(
             lambda s: s.shift(1).rolling(C.HIST_WINDOW, min_periods=C.HIST_WINDOW).mean())
         ev[new] = ev[base] - prior
     return ev.sort_values(["day0", "ticker"]).reset_index(drop=True)
@@ -488,18 +464,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--embed", choices=["auto", "st", "tfidf"], default="auto")
     ap.add_argument("--finbert", action="store_true")
-    ap.add_argument("--panel", type=str, default=str(C.PANEL_PATH),
-                    help="input panel CSV (defaults to data/panel.csv)")
-    ap.add_argument("--features-out", type=str, default=str(C.FEATURES_PATH))
-    ap.add_argument("--pairs-out", type=str, default=str(C.PAIRS_PATH))
-    ap.add_argument("--meta-out", type=str, default=str(C.META_PATH))
+    ap.add_argument("--source", choices=["panel", "full"], default="panel")
+    ap.add_argument("--workers", type=int, default=None, help="--source full: lexical-feature processes")
     args = ap.parse_args()
 
-    panel_path = C.Path(args.panel).resolve()
-    features_path = C.Path(args.features_out).resolve()
-    pairs_path = C.Path(args.pairs_out).resolve()
-    meta_path = C.Path(args.meta_out).resolve()
-    df = pd.read_csv(panel_path, parse_dates=["call_date", "day0", "fiscal_period_end"])
+    if args.source == "full":
+        if args.finbert:
+            raise SystemExit("--finbert is not wired for --source full yet")
+        import full_source
+        full_source.run(embed=args.embed, workers=args.workers)
+        return
+
+    df = pd.read_csv(C.PANEL_PATH, parse_dates=["call_date", "day0", "fiscal_period_end"])
     df = df.sort_values(["call_date", "ticker"]).reset_index(drop=True)
     log.info("panel: %d calls, %d firms, %s to %s", len(df), df["ticker"].nunique(),
              df["call_date"].min().date(), df["call_date"].max().date())
@@ -510,14 +486,11 @@ def main():
     ev = history_features(base.merge(feats, on="transcriptid", how="left"))
     ev["fiscal_period_end"] = ev["transcriptid"].map(df.set_index("transcriptid")["fiscal_period_end"])
 
-    features_path.parent.mkdir(parents=True, exist_ok=True)
-    pairs_path.parent.mkdir(parents=True, exist_ok=True)
-    meta_path.parent.mkdir(parents=True, exist_ok=True)
-    ev.to_csv(features_path, index=False)
-    pairs.to_csv(pairs_path, index=False)
+    ev.to_csv(C.FEATURES_PATH, index=False)
+    pairs.to_csv(C.PAIRS_PATH, index=False)
     meta = dict(
         built_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        panel_sha256=C.file_sha256(panel_path), n_events=len(ev), n_pairs=len(pairs),
+        panel_sha256=C.file_sha256(C.PANEL_PATH), n_events=len(ev), n_pairs=len(pairs),
         lexicon_source=lex_src, embedding_backend=emb_kind,
         embedding_model=C.ST_MODEL if emb_kind == "st" else f"tfidf+lsa{C.LSA_DIM}",
         embedding_fit_corpus=f"{n_fit} texts from calls with year <= {C.DEV_END}" if emb_kind == "tfidf"
@@ -525,8 +498,8 @@ def main():
         finbert=bool(args.finbert), label_classifiers=clf_meta, sue_variant_default=C.SUE_VARIANT,
         qa_truncated_calls=int(ev["qa_truncated"].sum()), prep_truncated_calls=int(ev["prep_truncated"].sum()),
         lowprec_events=int(ev["LOWPREC"].sum()))
-    meta_path.write_text(json.dumps(meta, indent=2))
-    log.info("wrote %s (%d rows) and %s (%d pairs)", features_path, len(ev), pairs_path, len(pairs))
+    C.META_PATH.write_text(json.dumps(meta, indent=2))
+    log.info("wrote %s (%d rows) and %s (%d pairs)", C.FEATURES_PATH.name, len(ev), C.PAIRS_PATH.name, len(pairs))
     log.info("embedding backend: %s | lexicon: %s", emb_kind, lex_src)
     log.info("truncated Q&A texts (Excel 32,767-char cell limit): %d calls", meta["qa_truncated_calls"])
 
