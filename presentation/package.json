@@ -1,0 +1,21 @@
+{
+  "name": "presentation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "slidev slides.md",
+    "build": "slidev build slides.md",
+    "export-pdf": "slidev export slides.md --output exports/linguistic-alpha.pdf",
+    "export-pptx": "slidev export slides.md --format pptx --output exports/linguistic-alpha.pptx"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@slidev/cli": "^53.2.0",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-chromium": "^1.65.1"
+  }
+}

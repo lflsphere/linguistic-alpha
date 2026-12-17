@@ -1,0 +1,79 @@
+{
+  "model": "D",
+  "option": 2,
+  "benchmark": "it_sector_bench",
+  "train_n": 3487,
+  "test_n": 204,
+  "model_a": {
+    "algo": "RidgeCV",
+    "ic": 0.141261,
+    "rank_ic": 0.077759,
+    "oos_r2": -0.694869,
+    "mae": 0.084141,
+    "hit_rate": 0.519608,
+    "hit_rate_baseline": 0.535704,
+    "quintile_spread": 0.020999
+  },
+  "strategies": {
+    "Combined_EW": {
+      "name": "Combined LM+FinBERT (Expanding)",
+      "algo": "XGBoost",
+      "features": [
+        "tone_answersxvol_pre",
+        "fb_sent_gapxcar_-1_1",
+        "fb_neg_pct_answersxsue",
+        "fb_sent_std_answersxsue",
+        "fb_pos_pct_answersxsurprise_pct",
+        "fb_neg_pct_answersxsurprise_pct",
+        "fb_sent_std_answersxsurprise_pct"
+      ],
+      "metrics": {
+        "ic": 0.157351,
+        "rank_ic": 0.103105,
+        "oos_r2": -0.663704,
+        "mae": 0.086535,
+        "hit_rate": 0.519608,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.028937
+      }
+    },
+    "Combined_RW": {
+      "name": "Combined LM+FinBERT (Rolling)",
+      "algo": "XGBoost",
+      "features": [
+        "fb_sent_std_answersxsurprise_pct",
+        "fb_sent_std_answersxcar_-1_1"
+      ],
+      "metrics": {
+        "ic": 0.128416,
+        "rank_ic": 0.080292,
+        "oos_r2": -0.719751,
+        "mae": 0.084354,
+        "hit_rate": 0.519608,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.018514
+      }
+    },
+    "BC_Ensemble": {
+      "name": "B v2 + C v2 Prediction Ensemble",
+      "algo": "Ensemble(XGBoost+RandomForest)",
+      "features": [
+        "tone_gapxsurprise_pct",
+        "hedging_answersxsue",
+        "fb_sent_prepared_chgxsue",
+        "fb_neg_pct_preparedxvol_pre",
+        "fb_n_sent_answersxsue",
+        "fb_neg_pct_preparedxcar_-1_1"
+      ],
+      "metrics": {
+        "ic": 0.120849,
+        "rank_ic": 0.09862,
+        "oos_r2": -0.734408,
+        "mae": 0.083195,
+        "hit_rate": 0.54902,
+        "hit_rate_baseline": 0.535704,
+        "quintile_spread": 0.025281
+      }
+    }
+  }
+}

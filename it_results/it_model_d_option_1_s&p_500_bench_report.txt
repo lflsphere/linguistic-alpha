@@ -1,0 +1,58 @@
+======================================================================
+IT Sector — Model D (Combined) — Option 1 (S&P 500 bench)
+Generated: 2026-11-29 22:07
+Train: 3,487 (≤2023-12-31) | Test: 204 (>2023-12-31)
+Model A baseline (16 feats): Rank IC=+0.0725 (XGBoost)
+======================================================================
+
+Combined LM+FinBERT (Expanding)                    RidgeCV              Rank IC=+0.0661 Q5-Q1=+0.0253 Δ=-0.0064
+  Added features: tone_answersxvol_pre, fb_sent_preparedxsue, fb_sent_gapxcar_-1_1, fb_sent_std_answersxsurprise_pct, fb_sent_preparedxsurprise_pct
+  OOS R²=-0.792246  MAE=0.085245  Hit Rate=0.510 (baseline 0.556)
+  Selection log:
+    Step  0: (baseline)                                    CV=+0.0029 Δ=+0.0000
+    Step  1: tone_answersxvol_pre                          CV=+0.0248 Δ=+0.0219
+    Step  2: fb_sent_preparedxsue                          CV=+0.0377 Δ=+0.0129
+    Step  3: fb_sent_gapxcar_-1_1                          CV=+0.0434 Δ=+0.0057
+    Step  4: fb_sent_std_answersxsurprise_pct              CV=+0.0490 Δ=+0.0056
+    Step  5: fb_sent_preparedxsurprise_pct                 CV=+0.0508 Δ=+0.0018
+  All algorithms:
+    RidgeCV                   Rank IC=+0.0661  Q5-Q1=+0.0253  Hit Rate=0.510
+    EN_strong                 Rank IC=+0.0637  Q5-Q1=+0.0212  Hit Rate=0.500
+    ElasticNet                Rank IC=+0.0626  Q5-Q1=+0.0182  Hit Rate=0.480
+    Ridge_a10                 Rank IC=+0.0624  Q5-Q1=+0.0191  Hit Rate=0.480
+    Ridge_a5                  Rank IC=+0.0623  Q5-Q1=+0.0191  Hit Rate=0.490
+    Ridge                     Rank IC=+0.0613  Q5-Q1=+0.0191  Hit Rate=0.500
+    XGBoost                   Rank IC=+0.0585  Q5-Q1=+0.0082  Hit Rate=0.520
+    RandomForest              Rank IC=+0.0439  Q5-Q1=+0.0007  Hit Rate=0.529
+    GradientBoosting          Rank IC=+0.0315  Q5-Q1=+0.0077  Hit Rate=0.510
+
+Combined LM+FinBERT (Rolling)                      RidgeCV              Rank IC=+0.0675 Q5-Q1=+0.0279 Δ=-0.0049
+  Added features: fb_sent_std_answersxcar_-1_1
+  OOS R²=-0.758959  MAE=0.085922  Hit Rate=0.539 (baseline 0.556)
+  Selection log:
+    Step  0: (baseline)                                    CV=+0.0495 Δ=+0.0000
+    Step  1: fb_sent_std_answersxcar_-1_1                  CV=+0.0620 Δ=+0.0125
+  All algorithms:
+    RidgeCV                   Rank IC=+0.0675  Q5-Q1=+0.0279  Hit Rate=0.539
+    EN_strong                 Rank IC=+0.0669  Q5-Q1=+0.0244  Hit Rate=0.539
+    ElasticNet                Rank IC=+0.0634  Q5-Q1=+0.0264  Hit Rate=0.549
+    Ridge_a10                 Rank IC=+0.0630  Q5-Q1=+0.0264  Hit Rate=0.549
+    Ridge_a5                  Rank IC=+0.0622  Q5-Q1=+0.0264  Hit Rate=0.549
+    Ridge                     Rank IC=+0.0613  Q5-Q1=+0.0264  Hit Rate=0.549
+    RandomForest              Rank IC=+0.0541  Q5-Q1=+0.0131  Hit Rate=0.520
+    GradientBoosting          Rank IC=+0.0414  Q5-Q1=+0.0236  Hit Rate=0.539
+    XGBoost                   Rank IC=+0.0069  Q5-Q1=-0.0092  Hit Rate=0.510
+
+B v2 + C v2 Prediction Ensemble                    Ensemble(XGBoost+EN_strong) Rank IC=+0.0997 Q5-Q1=+0.0376 Δ=+0.0272 *** BEATS MODEL A
+  Added features: tone_answersxcar_-1_1, tone_preparedxsue, fb_sent_std_preparedxvol_pre, fb_sent_gapxsue
+  OOS R²=-0.764356  MAE=0.084129  Hit Rate=0.520 (baseline 0.556)
+  All algorithms:
+    Ensemble                  Rank IC=+0.0997  Q5-Q1=+0.0376  Hit Rate=0.520
+    C_v2_EN_strong            Rank IC=+0.0928  Q5-Q1=+0.0330  Hit Rate=0.549
+    B_v2_XGBoost              Rank IC=+0.0876  Q5-Q1=+0.0341  Hit Rate=0.549
+
+COMMIT RECOMMENDATION: B v2 + C v2 Prediction Ensemble
+  Algo: Ensemble(XGBoost+EN_strong)
+  Features: tone_answersxcar_-1_1, tone_preparedxsue, fb_sent_std_preparedxvol_pre, fb_sent_gapxsue
+  Rank IC: +0.0997
+  Δ vs Model A: +0.0272

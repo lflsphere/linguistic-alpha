@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" width="1000" height="410" font-family="Arial, sans-serif">
+<rect width="1000" height="410" fill="white"/>
+<text x="18" y="32" fill="#1D5FA7" font-size="22" font-weight="700">Recurring train-selected language features</text>
+<rect x="18" y="54" width="472" height="300" rx="12" fill="#EAF4FF"/>
+<text x="34" y="84" fill="#0F4C81" font-size="19" font-weight="700">LM9 · B</text>
+<text x="34" y="123" fill="#253645" font-size="14">Prepared tone change</text>
+<rect x="283" y="111" width="147" height="16" rx="5" fill="white"/>
+<rect x="283" y="111" width="85.8" height="16" rx="5" fill="#0F4C81"/>
+<text x="474" y="124" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">7/12</text>
+<text x="34" y="171" fill="#253645" font-size="14">Tone gap</text>
+<rect x="283" y="159" width="147" height="16" rx="5" fill="white"/>
+<rect x="283" y="159" width="36.8" height="16" rx="5" fill="#0F4C81"/>
+<text x="474" y="172" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">3/12</text>
+<text x="34" y="219" fill="#253645" font-size="14">Answer uncertainty</text>
+<rect x="283" y="207" width="147" height="16" rx="5" fill="white"/>
+<rect x="283" y="207" width="36.8" height="16" rx="5" fill="#0F4C81"/>
+<text x="474" y="220" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">3/12</text>
+<text x="34" y="267" fill="#253645" font-size="14">Prepared hedging</text>
+<rect x="283" y="255" width="147" height="16" rx="5" fill="white"/>
+<rect x="283" y="255" width="36.8" height="16" rx="5" fill="#0F4C81"/>
+<text x="474" y="268" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">3/12</text>
+<text x="34" y="315" fill="#253645" font-size="14">Answer tone change</text>
+<rect x="283" y="303" width="147" height="16" rx="5" fill="white"/>
+<rect x="283" y="303" width="24.5" height="16" rx="5" fill="#0F4C81"/>
+<text x="474" y="316" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">2/12</text>
+<rect x="510" y="54" width="472" height="300" rx="12" fill="#EAF4FF"/>
+<text x="526" y="84" fill="#0F4C81" font-size="19" font-weight="700">FinBERT13 · C</text>
+<text x="526" y="123" fill="#253645" font-size="14">Prepared sentiment change</text>
+<rect x="775" y="111" width="147" height="16" rx="5" fill="white"/>
+<rect x="775" y="111" width="110.2" height="16" rx="5" fill="#0F4C81"/>
+<text x="966" y="124" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">9/12</text>
+<text x="526" y="171" fill="#253645" font-size="14">Prepared sentiment dispersion</text>
+<rect x="775" y="159" width="147" height="16" rx="5" fill="white"/>
+<rect x="775" y="159" width="85.8" height="16" rx="5" fill="#0F4C81"/>
+<text x="966" y="172" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">7/12</text>
+<text x="526" y="219" fill="#253645" font-size="14">Answer sentiment dispersion</text>
+<rect x="775" y="207" width="147" height="16" rx="5" fill="white"/>
+<rect x="775" y="207" width="49.0" height="16" rx="5" fill="#0F4C81"/>
+<text x="966" y="220" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">4/12</text>
+<text x="526" y="267" fill="#253645" font-size="14">Prepared positive share</text>
+<rect x="775" y="255" width="147" height="16" rx="5" fill="white"/>
+<rect x="775" y="255" width="49.0" height="16" rx="5" fill="#0F4C81"/>
+<text x="966" y="268" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">4/12</text>
+<text x="526" y="315" fill="#253645" font-size="14">Answer sentence count</text>
+<rect x="775" y="303" width="147" height="16" rx="5" fill="white"/>
+<rect x="775" y="303" width="36.8" height="16" rx="5" fill="#0F4C81"/>
+<text x="966" y="316" fill="#0F4C81" text-anchor="end" font-size="14" font-weight="700">3/12</text>
+<text x="18" y="390" fill="#667085" font-size="14">Four configurations × three annual selections. Selection frequency is not evidence of significance.</text></svg>
