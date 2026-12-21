@@ -37,6 +37,16 @@ Target `car_2_20`, leg `main` (Model A residual), 22 rolling windows (2011Q1 to 
 | finbert@prosus | sue_x_finbert_answers | 3/22 | 0 | 0 | 19 | 0 | 0 | 0.0116 | 0.67 |  |
 | finbert@prosus | sue_x_finbert_gap | 4/22 | 0 | 0 | 18 | 0 | 0 | 0.0071 | 0.40 |  |
 | finbert@prosus | guidance_change_x_finbert_gap | 2/22 | 0 | 0 | 20 | 0 | 0 | 0.0062 | 0.16 |  |
+| finbert@tone | finbert_tone_prepared | 10/22 | 0 | 0 | 11 | 1 | 0 | 0.0067 | 0.27 |  |
+| finbert@tone | finbert_tone_answers | 11/22 | 0 | 0 | 10 | 1 | 0 | 0.0153 | 0.98 |  |
+| finbert@tone | finbert_tone_gap | 10/22 | 0 | 0 | 12 | 0 | 0 | 0.0051 | 0.20 |  |
+| finbert@tone | finbert_tone_resid | –/22 | 0 | 0 | 0 | 0 | 0 | – | – | model_stage |
+| finbert@tone | beat_neg_finbert | 7/22 | 0 | 0 | 15 | 0 | 0 | 0.0028 | 0.12 |  |
+| finbert@tone | miss_pos_finbert | 0/22 | 16 | 0 | 6 | 0 | 0 | -0.0004 | -0.06 |  |
+| finbert@tone | sue_x_finbert_prepared | 1/22 | 0 | 0 | 20 | 1 | 0 | -0.0012 | -0.07 |  |
+| finbert@tone | sue_x_finbert_answers | 4/22 | 0 | 0 | 17 | 1 | 0 | 0.0076 | 0.47 |  |
+| finbert@tone | sue_x_finbert_gap | 2/22 | 0 | 0 | 19 | 1 | 0 | 0.0043 | 0.25 |  |
+| finbert@tone | guidance_change_x_finbert_gap | 3/22 | 0 | 0 | 19 | 0 | 0 | 0.0063 | 0.23 |  |
 
 Redundant pairs: finbert_tone_gap ~ finbert_tone_prepared (10×).
 
