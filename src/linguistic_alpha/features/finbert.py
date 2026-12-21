@@ -53,9 +53,11 @@ CHECKPOINTS = {
     "prosus": {"model": "ProsusAI/finbert",
                "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"},
     "tone": {"model": "yiyanghkust/finbert-tone",
-             "revision": "4921590d3c0c3832c0efea24c8381ce0bda7844b"},
+             "revision": "4921590d3c0c3832c0efea24c8381ce0bda7844b",
+             "arch": "bert"},           # its config.json has no model_type: Auto* cannot load it
 }
-DEFAULTS = {"name": "tone", **CHECKPOINTS["tone"],
+DEFAULTS = {"name": "tone", "model": CHECKPOINTS["tone"]["model"],
+            "revision": CHECKPOINTS["tone"]["revision"],        # no arch: per checkpoint only
             "max_length": 128, "min_words": 4, "batch_size": 64, "device": "auto",
             "dtype": "float16", "calls_per_shard": 250}
 
@@ -141,14 +143,18 @@ class Scorer:
             dev = ("mps" if torch.backends.mps.is_available() else
                    "cuda" if torch.cuda.is_available() else "cpu")
         self.device = dev
-        self.tok = AutoTokenizer.from_pretrained(s["model"], revision=s["revision"])
+        tok_cls, mdl_cls = AutoTokenizer, AutoModelForSequenceClassification
+        if s.get("arch") == "bert":            # checkpoint without model_type / tokenizer config
+            from transformers import BertForSequenceClassification, BertTokenizerFast
+            tok_cls, mdl_cls = BertTokenizerFast, BertForSequenceClassification
+        elif s.get("arch"):
+            raise ValueError(f"unknown FinBERT arch {s['arch']!r}")
+        self.tok = tok_cls.from_pretrained(s["model"], revision=s["revision"])
         dtype = getattr(torch, s["dtype"])
         try:                                   # transformers >= 4.56 calls it dtype
-            mdl = AutoModelForSequenceClassification.from_pretrained(
-                s["model"], revision=s["revision"], dtype=dtype)
+            mdl = mdl_cls.from_pretrained(s["model"], revision=s["revision"], dtype=dtype)
         except TypeError:
-            mdl = AutoModelForSequenceClassification.from_pretrained(
-                s["model"], revision=s["revision"], torch_dtype=dtype)
+            mdl = mdl_cls.from_pretrained(s["model"], revision=s["revision"], torch_dtype=dtype)
         self.mdl = mdl.to(dev).eval()
         lab = {v.lower(): int(k) for k, v in self.mdl.config.id2label.items()}
         self.order = [lab["positive"], lab["negative"], lab["neutral"]]
