@@ -146,3 +146,16 @@ def test_checkpoints_settings_and_detection():
         settings(cfg, "nope")
     with pytest.raises(KeyError):
         checkpoint_of({**manifest(st), "revision": "other"}, cfg)
+
+
+def test_tone_checkpoint_loads_as_bert():
+    """finbert-tone's config.json has no model_type, so Auto* cannot load it: the checkpoint
+    carries arch: bert (built-in default and configs/default.yaml). The arch does not enter the
+    cache manifest (it does not change the scores)."""
+    from linguistic_alpha.config import load_config
+    from linguistic_alpha.features.finbert import manifest, settings
+
+    for cfg in ({}, load_config().raw):
+        assert settings(cfg, "tone")["arch"] == "bert"
+        assert "arch" not in settings(cfg, "prosus")
+        assert "arch" not in manifest(settings(cfg, "tone"))

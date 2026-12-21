@@ -20,6 +20,14 @@ Build period only, 22 rolling windows (2011Q1 to 2023Q4); targets car_2_20; legs
 | car_2_20 | main | C_alone@prosus | lasso | 22 | 20,957 | 0.00% | 3.0 | 1.3 | 9 | 12 | 1 |
 | car_2_20 | main | C_alone@prosus | ridge | 22 | 20,957 | 0.00% | 3.0 | 3.0 | – | 8 | 2 |
 | car_2_20 | main | C_alone@prosus | enet | 22 | 20,957 | 0.00% | 3.0 | 1.3 | 9 | 12 | 1 |
+| car_2_20 | main | C@tone | ols | 22 | 20,957 | 0.00% | 6.3 | – | – | – | – |
+| car_2_20 | main | C@tone | lasso | 22 | 20,957 | 0.00% | 6.3 | 3.2 | 8 | 10 | 4 |
+| car_2_20 | main | C@tone | ridge | 22 | 20,957 | 0.00% | 6.3 | 6.3 | – | 5 | 4 |
+| car_2_20 | main | C@tone | enet | 22 | 20,957 | 0.00% | 6.3 | 3.2 | 9 | 10 | 4 |
+| car_2_20 | main | C_alone@tone | ols | 22 | 20,957 | 0.00% | 3.2 | – | – | – | – |
+| car_2_20 | main | C_alone@tone | lasso | 22 | 20,957 | 0.00% | 3.2 | 1.3 | 8 | 10 | 2 |
+| car_2_20 | main | C_alone@tone | ridge | 22 | 20,957 | 0.00% | 3.2 | 3.2 | – | 6 | 2 |
+| car_2_20 | main | C_alone@tone | enet | 22 | 20,957 | 0.00% | 3.2 | 1.3 | 8 | 10 | 2 |
 | car_2_20 | comparison | A | ols | 22 | 20,957 | 0.00% | 0.0 | – | – | – | – |
 | car_2_20 | comparison | A | lasso | 22 | 20,957 | 0.00% | 0.0 | – | – | – | – |
 | car_2_20 | comparison | A | ridge | 22 | 20,957 | 0.00% | 0.0 | – | – | – | – |
@@ -36,6 +44,14 @@ Build period only, 22 rolling windows (2011Q1 to 2023Q4); targets car_2_20; legs
 | car_2_20 | comparison | C_alone@prosus | lasso | 22 | 20,957 | 0.00% | 3.0 | 1.2 | 11 | 12 | 1 |
 | car_2_20 | comparison | C_alone@prosus | ridge | 22 | 20,957 | 0.00% | 3.0 | 3.0 | – | 8 | 2 |
 | car_2_20 | comparison | C_alone@prosus | enet | 22 | 20,957 | 0.00% | 3.0 | 1.2 | 11 | 12 | 1 |
+| car_2_20 | comparison | C@tone | ols | 22 | 20,957 | 0.00% | 6.3 | – | – | – | – |
+| car_2_20 | comparison | C@tone | lasso | 22 | 20,957 | 0.00% | 6.3 | 3.3 | 6 | 10 | 4 |
+| car_2_20 | comparison | C@tone | ridge | 22 | 20,957 | 0.00% | 6.3 | 6.3 | – | 4 | 4 |
+| car_2_20 | comparison | C@tone | enet | 22 | 20,957 | 0.00% | 6.3 | 3.3 | 6 | 10 | 4 |
+| car_2_20 | comparison | C_alone@tone | ols | 22 | 20,957 | 0.00% | 3.2 | – | – | – | – |
+| car_2_20 | comparison | C_alone@tone | lasso | 22 | 20,957 | 0.00% | 3.2 | 1.2 | 9 | 10 | 2 |
+| car_2_20 | comparison | C_alone@tone | ridge | 22 | 20,957 | 0.00% | 3.2 | 3.2 | – | 5 | 2 |
+| car_2_20 | comparison | C_alone@tone | enet | 22 | 20,957 | 0.00% | 3.2 | 1.2 | 10 | 10 | 2 |
 
 Largest / smallest penalty: windows whose validated penalty sits at the top of the grid (lasso / enet: every language coefficient 0, i.e. Model A) or at its bottom (1e-4 of the top: close to OLS).
 
